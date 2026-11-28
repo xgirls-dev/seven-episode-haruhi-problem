@@ -432,3 +432,129 @@ exclusion (Node.js and C++20; compiler via `CXX`). The rotor-only path
 enumeration takes several minutes. Omit the flag to run everything except
 the rotor-only branch, or use `--many-rotors` to include only the
 $K\ge2$ subset of that branch.
+
+## November 28, 2026: collision costs for repeated permutations and longer corridors
+
+At a normalized source `123456`, let $J_d$ count the special length-$d$
+appendix in the table below. $J_1=q$ counts only duplicate permutation
+arcs in the supplementary graph, not the mandatory copy. $J_2=B$.
+
+| $d$ | Appendix | Backward ordinary steps | Forward ordinary steps | Shared rotation class |
+| ---: | --- | ---: | ---: | --- |
+| 1 | `7` | 5 | 5 | `1723456` |
+| 2 | `27` | 4 | 4 | `1273456` |
+| 3 | `237` | 3 | 3 | `1237456` |
+| 4 | `2347` | 2 | 2 | `1234756` |
+| 5 | `23457` | 1 | 1 | `1234576` |
+
+For example, `123456 → 456237` has the two witnesses `456123` and
+`237456`, which become the same rotation class after each is completed
+by its omitted symbol. In each row the other witnesses are recovered in
+the same way. The ends of the duplicate permutation arc itself are
+already the same class and are not this additional collision. A direct
+enumeration of every normalized irreducible corridor of lengths 1 to 5
+verifies the table: aside from the ordinary rotation itself and the
+trivial endpoints of a duplicate permutation, these are the only
+collisions between the two flanking ordinary runs. See
+`node research/dot/verify-corridor-collisions.js`. Length six is not claimed.
+
+**Weighted bound without assuming $q=B=0$.** For $1\le m\le5$,
+\[
+ \sum_{d=1}^m dJ_d \le 2U+2mS.
+\]
+In particular at $S=0$ each special corridor must have an adjacent
+strand short by at least $d$, so the condition is local as well as a
+bound on the sum.
+
+To count the costs, split the supplementary path and cycles into pieces
+as before; ordinary strands outside pure ordinary cycles have length at
+most five. If either strand next to a special corridor has length less
+than $6-d$, choose that strand and charge $d$ unused slots to it. Each
+strand can be charged by at most its two bordering corridors, so these
+charges sum to at most $2U$.
+
+Otherwise there is a witness pair. Within each piece contract each run of
+duplicate permutation arcs to one class visit slot. A cycle entirely of
+duplicate permutation arcs would be removable without disturbing the
+mandatory arcs, balance or connectivity, so a shortest word has no
+such cycle in its supplementary decomposition. The contracted incidence
+graph has $1+O+T$ edges and $720+1+C+N$ vertices, where $N$ is the number
+of nonordinary cycles, since the duplicate permutations contribute no
+new slot. It is connected and its cycle rank is $S-N$. Replacing multiple
+incidences between a piece and one class by a single incidence preserves
+connectivity. Therefore the sum of within-piece duplicate slot counts
+is at most $S-N$.
+
+Each witness slot can be used once from each ordinary direction: inside a
+strand each end has at most one neighboring corridor, and in a contracted
+permutation run only the two outer ends can supply ordinary witnesses.
+Thus the graph of witness pairs between distinct slots in a piece has
+degree at most two. For a class occurring in $n\ge2$ slots, there are at
+most $n\le2(n-1)$ such pairs. This charges at most $2(S-N)$ pairs.
+
+If both witnesses contract to the same slot, the piece must be a cycle,
+with the complementary arc between the witnesses consisting entirely
+of duplicate permutations. The two witnessed ordinary runs cannot
+be one circular strand around a single corridor: every corridor in the
+table changes the omitted symbol. Thus that cycle has only two
+positive-length ordinary strands, the ones in the witness, so at most
+two of its corridors can have positive ordinary strands on both sides.
+There are at most $2N$ same-slot pairs. Combining both counts gives at
+most $2S$ collision charges, each of weight at most $m$. This proves the
+bound. It is a necessary condition, not an optimality proof.
+
+## November 28, 2026: partial deficit-23 exclusions
+
+In the $q=B=0$ restriction the chain census through 23 gives $f(23)=43$
+and 28,958 normalized shapes of loss at most eight. Losses are
+nonnegative, odd chain deficits cost at least two, and the total deficit
+is odd. A-only closed cycles have even deficit, so one odd-deficit chain
+outside these cycles spends at least two loss. The score
+$32-M-K-6(S-K)-W$ allows four branches:
+
+| Score | $S-K$ | $W$ | $M+K$ | Result |
+| ---: | ---: | ---: | ---: | --- |
+| 29 | 0 | 0 | 3 | All 31 path profiles fail coverage |
+| 24 | 0 | 5 | 3 | All 345 profiles fail coverage |
+| 24 | 0 | 0 | 8 | Weight-104 branch and rotor counts $K\ge3$ fail; $K=0,1,2$ not certified here |
+| 24 | 1 | 0 | 2 | No one-repeat path profile; all mixed-cycle pairs fail coverage |
+
+The first two rows have $C=91-6D-7K$, all cycles are rotors, and there
+is exactly one odd-deficit chain. There is one length-four jump
+precisely when $W=5$. In the third row, the available A-only cycles are
+still just weight 35 and weight 104: an A-only cycle could spend at
+most five loss after its own unit in $K$ and the mandatory odd loss.
+Hence at most one weight-104 cycle can be used, and in that event
+there are no rotors and the path uses deficit 15, loss two, and
+$C=90-6D$. All 732 profiles fail coverage. In the rotor-only subcase
+$C=97-6D-7K$; $K=3,4,5,6$ give 5,332, 491, 31, and zero profiles,
+respectively. All fail coverage.
+
+In the fourth row, $K=0$ and $C=90-6D$. With no mixed cycle, permitting
+one repeated class on the path still gives zero profiles. Otherwise,
+the incidence graph is a tree, so the open path and the mixed cycle
+are class-simple and share at most one class. There are 15,228
+normalized partial path profiles and 66 normalized mixed cycles.
+Across all relabelings, 25,999,680 budget-compatible pairs were
+tested, 18 shared at most one class, and none passes coverage.
+
+Run `node research/dot/verify-u23.js` on a POSIX system with Node.js
+and a C++20 compiler (select via `CXX`). The optimized optional
+`--rotors` run searches the outstanding subcases as well; it is not
+a recorded result here. Set `HARUHI_JOBS` to control workers; use one
+or two on a machine with limited memory.
+
+### Search experiments
+
+A normalized suffix-budget table pruned 3.1% of attempted bridges
+on deficit 19 but, together with the tested sparse representation,
+ran slower (5.75 s versus 2.88 s). A weighted-midpoint meet-in-the-middle
+test reproduced exactly the 12,121 no-rotor deficit-19 profiles but
+tested 7.09 billion pairs and took 39.5 s. Neither optimization is
+needed for these exclusions. Partitioning deterministic depth-three
+prefixes across four workers did reproduce the 12,821-profile
+sequential set and ran in 1.08 s versus 2.88 s on the same test;
+`node research/dot/verify-u23.js --benchmark` reproduces the
+profile equality. Parallel partitioning saves elapsed time, not
+total search work.
+
