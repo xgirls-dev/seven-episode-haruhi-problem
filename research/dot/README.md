@@ -2868,3 +2868,40 @@ undecided result.
 Replay with `node research/dot/verify-u24-pure-four.js 3`.
 The unmarked cases with zero, one or two rotors and
 the marked cases remain open.
+
+### Deficit 24: two rotors excluded in the remaining unmarked branch
+
+At $K=2$, path loss is seven and $C=82-6D$.
+The full bank contributes 6,547 spellings: each odd
+deficit requires a second odd deficit elsewhere,
+so any one odd chain uses at most five loss.
+
+| Length-three joins $D$ | Distinct paths by class mask | Pass union coverage |
+| ---: | ---: | ---: |
+| 0 | 14 | 8 |
+| 1 | 254 | 8 |
+| 2 | 2,547 | 24 |
+| 3 | 9,075 | 12 |
+| 4 | 19,926 | 0 |
+| 5 | 31,932 | 2 |
+| 6 | 36,674 | 0 |
+| 7 | 30,267 | 0 |
+| 8 | 18,037 | 0 |
+| 9 | 6,972 | 0 |
+| 10 | 2,347 | 0 |
+| 11 | 1,096 | 0 |
+| 12 | 76 | 0 |
+| 13 | 0 | 0 |
+
+The compiled path enumeration gives 159,217 masks.
+All 54 supported masks fail the uncapped native
+incidence-tree search in 1,153 nodes total, at most
+313 on any mask. The independent JavaScript profile
+solver rejects them as well. For $D=0$ through $3$,
+the path census also agrees with a separately
+implemented literal-phase mask scan.
+
+Replay with `node research/dot/verify-u24-pure-four.js 2`.
+Zero or one rotor remain in the unmarked class-simple
+family. The marked cases and the minimum length
+are still open.

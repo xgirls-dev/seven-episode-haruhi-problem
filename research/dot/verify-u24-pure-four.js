@@ -19,7 +19,7 @@ function run(exe,args,out){
 }
 try{
  const K=Number(process.argv[2]||4);
- assert(K===3||K===4);
+ assert(K===2||K===3||K===4);
  const M=9-K,C=96-7*K;
  const jobs=Number(process.env.HARUHI_JOBS||6);
  assert(Number.isInteger(jobs)&&jobs>=1&&jobs<=12);
@@ -36,12 +36,12 @@ try{
  assert.equal(new Set(bank).size,74905);
  assert(bank.every(s=>{const [u,m]=s.split(" ").map(Number);return m>=2*(u%2);}));
  fs.writeFileSync(p("bank"),bank.filter(s=>{const [u,m]=s.split(" ").map(Number);return m<=M&&(!(u%2)||m<=M-2);}).join("\n")+"\n");
- assert.equal(rows(fs.readFileSync(p("bank"),"utf8")).length,K===3?2454:889);
+ assert.equal(rows(fs.readFileSync(p("bank"),"utf8")).length,({2:6547,3:2454,4:889})[K]);
  const pre=p("shard");
  run(p("ticket"),[p("bank"),24,M,C,0,0,0,0,jobs,pre,3]);
  run("sort",["-u",...Array.from({length:jobs},(_,i)=>pre+"."+i)],p("profiles"));
  const profiles=rows(fs.readFileSync(p("profiles"),"utf8"));
- assert.equal(profiles.length,K===3?24268:3777);
+ assert.equal(profiles.length,({2:159217,3:24268,4:3777})[K]);
  fs.writeFileSync(p("tagged"),profiles.map(s=>{assert(s.startsWith("0:0:"));return s.replace(/^0:0:/,"0:"+K+":");}).join("\n")+"\n");
  // The existing cover executable requires its full three-species
  // control catalogue; the nonrotor species is disabled in this run.
@@ -53,10 +53,17 @@ try{
  const summary=run(p("cover"),[p("cycles"),p("tagged"),96,0],p("hits"));
  const hits=rows(fs.readFileSync(p("hits"),"utf8")).length;
  assert.equal(summary.trim(),[0,K,profiles.length,hits].join(" "));
- assert.equal(hits,K===3?4:0);
+ assert.equal(hits,({2:54,3:4,4:0})[K]);
+ if(K===2){
+  const depths=Array(14).fill(0),counts=Array(14).fill(0);
+  for(const row of profiles)depths[+row.split(":")[2]]++;
+  for(const row of rows(fs.readFileSync(p("hits"),"utf8")))counts[+row.split(":")[2]]++;
+  assert.deepEqual(depths,[14,254,2547,9075,19926,31932,36674,30267,18037,6972,2347,1096,76,0]);
+  assert.deepEqual(counts,[8,8,24,12,0,2,0,0,0,0,0,0,0,0]);
+ }
  if(hits){
   run(p("fill"),[p("cycles"),p("hits"),96,0],p("exact"));
-  assert.equal(fs.readFileSync(p("exact"),"utf8").trim(),"3 4 15 5");
+  assert.equal(fs.readFileSync(p("exact"),"utf8").trim(),K===2?"2 54 1153 313":"3 4 15 5");
   for(const row of rows(fs.readFileSync(p("hits"),"utf8"))){
    const h=BigInt("0x"+row.split(":")[3]);
    const ids=labels.map((_,i)=>i).filter(i=>h&(1n<<BigInt(i)));
