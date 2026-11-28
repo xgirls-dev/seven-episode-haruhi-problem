@@ -733,3 +733,66 @@ the exact verifier rejected all 209 (1,682 search nodes total,
 maximum 196). Only the zero-rotor subcase at score 24 remains
 uncertified here. The default deficit-23 verifier includes
 the completed one-rotor check.
+
+### Unrestricted small-deficit exclusions
+
+**Claim.** For any corridor types and any overlap slack, a shortest
+word of length at most 5,904 requires $U\ge7$. A shortest word of
+length at most 5,903 requires $U\ge9$, and one of length at most
+5,902 requires $U\ge10$.
+
+The global score ceiling gives $S+W\le H$, where
+$H=9+3U-(4314-5R)$. The only remaining positive-$S$ cases for
+these claims have $(U,R,H)=(6,858,3),(7,857,1),(8,857,4),(9,856,2)$.
+The $S=0$ cases are covered by the endpoint verifier above.
+
+For these positive-$S$ cases, $W=0$. The exceptional ordinary/$q$
+cycle with two winding witness cycles would need *two* full
+ordinary strands, since any of its tight $q$ witnesses needs
+five ordinary moves on both sides. A single $q$ cannot make an
+ordinary/$q$ cycle: it changes the omitted symbol. The two
+distinct full strands pay at least eight intrinsic slack, not just
+four. Its excess bonus over the five-unit cycle allowance is at
+most three. Thus each exceptional piece costs at least five net
+slack, and no such piece fits $H\le4$.
+
+With no exceptional pieces the total intrinsic and unused endpoint
+slack is at most $H-S\le3$. A winding witness cycle on any
+non-A-only piece must cross every class-changing nonordinary
+corridor in that piece. Every such corridor must be B, because
+the witness graph here rewards only tight $q$ and B. Thus the
+piece uses only ordinary, $q$, and B moves. Its A-free chains
+have intrinsic slack $4+4u-2w(u)$, so their ordinary lengths
+can only be three or four when this slack is at most three.
+Both endpoint weights are at least four. A $q$ seam then wastes
+at least four; a paid B seam has at least one weight-five
+endpoint and also wastes at least four; a tight B seam leaves
+both endpoint rewards unused. There can be no such piece.
+Consequently all collision bonuses are witnessed by a forest;
+they cost at most $5(S-N)$, and $H\ge S+5(N-K)$.
+As $H\le4$, it follows that $N=K$, and all non-A moves are on the
+open path. The A-only cycles have intrinsic slack at most three,
+so the chain census again permits only rotors.
+
+The remaining path enumeration allows up to $X=S-K$ repeated
+class visits after merging the trivial equal-class incidence at
+each $q$ seam. It counts both the four-unit tight-$q$ and five-unit
+tight-B collision bonuses. At most $X$ such witnesses are possible
+on the open path, since they form a forest on repeated class slots.
+For each $(S,K)$ it tests the exact slack equation and the
+ordinary-ring arithmetic. All profiles are empty:
+
+| $U$ | Plays | Positive-$S$ path prefixes (all $K$) | Profiles |
+| ---: | ---: | ---: | ---: |
+| 6 | 5,904 | 1,772 | 0 |
+| 7 | 5,903 | 60 | 0 |
+| 8 | 5,903 | 7,858 | 0 |
+| 9 | 5,902 | 266 | 0 |
+
+Together with the score ceiling and the previous tree cases, this
+proves the claim. These are restrictions on the structure of a
+potential shorter playlist; they do not raise the known lower
+bound on the optimal length. Run
+`node research/dot/verify-endpoint-reward.js` for both the tree
+and positive-overlap checks.
+

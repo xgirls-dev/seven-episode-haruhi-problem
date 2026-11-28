@@ -56,5 +56,19 @@ try{
   assert.match(res.stderr,new RegExp("prefixes "+calls+" bridges [0-9]+ profiles 0"));
   process.stdout.write(res.stderr);
  }
- console.log("For q and B unrestricted with S=K, minimum deficit for <=5904 is at least 9.");
+ const pos=path.join(tmp,"positive");
+ run(process.env.CXX||"g++",["-O3","-std=c++20",path.join(__dirname,"verify-endpoint-overlap-paths.cpp"),"-o",pos]);
+ for(const [u,r,max,expected] of [[6,858,3,1772],[7,857,1,60],[8,857,4,7858],[9,856,2,266]]){
+  let seen=0;
+  for(let s=1;s<=max;s++)for(let k=0;k<=s;k++){
+   const res=run(pos,[input,u,r,s,k]);
+   assert.equal(res.stdout.trim(),"");
+   const m=res.stderr.match(/prefixes ([0-9]+) bridges [0-9]+ profiles 0/);
+   assert(m);
+   seen+=+m[1];
+   process.stdout.write(res.stderr);
+  }
+  assert.equal(seen,expected);
+ }
+ console.log("Unrestricted deficit bounds: >=7 through 5904, >=9 through 5903, and >=10 through 5902.");
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
