@@ -2024,3 +2024,94 @@ rotor pairs merely because they need two distinct attachments.
 Run `node research/dot/verify-u20-complete.js` for the census,
 core, pair, assembly, and ring tests. This proves the
 structural cutoff, not that 5,905 plays are optimal.
+
+### Deficit twenty-one excluded by the odd excess budget
+
+The unrestricted necessary cutoff at length at most 5,904 is
+now **$U\ge22$**. The proof keeps all repeats, overlaps and
+corridor lengths within their exact score budget.
+
+At deficit 21, the exact repeat-cut bookkeeping gives
+\[
+ H=42+P+X+K+(e_A-2d_A)+W+\Delta
+      +5(P-J)+5(X-c)+c_q,\qquad H\le48.
+\]
+The complete chain census through 21 again gives
+$m\ge2(u\bmod2)$. Every affordable A-only cycle has even
+deficit and every nonrotor has $e_A-2d_A\ge5$. Since the
+residual deficit is odd, $\Delta\ge2$. Thus there is no
+nonrotor, $H=48$, $J=P$, $c=X$ and $W=0$: neither a missed
+cycle cut, an unspent repeat cut nor a positive long penalty
+fits. This also excludes the same deficit at any shorter
+length.
+
+A surviving special component has excess at least three
+if even, by the preceding exact excess-two exclusions
+and the new charge table. If odd it has excess at least
+four. There cannot be two: two even components would
+still leave odd deficit elsewhere; an odd and an even
+already cost at least seven; and two odd cost at least
+eight. In the absence of a surviving special component,
+any repeat cut would join two adjacent A-only chains
+of total $m$ at most five and would carry exactly one
+nontrivial repeat. The updated finite pair test, with
+36,443 ordered pairs per seam type, shows the minimum
+overlaps are still two for $q$ and three for B. If no
+repeat cut is present, a mixed cycle necessarily retains
+a special join after its initial A/B cut, and the open-only
+case with no special join was excluded by the restricted
+proof. Thus exactly one special component survives.
+
+Every repeat cut has to touch that component: otherwise
+it gives the same forbidden pair. As in the preceding
+argument, this gives $X\le2$, with one cut on each side
+if $X=2$, and $P\le1$. Each mixed cycle would otherwise
+either retain its own surviving special component or
+contain a cut not touching the unique component. If there
+is a mixed cycle, the special component lies on it.
+If $X=2$ with no mixed cycle, parity requires an odd core
+of excess four and both discarded joins to be B.
+If $P=X=1$, parity likewise requires an odd core of
+excess four and the discarded join to be B. The other
+possibilities are covered by attaching one A-chain at
+each actual discarded join and charging the correct
+four- or five-unit rebate.
+
+An even core leaves an odd amount of deficit outside it
+and therefore needs at least two more units of loss.
+Consequently we enumerate even cores only through excess
+four and odd cores through excess six. The exact core
+calculation gives 254 even cores through deficit 16
+(and none at 18 and 20 at the smaller cap, by the
+previous replay). It gives 2,748 odd cores through
+deficit 15. The reversed adjacency table and physical
+mask scan add 36 at deficit 17 and eight at deficit
+19, all of excess six, and none at 21. There are
+3,046 core spellings in total. The lower table at
+deficit 21 is 48; the whole-mask check of that boundary
+returns no core.
+
+All two-wing completions use the actual length-three
+corridors, their full masks, and, where necessary,
+actual singleton-overlap extensions at the repeat cuts.
+As in the preceding proof, obtaining a physical path is
+only a necessary step. The remaining ordinary rings and
+rotors still have to connect its class mask. The allowances
+force $K\le2$. For any mixed candidate, close the constructed
+core at a literal A or B before attempting completion.
+
+No constructed mixed core closes at A or B, and there is
+no physical open path with a repeat cut. The open proof
+matches 21,414,286 resource-compatible wing pairs.
+Of these, 24,420 are physical, giving 15,138 distinct
+mask-and-rotor profiles (all with at most one rotor).
+Ordinary-ring connectivity rejects 14,512; the incidence
+forest test rejects the other 626 without a search cutoff.
+No profile requires the two-rotor fallback at this boundary.
+
+Run `node research/dot/verify-u21-complete.js` to replay
+the census, seam-pair check, exact cores, physical joins
+and completions. The finite replay at the two largest
+even core deficits calls on the preceding deficit-twenty
+check, which excluded all cores there through excess four.
+This is a structural cutoff; the optimum is still open.
