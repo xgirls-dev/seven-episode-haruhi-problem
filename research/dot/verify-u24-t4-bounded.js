@@ -40,14 +40,15 @@ function verifyHighDeficit(filename){
  console.error({halfShapes:rows.length,highDeficitPairs:pairs});
 }
 
-function verifyTraces(filename){
- const traces=new Set(fs.readFileSync(filename,"utf8").trim().split("\n"));
- const by=Array.from({length:5},()=>({traces:0,masks:new Set()}));
+const expected=[null,[23,23],[42,40],[354,256],[1076,621],[2371,1035],[5102,1425],[6834,1437],[7256,1071],[2252,191],[432,49],[96,9],[0,0]];
+function verifyTraces(filename,depth){
+ const traces=new Set(fs.readFileSync(filename,"utf8").trim().split("\n").filter(Boolean));
+ const masks=new Set();
  for(const line of traces){
   const [k,hex,data]=line.split(":");assert.equal(k,"0");
   const route=data.split(";").map(p=>{const [c,s]=p.split(",");return [+c,s]});
   const D=route.length-1;
-  assert(D>=1&&D<=4&&route[0][0]===-1);
+  assert(D===depth&&route[0][0]===-1);
   assert(route.slice(1).every(([k])=>k>=0&&k<52));
   assert.equal(route.filter(([k])=>k>=8).length,1);
   const {ids,edges}=pathFrom(route);
@@ -55,19 +56,30 @@ function verifyTraces(filename){
   assert.equal(ids.length,270+30*D);
   assert.equal(ids.reduce((b,i)=>b|(1n<<BigInt(i)),0n),BigInt("0x"+hex));
   assert.equal(route.reduce((sum,[,w])=>sum+[...w].reduce((s,c)=>s+5-Number(c),0),0),24);
-  if(!by[D].masks.has(hex)){
+  if(!masks.has(hex)){
     const root=new Set(ids), reachable=new Set(ids);
     for(const ring of rings)if(ring.filter(v=>root.has(v)).length<=1)
       for(const v of ring)reachable.add(v);
     assert(reachable.size<720);
   }
-  by[D].traces++;by[D].masks.add(hex);
+  masks.add(hex);
  }
- const counts=by.slice(1).map(row=>[row.traces,row.masks.size]);
- assert.deepEqual(counts,[[23,23],[42,40],[354,256],[1076,621]]);
- console.error({counts});
+ const counts=[traces.size,masks.size];
+ assert.deepEqual(counts,expected[depth]);
+ console.error({depth,counts});
 }
 
+const shortcut=process.argv[2]==="--audit";
+if(shortcut){
+ const depth=Number(process.argv[3]);
+ assert(expected[depth]);
+ verifyTraces(process.argv[4],depth);
+ process.exit(0);
+}
+const first=Number(process.argv[2]||1),last=Number(process.argv[3]||expected.length-1);
+assert(Number.isInteger(first)&&Number.isInteger(last)&&first>=1&&first<=last&&last<expected.length);
+const jobs=Number(process.env.HARUHI_JOBS||4);
+assert(Number.isInteger(jobs)&&jobs>=1&&jobs<=12);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"haruhi-t4-bounded-"));
 function run(exe,args,stdout="inherit"){
  return execFileSync(exe,args,{stdio:["ignore",stdout,"inherit"],encoding:"utf8",maxBuffer:16*1024*1024});
@@ -84,9 +96,13 @@ try{
  assert.deepEqual([0,1,2,3,4].map(m=>rows.filter(row=>+row[1]===m).length),[3,15,47,126,350]);
  assert.equal(new Set(rows.map(row=>row[2])).size,541);
  fs.writeFileSync(bank,rows.map(row=>row.join(" ")).join("\n")+"\n");
- run(tickets,[bank,"24","4","24","0","1","0","0","1",trace,"5"]);
- verifyTraces(trace+".0");
- run(process.execPath,[path.join(__dirname,"verify-u22-ring.js"),"--profiles",trace+".0","0"]);
+ for(let depth=first;depth<=last;depth++){
+   run(tickets,[bank,String(depth),String(jobs),trace]);
+   const input=Array.from({length:jobs},(_,i)=>fs.readFileSync(trace+"."+i,"utf8")).join("");
+   fs.writeFileSync(trace,input);
+   verifyTraces(trace,depth);
+   run(process.execPath,[path.join(__dirname,"verify-u22-ring.js"),"--profiles",trace,"0"]);
+ }
 }finally{
  fs.rmSync(tmp,{recursive:true,force:true});
 }

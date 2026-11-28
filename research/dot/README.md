@@ -2525,7 +2525,7 @@ Replay with `node research/dot/verify-u24-unmarked-low.js`.
 These reductions do not rule out deficit 24 or prove the
 optimality of 5,905.
 
-### Deficit 24: one length-four join, no rotors, at most four long joins
+### Deficit 24: one length-four join, no rotors, at most twelve long joins
 
 Consider only the unmarked 5,904-play open-path plus
 ordinary-ring family with exactly one length-four join
@@ -2549,18 +2549,43 @@ all 1,505,148 ordered pairs with total deficit 17–24
 and total loss 5–9 intersect when joined at the
 literal A seam.
 
-The bounded native census starts at phase `1234567`,
-uses the eight length-three or 44 length-four joins at
-the actual state, and checks class disjointness after
-every extension. For $D=1,2,3,4$, it finds respectively
-23, 42, 354 and 1,076 traces, representing 23, 40,
-256 and 621 distinct masks. Each trace independently
-replays to the reported class mask. For each mask,
-the union of the open path and all rings meeting it
-in at most one class omits a required class. The
-existing profile verifier also rejects all 940 masks
-with no undecided results and no forest search budget.
+The native census fixes $D$ and starts at phase `1234567`.
+At every extension it uses the eight length-three or 44
+length-four joins at the actual state and checks class
+disjointness. Its new arithmetic table records whether
+a specified number of A-chains can fill given deficit
+and loss, ignoring overlaps. The recurrence starts with
+zero chains attaining only $(0,0)$; with $n>0$ chains,
+subtract the next bank entry and consult the $n-1$ row.
+A negative table entry is an exact rejection in this
+relaxation. The physical walk still checks the seam,
+the number of T4 joins and the class mask.
+
+| Total long joins $D$ | Class-simple traces | Distinct masks |
+| ---: | ---: | ---: |
+| 1 | 23 | 23 |
+| 2 | 42 | 40 |
+| 3 | 354 | 256 |
+| 4 | 1,076 | 621 |
+| 5 | 2,371 | 1,035 |
+| 6 | 5,102 | 1,425 |
+| 7 | 6,834 | 1,437 |
+| 8 | 7,256 | 1,071 |
+| 9 | 2,252 | 191 |
+| 10 | 432 | 49 |
+| 11 | 96 | 9 |
+| 12 | 0 | 0 |
+
+Every trace independently replays to its reported class
+mask. For each of the 6,157 distinct masks, the union
+of the open path and all rings meeting it in at most
+one class omits a required class. The existing profile
+verifier also rejects all masks with no undecided
+results and no forest search budget.
 
 Replay with `node research/dot/verify-u24-t4-bounded.js`.
-This replay does not decide $D=5$ through $15$ or close
-the full deficit-24 case.
+Use two integers to replay just a slice, for example
+`node research/dot/verify-u24-t4-bounded.js 11 12`.
+`HARUHI_JOBS` selects the number of native workers
+(default four). These exclusions do not decide $D=13$
+through $15$ or close the full deficit-24 case.

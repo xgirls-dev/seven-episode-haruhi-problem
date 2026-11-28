@@ -1,4 +1,4 @@
-// Bounded, exactly-one-T4 replay, derived from verify-u23-ticket.cpp.
+// Exact-D, exactly-one-T4 replay, derived from verify-u23-ticket.cpp.
 #include <bits/stdc++.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -6,7 +6,6 @@ using namespace std;
 const int NS=5040, NZ=12;
 struct Mask {
   uint64_t v[NZ]{};
-  int common(const Mask&b)const{int n=0;for(int i=0;i<NZ&&n<2;i++)n+=__builtin_popcountll(v[i]&b.v[i]);return n;}
   void set(int x){v[x>>6]|=1ULL<<(x&63);}
   bool overlap(const Mask&b)const{for(int i=0;i<NZ;i++)if(v[i]&b.v[i])return true;return false;}
   Mask add(const Mask&b)const{Mask c;for(int i=0;i<NZ;i++)c.v[i]=v[i]|b.v[i];return c;}
@@ -15,12 +14,12 @@ struct Mask {
 int ids[117649],cls[NS];
 array<uint8_t,7> st[NS];
 uint16_t change[NS][NS];
-int c0,limitK,allowFour,mode,minK=0;
 int shard=0,jobs=1,cut=3;
 long long tickets=0;
 struct Shape{int d,l,end;vector<int> state;};
 vector<Shape> z; vector<string> spells; int hops[32], chains[32];
-vector<int> eligible[32][12];
+vector<int> eligible[16][32][12];
+bool attainable[16][32][12];
 using BridgeBits=uint64_t;
 vector<vector<BridgeBits>> links;
 struct G{Mask mask;uint32_t key=0;uint16_t tail=0;};
@@ -33,7 +32,8 @@ int O[NS],A[NS],T[NS][52];
 long long calls=0,tries=0;
 int code(const array<uint8_t,7>&a){int c=0;for(int i=0;i<6;i++)c=7*c+a[i];return c;}
 vector<array<uint8_t,7>> normTargets;
-int U,L,depthLimit;
+constexpr int U=24,L=4;
+int depthLimit;
 bool good(string x){sort(x.begin(),x.end());return adjacent_find(x.begin(),x.end())==x.end();}
 void corridors(int d){
  const string start="012345";int before=normTargets.size(),count=1;for(int i=0;i<d;i++)count*=7;
@@ -56,35 +56,32 @@ G& group(int s,int i){
 }
 unordered_set<string> seen;
 void dfs(int s,int i,int u,int l,int d,const Mask&m,int flag){
- if(((U-u)&1)&&L-l<2)return;
+ const int remaining=depthLimit-d;
+ if(!attainable[remaining][U-u][L-l]||(!remaining&&!flag))return;
  if(d==cut && tickets++%jobs!=shard)return;
  chains[d]=i; calls++;
  if(calls%100000000==0)cerr<<"progress "<<shard<<" "<<calls<<" "<<tries<<"\n";
  const auto &g=group(s,i);const Mask cover=m.add(g.mask);const int tail=g.tail;
- if(mode==2||mode==3){
-  if(mode==2||find(T[tail],T[tail]+8,0)!=T[tail]+8)
-    seen.insert(to_string(d+(mode==3))+":"+to_string(u)+":"+to_string(l)+":"+cover.hex());
- }else if((d>=cut||shard==0)&&u==U&&L-l>=minK&&L-l<=limitK&&c0-6*d-7*(L-l)>=0)
-  if(flag && L==l) {
-   string row="0:"+cover.hex()+":-1,"+spells[chains[0]];
-   for(int j=1;j<=d;j++)row+=";"+to_string(hops[j])+","+spells[chains[j]];
-   seen.insert(row);
-  }
- if(d+(mode==3)>=depthLimit)return;
- for(int j:eligible[U-u][L-l]){
-  int a=u+z[j].d,b=l+z[j].l;if(((U-a)&1)&&L-b<2)continue;
-  uint64_t kMask=links[i][j];if(allowFour&&flag)kMask&=255;while(kMask){
+ if(!remaining){
+  string row="0:"+cover.hex()+":-1,"+spells[chains[0]];
+  for(int j=1;j<=d;j++)row+=";"+to_string(hops[j])+","+spells[chains[j]];
+  seen.insert(row);return;
+ }
+ for(int j:eligible[remaining][U-u][L-l]){
+  int a=u+z[j].d,b=l+z[j].l;
+  uint64_t kMask=links[i][j];if(flag)kMask&=255;else if(remaining==1)kMask&=~uint64_t(255);while(kMask){
    int k=__builtin_ctzll(kMask);kMask&=kMask-1;
    ++tries;hops[d+1]=k; const auto t=T[tail][k];const auto &ng=group(t,j);
-   if(mode==1){const int c=cover.common(ng.mask);if(c+flag<=1)dfs(t,j,a,b,d+1,cover,flag+c);}
-   else if(!cover.overlap(ng.mask))dfs(t,j,a,b,d+1,cover,flag||k>=8);
+   if(!cover.overlap(ng.mask))dfs(t,j,a,b,d+1,cover,flag||k>=8);
   }
  }
 }
 int main(int argc,char**argv){
- if(argc<11||argc>12)return 2; if(argc==12)cut=atoi(argv[11]);
- U=atoi(argv[2]);L=atoi(argv[3]);c0=atoi(argv[4]);limitK=atoi(argv[5]);allowFour=atoi(argv[6]);depthLimit=c0/6;mode=atoi(argv[7]);minK=atoi(argv[8]);jobs=atoi(argv[9]);string pre=argv[10];if(jobs!=1||mode!=0||U!=24||L!=4||c0!=24||limitK!=0||minK!=0||allowFour!=1||cut!=5)return 2;
- corridors(3);if(allowFour)corridors(4);
+ if(argc!=5)return 2;
+ depthLimit=atoi(argv[2]);jobs=atoi(argv[3]);string pre=argv[4];
+ if(jobs<1||jobs>12||depthLimit<1||depthLimit>15)return 2;
+ cut=min(3,depthLimit);
+ corridors(3);corridors(4);
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
  do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));
  map<array<uint8_t,7>,int> cl;
@@ -99,11 +96,15 @@ int main(int argc,char**argv){
  }
  ifstream in(argv[1]);int d,l;string steps;
  while(in>>d>>l>>steps){spells.push_back(steps); Shape v{d,l,0,{0}};int u=0;for(int j=0;j<(int)steps.size();j++){for(int k=0;k<steps[j]-'0';k++){u=O[u];v.state.push_back(u);}if(j+1<(int)steps.size()){u=A[u];v.state.push_back(u);}}v.end=u;z.push_back(move(v));}
- cache.resize(cacheSize);links.assign(z.size(),vector<BridgeBits>(z.size()));for(int d=0;d<=U;d++)for(int l=0;l<=L;l++)for(int j=0;j<(int)z.size();j++)if(z[j].d<=d&&z[j].l<=l)eligible[d][l].push_back(j);
+ cache.resize(cacheSize);links.assign(z.size(),vector<BridgeBits>(z.size()));attainable[0][0][0]=true;
+ for(int n=1;n<=depthLimit;n++)for(int d=0;d<=U;d++)for(int l=0;l<=L;l++)for(int j=0;j<(int)z.size();j++)
+   if(z[j].d<=d&&z[j].l<=l&&attainable[n-1][d-z[j].d][l-z[j].l]){
+     eligible[n][d][l].push_back(j); attainable[n][d][l]=true;
+   }
  for(int i=0;i<(int)z.size();i++)for(int j=0;j<(int)z.size();j++){
   if(z[i].d+z[j].d>U||z[i].l+z[j].l>L)continue;
   const auto g=group(0,i);const int tail=g.tail;
-  for(int k=0;k<8+44*allowFour;k++)if(const auto &ng=group(T[tail][k],j); mode==1?g.mask.common(ng.mask)<=1:!g.mask.overlap(ng.mask))links[i][j]|=1ULL<<k;
+  for(int k=0;k<52;k++)if(const auto &ng=group(T[tail][k],j); !g.mask.overlap(ng.mask))links[i][j]|=1ULL<<k;
  }
 
  vector<int> order(z.size());iota(order.begin(),order.end(),0);
