@@ -2115,3 +2115,86 @@ and completions. The finite replay at the two largest
 even core deficits calls on the preceding deficit-twenty
 check, which excluded all cores there through excess four.
 This is a structural cutoff; the optimum is still open.
+
+### Deficit twenty-two: the two-component branch is empty
+
+Deficit 22 is **not** yet excluded by this result. Any such
+shortest word of length at most 5,904 must have exactly one
+surviving special component in the winding-free, repeat-cut
+decomposition.
+
+The budget identity now reads
+\[
+ H=44+P+X+K+(e_A-2d_A)+W+\Delta
+      +5(P-J)+5(X-c)+c_q,\qquad H\le51.
+\]
+The A-chain maxima through 22 still give $m\ge2(u\bmod2)$.
+A nonrotor uses at least five in $e_A-2d_A$ and one in $K$.
+The disjoint special-component excess is at least three when
+even and at least four when odd: through 21 use the preceding
+exact checks and charge tables. At 22, the new capped
+special-only transfer finds no path of charge at most 46;
+a hypothetically cheaper path would have every intrinsic
+term at most 46, so the thin census suffices for this bound.
+
+If an initial cycle cut or a repeat cut is missed, the
+five-unit penalty and its positive $P$ or $X$ leave at most
+one unit of excess. There is no surviving special component.
+Any repeat cut is then between two A-only chains. In the
+only possibility with $X=2$ and a cut to test, exactly one
+cut is made, it is B, and the two chains have total $m=0$.
+They would need overlap at most two, whereas the physical
+minimum at that loss is 27. With $X=1$ a cut requires
+overlap at most one, also impossible at the available loss.
+A cycle cut at A or B leaves at least one special join.
+A pure ordinary/$q$ cycle with zero excess is a winding
+case already removed. Thus the missed-cut alternatives
+reduce to the already excluded $q=B=0$ case.
+
+With $J=P$ and $c=X$, any positive long penalty leaves at
+most two excess units and likewise rules out a surviving
+special component. The remaining cuts would have to be
+between A-only chains with singleton nontrivial overlap
+and very small $m$, again impossible. Hence $W=0$.
+For the same reason a special component must survive even
+at $W=0$: a $q$ cut has budget for at most total $m=5$,
+and a B cut at most total $m=6$. The pair verifier checks
+123,092 normalized ordered pairs per seam type through
+$m=6$. The only singleton overlaps are $q$ pairs at
+$m=6$, which are over budget for a $q$ cut. With no
+special component and no cuts, the earlier restricted
+proof applies. These observations also eliminate a
+nonrotor (its six units leave no room for the component)
+and make the length exactly 5,904.
+
+At most two special components fit. In the two-component
+branch both must be even: an odd/even pair needs at least
+seven excess units and leaves odd deficit to a third
+segment, and two odd need at least eight. Thus their
+excesses are 3+3 or 3+4. There are 254 exact even spellings
+through excess four on the relevant deficits; these are
+the previous core census filtered at this smaller cap.
+A component of deficit 22 cannot be part of a two-component
+solution because the other component has positive deficit.
+
+For a mixed cycle with two components in total, necessarily
+$P=1$, $X=K=0$, and both have excess three. No excess-three
+component closes at the required literal A or B seam. In the
+open case without repeats, take one component, a possible
+transit of unmarked A-chains, one length-three join into the
+second component, and both outer wings. Check the physical
+states and whole masks. Reversal allows ordering the two
+bodies by (core excess, body deficit). If $X=1$, both cores
+have excess three, $K=0$, the discarded seam is B, and all
+A-only chains have $m=0$. Check B directly between the cores
+or attach its singleton-overlap A-chain to either end of a
+core, before the T3 transit and wings. Neither variant gives
+a physical body.
+
+The exact two-core scan has 50,669 disjoint bodies and
+14,402 resource-compatible pairs of wings. Of these,
+1,438 are class-disjoint, giving 983 distinct masks.
+Ordinary connectivity excludes 968, and forced-forest
+propagation excludes the other 15. No completion is left
+undecided. Run `node research/dot/verify-u22-two-replay.js`
+for this finite branch. The single-core case remains open.
