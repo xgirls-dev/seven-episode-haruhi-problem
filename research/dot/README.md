@@ -1444,3 +1444,56 @@ check the new boundary. All jumps, repeats and overlap
 slack are allowed. This still does not prove a numerical
 lower bound of 5,905.
 
+
+### Deficit eighteen: one remaining branch at exactly 5,904
+
+The necessary cutoff is still $U\ge18$ at length at most 5,904.
+At length at most **5,903**, it is now **$U\ge19$**. More
+precisely, if a shortest word of deficit eighteen beats 5,905,
+it has length exactly 5,904 and has a winding-free
+representative with the following properties:
+
+* No mixed cycles and no nonrotor A-only cycles.
+* $X=S-K=0$ and $K=S\in\{0,1\}$.
+* All $q$ and B moves are on the open path, with at least one
+  such move. After the trivial $q$ merges there are no repeated
+  class slots within that path.
+
+At $U=18$, $H\le39$. The chain census has 1,317,928 rows and
+seventeen nonrotor multisets. Of the 199 no-mixed checks, only
+the all-rotor $X=0$ case passes the marked adjacent-overlap
+relaxation. Its lower charge is 38; there is therefore at most
+one unit left for $K$, and lowering $R$ from 858 to 857 would
+leave a budget of at most 34. The finite relaxation does not
+certify that any of its surviving paths is physically realizable.
+
+Of the 260 mixed checks, the original shared repeat tables
+(509 evaluations) leave two apparent survivors, both with
+$P=1$, no nonrotor A-only cycles, and $(S,E)=(1,33)$ or $(2,32)$.
+A B winding would lower the deficit by seven under the
+replacement above, contrary to the earlier unrestricted cutoff.
+A $q$-only winding can be replaced without changing length or
+deficit; in these two cases doing so leaves no mixed cycles.
+It suffices to test the remaining winding-free mixed pieces.
+
+The cyclic transfer used above drops all slack on the cut seam.
+We can instead remember the first endpoint's deficit category
+($0$, $1$, or at least $2$). At every arrival, the last endpoint's
+category is also known. Compute the cheapest closing charge
+over three seam categories: long, $q$, and B. Long can be
+charged at the length-three rate (the smallest rate); a $q$/B
+closure gets the corresponding endpoint waste and, if tight,
+the exact forest charge $5-v_{\rm close}$. Its tight indicator
+replaces the old arbitrary hidden indicator. The repeat lower
+bound is unchanged, except that it uses this specific hidden
+indicator when appropriate. The true closing seam is among
+these choices, or has a larger long charge, so no physically
+consistent closing route is excluded by this relaxation. We
+still do not require the endpoint permutation to match on
+closure. Charging the minimum possible closing seam nevertheless
+excludes both remaining mixed cases.
+
+Run `node research/dot/verify-endpoint-frontier.js 18` for this
+classification. The 5,905 construction remains the best
+witness in this repository; these restrictions are not an
+optimality proof.

@@ -17,7 +17,7 @@ uint16_t change[NS][NS];
 struct Shape{int d,l,end;vector<int> state;};
 vector<Shape> z;
 
-struct G{Mask mask;uint32_t key=0;uint16_t tail=0;};
+struct G{Mask mask;uint64_t key=0;uint16_t tail=0;};
 constexpr int bits=20;vector<G> cache;
 int O[NS],A[NS],T[NS][1790];
 struct Price{int d,e,first,last,cost;};vector<Price> prices;
@@ -38,8 +38,8 @@ void corridors(int d){
  if(int(normTargets.size())-before!=(d==3?8:d==4?44:d==5?296:1440))abort();
 }
 const G& group(int s,int i){
- uint32_t key=s*z.size()+i+1;
- auto &g=cache[(key*2654435761u)>>(32-bits)];
+ uint64_t key=s*z.size()+i+1;
+ auto &g=cache[(key*11400714819323198485ull)>>(64-bits)];
  if(g.key==key)return g;
  g.key=key;g.mask=Mask{};
  const auto &h=z[i];for(int x:h.state)g.mask.set(cls[change[s][x]]);g.tail=change[s][h.end];return g;
@@ -59,7 +59,7 @@ int main(int argc,char**argv){
  U=atoi(argv[2]);R=atoi(argv[3]);S=atoi(argv[4]);K=atoi(argv[5]);X=S-K;
  H=9+3*U-(4314-5*R);E=H-S;
  if(argc==8){U-=atoi(argv[6]); E-=atoi(argv[7]);}
- if(E<0||E>40||K<0||X<0)return 2;
+ if(E<0||E>42||K<0||X<0)return 2;
  corridors(3);if(E>=5)corridors(4);if(E>=10)corridors(5);if(E>=15)corridors(6);ne=normTargets.size();
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
  do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));
@@ -133,9 +133,9 @@ int main(int argc,char**argv){
    if(dup<=cap)moves[i].push_back({j,w,dup,b!=0,1});
   }
  }}
- const int base=X+1,INF=9999;
- vector<int> exact(size_t(U+1)*base*base*n*2,INF);
- auto key=[&](int u,int d,int b,int i,int sp){return (((u*base+d)*base+b)*n+i)*2+sp;};
+ const int base=X+1,INF=255;
+ vector<uint8_t> exact(size_t(U+1)*base*(X+1)*n*2,INF);
+ auto key=[&](int u,int d,int b,int i,int sp){return (((size_t(u)*base+d)*(X+1)+b)*n+i)*2+sp;};
  using Q=array<int,6>;priority_queue<Q,vector<Q>,greater<Q>> pq;
  for(int i=0;i<n;i++){auto p=prices[i];int v=p.e+weight(p.first);if(v<=E){exact[key(p.d,0,0,i,0)]=v;pq.push({v,p.d,0,0,i,0});}}
  int lower=INF;
@@ -145,7 +145,7 @@ int main(int argc,char**argv){
   for(const auto m:moves[i]){
    int uu=u+prices[m.j].d,dd=d+m.repeats,bb=b+m.bonus,w=v+m.slack;
    if(uu>U||dd>X||bb>X||w>E)continue;
-   int so=sp|m.special,t=key(uu,dd,bb,m.j,so);if(w<exact[t]){exact[t]=w;pq.push({w,uu,dd,bb,m.j,so});}
+   int so=sp|m.special;size_t t=key(uu,dd,bb,m.j,so);if(w<exact[t]){exact[t]=w;pq.push({w,uu,dd,bb,m.j,so});}
   }
  }
  cout<<U<<' '<<R<<' '<<S<<' '<<K<<' '<<E<<' '<<lower<<'\n';

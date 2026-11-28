@@ -17,7 +17,7 @@ uint16_t change[NS][NS];
 struct Shape{int d,l,end;vector<int> state;};
 vector<Shape> z;
 
-struct G{Mask mask;uint32_t key=0;uint16_t tail=0;};
+struct G{Mask mask;uint64_t key=0;uint16_t tail=0;};
 constexpr int bits=20;vector<G> cache;
 int O[NS],A[NS],T[NS][1790];
 struct Price{int d,e,first,last,cost;};vector<Price> prices;
@@ -38,8 +38,8 @@ void corridors(int d){
  if(int(normTargets.size())-before!=(d==3?8:d==4?44:d==5?296:1440))abort();
 }
 const G& group(int s,int i){
- uint32_t key=s*z.size()+i+1;
- auto &g=cache[(key*2654435761u)>>(32-bits)];
+ uint64_t key=s*z.size()+i+1;
+ auto &g=cache[(key*11400714819323198485ull)>>(64-bits)];
  if(g.key==key)return g;
  g.key=key;g.mask=Mask{};
  const auto &h=z[i];for(int x:h.state)g.mask.set(cls[change[s][x]]);g.tail=change[s][h.end];return g;
@@ -57,7 +57,7 @@ int waste(int i,int j,int k){
 int main(int argc,char**argv){
  if(argc!=6)return 2;
  U=atoi(argv[2]);E=atoi(argv[3]);X=atoi(argv[4]);cyclic=atoi(argv[5]);
- if(E<0||E>30||X<0)return 2;
+ if(E<0||E>42||X<0)return 2;
  dupBudget=cyclic?2*X+2:X;
  corridors(3);if(E>=5)corridors(4);if(E>=10)corridors(5);if(E>=15)corridors(6);ne=normTargets.size();
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
@@ -132,9 +132,9 @@ int main(int argc,char**argv){
    if(dup<=cap)moves[i].push_back({j,w,dup,b!=0});
   }
  }}
- const int base=max(X,dupBudget)+1,INF=9999;
- vector<int> exact(size_t(U+1)*base*base*n,INF);
- auto key=[&](int u,int d,int b,int i){return ((u*base+d)*base+b)*n+i;};
+ const int base=max(X,dupBudget)+1,INF=255;
+ vector<uint8_t> exact(size_t(U+1)*base*(X+1)*n,INF);
+ auto key=[&](int u,int d,int b,int i){return ((size_t(u)*base+d)*(X+1)+b)*n+i;};
  using Q=array<int,5>;priority_queue<Q,vector<Q>,greater<Q>> pq;
  for(int i=0;i<n;i++){auto p=prices[i];int v=p.e+(cyclic?0:weight(p.first));if(v<=E){exact[key(p.d,0,0,i)]=v;pq.push({v,p.d,0,0,i});}}
  vector<vector<int>> lower(U+1,vector<int>(X+1,INF));
@@ -150,7 +150,7 @@ int main(int argc,char**argv){
   for(const auto m:moves[i]){
    int uu=u+prices[m.j].d,dd=d+m.repeats,bb=b+m.bonus,w=v+m.slack;
    if(uu>U||dd>dupBudget||bb>X||w>E)continue;
-   int t=key(uu,dd,bb,m.j);if(w<exact[t]){exact[t]=w;pq.push({w,uu,dd,bb,m.j});}
+   size_t t=key(uu,dd,bb,m.j);if(w<exact[t]){exact[t]=w;pq.push({w,uu,dd,bb,m.j});}
   }
  }
  for(int u=0;u<=U;u++)for(int r=0;r<=X;r++)if(lower[u][r]<INF)cout<<u<<':'<<r<<':'<<lower[u][r]<<'\n';

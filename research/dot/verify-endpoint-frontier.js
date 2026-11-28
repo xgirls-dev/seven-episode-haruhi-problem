@@ -64,7 +64,7 @@ function windingControls(){
 }
 windingControls();
 try{
- const source={shapes:"verify-frontier-shapes",path:"verify-frontier-path",mix:"verify-frontier-mixed",exact:"verify-frontier-small-exact",marked:"verify-frontier-marked",shared:"verify-frontier-shared"};
+ const source={shapes:"verify-frontier-shapes",path:"verify-frontier-path",mix:"verify-frontier-mixed",exact:"verify-frontier-small-exact",marked:"verify-frontier-marked",shared:"verify-frontier-shared",closed:"verify-frontier-closed"};
  const bin={};
  const flags=(process.env.HARUHI_CXX_FLAGS||"").trim().split(/\s+/).filter(Boolean);
  for(const [k,v] of Object.entries(source)){
@@ -72,9 +72,9 @@ try{
   run(process.env.CXX||"g++",["-O3","-std=c++20",...flags,path.join(__dirname,v+".cpp"),"-o",bin[k]]);
  }
  const args=process.argv.slice(2).map(Number);
- const targets=args.length?args:[13,14,15,16,17];
+ const targets=args.length?args:[13,14,15,16,17,18];
  for(const U of targets){
-  assert(Number.isInteger(U)&&U>=13&&U<=17);
+  assert(Number.isInteger(U)&&U>=13&&U<=18);
   const H=3*U-15;
   run(bin.shapes,[U,H],full);
   const rows=fs.readFileSync(full,"utf8").trim().split("\n").map(l=>l.split(" "));
@@ -92,14 +92,17 @@ try{
   const multisets=choose(types,H,U);
   fs.writeFileSync(input,rows.map(r=>r.slice(0,3).join(" ")).join("\n")+"\n");
   console.log("U",U,"shape rows",rows.length,"cycle census",JSON.stringify([...bucket]),"multisets",multisets.length);
-  let pathCalls=0,mixCases=0,fallback=0;
+  let pathCalls=0,mixCases=0,fallback=0,pathFrontier=0,closureFallback=0;
   for(const [d,e,k] of multisets){
    for(let x=0;x<=H-e-k;x++){
     const params=[input,U,858,x+k,k,d,e],marked=U>=16&&d===0&&x<=1;
     let out=values(run(marked?bin.marked:bin.path,params));
-    if(U>=16&&out[5]<=out[4])out=values(run(bin.marked,params));
+    if(U>=16&&!marked&&out[5]<=out[4])out=values(run(bin.marked,params));
     assert.deepEqual(out.slice(0,5),[U-d,858,x+k,k,H-e-x-k]);
-    assert(out[5]>out[4],JSON.stringify({U,d,e,k,x,out}));
+    if(out[5]<=out[4]&&U===18){
+     assert.deepEqual([d,e,k,x,out[5]],[0,0,0,0,38]);
+     pathFrontier++;
+    }else assert(out[5]>out[4],JSON.stringify({U,d,e,k,x,out}));
     pathCalls++;
    }
   }
@@ -121,19 +124,31 @@ try{
        if(cyclic)assert(a.some(r=>r[0]===0&&r[1]===0&&r[2]===0));
        return a;
       }
-      let m=new Map([["0:0",0]]);
-      for(let i=0;i<=P-b;i++){
-       const next=new Map();
-       for(const [key,v] of m){const [u,r]=key.split(":").map(Number);
-        for(const [du,rr,w] of table(i!==0?1:0)){
-         if(u+du>rem||r+rr>X||v+w>E)continue;
-         const key=(u+du)+":"+(r+rr);
-         next.set(key,Math.min(next.get(key)??Infinity,v+w));
+      function accepts(closed){
+       let m=new Map([["0:0",0]]);
+       for(let i=0;i<=P-b;i++){
+        const next=new Map();
+        for(const [key,v] of m){const [u,r]=key.split(":").map(Number);
+         for(const [du,rr,w] of (closed&&i!==0?closed:table(i!==0?1:0))){
+          if(u+du>rem||r+rr>X||v+w>E)continue;
+          const key=(u+du)+":"+(r+rr);
+          next.set(key,Math.min(next.get(key)??Infinity,v+w));
+         }
         }
+        m=next;
        }
-       m=next;
+       return [...m.keys()].some(k=>k.startsWith(rem+":"));
       }
-      assert(![...m.keys()].some(k=>k.startsWith(rem+":")),JSON.stringify({U,d,e,k,P,S,E,X}));
+      if(accepts(null)){
+       // A q-only winding can be replaced without changing U.
+       // A B-winding lowers U; U<=17 has already been excluded.
+       // It suffices to treat winding-free representatives here.
+       assert(U===18&&P===1&&!b,JSON.stringify({U,d,e,k,P,b,S,E,X}));
+       const closed=run(bin.closed,[input,rem,E,X,1]).split("\n").filter(Boolean).map(s=>s.split(":").map(Number));
+       assert(closed.every(a=>a.length===3&&a.every(Number.isInteger)));
+       assert(!accepts(closed),JSON.stringify({U,d,e,k,P,S,E,X,closed}));
+       closureFallback++;
+      }
       mixCases++;
       continue;
      }
@@ -177,6 +192,7 @@ try{
     }
    }
   }
-  console.log("Excluded",U,"path checks",pathCalls,"mixed checks",mixCases,"table evaluations",memo.size,"fallback checks",fallback);
+  if(U===18)assert.deepEqual([rows.length,multisets.length,pathCalls,pathFrontier,mixCases,memo.size,closureFallback],[1317928,17,199,1,260,509,2]);
+  console.log(U===18?"Classified":"Excluded",U,"path checks",pathCalls,"mixed checks",mixCases,"table evaluations",memo.size,"fallback checks",fallback,"open cases",pathFrontier,"closure cuts",closureFallback);
  }
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
