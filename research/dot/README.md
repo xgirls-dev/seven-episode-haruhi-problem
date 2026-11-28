@@ -796,3 +796,100 @@ bound on the optimal length. Run
 `node research/dot/verify-endpoint-reward.js` for both the tree
 and positive-overlap checks.
 
+### Mixed-cycle charge and the next unrestricted boundaries
+
+The endpoint estimate can retain a charge for **every** non-A-only
+nonordinary cycle. In the notation above,
+\[
+ 4314-5R\ \le\ 9+3U-S-W-5(N-K).
+\]
+Indeed the witness forest still costs at most $5(S-N)$. A mixed
+cycle with no winding witness pays the resulting five-unit charge
+in full. If it has a B winding witness, it has no class-changing
+nonordinary corridor except B: the winding must cross each such
+corridor and a $q$ or B witness only crosses its own corridor and
+ordinary flanks. In particular its chains are A-free. Around a
+tight B, the two distinct flanking strands each have length four
+or five. A length-four strand has intrinsic slack zero and unused
+endpoint reward four at the tight B; a length-five strand has
+intrinsic slack four and no endpoint reward. Either way the pair
+costs at least eight intrinsic plus unused slack. Its at-most-five
+winding bonus therefore leaves a net charge of at least eight
+after the forest charge. An ordinary/$q$-only cycle with a winding
+witness also pays at least eight intrinsic slack from two full
+ordinary strands. Its one or two winding bonuses cost four or eight
+respectively, so with the forest charge it pays at least nine or
+five. These costs belong to disjoint pieces. In particular a B
+winding cycle costs at least eight and an ordinary/$q$-only cycle
+with exactly one winding costs at least nine, whereas five suffices
+for the general estimate.
+
+The following unrestricted conclusions now hold:
+
+| Maximum playlist length | Minimum possible deficit of a shortest word |
+| ---: | ---: |
+| 5,904 | 9 |
+| 5,903 | 9 |
+| 5,902 | 11 |
+| 5,901 | 12 |
+
+These are structural bounds, **not** exclusions of the listed
+playlist lengths. The new boundaries are $U=7,8$ at length 5,904,
+$U=10$ at 5,901 and 5,902, and $U=11$ at 5,901. At each boundary
+with $N=K$, the endpoint verifier checks every possible $(S,K)$
+and finds no path profile. The chain census through 11 checks
+that only 35-move rotors fit the available A-only cycle slack.
+At $U=10$ and 5,902, or $U=11$ and 5,901, no mixed cycle fits
+the new inequality when $S\ge1$; if $S=0$, then $N=0$. The 5,901
+case at $U=10$ has zero slack and is also checked. Smaller lengths
+at those deficits are excluded by the score ceiling and the
+score congruence.
+
+For $U=7$ at 5,904, $H=6$ and any mixed cycle forces $S=1$,
+$N=1$, $K=0$, and $W=0$. If there is no winding, the forest
+budget is zero and the chains and seams pay no slack. The
+resulting census has four open-path profiles and one mixed-cycle
+profile, all of deficit zero. The only other affordable type
+has two $q$ windings. All its ordinary arcs must be crossed
+by a tight $q$ witness and therefore occur in full ordinary
+strands. Exactly two full strands fit its eight intrinsic units
+and a zero-length strand would cost fourteen. Thus the cycle
+is $(O^5q)^2$, has deficit zero, and again leaves the path zero
+slack, with all four path profiles of deficit zero. Neither
+case can supply $U=7$.
+
+For $U=8$ at 5,904, $H=9$. At most one mixed cycle is allowed.
+A B wind could fit only for $S=1,N=1,K=0,W=0$. The forest
+budget is zero, so its winding must be a witness self-loop.
+The complementary arc between the two witnesses is entirely
+$q$; in particular the ordinary flanks are exactly four,
+not five. There must be at least one $q$ since a single B
+changes the omitted symbol. More than one would introduce a
+zero-length strand of intrinsic slack fourteen, so there is
+exactly one. That seam between the two length-four strands
+wastes four additional reward on top of the eight already
+paid at B. This contradicts available slack eight. One $q$
+winding is too expensive. A double $q$ winding again uses
+only full ordinary strands (each ordinary arc is crossed
+twice); at most eleven intrinsic units are affordable, so
+again there are exactly two full strands and no zero-length
+strand. It is the same deficit-zero $(O^5q)^2$ control.
+Its eight intrinsic units and eight bonus units cancel.
+
+The remaining nonwinding mixed cycle and double-$q$ cases
+have $1\le S\le4$, $W=0$, and residual slack budget $4-S$
+after paying the five-unit mixed-cycle increment. Put
+$X'=S-N$. Intrinsic plus unused slack is at most $4-S$, and
+at most $X'$ repeated visits per piece need be allowed in a
+superset scan. The ordinary mixed profile scan includes a
+possible $q$ closing seam by subtracting its one trivial slot
+merge from the repeat count. Across all ten $(S,X')$ choices
+there are 423 path profiles and 22 mixed-cycle profiles; all
+have deficit zero, even without pairwise coverage tests.
+The double-$q$ case uses the same path scan and its fixed
+cycle of deficit zero. Thus neither gives $U=8$.
+
+Run `node research/dot/verify-endpoint-reward.js` for the
+extended census. None of these exclusions uses the record
+catalogue.
+

@@ -83,7 +83,7 @@ int main(int argc,char**argv){
  if(argc!=6)return 2;
  U=atoi(argv[2]);R=atoi(argv[3]);S=atoi(argv[4]);K=atoi(argv[5]);
  H=9+3*U-(4314-5*R);X=S-K;E=H-S;
- if(S<1||K<0||K>S||E<0||E>3||H>=S+5||H>=5)return 2;
+ if(S<1||K<0||K>S||E<0||E>8||H>9)return 2;
  corridors(3);if(E>=5)corridors(4);ne=normTargets.size();
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
  do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));
