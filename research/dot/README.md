@@ -2645,3 +2645,54 @@ This rules out every positive long penalty at $U=24$
 and $q=B=0$ for a shortest word of length at most 5,904.
 The $W=0$ unmarked remainder and the marked remainder
 are not settled, and 5,905 is not proved optimal.
+
+### Deficit 24: no mixed cycle and one extra incidence slot
+
+Continue with $q=B=W=0$, $R=858$, $S=K+1$ and no
+mixed cycle ($N=K$). The exact score leaves $M+K=3$.
+From the low-loss literal closure census, all $K$
+A-only cycles are zero-deficit rotors. The longer
+joins are all length three and lie on the open path.
+The path has deficit 24, loss $3-K$, and at most one
+repeated class slot: the cycle rank of the full
+incidence multigraph is $S-N=1$. Each repeated visit
+on the path already consumes rank via a parallel
+incidence edge.
+
+For $D$ path joins the ordinary-ring count is
+$C=89-6D-7K$ from the exact score/arc identities, and
+the path has $276+30D+6K$ visit slots. The case $D=0$
+is absent from the complete low-loss chain bank. Use
+the same depth-interval arithmetic relaxation as
+above and test all eight length-three joins in literal
+phase. At an extension the number of previously seen
+classes in the new A-chain is the increase in repeated
+slots. Track that sum exactly and cap it at one.
+
+| Rotors $K$ | No-repeat traces | One-repeat traces | No-repeat masks | One-repeat masks |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 232 | 8 | 60 | 2 |
+| 1 | 6 | 0 | 5 | 0 |
+| 2 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 0 | 0 |
+
+For a repeated path, the remaining cycles may meet
+the connected path mask at most once each. For a
+repeat-free path, at most one cycle may touch the
+path twice and none may touch it three times:
+contracting the path star, a cycle touching it in
+$t$ classes contributes at least $t-1$ to the rank,
+and these parallel-edge contributions add. Take the
+union of the path and every individually available ring
+or rotor that touches it at most once. If a class is
+missing, a repeat-free path must admit a single
+twice-touching cycle that covers **all** missing
+classes, while a repeated path has no such option.
+This is a necessary relaxation, not an assertion of
+exact completion. It rejects all 67 distinct profiles.
+
+Replay with `node research/dot/verify-u24-repeat.js`.
+The verifier also compares all 22 $K=0$, $D\le6$ masks
+against the older independent mode-one native census.
+The one-mixed-cycle incidence-tree case and the rest
+of deficit 24 are still open.

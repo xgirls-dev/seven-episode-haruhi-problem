@@ -84,7 +84,8 @@ if(process.argv[2]==="--audit-finish"){
  finishCuts.forEach(([k,lo,hi,want],i)=>verifyRows(fs.readFileSync(process.argv[3+i],"utf8"),lo,hi,k,want));
  process.exit(0);
 }
-const first=Number(finish?1:process.argv[2]||1),last=Number(finish?1:process.argv[3]||expected.length-1);
+const bankOnly=process.argv[2]==="--bank";
+const first=Number(finish||bankOnly?1:process.argv[2]||1),last=Number(finish||bankOnly?1:process.argv[3]||expected.length-1);
 assert(Number.isInteger(first)&&Number.isInteger(last)&&first>=1&&first<=last&&last<expected.length);
 const jobs=Number(process.env.HARUHI_JOBS||4);
 assert(Number.isInteger(jobs)&&jobs>=1&&jobs<=12);
@@ -94,8 +95,8 @@ function run(exe,args,stdout="inherit"){
 }
 try{
  const shapes=path.join(tmp,"shapes"),tickets=path.join(tmp,"tickets");
- for(const [exe,name] of [[shapes,"verify-u22-shapes.cpp"],[tickets,finish?"verify-u24-t4-range.cpp":"verify-u24-t4-bounded.cpp"]])
-   run(process.env.CXX||"g++",["-O3","-std=c++17",path.join(__dirname,name),"-o",exe]);
+ const compile=(exe,name)=>run(process.env.CXX||"g++",["-O3","-std=c++17",path.join(__dirname,name),"-o",exe]);
+ compile(shapes,"verify-u22-shapes.cpp");
  const half=path.join(tmp,"half.tsv"),bank=path.join(tmp,"bank.tsv"),trace=path.join(tmp,"trace");
  fs.writeFileSync(half,run(shapes,["14","9"],"pipe"));
  verifyHighDeficit(half);
@@ -106,6 +107,11 @@ try{
  assert.deepEqual([0,1,2,3,4].map(m=>rows.filter(row=>+row[1]===m).length),[3,15,47,126,350]);
  assert.equal(new Set(rows.map(row=>row[2])).size,541);
  fs.writeFileSync(bank,rows.map(row=>row.join(" ")).join("\n")+"\n");
+ if(bankOnly){
+  assert.equal(process.argv.length,4);
+  fs.copyFileSync(bank,process.argv[3]);
+ }else{
+ compile(tickets,finish?"verify-u24-t4-range.cpp":"verify-u24-t4-bounded.cpp");
  if(finish){
   for(const [k,lo,hi,want] of finishCuts){
    run(tickets,[bank,String(lo),String(hi),String(jobs),trace,String(k)]);
@@ -118,6 +124,7 @@ try{
    fs.writeFileSync(trace,input);
    verifyRows(input,depth,depth,0,expected[depth]);
    run(process.execPath,[path.join(__dirname,"verify-u22-ring.js"),"--profiles",trace,"0"]);
+ }
  }
 }finally{
  fs.rmSync(tmp,{recursive:true,force:true});
