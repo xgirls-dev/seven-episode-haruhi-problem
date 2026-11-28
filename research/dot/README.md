@@ -33,3 +33,20 @@ Fix an open path and any exceptional cycles. Contract the \(b\) connected compon
 The loop count cannot decrease as cycles are added. At zero budget, any partial choice that already creates a loop is impossible, including a cycle that touches two classes in one fixed component.
 
 An independent enumeration over the 840 ordinary six-cycles gave the following numbers of unordered pairs: 339,780 share zero classes; 10,080 share one; 2,520 share two; none share more. A pair sharing two classes creates a loop, even if those classes contract to the same vertex. The two common circular orders differ by swapping the two adjacent symbols omitted by the respective cycles. These are pruning checks for a future completion search, not an exclusion of all 5,904 words.
+
+## November 28, 2026: delete two optional arcs, insert one, re-Eulerize
+
+This move is on the multigraph of the whole word, not on a fixed spelling or a chosen supplementary path. Keep one occurrence of every permutation arc mandatory. Try each unordered pair of optional arc occurrences for deletion, then add one de Bruijn arc and allow both Euler endpoints and the whole visit order to change.
+
+Let $D(v)$ be outgoing minus incoming degree after the two deletions, and $z=\sum_v\max(D(v),0)$. Adding $x\to y$ increments $D(x)$ and decrements $D(y)$. A weakly connected directed graph can spell an Euler word only if the new positive imbalance sum is zero or one. Thus:
+
+- If $z>2$, reject the deletion pair.
+- If $z=2$, the added arc must run from a negative-imbalance vertex to a positive-imbalance vertex; enumerate those arcs by the five-symbol overlap rule.
+- If $z=1$, enumerate outgoing arcs from the negative vertex and incoming arcs to the positive vertex. A loop cannot restore connectivity; if adding a loop would work, the shorter graph without it already works.
+- If $z=0$, a connected graph already spells a shorter word. If there are exactly two incident-vertex components, test arcs between them; one arc cannot join three components.
+
+For connectivity, an optional arc is identified by occurrence, not just spelling. Weak components ignore isolated vertices with no remaining edges. One candidate arc can join two components, but cannot reconnect three. The fast check labels each tree edge by the exact set of non-tree edges crossing its fundamental cut and each non-tree edge by its singleton label. Two nonbridge edges with different labels cannot disconnect the graph upon joint deletion: a cut of size two would cross each fundamental cycle an even number of times. Distinct equal labels and two-bridge cases use direct component checks. When exactly one removed arc is a bridge, its cut still separates the two endpoint mandatory cycles, and deleting the nonbridge cannot split either side further.
+
+**Result:** Across the 98 record graphs, all 36,114,078 unordered optional-arc pairs were checked. 252,014 pairs met the degree bound, and 168,126 had at least one degree-eligible de Bruijn arc to try. None produced a connected 5,904-play graph. A positive control using a copy of the first catalogue word with two symbols appended produced a verified one-symbol improvement from 5,907 to 5,906, with the added arc different from either deletion. The checker reconstructed an Euler word and verified all 5,040 distinct permutation windows in that control.
+
+This is a bounded computation, not a certificate for the unrestricted minimum. It does not cover three deletions and two additions, discarding extra detached components, or construction from new graphs. It permits arbitrary Euler reordering, which is what makes it different from the preceding single-path splice.
