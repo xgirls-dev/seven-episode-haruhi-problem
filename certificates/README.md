@@ -1,0 +1,11 @@
+# Certificates
+
+Each directory is one claim. `STATEMENT.md` states it. `SHA256SUMS` names the files the claim depends on. `verify.py` recomputes the claim and exits 0 only when it holds. A verifier that only rereads a results log is not used.
+
+The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-cycle-fill.md). It is not machine-checked. Exact-cover certificates name it when they rely on it.
+
+| ID | Claim | Scope | Kind | Verifier | Runtime |
+| --- | --- | --- | --- | --- | --- |
+| [C001](C001-record-deletions/STATEMENT.md) | No deletion of 1, 2, or 3 symbols, and no deletion between two equal six-symbol blocks, preserves all 5,040 permutations. | The 98 catalogue words of length 5,905. | Proof inside that family. No fill lemma. | `sha256sum -c SHA256SUMS && python3 verify.py` in `C001-record-deletions/` | 11.2s |
+
+Runtimes are from one run on this machine, one core, and are not part of the claim.
