@@ -1,0 +1,15 @@
+85347c7bb69d7bb52181ddd67888f72208fde6a9a523cdb265679342d3a34422  STATEMENT.md
+4865fd4d6b047e09eeb5e420b091a23fdf852994027913d4722bbd90cc3dbd9f  verify.py
+03219d1ca53294bb2410dbe490717ec629591d2231607db45296afcddfd47bfd  ../../continuation/scan_long_attachments.py
+3c3cf63f8fc014998f504f566b1d62696471fe1cfafe9e5893cca19570a2ffe9  ../../continuation/finish-attachments.py
+5ef7617fe8953f9d2d076f2945f7a8fe45770781d6bfc1ff68928c175488c3b4  ../../continuation/cycles-125-150-score6.jsonl
+917cc2c61a721b5ce40c106ada30eb68f91b655e4bf19777aefd42b188e5ee44  ../../research/turn3/dna/euler_mixed.py
+132544b81d8df7a6e6aab584dff944a3a1726b68cb649ec418a5068441231810  ../../research/turn3/dna/cycles-6.txt
+29e28029551d5590ba64381c839d8a5215762a5bfbb9cc72436e036a4aa62adc  ../../research/turn3/dna/cycles-12-12.txt
+7d04098779d7b60e82a3169965cff6bccdc72aab4b392a24b5382e2f5899f4c1  ../lemmas/six-cycle-fill.md
+a1bc7987d4353f9bc287efd7a35ce27182efbfec30afc5fcda9b2ce560a7d633  ../../research/round3/forest/target-density-words.txt
+08673204b9eb0a5c0be46666e73b5052a9deb6173533081545b6df8e6fe21c63  ../../research/round3/forest/top-density-words.txt
+a7840dc9d35173ceb08d5dbe46ba78224a32b68edb2b4eecd0c23f3e8517e571  ../../research/round3/forest/varied-density-words.txt
+e247d070b1968091029b17aed4b0ba12285d03dbba0d39f12e675e9f887f8652  ../../research/turn3/dna/kernel-donors.txt
+c8b3fa14ace1c8411db6ccf28f325eeb36789755a5e10680d7381fce6ec48bd0  ../../research/turn3/dna/trim-donors.txt
+ee423bbd60072ce9b2bfa12d2dfd050ed85d13d1acf678c66be6240057feffb0  ../../research/turn3/dna/words-extend91.txt
