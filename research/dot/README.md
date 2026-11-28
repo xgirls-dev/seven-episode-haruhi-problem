@@ -401,9 +401,34 @@ if the masks share a class, it may touch their connected union at most
 once. This is only a necessary coverage test, but it rejects all 34 pairs.
 
 
-These checks leave one branch at $U=22$: score 24, $S=K$, no length-four
-corridor, and all A-only cycles of weight 35. They do not exclude the
-entire boundary yet. Run `node research/dot/verify-u22.js` to reproduce
-the exclusions above (Node.js and C++20, compiler via `CXX`). The
-optional `--rotors` flag also runs the costlier search of the outstanding
-rotor-only branch. None of these checks uses the record catalogue.
+**Rotor-only part of the third row.** The path has deficit 22 and loss
+$7-K$. No other profile parameters are needed for the tree completion:
+
+| Rotors $K$ | Path profiles | Pass coverage | Exact-cover failures |
+| --- | ---: | ---: | ---: |
+| 0 | 775,127 | 961 | 961 |
+| 1 | 120,838 | 113 | 113 |
+| 2 | 17,681 | 8 | 8 |
+| 3 | 2,452 | 0 | 0 |
+| 4 | 248 | 0 | 0 |
+| 5 | 14 | 0 | 0 |
+| 6 or 7 | 0 | 0 | 0 |
+
+The native search visited 2,007,634,266 prefixes and produced 916,360
+profiles. An uncapped compiled verifier completed all 1,082 surviving exact-cover
+checks with no hit; the largest took 264,613 nodes. Independent narrower path runs
+agreed on the $K=1$ and $K\ge2$ profile counts. As a positive control, the
+same exact-cover checker found a 66-ring completion for the 390-class
+open path extracted from the existing 5,905-play witness. The catalogue
+is not used in the exclusion.
+
+**Conclusion.** All four rows are exhausted. No shortest word of at
+most 5,904 plays with $q=B=0$ has a simple-piece decomposition with
+$U=22$; combined with the preceding bounds, such a word would require
+$U\ge23$. The unrestricted question remains open.
+
+Run `node research/dot/verify-u22.js --rotors` to reproduce the full
+exclusion (Node.js and C++20; compiler via `CXX`). The rotor-only path
+enumeration takes several minutes. Omit the flag to run everything except
+the rotor-only branch, or use `--many-rotors` to include only the
+$K\ge2$ subset of that branch.

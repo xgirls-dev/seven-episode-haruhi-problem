@@ -123,7 +123,7 @@ function pack(profiles,b,x){
  return out.stats;
 }
 try{
- for(const s of ["shapes","paths","cover","mix-cover"])
+ for(const s of ["shapes","paths","cover","mix-cover","fill"])
   run(process.env.CXX||"g++",["-O3","-std=c++20",path.join(__dirname,"verify-u22-"+s+".cpp"),"-o",dest(s)]);
  const p=run(dest("shapes"),[22,7],dest("shapeTable"));
  assert.match(p,/maxima 4 4 8 8 12 12 15 15 19 19 23 23 26 26 30 30 33 33 35 37 39 40 42/);
@@ -155,11 +155,26 @@ try{
  const mix=run(dest("mix-cover"),[dest("partial"),dest("mixed"),masks],dest("mixed-cover"));
  assert.match(mix,/buckets 10936 pairs 23895060 eligible 34 coverage 0/);
  assert.equal(list(dest("mixed-cover")).length,0);
+ if(process.argv.includes("--many-rotors")){
+  const minimum=Number(process.env.HARUHI_MIN_ROTORS||2),loss=7-minimum;
+  assert(Number.isInteger(minimum)&&minimum>=2&&minimum<=7);
+  const rot=files("many",s=>s.l<=loss&&(s.u%2===0||s.l<=loss-2));
+  run(dest("paths"),[rot,22,loss,98-7*minimum,loss,0,0],dest("shifted"));
+  write(dest("many-paths"),list(dest("shifted")).map(line=>{
+   const cols=line.split(":");cols[1]=String(+cols[1]+minimum);return cols.join(":");
+  }));
+  const many=run(dest("cover"),[masks,dest("many-paths"),98,0],dest("many-cover"));
+  if(minimum===2)assert.equal(many.trim(),"0 2 17681 8\n0 3 2452 0\n0 4 248 0\n0 5 14 0");
+  pack(list(dest("many-cover")).map(decode),98,0);
+ }
  if(process.argv.includes("--rotors")){
   const rot=files("rotors",s=>s.u%2===0||s.l<=5);
   run(dest("paths"),[rot,22,7,98,7,0,0],dest("rotor-paths"));
-  run(dest("cover"),[masks,dest("rotor-paths"),98,0],dest("rotor-cover"));
-  pack(list(dest("rotor-cover")).map(decode),98,0);
+  const final=run(dest("cover"),[masks,dest("rotor-paths"),98,0],dest("rotor-cover"));
+  assert.equal(final.trim(),"0 0 775127 961\n0 1 120838 113\n0 2 17681 8\n0 3 2452 0\n0 4 248 0\n0 5 14 0");
+  run(dest("fill"),[masks,dest("rotor-cover"),98,0],dest("rotor-exact"));
+  assert.deepEqual(list(dest("rotor-exact")),["0 961 970572 264613","1 113 27047 7338","2 8 30 7"]);
+  console.log(list(dest("rotor-exact")).join("\n"));
  }
  console.log("U=22 checks complete (rotor-only zero-slack branch "+(process.argv.includes("--rotors")?"included":"not run")+")");
 }finally{fs.rmSync(temp,{recursive:true,force:true})}
