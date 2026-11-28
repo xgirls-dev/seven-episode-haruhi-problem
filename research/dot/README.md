@@ -2846,3 +2846,25 @@ Replay with `node research/dot/verify-u24-pure-four.js`.
 The $K=0$ through $3$ unmarked cases and the marked
 cases are not settled here. The best known length
 is still 5,905.
+
+### Deficit 24: three rotors excluded in the remaining unmarked branch
+
+At $K=3$ in the same class-simple branch the open
+path spends loss six and the ordinary-ring count is
+$C=75-6D$, with $0\le D\le12$. The complete bank
+contributes 2,454 spellings after imposing loss at
+most six and loss at most four for odd deficit. A
+second odd-deficit chain is required and spends at
+least two loss.
+
+The exact path census finds 24,268 distinct masks,
+of which four pass enlarged coverage. Two of those
+have $D=1$ and two have $D=2$. The uncapped native
+incidence-tree completion search rejects all four
+in 15 nodes total, at most five per mask. An independent
+JavaScript solver also rejects all four without an
+undecided result.
+
+Replay with `node research/dot/verify-u24-pure-four.js 3`.
+The unmarked cases with zero, one or two rotors and
+the marked cases remain open.
