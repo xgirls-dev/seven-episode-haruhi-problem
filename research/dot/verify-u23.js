@@ -67,7 +67,7 @@ function collect(input,base,extra,key){
 function readShapes(file){return list(file).map(s=>{const [u,l,w,c]=s.split(" ");return {u:+u,l:+l,w,c:+c}})}
 function emitShapes(f,shapes,test){return write(dest(f),shapes.filter(test).map(x=>[x.u,x.l,x.w].join(" ")))}
 const masks=write(dest("masks"),items.map(([h,_,t])=>t+" "+h));
-const jobs=Number(process.env.HARUHI_JOBS||4);
+const jobs=Number(process.env.HARUHI_JOBS||2);
 assert(Number.isInteger(jobs)&&jobs>=1&&jobs<=12);
 function shardList(input,u,l,c,k,tag){
  const pre=dest("shards-"+tag);
@@ -116,7 +116,7 @@ try{
   const mixed=run(dest("mix"),[dest("partial"),dest("mixed"),masks,23,90],dest("mixed-cover"));
   assert.match(mixed,/buckets 11544 pairs 25999680 eligible 18 coverage 0/);
   assert.equal(list(dest("mixed-cover")).length,0);
-  const minimum=process.argv.includes("--rotors")?0:3;
+  const minimum=process.argv.includes("--rotors")?0:2;
   for(let k=minimum;k<=6;k++){
    // Shift the budget by the fixed rotor count; the enumeration must
    // spend all remaining loss on the open path.
@@ -125,11 +125,13 @@ try{
    const rr=shardList(ss,23,loss,97-7*k,0,"r"+k);
    if(k)run("sed",["-e","s/^0:0:/0:"+k+":/",rr],dest("r-normal"));else fs.copyFileSync(rr,dest("r-normal"));
    const cov=collect(dest("r-normal"),97,0,"r"+k);
-   if(k>=3){
-    const expect={3:"0 3 5332 0",4:"0 4 491 0",5:"0 5 31 0",6:""}[k];
+   if(k>=2){
+    const expect={2:"0 2 45917 8",3:"0 3 5332 0",4:"0 4 491 0",5:"0 5 31 0",6:""}[k];
     assert.equal(cov.stats,expect);
    }
-   run(dest("fill"),[masks,cov.out,97,0]);
+   run(dest("fill"),[masks,cov.out,97,0],dest("exact-r"+k));
+   if(k===2)assert.deepEqual(list(dest("exact-r2")),["2 8 61 31"]);
+   for(const line of list(dest("exact-r"+k)))console.log(line);
   }
   console.log("Verified deficit-23 branches; minimum rotor count in rotor-only branch:",minimum);
  }

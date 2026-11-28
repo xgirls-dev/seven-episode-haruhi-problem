@@ -19,7 +19,7 @@ const expected=[
  [44,"2347:22"],
  [296,"23457:11"]
 ];
-for(let d=1;d<=5;d++){
+for(let d=1;d<=6;d++){
  let count=0;const collisions=[];
  for(const t of tails(d)){
   const w=source+t,dest=w.slice(d);
@@ -38,6 +38,31 @@ for(let d=1;d<=5;d++){
   }
   if(hits.length)collisions.push(t+":"+hits.join(","));
  }
- assert.deepEqual([count,collisions.sort().join("|")],expected[d-1]);
- console.log(d,count,collisions.join(" "));
+ if(d<=5){
+  assert.deepEqual([count,collisions.sort().join("|")],expected[d-1]);
+  console.log(d,count,collisions.join(" "));
+ }else{
+  assert.equal(count,1440);
+  assert.equal(collisions.length,40);
+  assert.equal(collisions.reduce((n,s)=>n+s.split(":")[1].split(",").length,0),43);
+  const multi=collisions.filter(s=>s.includes(",")).sort();
+  assert.deepEqual(multi,["347612:12,23","375612:21,32","476123:11,22"]);
+  for(const row of multi){
+   const [a,b]=row.split(":")[1].split(",");
+   assert(a[0]<=b[0]&&a[1]<=b[1]);
+  }
+  console.log(d,count,"40 colliding destinations, 43 witness pairs");
+ }
 }
+
+const Q=s=>s.slice(1)+[...alphabet].find(x=>!s.includes(x));
+let a=source,control=[];
+for(let i=0;i<2;i++){
+ for(let j=0;j<5;j++){control.push(a);a=O(a);}
+ control.push(a);a=Q(a);
+}
+assert.equal(a,source);
+assert.equal(new Set(control).size,12);
+assert.equal(label(control[0]),label(control[11]));
+assert.equal(label(control[5]),label(control[6]));
+assert.notEqual(label(control[0]),label(control[5]));

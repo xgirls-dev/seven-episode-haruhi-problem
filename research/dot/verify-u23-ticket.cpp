@@ -22,8 +22,12 @@ vector<Shape> z;
 vector<int> eligible[32][12];
 using BridgeBits=uint8_t;
 vector<vector<BridgeBits>> links;
-struct G{Mask mask;uint16_t tail;};
-vector<unique_ptr<G>> cache;
+struct G{Mask mask;uint32_t key=0;uint16_t tail=0;};
+vector<G> cache;
+#ifndef CACHE_BITS
+#define CACHE_BITS 19
+#endif
+const size_t cacheSize=1u<<CACHE_BITS;
 int O[NS],A[NS],T[NS][52];
 long long calls=0,tries=0;
 int code(const array<uint8_t,7>&a){int c=0;for(int i=0;i<6;i++)c=7*c+a[i];return c;}
@@ -41,16 +45,23 @@ void corridors(int d){
  }
  if(int(normTargets.size())-before!=(d==3?8:44))abort();
 }
-G& group(int s,int i){int id=s*z.size()+i;auto &v=cache[id];if(v)return *v;v=make_unique<G>();auto &g=*v;
- const auto &h=z[i];for(int x:h.state)g.mask.set(cls[change[s][x]]);g.tail=change[s][h.end];return g;}
+G& group(int s,int i){
+ uint32_t id=uint32_t(s*z.size()+i+1);
+ auto &g=cache[(id*uint32_t(2654435761u))>>(32-CACHE_BITS)];
+ if(g.key==id)return g;
+ g.key=id;g.mask=Mask{};
+ const auto &h=z[i];for(int x:h.state)g.mask.set(cls[change[s][x]]);
+ g.tail=change[s][h.end];return g;
+}
 unordered_set<string> seen;
 void dfs(int s,int i,int u,int l,int d,const Mask&m,int flag){
  if(((U-u)&1)&&L-l<2)return;
  if(d==cut && tickets++%jobs!=shard)return;
  calls++;
- const auto &g=group(s,i);const Mask cover=m.add(g.mask);
+ if(calls%100000000==0)cerr<<"progress "<<shard<<" "<<calls<<" "<<tries<<"\n";
+ const auto &g=group(s,i);const Mask cover=m.add(g.mask);const int tail=g.tail;
  if(mode==2||mode==3){
-  if(mode==2||find(T[g.tail],T[g.tail]+8,0)!=T[g.tail]+8)
+  if(mode==2||find(T[tail],T[tail]+8,0)!=T[tail]+8)
     seen.insert(to_string(d+(mode==3))+":"+to_string(u)+":"+to_string(l)+":"+cover.hex());
  }else if((d>=cut||shard==0)&&u==U&&L-l>=minK&&L-l<=limitK&&c0-6*d-7*(L-l)>=0)
   seen.insert(to_string(flag)+":"+to_string(L-l)+":"+to_string(d)+":"+cover.hex());
@@ -59,7 +70,7 @@ void dfs(int s,int i,int u,int l,int d,const Mask&m,int flag){
   int a=u+z[j].d,b=l+z[j].l;if(((U-a)&1)&&L-b<2)continue;
   uint64_t kMask=links[i][j];if(allowFour&&flag)kMask&=255;while(kMask){
    int k=__builtin_ctzll(kMask);kMask&=kMask-1;
-   ++tries;const auto t=T[g.tail][k];const auto &ng=group(t,j);
+   ++tries;const auto t=T[tail][k];const auto &ng=group(t,j);
    if(mode==1){const int c=cover.common(ng.mask);if(c+flag<=1)dfs(t,j,a,b,d+1,cover,flag+c);}
    else if(!cover.overlap(ng.mask))dfs(t,j,a,b,d+1,cover,flag||k>=8);
   }
@@ -83,11 +94,11 @@ int main(int argc,char**argv){
  }
  ifstream in(argv[1]);int d,l;string steps;
  while(in>>d>>l>>steps){Shape v{d,l,0,{0}};int u=0;for(int j=0;j<(int)steps.size();j++){for(int k=0;k<steps[j]-'0';k++){u=O[u];v.state.push_back(u);}if(j+1<(int)steps.size()){u=A[u];v.state.push_back(u);}}v.end=u;z.push_back(move(v));}
- cache.resize(NS*z.size());links.assign(z.size(),vector<BridgeBits>(z.size()));for(int d=0;d<=U;d++)for(int l=0;l<=L;l++)for(int j=0;j<(int)z.size();j++)if(z[j].d<=d&&z[j].l<=l)eligible[d][l].push_back(j);
+ cache.resize(cacheSize);links.assign(z.size(),vector<BridgeBits>(z.size()));for(int d=0;d<=U;d++)for(int l=0;l<=L;l++)for(int j=0;j<(int)z.size();j++)if(z[j].d<=d&&z[j].l<=l)eligible[d][l].push_back(j);
  for(int i=0;i<(int)z.size();i++)for(int j=0;j<(int)z.size();j++){
   if(z[i].d+z[j].d>U||z[i].l+z[j].l>L)continue;
-  auto& g=group(0,i);
-  for(int k=0;k<8+44*allowFour;k++)if(const auto &ng=group(T[g.tail][k],j); mode==1?g.mask.common(ng.mask)<=1:!g.mask.overlap(ng.mask))links[i][j]|=1ULL<<k;
+  const auto g=group(0,i);const int tail=g.tail;
+  for(int k=0;k<8+44*allowFour;k++)if(const auto &ng=group(T[tail][k],j); mode==1?g.mask.common(ng.mask)<=1:!g.mask.overlap(ng.mask))links[i][j]|=1ULL<<k;
  }
 
  vector<int> order(z.size());iota(order.begin(),order.end(),0);

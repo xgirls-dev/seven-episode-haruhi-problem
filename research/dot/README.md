@@ -558,3 +558,118 @@ sequential set and ran in 1.08 s versus 2.88 s on the same test;
 profile equality. Parallel partitioning saves elapsed time, not
 total search work.
 
+## November 28, 2026: stronger collision charges and an unrestricted-type endpoint bound
+
+For $2\le m\le5$ the earlier weighted collision bound improves to
+\[
+ \sum_{d=1}^m dJ_d\le 2U+mS.
+\]
+The deficient-strand charges are unchanged. Orient every collision
+witness from its backward slot to its forward slot. Each slot has at
+most one incoming and one outgoing witness, and the endpoints have the
+same class. A forest of witness edges within the pieces costs at most
+$m(S-N)$, by the within-piece duplicate count. The omitted edges are
+one per directed witness cycle, including self-loops.
+
+Each such cycle follows forward intervals in one original piece.
+It cannot occur on the open path, and it winds around its original
+cycle. If that piece contains any class-changing nonordinary corridor,
+fix that corridor. Only its own witness can pass through it, because
+all other witnesses have ordinary flanks. So there is at most one
+omitted edge, costing at most $m$. If the piece uses only ordinary
+moves and duplicate permutations, fix an ordinary arc instead: at
+most two witnesses cross it, one from each end of its strand, and all
+these witnesses have weight one. This costs at most two, which is
+at most $m$. The existing verifier includes the 12-state
+$(O^5q)^2$ control, in which two witnesses contract to self-loops;
+the charge of two cannot simply be replaced by one for $m=1$.
+
+In particular $q+2B\le 2U+2S$. Substituting into the exact score
+identity yields the unrestricted necessary condition
+\[
+ A\ \ge\ 19+4T_3+9T_4+14T_5+19T_6+5S+\lceil q/2\rceil
+\]
+for length at most 5,904. Separately, the local collision verifier
+now also checks length six: 40 of the 1,440 destinations give 43
+flank witness pairs. Each of the three two-pair cases has a
+coordinatewise smaller pair, so one threshold suffices in each
+case. The weighted charging theorem above is not asserted at $m=6$.
+
+### Endpoint reward when $S=K$
+
+**Claim.** Even allowing repeated permutations and type-B corridors
+($q,B$ unrestricted), a shortest word of length at most 5,904 in the
+$S=K$ family must have $U\ge9$. At $U=9$, the same tests exclude length
+at most 5,903. Here $K$ counts cycles made only of ordinary moves and
+type-A corridors, and $S=K$ means no excess incidence slots beyond
+their attachments.
+
+In this case the contracted incidence graph is a tree, every
+nonordinary cycle is A-only, and a collision between distinct slots
+inside the open path is impossible. Hence each $q$ or B seam requires
+an adjacent ordinary run short by at least one or two, respectively.
+Its score reward is four or five, respectively. Assign it to one
+short endpoint of its adjacent A-chains. Each chain endpoint belongs
+to at most one seam, so its maximum reward is $w(0)=0$, $w(1)=4$,
+and $w(x)=5$ for $x\ge2$, where $x$ is its deficit. The two endpoints
+of a one-strand chain are still two separate incidences.
+
+For a chain of deficit $u$, loss $m$, and endpoint deficits $x,y$,
+the quantity $u-m+w(x)+w(y)$ is at most $3u$ **for every** $u$.
+For the short proof, encode each ordinary run followed by A by its
+length. No pair `54` or `44` or run `55555` is possible among
+these completed runs: each revisits a state, checked from `123456`
+by relabeling. If there are $r$ completed runs of length at most
+three and $s$ of length four, there are at most $r+1$ runs of
+consecutive fives, each of length at most four. Indeed a four can
+occur only initially or just after one of the $r$ smaller runs.
+Thus $a\le 5r+s+4\le \tfrac52u+4$, since $u\ge2r+s$ even
+before counting the final ordinary strand. It follows that
+$m\ge-u/2$, so $2u+m-w(x)-w(y)\ge\tfrac32u-10\ge0$ for $u\ge7$.
+The finite census handles $u<7$; the exact maxima of
+$u-m+w(x)+w(y)$ for $u=0,\ldots,9$ are
+$0,3,6,6,8,8,10,10,11,11$. Charge the intrinsic slack
+$e=2u+m-w(x)-w(y)$ to each path chain. At seams charge the reward
+left over after paying its actual $q$ or B reward; at the two ends
+charge the unused endpoint reward in full. This charges nonnegative
+amounts. Charge $2u+m+1$ for an A-only cycle, including its one unit
+in $K$, and add $W=5T_4+10T_5+15T_6$. These charges sum exactly to
+$9+3U-(4314-5R)$, by the score identity. For the tested cases this
+slack is at most nine, so length five and six are impossible; the
+only A-only cycle affordable is the zero-deficit 35-move rotor.
+
+Enumerate the open path by normalized A-chain shapes and the
+allowed seams, merging the equal incident class at a $q$ seam.
+All other class overlaps are forbidden. Take the remaining slack
+as the number of rotors, check the ordinary ring count and the
+length identity, and retain the resulting class profile. There
+were none:
+
+| $U$ | Plays | Slack | Path prefixes | Profiles |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 5,904 | 0 | 30 | 0 |
+| 6 | 5,904 | 3 | 2,607 | 0 |
+| 7 | 5,903 | 1 | 88 | 0 |
+| 7 | 5,904 | 6 | 303,180 | 0 |
+| 8 | 5,903 | 4 | 14,739 | 0 |
+| 8 | 5,904 | 9 | 24,053,838 | 0 |
+| 9 | 5,902 | 2 | 694 | 0 |
+| 9 | 5,903 | 7 | 1,462,211 | 0 |
+
+Smaller lengths or $U<5$ are excluded by the score ceiling
+$9+3U$ and its congruence 4 mod 5. Run
+`node research/dot/verify-endpoint-reward.js` to reproduce the
+chain table, cycle test, and all eight path checks.
+
+### Deficit-23 update in the $q=B=0$ family
+
+The remaining two-rotor subcase at deficit 23 is excluded.
+Two disjoint prefix-ticket workers found 45,917 distinct masks.
+Eight passed cycle-mask coverage; all eight failed exact tree
+completion, with 61 total search nodes and a maximum of 31.
+The zero- and one-rotor cases are not certified by this update.
+The verifier now checks the two-rotor count by default. The
+optional large runs use a bounded cache, cross-checked on the
+complete deficit-19 profile set; this trades some recomputation
+for substantially lower memory use.
+
