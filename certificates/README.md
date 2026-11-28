@@ -8,5 +8,6 @@ The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-
 | --- | --- | --- | --- | --- | --- |
 | [C001](C001-record-deletions/STATEMENT.md) | No deletion of 1, 2, or 3 symbols, and no deletion between two equal six-symbol blocks, preserves all 5,040 permutations. | The 98 catalogue words of length 5,905. | Proof inside that family. No fill lemma. | `sha256sum -c SHA256SUMS && python3 verify.py` in `C001-record-deletions/` | 11.2s |
 | [C002](C002-no-score6-cycles-110-124/STATEMENT.md) | No simple cycle of score 6 or more. | Periods 110 through 124, as enumerated by the hashed `check-cycles.js`. | Proof inside that program's search. No fill lemma. | `sha256sum -c SHA256SUMS && python3 verify.py` in `C002-no-score6-cycles-110-124/` | 3.2s |
+| [C003](C003-score7-exact-cover/STATEMENT.md) | No ordinary six-cycle completion at slack 0–4. | The 18 saved path-plus-cycle instances in `pairs.jsonl` (periods 133, 139, 145, score 7). The list is not re-derived. | Proof for those instances. The fill note is the interpretation, not a checked lemma. | `sha256sum -c SHA256SUMS && python3 verify.py` in `C003-score7-exact-cover/` | 1.1s |
 
 Runtimes are from one run on this machine, one core, and are not part of the claim.
