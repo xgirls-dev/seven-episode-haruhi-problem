@@ -125,7 +125,7 @@ int main(int argc,char**argv){
   if(child==0){
    shard=k;
    // Every prefix at the split depth has the same ticket in every worker.
-   for(int i:order)dfs(0,i,z[i].d,z[i].l,0,Mask{},false);
+   for(int i:order)if(z[i].l<=L)dfs(0,i,z[i].d,z[i].l,0,Mask{},false);
    ofstream out(pre+"."+to_string(k));for(const auto &line:seen)out<<line<<'\n';out.close();
    if(!out)_exit(3);
    cerr<<"shard "<<k<<" calls "<<calls<<" tries "<<tries<<" profiles "<<seen.size()<<endl;

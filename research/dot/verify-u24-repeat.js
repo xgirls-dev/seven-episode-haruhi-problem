@@ -70,7 +70,8 @@ try{
   assert.deepEqual([stats.traces,stats.profiles],want[k]);
   assert.deepEqual(stats.supported,[0,0]);
   if(k===0){
-   run(p("legacy"),[p("bank"),24,3,36,0,0,1,0,1,p("control"),3]);
+   fs.writeFileSync(p("legacy-bank"),fs.readFileSync(p("bank"),"utf8").trim().split("\n").filter(row=>Number(row.split(" ")[1])<=3).join("\n")+"\n");
+   run(p("legacy"),[p("legacy-bank"),24,3,36,0,0,1,0,1,p("control"),3]);
    const control=new Set(fs.readFileSync(p("control")+".0","utf8").trim().split("\n"));
    assert.equal(shallow.size,22);
    assert.deepEqual(control,shallow);

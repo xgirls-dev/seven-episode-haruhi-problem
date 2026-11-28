@@ -2696,3 +2696,54 @@ The verifier also compares all 22 $K=0$, $D\le6$ masks
 against the older independent mode-one native census.
 The one-mixed-cycle incidence-tree case and the rest
 of deficit 24 are still open.
+
+### Deficit 24: the unmarked one-mixed-cycle case
+
+In the remaining $S=K+1$ case with $q=B=W=0$, there
+is one mixed cycle ($N=K+1$), and the incidence graph
+is a tree. Thus the open path and the mixed cycle
+are both class-simple, with at most one common class.
+As above $R=858$, $M+K=3$, the A-only cycles are rotors,
+and $C=89-6D-7K$ for total length-three joins $D$ across
+both pieces. Each odd-deficit chain would cost at
+least two loss. Since the total deficit is even and
+the budget is at most three, every chain has even
+deficit.
+
+Normalize the path at its start and the cycle just
+after any of its length-three joins. Enumerate with
+the complete low-loss chain bank. The final join of
+the cycle must return to the exact starting phase,
+not merely its class. This gives 491,342 partial
+path profiles and 1,256 normalized cycle profiles,
+each retaining ($D$, deficit, loss, mask). Relabel
+the cycles in all 5,040 ways and deduplicate inside
+each parameter bucket. For each budget-compatible
+pair, check that their masks intersect in at most
+one class.
+
+An ordinary ring or rotor meets each disjoint fixed
+piece at most once; if the two pieces already touch,
+it meets their connected union at most once. The
+verifier first tests a weaker condition: a class not
+in the path or any ring or rotor eligible against the
+path alone must be present in the mixed cycle. It
+then applies the full test against both pieces.
+The unrestricted pair census checks 1,180,814,670
+budget-compatible pairs, of which 457 pass the overlap
+test. Of those, only 112 pass the weaker coverage
+condition, and none pass the full coverage condition.
+The optimized verifier computes the same result
+without forming each physical pair after the weaker
+condition has failed. It also checks the deficit-22
+control against the original mixed-cycle scanner.
+
+Replay with `node research/dot/verify-u24-mixed.js`.
+This and the preceding extra-repeat result exclude
+all of $S-K=1$ in the unmarked deficit-24 case.
+The same commit guards the starting chain loss in the
+earlier low-loss scans and filters the older control
+bank to its requested loss cap. Replays give the same
+earlier results. The unmarked $S=K$, $W=0$ case and
+marked cases remain open, and 5,905 is still an upper
+bound.
