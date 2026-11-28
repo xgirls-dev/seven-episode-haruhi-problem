@@ -1146,3 +1146,143 @@ nine and ten, and includes every affordable length-four,
 a necessary structural bound on a shorter word, not
 proof of optimality of 5,905.
 
+### Winding cycles have only two forms
+
+There is a phase argument that removes the growing winding
+censuses. It applies at arbitrary slack. Record a good state
+as its six letters followed by its omitted letter. The operator
+$q$ rotates the resulting seven-letter word. At any normalized
+state, direct checks give the following identities for the
+two tight witness intervals:
+\[
+ O^4 B O^4=q^{-2},\qquad O^5 q O^5=q^{-1}.
+\]
+These are identities of state transformations, hence hold
+after all relabelings. They do not equate the spelling costs.
+
+If a witness cycle winds around a piece containing B, fixing
+one of its B corridors shows the winding has degree one:
+only the witness whose centre is that B can traverse it.
+All non-$q$ connectors of the piece therefore are B,
+since no other such connector admits a crossing witness in the
+endpoint ledger. Consider the winding in its physical forward
+order. Each positive ordinary arc is traversed exactly once.
+At a join of two witness intervals inside a contracted slot,
+the first interval arrives through an ordinary arc and the
+second leaves through one. Thus the slot is traversed in its
+forward $q$ order from first to last. The gap consists only
+of $q$ arcs. It cannot be empty: otherwise the two positive
+ordinary flanks concatenate into an ordinary run of length
+at least eight, impossible in a simple piece.
+
+A $q$-centred interval followed by the first $q$ of its gap
+returns to the same raw phase, so it cannot appear in a
+simple winding piece with B. Each remaining interval subtracts
+two phases. Two $q$ moves after it recover the raw starting
+phase; hence a gap of length at least two is possible only
+when it closes the entire piece at exactly two. If all gaps
+have length one, two adjacent intervals already repeat a
+phase: from starting phase $i$ their successive boundary
+phases are $i-2,i-1,i-3,i-2$ modulo seven. A single interval
+with a one-move gap does not close. The only possible
+B-winding piece is therefore $O^4 B O^4 q^2$.
+
+In a piece of ordinary and $q$ moves only, a winding covers
+every positive ordinary strand, so each such strand is full
+(length five). If there is a zero-length strand, take a
+positive strand next to one. One adjacent $q$ cannot then
+be tight. An ordinary arc of the positive strand is covered
+at most once, so the winding has degree one. The same
+one-interval/one-gap argument forces $(O^5q)^2$, contradicting
+the zero strand. With all strands full, $O^5q$ has order
+two; simplicity again forces $(O^5q)^2$. Both $q$ witnesses
+wind in this piece.
+
+The two controls close with 11 and 12 distinct good states,
+respectively, and have 9 and 10 distinct classes. Contracting
+the two $q$ arcs leaves no within-piece repeated slots.
+The B control has deficit seven: its strands have deficits
+$(1,1,5)$. Intrinsic slack is fourteen, B's unused endpoints
+cost eight, and each paid $q$ wastes five, so intrinsic plus
+unused slack is 32. After the at-most-five winding bonus
+and the base mixed charge of five, its effective charge
+is 32. The $q$-only control has deficit zero, and eight
+intrinsic units cancel eight winding bonus units.
+
+There is also a length-preserving replacement for each
+control, using two ordinary six-rings. In the seven-letter
+state notation above, start the two rings at:
+
+| Winding piece (start `1234567`) | Ring starts |
+| --- | --- |
+| $O^4 B O^4 q^2$ | `6123457`, `7123465` |
+| $(O^5q)^2$ | `6123457`, `7123456` |
+
+The two rings intersect in a rotation class and together
+contain all of the old piece's classes. In the supplementary
+graph, delete the old closed walk and add the two closed
+rings. This preserves degree balance and the length twelve.
+It preserves connectivity after contracting the mandatory
+seven-cycles, because every old attachment is still connected
+through the two new rings. The unchanged mandatory arcs and
+the new optional good-state edges therefore admit an Euler
+trail, which can be expanded along the normalized corridors.
+
+This replacement deletes both repeated permutation arcs.
+With the old decomposition kept except for this change,
+it preserves $U$ for the $q$-only piece and lowers $U$ by
+seven for the B piece. Thus one may eliminate every winding
+piece without increasing length or deficit. This is not a
+claim that every shortest word already lacks winding; it
+gives a representative for a shortest-word search. The
+frontier verifier below also accounts for both original
+winding pieces explicitly.
+
+
+
+### A numeric frontier verifier
+
+The unrestricted cutoff at length at most 5,904 is now
+**$U\ge15$**. The new cases $U=13,14$ have maximum budgets
+$H=24,27$. The verifier uses the preceding path and cyclic
+relaxations with a finite arithmetic ledger for complete
+cycle multisets; it does not enumerate long playlists.
+
+The simple A-chain census records each affordable A-only
+cycle by the pair $(u,2u+m)$ of its deficit and intrinsic
+slack. Select every multiset of nonrotor pairs, with total
+deficit $d$, slack $e$, and count $k$. Any remaining A-only
+cycles are rotors with both entries zero. For no mixed pieces,
+test each possible $X=S-K$ at the minimal $K=k$, which
+maximizes the budget $H-X-k-e$ for the path deficit $U-d$.
+
+In the mixed cases, enumerate $P=N-K\ge1$ and the number $b$
+of its B-winding controls, as well as each $S\ge P+k$. The
+remaining budget and deficit are
+\[
+ E=H-S-5P-27b-e,\qquad u_{\rm rem}=U-7b-d.
+\]
+The repeat and tight-forest-bonus allowance is relaxed to
+$S-P-k$. Convolve the path table with $P-b$ cyclic tables
+at the remaining deficit; the $q$-only winding contributes
+zero to both and is represented by the zero cycle entry.
+Each resulting lower bound exceeds its budget. The formula
+charges the exact winding controls even though the replacement
+lemma would let us eliminate them from a search.
+
+| Target deficit | Normalized chain rows | A-only multisets | No-mixed checks | Mixed checks |
+| ---: | ---: | ---: | ---: | ---: |
+| 13 | 16,285 | 6 | 48 | 48 |
+| 14 | 39,818 | 7 | 68 | 68 |
+
+The two transfer programs use fixed-size caches for normalized
+masks and omit dominated transitions for a minimum-cost test.
+At a fixed pair of shapes and bonus count, an option with no
+lower slack and no smaller overlap cannot improve the relaxed
+minimum. The full condition still holds without any assumption
+about repeat permutations, B corridors, or overlap slack.
+
+Run `node research/dot/verify-endpoint-frontier.js` for these
+boundaries. The earlier endpoint verifier covers $U\le12$.
+There is no new numerical lower bound on playlist length.
+
