@@ -1770,3 +1770,154 @@ physical assembly and connectivity tests. Together with
 the earlier unrestricted cutoffs, this excludes every
 deficit through eighteen. It does not yet establish the
 optimal length.
+
+### Deficit nineteen excluded by charging cuts to repeats
+
+The unrestricted necessary cutoff for a shortest word of
+length at most 5,904 is now **$U\ge20$**. The proof below uses
+one full shape census, a small physical test for the repeated
+cases, and a core/wing search for the repeat-free case.
+
+Take a winding-free representative using the earlier ring
+replacement. A B winding would lower the deficit to a case
+already excluded. Write $P=N-K$, $X=S-N$, and let $d_A,e_A$
+be the total deficit and intrinsic slack of the A-only
+cycles. For the open path and the $P$ mixed cycles define
+the discounted charge
+\[
+ g=2u+\sum m+W_i-4q_i-5B_i,
+\]
+with the sum over the piece's A-chains. In this notation the
+exact score identity is
+\[
+ H=K+6P+6X+e_A+\sum g.
+\]
+At $U=19$ the slack budget is $H\le42$. The complete
+A-chain maxima give $m\ge 2(u\bmod2)$ for $u\le19$.
+Every affordable A-only cycle has even deficit, and each
+nonrotor has $e_A-2d_A\ge5$ when counted by itself.
+
+**Turning repeats into cuts.** Split at each long seam,
+retaining the long penalty. Within a resulting open segment,
+scan whole A-chains in order. Each individual A-chain has
+distinct classes, since its omitted letter stays fixed.
+Keep a class-disjoint segment after the trivial $q$ merges.
+If the next A-chain introduces one or more nontrivial
+repeated slots, cut its incoming special seam and start a
+new segment with that chain. Charge a cut to one of those
+slots. Different cuts use distinct slots, and the total
+across pieces is at most $X$. Cutting a $q$ adds four to
+the summed discounted charge; cutting a B adds five.
+These statements follow directly from the charge formula:
+all chain losses remain the same, and the cut rebate is
+no longer present.
+
+For a mixed cycle with long seams, start by cutting those
+seams, which does not break a trivial $q$ merge. Its charge
+is the sum of the resulting open segment charges plus
+the long penalty. For a mixed cycle without long seams,
+if it contains A, cut at an A. This divides an A-chain
+in two, removing one A and increasing the total chain loss
+by five. Otherwise, if it contains B, cut at a B, removing
+that seam's rebate of five. Neither cut is a $q$ merge or
+changes the ordinary-strand deficits. The resulting open
+piece's charge is five more than the original cycle charge.
+The only remaining form is an ordinary/$q$ cycle, whose
+charge is $4u$: it has one A-free strand per $q$.
+For this form use $4u\ge 2u+2(u\bmod2)$ directly.
+
+In a disjoint open segment with special joins, the marked
+adjacent-mask lower table gives excess over $2u$ at least
+two for even deficit and at least four for odd deficit.
+The table here extends the preceding proof to $u=19$;
+at $u=18,19$ the lower charges are 40 and 44. For
+$u=19$, a reported minimum above 42 simply shows no
+affordable marked path; all partial terms in the transfer
+are nonnegative. A segment with no special joins is one
+A-chain and uses its ordinary loss bound instead.
+An affordable piece is included: each original intrinsic
+charge is at most $H$ by the nonnegative endpoint ledger.
+For a derived segment of putatively smaller charge, each
+of its intrinsic charges is at most that segment charge,
+so the same census suffices after the initial cycle cut.
+
+The remaining total deficit $19-d_A$ is odd. At least two
+units of excess therefore survive in the sum of the
+class-disjoint segment bounds. With at most $X$ repeat
+cuts (each worth at most five), and at most five lost
+per mixed cycle at its initial cut, the score satisfies
+\[
+ H\ \ge\ 40+P+X+K+e_A-2d_A.
+\]
+Hence there is no nonrotor, $R=858$, and $P+X+K\le2$.
+
+**The remaining mixed cases.**
+If $X=0$ and $P>0$, every mixed cycle must take the
+initial charge-five cut or the score is already too high.
+At least one special join remains in each such cut cycle:
+cutting an A removes no special join, and a cycle with no
+A and only one B cannot restore its omitted letter using
+ordinary moves. Thus a disjoint special segment survives.
+Across all the pieces, a surviving special segment costs
+at least four excess units: an odd one costs four itself,
+and an even one costs two in addition to the odd deficit
+elsewhere. After the best cycle discounts, the budget in
+these cases leaves at most three excess units.
+
+If $X>0$ and $P>0$, the bound leaves only $P=X=1$, $K=0$.
+Equality forces the initial charge-five cut, exactly one
+repeat cut at a B, no long penalties, and only two total
+excess units. There can be no surviving special segment.
+If the initial cycle cut was an A, the cycle would have only
+one B and no other special join, which is impossible.
+Otherwise the original cycle had exactly two B joins and no
+$q$. After cutting at the first B, the remaining B separates
+two A-chains with total $m\le2$, with exactly one repeated
+class across the seam. The small physical-pair test below
+rules this out.
+
+**The remaining open-path repeat cases.**
+For $P=0$ and $X=1,2$, exactly $X$ repeat cuts are needed:
+one missing cut would cost five additional units, more
+than the available overhead. Even with all cut savings,
+the disjoint segments have at most three excess units,
+so no special join survives in them. There is no long
+penalty. For $X=1$ the original path thus had either one
+$q$ with total $m\le2$, or one B with total $m\le3$.
+For $X=2$, parity and the budget force two B joins and
+total $m=2$. In all these patterns each cut seam has
+exactly one nontrivial repeat between its immediate
+A-chains: the preceding cut reset the scan, so only a
+single chain precedes it in the current segment. Each
+cut creates at least one repeated slot and their sum
+is at most $X$. The normalized physical test covers 602
+$q$ pairs with total $m\le2$ and 2,630 B pairs with total
+$m\le3$, in both cases with total deficit at most 19.
+Their smallest nontrivial overlaps are ten and nine
+respectively, excluding every singleton-overlap pair.
+
+**The repeat-free open path.**
+Here $P=X=0$, and the earlier restricted proof requires a
+special join. There can be at most one special component:
+two cheap even components would already cost four excess
+units and leave odd deficit to another component; an odd
+special component costs four by itself. The marked
+adjacency table leaves only deficits 4, 6 and 8 for a
+disjoint special component of excess two, and direct
+whole-mask enumeration gives none. Thus an even core
+costs at least three and must leave at least two more
+units for an odd wing chain, which is unaffordable.
+An odd core uses the whole excess of four, forcing
+$K=0$, all outside chains with $m=0$, and length-three
+joins to and inside both wings. Eligible core deficits are
+3, 5, 7 and 9. The exact core replay gives 56 spellings.
+At 49,626 resource-compatible wing-pair tests, 128
+class-disjoint paths reduce to 80 distinct masks. Every
+one disconnects the eligible ordinary-ring incidence
+graph; no search cutoff is used to reject them.
+
+Run `node research/dot/verify-u19-complete.js` for the shape
+maxima, the marked charge transfer, the exact core
+enumerations, the small seam-pair test, and the physical
+ring-closure checks. This is a further structural cutoff,
+not a new numerical lower bound on playlist length.
