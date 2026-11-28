@@ -673,3 +673,63 @@ optional large runs use a bounded cache, cross-checked on the
 complete deficit-19 profile set; this trades some recomputation
 for substantially lower memory use.
 
+### A global endpoint-reward bound
+
+The same endpoint accounting also gives a necessary condition without
+$q=B=0$ **or** $S=K$:
+\[
+ 4314-5R\ \le\ 9+3U-S-W.
+\]
+Here all parameters are those of a simple-piece decomposition of a
+shortest word.
+
+Let $N$ count all nonordinary cycles and let $X=S-K$. Split the path
+and the $N-K$ non-A-only cycles at each non-A connector, treating the
+cycles cyclically. There are $D+1$ chains, where
+$D=q+B+\sum_{j\ge3}T_j$. In addition, cut one A move on each of the
+$K$ A-only cycles, retaining every ordinary strand. These give the
+same loss identity $A=4(D+1)+5K+2U-M$. The score is therefore
+$9+U+4q+5B-M-K-6X-W$.
+
+For a $q$ or B corridor with a sufficiently short flank, assign its
+reward of four or five to that endpoint, as in the tree case. This
+costs no more than the sum of endpoint rewards. For every remaining
+$q$ or B corridor there is an oriented witness edge; give it its
+score reward, four or five, as a collision bonus. The sum of the
+path and cut-chain intrinsic slacks $2u+m-w(x)-w(y)$, and of the
+A-only cycle slacks $2u+m$, is nonnegative by the bound on the number
+of A moves. After deducting any unused endpoint reward, the score
+is at most $9+3U-K-6X-W$ plus the collision bonus minus the intrinsic
+slack.
+
+A witness forest costs at most $5(S-N)$. On a non-A-only cycle with
+any class-changing nonordinary corridor, at most one witness cycle
+winds around the piece; its extra edge costs at most five. A cycle
+of only ordinary moves and $q$ likewise permits at most two winding
+witness cycles; their edges cost four each. Let $L$ be the number
+of these ordinary/$q$ pieces with two winding witness cycles. The
+bonus is at most $5(S-N)+5(N-K)+3L=5X+3L$. Every such exceptional
+piece contains a full five-move ordinary strand: an ordinary arc
+of the piece is crossed by a $q$ witness, which uses five moves on
+that flank. It is a zero-deficit A-free chain with loss four and
+zero endpoint rewards, hence contributes four to the intrinsic
+slack. Thus the bonus minus intrinsic slack is at most $5X-L$.
+Dropping the final nonpositive term proves the displayed bound.
+
+**Consequence.** At length at most 5,904,
+$3U\ge15+S+W$. If $U=5$, this forces $S=0$, hence $K=0$, and
+$W=0$. The $U=5$ endpoint verifier above rules that case out.
+So any shortest word of at most 5,904, with any corridor types
+and any incidence slack, would require $U\ge6$. This is an
+unconditional restriction on its structure, not a new numerical
+lower bound on the optimal playlist length.
+
+
+### Remaining deficit-23 subcases
+
+In the restricted $q=B=0$ family, the one-rotor subcase has
+335,131 distinct profiles. Of these, 209 passed the coverage test;
+the exact verifier rejected all 209 (1,682 search nodes total,
+maximum 196). Only the zero-rotor subcase at score 24 remains
+uncertified here. The default deficit-23 verifier includes
+the completed one-rotor check.

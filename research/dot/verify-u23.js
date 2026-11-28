@@ -116,8 +116,8 @@ try{
   const mixed=run(dest("mix"),[dest("partial"),dest("mixed"),masks,23,90],dest("mixed-cover"));
   assert.match(mixed,/buckets 11544 pairs 25999680 eligible 18 coverage 0/);
   assert.equal(list(dest("mixed-cover")).length,0);
-  const minimum=process.argv.includes("--rotors")?0:2;
-  for(let k=minimum;k<=6;k++){
+  const minimum=process.argv.includes("--rotors")?0:1;
+  for(let k=6;k>=minimum;k--){
    // Shift the budget by the fixed rotor count; the enumeration must
    // spend all remaining loss on the open path.
    const loss=8-k;
@@ -125,11 +125,12 @@ try{
    const rr=shardList(ss,23,loss,97-7*k,0,"r"+k);
    if(k)run("sed",["-e","s/^0:0:/0:"+k+":/",rr],dest("r-normal"));else fs.copyFileSync(rr,dest("r-normal"));
    const cov=collect(dest("r-normal"),97,0,"r"+k);
-   if(k>=2){
-    const expect={2:"0 2 45917 8",3:"0 3 5332 0",4:"0 4 491 0",5:"0 5 31 0",6:""}[k];
+   if(k>=1){
+    const expect={1:"0 1 335131 209",2:"0 2 45917 8",3:"0 3 5332 0",4:"0 4 491 0",5:"0 5 31 0",6:""}[k];
     assert.equal(cov.stats,expect);
    }
    run(dest("fill"),[masks,cov.out,97,0],dest("exact-r"+k));
+   if(k===1)assert.deepEqual(list(dest("exact-r1")),["1 209 1682 196"]);
    if(k===2)assert.deepEqual(list(dest("exact-r2")),["2 8 61 31"]);
    for(const line of list(dest("exact-r"+k)))console.log(line);
   }
