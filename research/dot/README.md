@@ -989,3 +989,160 @@ last subcase without replaying the one- and two-rotor runs.
 The final subcase is a long search; `HARUHI_JOBS` controls
 the worker count. No record catalogue was used.
 
+### Unrestricted deficit ten, including length-six corridors
+
+A shortest word of length at most 5,904 must now have $U\ge11$
+without any assumption on $q$, B, or $S$. At $U=10$ and length
+5,904, the score gives $H=15$. Shorter lengths at the same
+deficit are covered as well: any such path has no more slack
+than this boundary, and the branches below only use that
+upper bound.
+
+For $N=K$ with rotors only, put $X=S-K$. For each fixed $X$,
+the relaxed path graph has the largest budget when $S=X$
+and $K=0$, so it suffices to test the sixteen values of $X$
+rather than every $(S,K)$ pair. None admits deficit ten.
+The relaxation includes all 1,440 normalized length-six
+corridors, with charge fifteen. Any such corridor can occur
+only when $S=N=0$ at this boundary. Nothing is assumed about
+its flank midpoint or overlaps beyond the class-mask check.
+The A-only census permits only the rotor and the short
+`44` cycle within the available intrinsic slack. At most one
+short cycle can occur; it costs eleven intrinsic units and
+two deficit. The relaxed path at deficit eight fails even
+with the largest possible residual budget $3-X$ for all
+four $X$ values.
+
+Each mixed cycle costs at least five units. Two mixed cycles
+leave at most $15-S-10=5-S\le3$ residual slack, and $S\le5$.
+The normalized ordinary path and nonwinding-cycle scans under
+those bounds have deficit zero for each piece. One mixed
+cycle leaves at most $10-S\le9$ residual slack, and $S\le10$.
+The same scans overestimate each piece by allowing it to
+spend the entire residual budget and use all $S-1$ repeated
+slots: the path deficit is at most four and the ordinary
+mixed-cycle deficit at most two. Any A-only cycles in mixed
+cases must be rotors. The scans include length-four seams
+whenever their five-unit charge fits, also rechecking this
+possibility at deficit nine; the earlier maxima there are
+unchanged.
+
+For a winding ordinary/$q$-only piece, every positive
+ordinary strand is full. A zero-length strand would add
+fourteen intrinsic units beyond the two full flanks, more
+than the available cap. Thus the piece again has the
+period-two pattern $(O^5q)^2$, deficit zero, and its eight
+intrinsic units cancel its eight bonus units. The ordinary
+path caps above suffice. For a B winding piece, intrinsic
+plus unused slack is at most fourteen. Its two tight flanks
+already cost eight, so it cannot also have a zero-length
+strand. All positive strands are length four or five.
+The previous count inequality now gives $n_4,n_5\le3$.
+Of normalized cyclic patterns with up to six such strands,
+73 containing B fit the slack cap and none closes. This
+excludes all winding pieces not already covered by the
+period-two control.
+
+The same standalone command
+`node research/dot/verify-endpoint-reward.js` reproduces
+these checks. This advances the unrestricted structural
+cutoff, not the lower bound on playlist length.
+
+
+
+### A cyclic relaxation closes unrestricted deficits eleven and twelve
+
+The unrestricted necessary deficit at length at most 5,904 is
+now **$U\ge13$**. For the new boundaries $U=11,12$, the budgets
+are $H=18,21$. As before, checking the largest budget also
+covers shorter lengths at the same deficit.
+
+For $N=K$, use the preceding path relaxation, including length
+six whenever its fifteen slack fits. Testing $S=X$, $K=0$
+bounds all rotor cases for that fixed $X$. The chain census
+through 12 permits only three affordable intrinsic-slack pairs
+$(u,2u+m)$ for A-only cycles: $(0,0),(2,11),(6,19)$. The
+last pair has 15 normalized shapes. There can be at most one
+nonrotor. With one, set $S=X+1$, $K=1$ to maximize the
+remaining budget, and debit its actual deficit and intrinsic
+slack. The finite graph returns no admissible path in any
+of these cases.
+
+For mixed pieces, write $P=N-K$ and $E=H-S-5P$. Any remaining
+paid endpoint slack plus shortfall of the forest bonus is at
+most $E$, after also charging for the winding pieces. At fixed
+$S,P$, use $X'=S-P$ as a relaxation of the true within-piece
+overlap allowance $S-N$ and the count of tight forest bonuses.
+For the open path, compute relaxed minimum slack separately
+for each deficit, as above but discard the nonnegative
+penalty for unspent bonuses. For a nonwinding mixed cycle,
+cut it at any seam and run the analogous open calculation
+with neither endpoint penalty.
+
+Here is a safe cumulative overlap allowance for that cyclic
+relaxation. For each class place one occurrence on each chain
+containing it. Put an edge between occurrences in neighboring
+chains, separately for each of the two seams when there are
+only two chains. Every node has degree at most two. Contract
+the edges used for the trivial $q$ merges; then discard the
+cut seam from the scan. Each edge joining distinct slots of
+the same class contributes to a degree-at-most-two graph; a
+class with $a\ge2$ slots has at most $a\le2(a-1)$ such edges.
+Thus at most $2X'$ edges come from distinct repeated slots.
+A residual loop would require all other seams around the
+cycle to have glued that class. For a cycle with $n\ge2$
+chains, such a class uses $n-1$ gluing seams. Different
+loop classes use disjoint sets of gluing seams, so there
+are at most two loops, and at most one on any seam.
+A one-chain cycle has no retained seam after the cut.
+This gives a safe cumulative cap $2X'+2$ and per-seam cap
+$X'+1$. No exact cyclic state closure is required in this
+relaxation. The construction overestimates feasibility.
+
+For every possible $(S,P)$, convolve the relaxed path and
+$P$ cycle cost tables over all distributions of the target
+deficit. That is, for each split of the total deficit, sum
+the lower costs of its pieces and take the minimum. Every
+minimum exceeds $E$. The deficit-zero double-winding
+ordinary/$q$ control is covered by the zero entry in the
+cycle table. If a short A-only cycle is present as well,
+the remaining slack after charging it is at most three,
+and only one mixed cycle is affordable. The exact low-slack
+profiles give zero deficit on each remaining piece, hence
+only the short cycle's two deficit units. The intrinsic
+nineteen-unit A-only cycle cannot accompany any mixed piece
+at these budgets.
+
+For completeness, an ordinary/$q$ double winding always
+has only full strands: every ordinary arc is crossed by
+both windings, so both of its bordering $q$ seams must be
+tight. This rules out a zero strand adjacent to any
+positive strand and hence anywhere on the piece. The
+result is again the period-two control. A single winding
+would have at most nineteen intrinsic units here. Its
+two full flanks already cost eight, excluding a zero
+strand of cost fourteen; all strands would then be
+full, which gives two windings rather than one.
+
+Any B winding has at most twenty intrinsic plus unused
+units. Its two flanks cost eight, excluding a zero strand.
+All ordinary arcs must be on winding intervals, so all
+strands have length four or five. The normalized O4/O5
+tests, now checking closure, simplicity, and the directed
+witness graph separately, are:
+
+| Slack cap | Patterns tried | Closed | Simple closed | With a winding |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 12 | 0 | 0 | 0 |
+| 14 | 73 | 0 | 0 | 0 |
+| 17 | 369 | 8 | 8 | 0 |
+| 20 | 1,713 | 32 | 8 | 0 |
+
+This rules out the last winding cases. The combined
+verifier uses the cyclic relaxation also at deficits
+nine and ten, and includes every affordable length-four,
+-five, and -six seam. It is run with
+`node research/dot/verify-endpoint-reward.js`. This remains
+a necessary structural bound on a shorter word, not
+proof of optimality of 5,905.
+

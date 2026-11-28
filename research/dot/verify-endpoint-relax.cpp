@@ -19,7 +19,7 @@ vector<Shape> z;
 
 struct G{Mask mask;uint16_t tail;};
 vector<unique_ptr<G>> cache;
-int O[NS],A[NS],T[NS][350];
+int O[NS],A[NS],T[NS][1790];
 struct Price{int d,e,first,last,cost;};vector<Price> prices;
 long long calls=0,tries=0;
 int code(const array<uint8_t,7>&a){int c=0;for(int i=0;i<6;i++)c=7*c+a[i];return c;}
@@ -35,26 +35,27 @@ void corridors(int d){
   if(!ok)continue;
   array<uint8_t,7> out{};for(int i=0;i<6;i++)out[i]=t[i]-'0';normTargets.push_back(out);
  }
- if(int(normTargets.size())-before!=(d==3?8:d==4?44:296))abort();
+ if(int(normTargets.size())-before!=(d==3?8:d==4?44:d==5?296:1440))abort();
 }
 G& group(int s,int i){int id=s*z.size()+i;auto &v=cache[id];if(v)return *v;v=make_unique<G>();auto &g=*v;
  const auto &h=z[i];for(int x:h.state)g.mask.set(cls[change[s][x]]);g.tail=change[s][h.end];return g;}
 
 struct Opt{int j,slack,repeats,bonus;};
 int weight(int x){return x==0?0:x==1?4:5;}
-int bonus(int i,int j,int k){const int x=max(prices[i].last,prices[j].first);return k==348&&x==0?4:k==349&&x<2?5:0;}
+int bonus(int i,int j,int k){const int x=max(prices[i].last,prices[j].first);return k==1788&&x==0?4:k==1789&&x<2?5:0;}
 int waste(int i,int j,int k){
  const int x=prices[i].last,y=prices[j].first,w=weight(x)+weight(y);
- if(k==348)return max(x,y)>=1?w-4:w;
- if(k==349)return max(x,y)>=2?w-5:w;
- return w+(k<8?0:k<52?5:10);
+ if(k==1788)return max(x,y)>=1?w-4:w;
+ if(k==1789)return max(x,y)>=2?w-5:w;
+ return w+(k<8?0:k<52?5:k<348?10:15);
 }
 int main(int argc,char**argv){
- if(argc!=6)return 2;
+ if(argc!=6&&argc!=8)return 2;
  U=atoi(argv[2]);R=atoi(argv[3]);S=atoi(argv[4]);K=atoi(argv[5]);X=S-K;
  H=9+3*U-(4314-5*R);E=H-S;
- if(E<0||E>=15||K<0||X<0)return 2;
- corridors(3);if(E>=5)corridors(4);if(E>=10)corridors(5);ne=normTargets.size();
+ if(argc==8){U-=atoi(argv[6]); E-=atoi(argv[7]);}
+ if(E<0||E>21||K<0||X<0)return 2;
+ corridors(3);if(E>=5)corridors(4);if(E>=10)corridors(5);if(E>=15)corridors(6);ne=normTargets.size();
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
  do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));
  map<array<uint8_t,7>,int> cl;
@@ -65,8 +66,8 @@ int main(int argc,char**argv){
     for(int j=0;j<6;j++)y[j]=p[normTargets[k][j]];
     T[u][k]=ids[code(y)];
    }
-   y=p;rotate(y.begin(),y.begin()+1,y.end());T[u][348]=ids[code(y)];
-   y={p[2],p[3],p[4],p[5],p[1],p[6],p[0]};T[u][349]=ids[code(y)];
+   y=p;rotate(y.begin(),y.begin()+1,y.end());T[u][1788]=ids[code(y)];
+   y={p[2],p[3],p[4],p[5],p[1],p[6],p[0]};T[u][1789]=ids[code(y)];
    for(int j=0;j<NS;j++){const auto &q=st[j];int c=0;for(int k=0;k<6;k++)c=7*c+p[q[k]];change[u][j]=ids[c];}
  }
  ifstream in(argv[1]);int d,l;string steps;
@@ -88,12 +89,14 @@ int main(int argc,char**argv){
   if(prices[i].d+prices[j].d>U||prices[i].e+prices[j].e>E)continue;
   const auto &g=group(0,i);
   set<array<int,3>> types;
-  for(int k=0;k<350;k++){
-   if(k>=ne&&k<348)continue;
+  const int available=E-prices[i].e-prices[j].e-weight(prices[i].last)-weight(prices[j].first);
+  const int end=available<0?0:available<5?8:available<10?52:available<15?348:1788;
+  for(int k=0;k<1790;k++){
+   if(k==end)k=1788;
    const int b=bonus(i,j,k), w=prices[j].e+waste(i,j,k)+(b?5-b:0);
    if((b&&!X)||w+prices[i].e>E)continue;
    Mask next=group(T[g.tail][k],j).mask;
-   if(k==348)next.clear(cls[g.tail]);
+   if(k==1788)next.clear(cls[g.tail]);
    int dup=0;for(int l=0;l<NZ&&dup<=X;l++)dup+=__builtin_popcountll(g.mask.v[l]&next.v[l]);
    if(dup<=X)types.insert({w,dup,b!=0});
   }

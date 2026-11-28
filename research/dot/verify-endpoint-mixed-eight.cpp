@@ -53,7 +53,7 @@ int waste(int i,int j,int k){
 
 void emit(int u,int pc,int e,int dup,int bn,int bon,const Mask &p){
  if(e>E||dup<0||dup>X||bn>dup||pc>R)return;
- seen.insert(to_string(u)+":"+to_string(pc)+":"+to_string(e)+":"+to_string(dup)+":"+to_string(bon)+":"+to_string(bn)+":"+p.hex());
+ seen.insert(to_string(u)+":"+to_string(e)+":"+to_string(dup)+":"+to_string(bon)+":"+to_string(bn));
 }
 void dfs(int s,int i,int u,int e,int pc,int dup,int bn,int bon,const Mask& cover){
  ++calls;
@@ -82,8 +82,8 @@ void dfs(int s,int i,int u,int e,int pc,int dup,int bn,int bon,const Mask& cover
 }
 int main(int argc,char**argv){
  if(argc!=6)return 2; U=atoi(argv[5]);
- E=atoi(argv[2]);X=atoi(argv[3]);isCycle=atoi(argv[4]);if(E<0||E>6||X<0||X>6)return 2;
- corridors(3);ne=normTargets.size();
+ E=atoi(argv[2]);X=atoi(argv[3]);isCycle=atoi(argv[4]);if(E<0||E>9||X<0||X>9)return 2;
+ corridors(3);if(E>=5)corridors(4);ne=normTargets.size();
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
  do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));
  map<array<uint8_t,7>,int> cl;
