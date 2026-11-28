@@ -102,9 +102,9 @@ def read_donors(audit, classes, periods, minimum_score):
                 yield word, score, mask, hubs
 
 
-def search(audit, paths, periods, minimum_score, euler, output):
+def search(audit, path_files, periods, minimum_score, euler, output):
     donors = list(read_donors(audit, euler.classes, periods, minimum_score))
-    paths = read_paths(paths, euler.classes)
+    paths = read_paths(path_files, euler.classes)
     ordinary = [sum(1 << cls for cls in group) for word, group, _ in euler.rings if len(word) == 6]
     by_hub = defaultdict(list)
     for index, (_, _, _, hubs) in enumerate(donors):
@@ -173,9 +173,9 @@ def search(audit, paths, periods, minimum_score, euler, output):
     }), flush=True)
 
 
-def search_two(audit, paths, periods, minimum_score, euler, output):
+def search_two(audit, path_files, periods, minimum_score, euler, output):
     donors = list(read_donors(audit, euler.classes, periods, minimum_score))
-    paths = read_paths(paths, euler.classes)
+    paths = read_paths(path_files, euler.classes)
     ordinary = [sum(1 << cls for cls in group) for word, group, _ in euler.rings if len(word) == 6]
     max_score = max(score for _, score, _, _ in donors)
     all_classes = (1 << 720) - 1
@@ -237,9 +237,18 @@ if __name__ == "__main__":
     parser.add_argument("periods", nargs="+", type=int)
     parser.add_argument("--minimum-cycle-score", type=int, default=1)
     parser.add_argument("--copies", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--paths", nargs="*", type=Path, default=())
+    parser.add_argument("--paths-only", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     euler = load_euler()
+    # Extra files are supplementary open paths, in addition to the archived bank.
+    # An absolute path is kept; a relative path is read from the repository root.
+    path_files = [] if args.paths_only else list(SOURCES)
+    if args.paths_only and not args.paths:
+        parser.error("--paths-only requires --paths")
+    for filename in args.paths:
+        path_files.append(filename if filename.is_absolute() else Path(filename))
     with args.output.open("x", encoding="utf-8") as output:
         scan = search if args.copies == 1 else search_two
-        scan(args.audit, SOURCES, set(args.periods), args.minimum_cycle_score, euler, output)
+        scan(args.audit, path_files, set(args.periods), args.minimum_cycle_score, euler, output)

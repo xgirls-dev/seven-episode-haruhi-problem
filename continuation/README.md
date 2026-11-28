@@ -1,6 +1,6 @@
 # Seven-episode Haruhi problem
 
-The verified construction has 5,905 plays. Halfar's published computer-assisted lower bound is 5,901. The exact unrestricted minimum remains open. [Teodorescu's construction](https://groups.google.com/g/superpermutators/c/D5sKkV2jBuc) Â· [Halfar's lower bound](https://github.com/jhalfar/superpermutations/blob/main/proofs/n7_5901/PROOF_5901.md)
+The verified construction has 5,905 plays. Halfar's notes through 25 November 2026 prove 5,899 in Lean and 5,900 on paper with two programs per statement; 5,901 is a finished computation with 7 of 30 statements in Lean, and 5,902 is open. The exact unrestricted minimum remains open. [Teodorescu's construction](https://groups.google.com/g/superpermutators/c/D5sKkV2jBuc) · [Halfar's notes](https://github.com/jhalfar/superpermutations/blob/main/attempts/n7.md) · [5,901 write-up](https://github.com/jhalfar/superpermutations/blob/main/proofs/n7_5901/PROOF_5901.md)
 
 ## A stronger necessary condition
 
@@ -63,14 +63,14 @@ The commands run from the workspace root with Node.js and Python 3. The cycle pr
 
 The route program counts every distinct class along a simple path and calculates the generous contact credit directly by maintaining the length of its last repeated-letter run. Its upper bounds enumerate contiguous stretches of catalogue arcs. Between stretches they may forget earlier vertex and class visits, which can only increase the potential score. The repeated-letter run phase is retained across those breaks. The first path run covers all paths with score at least 24 before adding contact credit. The second covers every path that attains 24 with the generous contact credit and has a repeated-letter run of length at least five. It uses an additional upper-bound table for continuations that still require such a run.
 
-```powershell
-$ring76 = '1234516234156234165234162534126534125634125364123564123654123645123465123456'
-node continuation/check-cycles.js 7 109 | Set-Content -Encoding utf8 continuation/cycles-7-109.jsonl
-node continuation/check-cycles.js 7 95 -8 --relay $ring76 | Set-Content -Encoding utf8 continuation/relay-76-score-negative8.jsonl
+```sh
+ring76=1234516234156234165234162534126534125634125364123564123654123645123465123456
+node continuation/check-cycles.js 7 109 > continuation/cycles-7-109.jsonl
+node continuation/check-cycles.js 7 95 -8 --relay "$ring76" > continuation/relay-76-score-negative8.jsonl
 python continuation/verify-geometry.py continuation/cycles-7-109.jsonl --relay-log continuation/relay-76-score-negative8.jsonl
 node continuation/check-routes.js research/sol/delivery/catalogue.txt 7 24
 node continuation/check-routes.js research/sol/delivery/catalogue.txt 7 24 --require-contact
-node continuation/check-routes.js research/sol/delivery/catalogue.txt 7 24 --require-contact76 $ring76
+node continuation/check-routes.js research/sol/delivery/catalogue.txt 7 24 --require-contact76 "$ring76"
 node continuation/check-routes.js research/sol/delivery/catalogue.txt 6 24 --all-rotations
 node continuation/check-routes.js research/sol/delivery/catalogue.txt 6 24 --all-rotations --require-contact
 ```
@@ -85,11 +85,58 @@ For each pair, the first check uses the class score and remaining arc budget. It
 
 An exact cover assigns at most five previously uncovered classes to each selected ordinary cycle. Every feasible completion admits such an assignment by ordering its pieces from the path, so that each ordinary cycle meets an earlier piece. The assignments all have disjoint sets of new classes and leave enough room for an attachment class. The checker also verifies the connectivity of a completed selection. A connected selection is expanded as a directed Euler trail and checked for all 5,040 permutations.
 
-```powershell
+```sh
 python -B continuation/scan_long_attachments.py continuation/cycles-7-109.jsonl 64 76 81 --output continuation/attachment-pairs.jsonl
 python -B continuation/finish-attachments.py continuation/attachment-pairs.jsonl --limit 20000 --witness continuation/witness-5904.txt
 python -B continuation/scan_long_attachments.py continuation/cycles-7-109.jsonl 104 --minimum-cycle-score 8 --output continuation/attachment-104-pairs.jsonl
 python -B continuation/finish-attachments.py continuation/attachment-104-pairs.jsonl --limit 1000000 --witness continuation/witness-5904.txt
 python -B continuation/scan_long_attachments.py continuation/cycles-7-109.jsonl 104 --minimum-cycle-score 8 --copies 2 --output continuation/attachment-double104-pairs.jsonl
 python -B continuation/scan_long_attachments.py continuation/cycles-7-109.jsonl 64 104 --minimum-cycle-score 4 --copies 2 --output continuation/attachment-mixed64-104-pairs.jsonl
+python -B continuation/finish-attachments.py continuation/attachment-mixed64-104-pairs.jsonl --limit 100000 --witness continuation/witness-5904.txt
 ```
+
+## What the six-cycle exact cover decides
+
+An ordinary cycle is one of the 840 directed six-cycles on six distinct letters. Its six states lie in six distinct classes, and it has no repeated-letter state, so it can meet an earlier piece only at a class. Order any completion by ordinary cycles so that the open path comes first and each later cycle meets an earlier piece. That cycle then has at least one class already covered, and the classes it covers for the first time number at most five. Those new-class sets are disjoint and exhaust every class outside the path and the exceptional cycles. `finish-attachments.py` searches exactly those assignments when the slack `5 * slots - missing` is an integer from 0 to 4. The same ordering argument is why a feasible ordinary-cycle completion is not missed by capping each cycle at five new classes.
+
+The cap does not cover three other gaps. Slack above 4 is refused even if a longer word of ordinary cycles would still fit under 5,904 plays. A supplementary cycle that is neither the chosen exceptional cycle nor an ordinary six-cycle is never tried. The 17,589 profiles are the archived bank, not every simple open path.
+
+## Searches on 28 November 2026
+
+Every search in this section looked for a word of at most 5,904 plays. None found one. Counts below are from the logs in this directory. A row with `"capped": false` and `"length": null` is a finished exact cover with no solution, not a truncated one. The node cap is named in the command.
+
+| Search | Scope | Result |
+| --- | --- | --- |
+| Mixed pairs from periods 64 and 104 | All 4,226 saved pairs. 4,074 are periods 64 and 104; 152 are two period-64 cycles. | No word. Maximum 204 nodes. No cap hit. [Output](attachment-mixed64-104-results.jsonl) |
+| Archived paths, ordinary six-cycles only | 17,589 paths. 15,269 meet the length arithmetic with slack 0 to 4. 8,076 of those leave a missing class on no usable six-cycle. The other 7,193 were exact-covered, node cap 200,000. | No word. Median 7 nodes, maximum 134,503, none capped. About 70 seconds. [Output](path-only-results.jsonl) |
+| One period-35 cycle (score 5) on the archived bank | 504 distinct relabelings after the shape's symmetry is removed. 7,150 pairs survived the filters. | No word. Maximum 16,848 nodes, none capped. [Pairs](attachment-35-pairs.jsonl) · [Output](attachment-35-results.jsonl) |
+| Periods 87 and 99 (score 3) on the archived bank | 20,160 relabelings, 162,026,070 comparisons, 127 density hits. | 26 exact covers, all period 87, maximum 13 nodes, no word. Period 99 produced no candidate. [Output](attachment-87-99-results.jsonl) |
+| Record words, delete 1 to 3 consecutive symbols, or delete a block between equal six-symbol states | All 98 catalogue words. A deletion is kept only when every permutation survives. | No deletion works. |
+| Record words, de Bruijn bridges on one supplementary decomposition | Each word is split, after removing one copy of every permutation, into an open path and cycles, then rebuilt as a control. Every walk of length 1 to 6 between two path states replaces a longer subpath only when classes and connectivity survive and no new arc is a permutation arc. | All 98 controls rebuild to 5,905 plays, and every open path has score 19. 11,720,796 walks were tested. None preserved the classes. [Per-word log](shortcut-records.jsonl) |
+
+The six-cycle-only run was checked against a positive control. The open path of the first catalogue word has score 19, 463 arcs and 390 classes. Asking the same solver for 66 ordinary cycles returns a word of length 5,905 (4,744 nodes). The solver that rebuilds the known word is the one that refuted the 7,193 shorter candidates.
+
+The 98 catalogue words yield 34 distinct open paths under this decomposition, and every one of those paths has score 19. Attaching one fresh period-35 cycle, one score-8 period-104 cycle, or two period-35 cycles never produced a candidate that passed the filters: the period-35 and period-104 scans had no density hit, and the two-cycle scan had 2,944 density hits that all failed the connectivity budget. [Period-35 log](attachment-35-records-scan.log) · [Period-104 log](attachment-104-records-scan.log) · [Two-cycle log](attachment-35-35-records-scan.log) · [Open paths](record-open-paths.txt)
+
+Periods 110 through 124 have no simple cycle of score 6 or more. Periods 125 through 150 do. An independent check of each spelling agrees with the search's score and confirms that the cycle is simple:
+
+| Period | Score | Classes | Shapes |
+| --- | --- | --- | --- |
+| 133 | 7 | 112 | 10 |
+| 138 | 6 | 116 | 7 |
+| 139 | 7 | 117 | 2 |
+| 144 | 6 | 121 | 8 |
+| 145 | 7 | 122 | 8 |
+| 150 | 6 | 126 | 54 |
+
+[Periods 110–124](cycles-110-124-score6.jsonl) · [Periods 125–150](cycles-125-150-score6.jsonl)
+
+Attaching those shapes to the archived paths, then filling with ordinary six-cycles, produced no 5,904-play word:
+
+| Cycles | Scan | Exact cover |
+| --- | --- | --- |
+| Periods 133, 139, 145, score at least 7. 100,800 relabelings, 1,723,966,918 comparisons, 159 density hits. | 18 candidates: 12 of period 133, 4 of period 145, 2 of period 139. | All 18 finished. Maximum 10 nodes. No word. [Output](attachment-score7-results.jsonl) |
+| Periods 138, 144, 150, score at least 6. 313,320 relabelings, 5,348,909,840 comparisons, 7,349 density hits. | 1,162 candidates: 270 of period 138, 93 of period 144, 799 of period 150. | All 1,162 finished. Maximum 24 nodes. No word. [Output](attachment-score6-results.jsonl) |
+| Periods 93 and 105, score at least 3. 245,280 relabelings, 1,980,711,389 comparisons, 1,364 density hits. | 519 candidates: 467 of period 93, 52 of period 105. | All 519 finished. Maximum 315 nodes. No word. [Output](attachment-93-105-results.jsonl) |
+
+A separate heuristic grew an open path from a repeated state of a period-133 cycle, refusing every state and class of that cycle. Beam width 200, at most 160 arcs, four shapes and two hubs each. The best score was 4, short of the 17 required for a zero-overlap attachment. This beam is not exhaustive. [Sample](beam-score7-sample.jsonl)
