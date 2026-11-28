@@ -264,3 +264,20 @@ Enumerate their compatible sequences under the eight possible normalized length-
 For the simultaneous fill, the number of missing classes is exactly $5C+29K$. Contract the whole path to a root. In the incidence graph each chosen ordinary or weight-35 cycle meets six or 30 class vertices, counting parallel links after contraction. Connectedness requires a tree: the number of links minus vertices plus one is $5C+29K$ minus the missing class count, which is zero. Thus every valid fill can assign exactly five or 29 distinct new classes to each corresponding cycle, leaving one attachment class, and no cycle can touch two classes of the initial path. The union of these usable masks is the initial coverage test. For survivors, search the assignments with exact cycle counts, rejecting any choice that would introduce a loop into the incidence graph. All 24 exact-cover runs finished with no hit and no cap; the largest used 29 search nodes.
 
 Run `node research/dot/verify-u18.js` from the repository root to reproduce the mathematical enumeration. Neither the exclusion nor the verifier uses the record catalogue. This is not an unrestricted lower bound.
+
+
+## November 28, 2026: exclude the exact deficit-19 boundary
+
+**Claim.** No shortest word of at most 5,904 plays with $q=B=0$ admits a simple-piece decomposition with $U=19$. The same-omitted, no-repeat family now requires $U\ge20$.
+
+The chain table extends to $f(19)=37$, leaving nonnegative losses through 19. For $U=19$, the score is $28-M-K-6(S-K)-W$. Since it is 4 modulo 5 and must be at least 24, we have $R=858$, $S=K$, $W=0$, and $M+K=4$. The odd total deficit requires at least one odd-deficit chain, each of which costs at least two loss. Three would exceed the budget, so there is exactly one. Therefore $K\le2$, and if $K>0$ each A-only cycle has loss at most three. The only such closure in the chain enumeration is still the weight-35 cycle. Since $S=K$ spends all duplicate slots on these attachments, all length-three corridors are on the class-simple open path.
+
+The odd chain can have loss up to four and every even chain has loss at most two. This leaves 284 normalized shapes for path enumeration. Join them by the same eight normalized length-three corridors, maintaining the class set and loss budget. With $D=T_3$, the number of ordinary cycles is $C=101-6D-7K$ and therefore $D\le16$. As in the deficit-18 check, a connected completion is a tree after contracting the path, and its fill assigns five or 29 new classes to each ordinary or weight-35 cycle respectively.
+
+| Weight-35 cycles $K$ | Distinct path profiles | Fails coverage test | Exact-cover failures |
+| --- | ---: | ---: | ---: |
+| 0 | 12,121 | 12,093 | 28 |
+| 1 | 696 | 696 | 0 |
+| 2 | 4 | 4 | 0 |
+
+The complete enumeration visited 16,195,582 path prefixes. The 28 cover searches finished in 2,344 nodes total, maximum 1,483, with no caps or successful fits. Run `node research/dot/verify-u19.js` from the repository root to reproduce the search. This is independent of the record catalogue and is not a new unrestricted lower bound.
