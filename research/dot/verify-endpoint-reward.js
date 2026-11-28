@@ -27,18 +27,18 @@ for(const s of shapes.keep){
  const e=2*u+m-weight(x)-weight(y);
  assert(e>=0);
  best[u]=Math.max(best[u],3*u-e);
- if(e<=9)rows.push([u,m,s.steps.join("")].join(" "));
- if(s.closes&&2*u+m<=8)closures.push([u,m,s.steps.join("")]);
+ if(e<=12)rows.push([u,m,s.steps.join("")].join(" "));
+ if(s.closes&&2*u+m<=11)closures.push([u,m,s.steps.join("")]);
 }
 assert.equal(shapes.keep.length,164998);
 assert.deepEqual(best,[0,3,6,6,8,8,10,10,11,11,13,13]);
-assert.deepEqual(closures,[[0,0,"55555"]]);
-assert.equal(rows.length,164);
+assert.deepEqual(closures,[[2,7,"44"],[0,0,"55555"]]);
+assert.equal(rows.length,409);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"har-endpoint-"));
 function run(exe,args){
  let r;
  for(let t=0;t<=6;t++){
-  r=spawnSync(exe,args.map(String),{encoding:"utf8"});
+  r=spawnSync(exe,args.map(String),{encoding:"utf8",maxBuffer:8*1024*1024});
   if(r.error?.code!=="ETXTBSY"||t===6)break;
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,50*(t+1));
  }
@@ -89,11 +89,48 @@ try{
  run(process.env.CXX||"g++",["-O3","-std=c++20",path.join(__dirname,"verify-endpoint-mixed-eight.cpp"),"-o",more]);
  for(let s=1;s<=4;s++)for(let x=0;x<s;x++){
   for(const branch of [0,1]){
-   const out=run(more,[input,4-s,x,branch]);
+   const out=run(more,[input,4-s,x,branch,8]);
    assert(out.stdout.trim());
    assert(out.stdout.trim().split("\n").every(line=>line.startsWith("0:")));
    process.stdout.write(out.stderr);
   }
  }
- console.log("Unrestricted deficit bounds: >=9 through 5904, >=11 through 5902, and >=12 through 5901.");
+
+ const relax=path.join(tmp,"relax");
+ run(process.env.CXX||"g++",["-O3","-std=c++20",path.join(__dirname,"verify-endpoint-relax.cpp"),"-o",relax]);
+ for(let s=0;s<=12;s++)for(let k=0;k<=s;k++){
+  const out=run(relax,[input,9,858,s,k]).stdout.trim().split(/\s+/).map(Number);
+  assert.deepEqual(out,[9,858,s,k,12-s,9999]);
+ }
+ for(let s=1;s<=7;s++)for(let x=0;x<s;x++){
+  const bounds=[];
+  for(const branch of [0,1]){
+   const out=run(more,[input,7-s,x,branch,9]);
+   const lines=out.stdout.trim().split("\n");
+   assert(lines.length&&lines[0]);
+   bounds.push(Math.max(...lines.map(z=>+z.split(":")[0])));
+  }
+  assert(bounds[0]<=2&&bounds[1]<=1);
+ }
+ // A B-winding cycle has only A-free O4/O5 strands. Weighted
+ // slack <=11 bounds both the count of O4 and the count of O5 by 2.
+ const src="1234567", O=s=>s.slice(1,6)+s[0]+s[6], Q=s=>s.slice(1)+s[0], B=s=>s.slice(2,6)+s[1]+s[6]+s[0];
+ let windingTests=0;
+ for(let n=1;n<=4;n++)for(let x=0;x<(1<<(2*n));x++){
+  const len=Array.from({length:n},(_,i)=>4+(x>>i&1));
+  const seam=Array.from({length:n},(_,i)=>x>>(i+n)&1);
+  if(!seam.some(Boolean))continue;
+  const e=len.reduce((a,l,i)=>a+(l===5?4:8)-(!seam[i]&&(l===4||len[(i+1)%n]===4)?4:0),0);
+  if(e>11)continue;
+  windingTests++;
+  let v=src;
+  for(let i=0;i<n;i++){
+   for(let j=0;j<len[i];j++)v=O(v);
+   v=(seam[i]?B:Q)(v);
+  }
+  assert.notEqual(v,src);
+ }
+ assert.equal(windingTests,12);
+ console.log("Unrestricted deficit bounds: >=10 through 5904, >=11 through 5902, and >=12 through 5901.");
+
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}

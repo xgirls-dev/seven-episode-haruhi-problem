@@ -24,7 +24,7 @@ struct Price{int d,e,first,last,cost;};vector<Price> prices;
 long long calls=0,tries=0;
 int code(const array<uint8_t,7>&a){int c=0;for(int i=0;i<6;i++)c=7*c+a[i];return c;}
 vector<array<uint8_t,7>> normTargets;
-int U=8,E,R=858,ne,X,root;bool isCycle;
+int U,E,R=858,ne,X,root;bool isCycle;
 bool good(string x){sort(x.begin(),x.end());return adjacent_find(x.begin(),x.end())==x.end();}
 void corridors(int d){
  const string start="012345";int before=normTargets.size(),count=1;for(int i=0;i<d;i++)count*=7;
@@ -81,8 +81,8 @@ void dfs(int s,int i,int u,int e,int pc,int dup,int bn,int bon,const Mask& cover
  }
 }
 int main(int argc,char**argv){
- if(argc!=5)return 2;
- E=atoi(argv[2]);X=atoi(argv[3]);isCycle=atoi(argv[4]);if(E<0||E>3||X<0||X>3)return 2;
+ if(argc!=6)return 2; U=atoi(argv[5]);
+ E=atoi(argv[2]);X=atoi(argv[3]);isCycle=atoi(argv[4]);if(E<0||E>6||X<0||X>6)return 2;
  corridors(3);ne=normTargets.size();
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
  do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));

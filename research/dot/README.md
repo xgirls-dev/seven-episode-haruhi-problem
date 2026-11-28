@@ -893,3 +893,99 @@ Run `node research/dot/verify-endpoint-reward.js` for the
 extended census. None of these exclusions uses the record
 catalogue.
 
+### Unrestricted deficit nine at length 5,904
+
+Here $H=12$. **No case with $U=9$ remains**, so even without
+restrictions on corridors or overlaps a shortest word of length
+at most 5,904 would require $U\ge10$.
+
+For $N=K$, a finite shortest-path relaxation avoids a large
+class-mask enumeration. Keep the last A-chain shape, cumulative
+deficit, the sum of adjacent extra class overlaps, and the count
+of tight $q$/B bonuses. At a seam check compatibility of the two
+neighboring class masks and merge the equal incidence at a $q$
+seam. Sum only the overlaps with the immediately preceding
+chain: each is in the full prefix as well, so this sum is a
+lower bound on the true repeats. All more distant compatibility
+conditions are discarded. The tight bonuses on the open path
+form a forest, so their count $b$ is at most $X=S-K$. Replace
+each four- or five-unit bonus by a nonnegative step cost
+$5-\text{bonus}$ and at the endpoint add $5(X-b)$ for the
+unspent bonus slots. This gives precisely the path contribution
+to $H-S$, including ordinary endpoint waste and $W$.
+Dijkstra's algorithm in the relaxed finite state graph finds
+no admissible path at deficit nine for any of the 91 $(S,K)$
+choices with $0\le K\le S\le12$.
+
+That scan sets the A-only cycle deficit to zero. The cycle
+census also permits one nonrotor at this boundary, the
+12-move cycle with strand word `44` (deficit two and loss seven).
+It consumes eleven intrinsic slack plus one attachment unit
+and can occur only with $S=K=1$. It leaves path deficit seven
+and zero path slack, but the zero-slack path census allows
+only deficit zero. Thus the relaxation covers the rotor
+cases and the separate check covers the nonrotor.
+
+With mixed cycles, their charge of at least five each permits
+at most two. Two force $S=N=2$, $K=0$ and zero residual slack.
+Every piece must then be a zero-slack path or nonwinding
+cycle, or the deficit-zero $(O^5q)^2$ control. All give deficit
+zero. For one mixed cycle, put $X'=S-N$, with $1\le S\le7$.
+A nonwinding piece allows at most $7-S\le6$ residual slack
+and $X'$ repeated slots per piece. In a superset scan over
+all 28 $(S,X')$ choices the path deficit never exceeds two
+and the mixed-cycle deficit never exceeds one. No relabeling
+or coverage checks are needed to see that they cannot sum to nine.
+A-only cycles are rotors here, since even the smallest
+nonrotor needs eleven intrinsic units.
+
+An ordinary/$q$-only winding has all ordinary arcs in full
+five-move strands. A zero-length strand would pay fourteen
+intrinsic units in addition to the two full flanks, too much.
+The normalized map $O^5q$ has order two, so the only simple
+cycle is $(O^5q)^2$. It has two windings and its eight intrinsic
+units cancel its eight bonus units. The same path scan gives
+deficit at most two when this fixed cycle is used.
+
+A B winding cannot contain A or a class-changing corridor
+other than tight B. Each ordinary arc is on a witness
+interval, so every strand has length four or five. Its
+intrinsic plus unused endpoint slack is at most eleven. If
+there are $n_4$ and $n_5$ strands of those lengths,
+that slack is $8n_4+4n_5$ minus four for each paid $q$ seam.
+It is at least $4n_4$, and also at least $4n_5$ since unused
+endpoint slack is nonnegative. So $n_4,n_5\le2$. Directly
+relabel the initial state to `1234567` and try every cyclic
+word of at most four O4/O5 strands with $q$/B seams.
+Only twelve words containing B meet the slack cap, and
+none returns to its initial state. This exhausts the
+remaining winding possibilities.
+
+The standalone endpoint verifier includes the relaxed graph,
+the mixed profile maxima and the twelve closure tests. It does
+not use the record catalogue. These are still structural bounds,
+not a proof that 5,904 plays is impossible.
+
+
+
+### Deficit 23: the restricted search is complete
+
+In the $q=B=0$ family, the last subcase is the zero-rotor,
+zero-excess-overlap path at deficit 23 and length 5,904.
+Four workers with bounded caches collectively made
+7,795,931,691 prefix calls and attempted 159,629,435,010
+corridors. Merging their profile sets gave 2,098,719 distinct
+path profiles. Only 1,674 passed the eligible ordinary-ring
+coverage test, and all failed the exact tree completion
+(149,872 search nodes total, maximum 60,524).
+
+Thus every deficit-23 branch in the earlier table is excluded.
+Combined with the prior deficits, a shortest word at length
+at most 5,904 with $q=B=0$ requires $U\ge24$. This statement
+does not transfer that large deficit cutoff to the unrestricted
+family. Run `node research/dot/verify-u23.js --rotors` to
+include all rotor counts, or `--zero-rotor` to reproduce the
+last subcase without replaying the one- and two-rotor runs.
+The final subcase is a long search; `HARUHI_JOBS` controls
+the worker count. No record catalogue was used.
+
