@@ -129,4 +129,13 @@ Periods 110 through 124 have no simple cycle of score 6 or more. Periods 125 thr
 | 145 | 7 | 122 | 8 |
 | 150 | 6 | 126 | 54 |
 
-[Periods 110–124](cycles-110-124-score6.jsonl) · [Periods 125–150](cycles-125-150-score6.jsonl) These shapes were not in the construction searches above, which stopped at period 109. A saved-path attachment search for the score-7 shapes is the next run.
+[Periods 110–124](cycles-110-124-score6.jsonl) · [Periods 125–150](cycles-125-150-score6.jsonl)
+
+Attaching those shapes to the archived paths, then filling with ordinary six-cycles, produced no 5,904-play word:
+
+| Cycles | Scan | Exact cover |
+| --- | --- | --- |
+| Periods 133, 139, 145, score at least 7. 100,800 relabelings, 1,723,966,918 comparisons, 159 density hits. | 18 candidates: 12 of period 133, 4 of period 145, 2 of period 139. | All 18 finished. Maximum 10 nodes. No word. [Output](attachment-score7-results.jsonl) |
+| Periods 93 and 105, score at least 3. 245,280 relabelings, 1,980,711,389 comparisons, 1,364 density hits. | 519 candidates: 467 of period 93, 52 of period 105. | All 519 finished. Maximum 315 nodes. No word. [Output](attachment-93-105-results.jsonl) |
+
+A separate heuristic grew an open path from a repeated state of a period-133 cycle, refusing every state and class of that cycle. Beam width 200, at most 160 arcs, four shapes and two hubs each. The best score was 4, short of the 17 required for a zero-overlap attachment. This beam is not exhaustive. [Sample](beam-score7-sample.jsonl)
