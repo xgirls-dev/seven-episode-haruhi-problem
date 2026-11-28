@@ -1921,3 +1921,106 @@ maxima, the marked charge transfer, the exact core
 enumerations, the small seam-pair test, and the physical
 ring-closure checks. This is a further structural cutoff,
 not a new numerical lower bound on playlist length.
+
+### Deficit twenty excluded, including the two-rotor case
+
+The unrestricted necessary cutoff at length at most 5,904 is
+now **$U\ge21$**. The same repeat-cut calculation works for
+this even total, but the disjoint components, repeated seam
+tests and rotor completions require a larger census.
+
+At $U=20$, $H\le45$. The complete A-chain maxima again give
+$m\ge2(u\bmod2)$. The affordable A-only cycle census still has
+$e_A-2d_A\ge5$ for a nonrotor. Use the winding-free representative
+and the same $P,X,K$ and discounted charge $g$ as in the preceding
+proof. Let $J\le P$ count mixed cycles that take the initial
+charge-five cut at A or B. Long-containing cycles can instead
+be split at long seams; ordinary/$q$ cycles have charge $4u$
+directly. Let $c\le X$ count the repeat cuts and $c_q\le c$
+their $q$ cuts. Keep $W$ for long charges, and let $\Delta$ sum
+the excess over $2u$ of all the resulting class-disjoint
+segments, including the excess of any ordinary/$q$ cycle.
+Then the exact charge bookkeeping gives
+\[
+ H=40+P+X+K+(e_A-2d_A)+W+\Delta
+      +5(P-J)+5(X-c)+c_q.
+\]
+All terms after 40 are nonnegative. A nonrotor contributes at
+least five and also uses one unit of $K$, so none fits.
+Since $H$ changes by five with $R$, the only length below 5,904
+that could satisfy the lower bound is 5,903 at $H=40$. In that
+equality case $P=X=K=0$ and $\Delta=W=0$; the earlier restricted
+proof requires a special join but any special component
+has positive excess. Thus here too $R=858$ and $H=45$.
+
+A missed initial cycle cut or an unspent repeat cut would each
+cost five units plus its positive $P$ or $X$ term. Consequently
+$J=P$ and $c=X$. In particular all true repeated slots are spent
+on repeat cuts, and every surviving mixed cycle is a special
+cycle opened at A or B, with no long seam.
+
+The special-only adjacent-mask charge table at $u=20$ gives
+44, or excess four. The earlier possible even excess-two
+deficits (4, 6 and 8) remain excluded by the exact core tests.
+Hence a true disjoint special component has excess at least
+three, and an odd one has excess at least four. At most one can
+fit. In fact one must survive. If no special component survives
+and there is a repeat cut, its two adjacent A-chains have total
+$m\le4$ and meet in exactly one nontrivial slot. This is excluded
+by the physical pair check (35,719 ordered pairs at each type,
+checked up through total $m=5$; the minimum overlaps are two
+for $q$ and three for B). With no repeats, a mixed cycle must
+retain a special join after its initial cut: cutting an A
+leaves all special joins, and with no A, a single B alone could
+not restore the omitted letter. The other possibility, an open
+path alone with no special join, is excluded by the earlier
+$q=B=0$ proof.
+
+The unique surviving special component has even deficit.
+An odd one would require excess four plus at least two in
+the rest of the (odd-deficit) components. Since its excess
+is at least three, $P+X+K\le2$, and all long seams are length
+three. Any repeat cut must immediately touch the special
+component: otherwise its neighboring A-only segments again
+force a singleton-overlap pair with low $m$. There can be at
+most one mixed cycle, since every mixed cycle must contain
+the surviving special component or else include a forbidden
+repeat cut between two singleton A-chains.
+
+The exact special-component census at deficits 2 through 16
+gives 958 even core spellings of excess at most five. At
+deficits 18 and 20, use the reversed adjacency lower table
+as a suffix bound for the full-mask scan. Reversal preserves
+the move types and the charge, and the table is computed for
+every normalized ending A-chain and residual deficit. Removing
+the already paid current-chain intrinsic term gives a lower
+bound on the remaining charge. It is only a bound: the scan
+still tests actual raw phases and the complete physical mask.
+There are 18 more spellings at deficit 18 and six at deficit
+20, all of excess five.
+
+For the open-path cases attach one A-chain at each required
+repeat cut, allowing exactly one nontrivial repeated slot
+per cut. If $X=2$, both cuts are B and must be on opposite
+sides of the core. Then attach the two physical length-three
+wings as before. The total budget fixes $K$ after the wing
+losses, and the code checks the ordinary-ring count and
+optional spelling length. In the mixed case the core is
+on the cycle; optionally attach its one repeat-cut A-chain
+and test whether a real A or B closes the raw state.
+No mixed profile closes, and the open assembly leaves
+no physical profile with $X>0$.
+
+Of 8,656,449 resource-compatible wing pairs, 11,766 are
+class-disjoint. They give 7,491 distinct completion profiles.
+Ordinary-ring connectivity rejects 6,809, forced incidence
+forest checks reject another 668, and the two-rotor check
+rejects the remaining 14. In each of those 14 cases some
+outside class is on no eligible ordinary ring and on no
+eligible rotor. The verifier also includes positive trees
+with two rotors, to check that the extension does not reject
+rotor pairs merely because they need two distinct attachments.
+
+Run `node research/dot/verify-u20-complete.js` for the census,
+core, pair, assembly, and ring tests. This proves the
+structural cutoff, not that 5,905 plays are optimal.
