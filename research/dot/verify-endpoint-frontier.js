@@ -72,9 +72,9 @@ try{
   run(process.env.CXX||"g++",["-O3","-std=c++20",...flags,path.join(__dirname,v+".cpp"),"-o",bin[k]]);
  }
  const args=process.argv.slice(2).map(Number);
- const targets=args.length?args:[13,14,15,16];
+ const targets=args.length?args:[13,14,15,16,17];
  for(const U of targets){
-  assert(Number.isInteger(U)&&U>=13&&U<=16);
+  assert(Number.isInteger(U)&&U>=13&&U<=17);
   const H=3*U-15;
   run(bin.shapes,[U,H],full);
   const rows=fs.readFileSync(full,"utf8").trim().split("\n").map(l=>l.split(" "));
@@ -95,9 +95,9 @@ try{
   let pathCalls=0,mixCases=0,fallback=0;
   for(const [d,e,k] of multisets){
    for(let x=0;x<=H-e-k;x++){
-    const params=[input,U,858,x+k,k,d,e],marked=U===16&&d===0&&x===0;
+    const params=[input,U,858,x+k,k,d,e],marked=U>=16&&d===0&&x<=1;
     let out=values(run(marked?bin.marked:bin.path,params));
-    if(U===16&&out[5]<=out[4])out=values(run(bin.marked,params));
+    if(U>=16&&out[5]<=out[4])out=values(run(bin.marked,params));
     assert.deepEqual(out.slice(0,5),[U-d,858,x+k,k,H-e-x-k]);
     assert(out[5]>out[4],JSON.stringify({U,d,e,k,x,out}));
     pathCalls++;
@@ -109,7 +109,7 @@ try{
     const rem=U-d-7*b;if(rem<0)continue;
     for(let S=P+k;S<=H-5*P-27*b-e;S++){
      const E=H-S-5*P-27*b-e,X=S-P-k;
-     if(U===16){
+     if(U>=16){
       function table(cyclic){
        const id=[rem,E,X,cyclic].join(":");
        if(!memo.has(id)){

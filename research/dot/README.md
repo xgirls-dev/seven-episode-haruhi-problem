@@ -1397,3 +1397,50 @@ Run `node research/dot/verify-endpoint-frontier.js 16`.
 This is still a necessary restriction on a shorter
 playlist; 5,905 has not been proved optimal.
 
+### Deficit seventeen
+
+The unrestricted necessary deficit rises to **$U\ge18$**
+for shortest length at most 5,904. At $U=17$, the
+maximum slack budget is $H=36$. The filtered chain
+census has 554,653 rows; the affordable A-only pairs
+$(u,2u+m)$ and their multiplicities are:
+
+| Pair | Normalized shapes |
+| --- | ---: |
+| $(0,0)$ | 1 |
+| $(2,11)$ | 1 |
+| $(6,19)$ | 15 |
+| $(6,23)$ | 2 |
+| $(8,21)$ | 4 |
+| $(8,25)$ | 3 |
+| $(8,30)$ | 28 |
+| $(10,32)$ | 13 |
+| $(10,35)$ | 10 |
+
+There are fourteen nonrotor multisets including the
+empty multiset. The 152 no-mixed cases are excluded by
+the path transfer, with the prior $q$/B marker when
+needed. For example the all-rotor $X=0$ and $X=1$ cases
+have marked lower costs 38 and 40 versus budgets 36
+and 35. All 189 mixed cases are excluded by the shared
+repeat transfer (374 table evaluations), with no full-mask
+fallback. Both classified winding pieces are accounted for
+by the exact deficit and slack debits.
+
+The local graph preparation now groups prospective following
+shapes by their two remaining numeric budgets. For fixed
+chain shapes, a long seam's length fixes its cost, bonus,
+and special-marker effect. Only the minimum adjacent
+overlap at that length can improve the relaxation.
+When a cheaper length already has no overlap, later
+lengths cannot help. The $q$ and B choices remain
+separate. This saves work without dropping any feasible
+state from the lower-bound test. The same argument works
+with the common repeat cap because relaxing a repeat count
+also weakens its nonnegative charge.
+
+Run `node research/dot/verify-endpoint-frontier.js 17` to
+check the new boundary. All jumps, repeats and overlap
+slack are allowed. This still does not prove a numerical
+lower bound of 5,905.
+

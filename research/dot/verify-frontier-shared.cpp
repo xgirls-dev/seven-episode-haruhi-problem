@@ -89,28 +89,48 @@ int main(int argc,char**argv){
 
  cache.resize(1u<<bits);
  vector<vector<Opt>> moves(z.size());int n=z.size();
- vector<int> byU(n);iota(byU.begin(),byU.end(),0);
- sort(byU.begin(),byU.end(),[](int a,int b){return prices[a].d<prices[b].d;});
+ vector<vector<int>> choice((U+1)*(E+1));
+ vector<vector<int>> buckets((U+1)*(E+1));
+ auto key2=[&](int u,int e){return u*(E+1)+e;};
+ for(int j=0;j<n;j++)buckets[key2(prices[j].d,prices[j].e)].push_back(j);
+ vector<uint8_t> needed(choice.size());
+ for(auto p:prices)needed[key2(U-p.d,E-p.e)]=1;
+ for(int u=0;u<=U;u++)for(int e=0;e<=E;e++)if(needed[key2(u,e)]){
+  auto &v=choice[key2(u,e)];
+  for(int d=0;d<=u;d++)for(int sl=0;sl<=e;sl++){
+   const auto &src=buckets[key2(d,sl)];
+   v.insert(v.end(),src.begin(),src.end());
+  }
+ }
  for(int i=0;i<n;i++){
  const auto g=group(0,i);
- for(int j:byU){
-  if(prices[i].d+prices[j].d>U)break;
-  if(prices[i].e+prices[j].e>E)continue;
-  set<array<int,3>> types;
-  const int available=E-prices[i].e-prices[j].e-weight(prices[i].last)-weight(prices[j].first);
-  const int end=available<0?0:available<5?8:available<10?52:available<15?348:1788;
-  const int perEdge=X+cyclic;
-  for(int k=0;k<1790;k++){
-   if(k==end)k=1788;
-   const int b=bonus(i,j,k), w=prices[j].e+waste(i,j,k)+(b?5-b:0);
-   if((b&&!X)||w+prices[i].e>E)continue;
+ for(int j:choice[key2(U-prices[i].d,E-prices[i].e)]){
+  const auto f=prices[i],p=prices[j];
+  const int cap=X+cyclic;
+  auto shared=[&](int k,int bound){
    Mask next=group(T[g.tail][k],j).mask;
    if(k==1788)next.clear(cls[g.tail]);
-   int dup=0;for(int l=0;l<NZ&&dup<=perEdge;l++)dup+=__builtin_popcountll(g.mask.v[l]&next.v[l]);
-   if(dup<=perEdge)types.insert({w,dup,b!=0});
+   int dup=0;
+   for(int m=0;m<NZ&&dup<=bound;m++)dup+=__builtin_popcountll(g.mask.v[m]&next.v[m]);
+   return dup;
+  };
+  const int unused=weight(f.last)+weight(p.first), levels[5]={0,8,52,348,1788};
+  // All relabelings of a fixed long seam length have the same
+  // slack and bonus. Keep only their minimum adjacent overlap.
+  int best=cap+1;
+  for(int w=0;w<4&&best;w++){
+   int price=p.e+unused+5*w;
+   if(price+f.e>E)break;
+   int next=best;
+   for(int k=levels[w];k<levels[w+1]&&next;k++)next=min(next,shared(k,next-1));
+   if(next<best){best=next;moves[i].push_back({j,price,best,0});}
   }
-  int best[2]={INT_MAX,INT_MAX};
-  for(auto [w,d,b]:types)if(d<best[b]){best[b]=d;moves[i].push_back({j,w,d,b});}
+  for(int k=1788;k<1790;k++){
+   const int b=bonus(i,j,k),w=p.e+waste(i,j,k)+(b?5-b:0);
+   if((b&&!X)||w+f.e>E)continue;
+   int dup=shared(k,cap);
+   if(dup<=cap)moves[i].push_back({j,w,dup,b!=0});
+  }
  }}
  const int base=max(X,dupBudget)+1,INF=9999;
  vector<int> exact(size_t(U+1)*base*base*n,INF);
