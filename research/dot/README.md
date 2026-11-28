@@ -2321,3 +2321,129 @@ Run `node research/dot/verify-u22-complete.js` for the
 complete single-core check, and the two-core replay
 above for the other branch. This excludes every deficit
 through 22, not every playlist shorter than 5,905.
+
+### Deficit twenty-three excluded
+
+The unrestricted necessary cutoff for a shortest word of
+length at most 5,904 is now **$U\ge24$**. This extends the
+previously restricted cutoff through the cases with extra
+permutation arcs and B corridors.
+
+At $U=23$, the winding-free repeat-cut ledger has base 46
+and at most eight additional units. The complete A-chain
+maxima still give $m\ge2(u\bmod2)$. Affordable A-only cycles
+have even deficit and nonrotors have loss at least five.
+The odd residual deficit thus requires $\Delta\ge2$.
+A disjoint special component needs excess at least three
+when even and four when odd. These bounds through 22 are
+from the preceding replays. At 23 the thin special transfer
+gives charge 52, and the heavy case below is empty.
+
+A missed initial cycle cut or unspent repeat cut costs
+five plus its positive $P$ or $X$ term. The odd margin
+permits only $P+X=1$ and $\Delta=2$, with all other extra
+terms zero. A special component cannot survive: if even,
+its excess plus the remaining odd loss is at least five;
+if odd, its own excess is at least four. There is no
+repeat cut to test. With $X=1$ it would be the missed cut,
+and with $P=1$ there is no $X$. In the mixed case the
+pure ordinary/$q$ cycle has excess $2u$ and can only have
+deficit zero or one. The zero case is a removed winding.
+At deficit one its only short strand has length four;
+every $q$ must be non-tight, so it can have at most two
+strands. Neither $O^4q$ nor $O^4qO^5q$ closes. If the
+mixed cycle is instead split at long joins, no special
+can remain there or in the open piece. The remaining
+$q=B=0$ case is already excluded. This proves $J=P,c=X$.
+
+A positive long penalty would leave at most three excess
+units, again too little for a surviving special component.
+Any actual repeat cut would then join two low-loss
+A-only chains with singleton overlap, which the pair
+test below excludes. With no repeat cut, an initial A/B
+cycle cut cannot remove every special join; so the rest
+is the previously excluded unmarked case. Thus $W=0$.
+The five-unit nonrotor loss and one unit of $K$ similarly
+leave just two units and neither a special component nor
+an affordable cut, excluding nonrotors. Reducing $R$
+below 858 also leaves insufficient margin for a special
+component or an affordable cut. We use $R=858$ below.
+
+**No surviving special component.** The normalized pair
+census checks 394,932 ordered pairs per seam type through
+total A-chain loss seven. The first singleton overlap is
+at loss six for $q$ and loss seven for B. If $P>0$ or
+$X>1$, a cut between unmarked components would have less
+loss available. If $P=X=0$, the restricted proof applies.
+The only remaining case is $P=K=0$, $X=1$, with one
+discarded $q$ of total loss six or one discarded B of
+total loss seven. The two chains must have odd combined
+deficit because all other chains are neutral. This gives
+12 distinct bodies, four numeric wing matches, and no
+class-disjoint match.
+
+**Two surviving special components.** Three cannot fit.
+Two even components both have excess three and leave two
+units of odd neutral loss. With one even and one odd,
+the possibilities up to reversal are (3,4), (3,5), (4,4).
+Two odd cores need additional odd loss elsewhere and
+do not fit. Only (3,4) leaves room for a mixed cycle,
+a rotor or a repeat cut. No permitted mixed core closes
+at its actual A/B seam. The only repeat-cut possibility
+is one B, directly between the cores or at an adjacent
+zero-loss chain, and neither gives a physical body.
+For the other cases the scan checks the two cores,
+an unmarked transit, and both outside wings using literal
+states and full masks. Of 127,321 disjoint bodies,
+20,708 wing pairs match numerically and 2,034 match
+physically. There are 1,563 distinct completion profiles;
+connectivity rejects 1,484 and forced-forest propagation
+rejects 79.
+
+**One surviving special component.** Its excess is at
+most six when even, since the exterior odd deficit costs
+at least two, and at most eight when odd. The low exact
+bank gives 39,883 spellings through deficit 16. The
+thin catalogue (all intrinsic charges at most 46) gives
+3,186, 84, 1,440, 48, 488, 12 and 88 spellings at the
+seven higher deficits. An expensive A-chain has charge
+at least 47, is unique, and has deficit at least 11 by
+$e\le4+4u$. The other chains and endpoint charges have
+deficit at most 12 and charge at most seven. The exact
+outward catalogue has 106 tails from the 86 affordable
+small shapes. Of 838,750 expensive central chains and
+5,468,604 compatible pairs of tails, none makes a core.
+
+Every repeat cut has to touch the one surviving core:
+a cut between two unmarked chains would now have at
+least three units less than its required loss. Thus
+there are at most two cuts (one per side if two) and
+at most one mixed cycle, whose core is on that cycle.
+Check the literal A/B closure with all budget-compatible
+repeat extensions. None of 14,432 prospective mixed
+bodies closes. The 45,229 prospective open bodies are
+all repeat-free.
+
+The C++ wing scan keeps actual states and full masks. At
+each extension, it compares the normalized A-chain mask
+with the inverse-relabeled occupied mask before copying
+a successful extension back to physical coordinates.
+Reversal allows the left wing to have no more loss than
+the right. Right-prefix pruning uses only the resources
+needed for a match, including the two-unit minimum for
+odd residual deficit. A 40-core control agrees with the
+independent JavaScript scanner on matches, physical
+paths, distinct profiles and coverage. Over the full
+scan, 1,079,669,931 numerical wing matches give 333,411
+physical combinations. There are 227,084 distinct
+completion checks summed across the five shards. The
+eligible-ring and eligible-rotor union misses a required
+class except for 793 distinct profiles. Exact rooted
+forest search rejects all 793, visiting at most 3,429
+nodes per check. No profile is rejected at a search
+cutoff.
+
+Replay with `node research/dot/verify-u23-complete.js`.
+The census and temporary files require several gigabytes.
+This excludes every deficit through 23, not every
+playlist shorter than 5,905.
