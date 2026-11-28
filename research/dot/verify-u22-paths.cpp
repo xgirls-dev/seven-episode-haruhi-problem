@@ -1,0 +1,89 @@
+#include <bits/stdc++.h>
+using namespace std;
+const int NS=5040, NZ=12;
+struct Mask {
+  uint64_t v[NZ]{};
+  int common(const Mask&b)const{int n=0;for(int i=0;i<NZ&&n<2;i++)n+=__builtin_popcountll(v[i]&b.v[i]);return n;}
+  void set(int x){v[x>>6]|=1ULL<<(x&63);}
+  bool overlap(const Mask&b)const{for(int i=0;i<NZ;i++)if(v[i]&b.v[i])return true;return false;}
+  Mask add(const Mask&b)const{Mask c;for(int i=0;i<NZ;i++)c.v[i]=v[i]|b.v[i];return c;}
+  string hex()const{ostringstream s;s<<std::hex;for(int i=NZ-1;i>=0;i--){if(i==NZ-1)s<<v[i];else s<<setfill('0')<<setw(16)<<v[i];}return s.str();}
+};
+int ids[117649],cls[NS];
+array<uint8_t,7> st[NS];
+uint16_t change[NS][NS];
+int c0,limitK,allowFour,mode;
+struct Shape{int d,l,end;vector<int> state;};
+vector<Shape> z;
+vector<int> eligible[32][12];
+vector<vector<uint64_t>> links;
+struct G{Mask mask;uint16_t tail;};
+vector<unique_ptr<G>> cache;
+int O[NS],A[NS],T[NS][52];
+long long calls=0,tries=0;
+int code(const array<uint8_t,7>&a){int c=0;for(int i=0;i<6;i++)c=7*c+a[i];return c;}
+vector<array<uint8_t,7>> normTargets;
+int U,L,depthLimit;
+bool good(string x){sort(x.begin(),x.end());return adjacent_find(x.begin(),x.end())==x.end();}
+void corridors(int d){
+ const string start="012345";int before=normTargets.size(),count=1;for(int i=0;i<d;i++)count*=7;
+ for(int k=0;k<count;k++){
+  string w=start;int n=k;for(int i=0;i<d;i++,n/=7)w+=char('0'+n%7);
+  string t=w.substr(d);if(!good(t))continue;
+  bool ok=true;for(int i=1;i<d;i++)if(good(w.substr(i,6))||start.substr(i)==t.substr(0,6-i))ok=false;
+  if(!ok)continue;
+  array<uint8_t,7> out{};for(int i=0;i<6;i++)out[i]=t[i]-'0';normTargets.push_back(out);
+ }
+ if(int(normTargets.size())-before!=(d==3?8:44))abort();
+}
+G& group(int s,int i){int id=s*z.size()+i;auto &v=cache[id];if(v)return *v;v=make_unique<G>();auto &g=*v;
+ const auto &h=z[i];for(int x:h.state)g.mask.set(cls[change[s][x]]);g.tail=change[s][h.end];return g;}
+unordered_set<string> seen;
+void dfs(int s,int i,int u,int l,int d,const Mask&m,int flag){
+ if(((U-u)&1)&&L-l<2)return;
+ calls++;
+ const auto &g=group(s,i);const Mask cover=m.add(g.mask);
+ if(mode==2||mode==3){
+  if(mode==2||find(T[g.tail],T[g.tail]+8,0)!=T[g.tail]+8)
+    seen.insert(to_string(d+(mode==3))+":"+to_string(u)+":"+to_string(l)+":"+cover.hex());
+ }else if(u==U&&L-l<=limitK&&c0-6*d-7*(L-l)>=0)
+  seen.insert(to_string(flag)+":"+to_string(L-l)+":"+to_string(d)+":"+cover.hex());
+ if(d+(mode==3)>=depthLimit)return;
+ for(int j:eligible[U-u][L-l]){
+  int a=u+z[j].d,b=l+z[j].l;if(((U-a)&1)&&L-b<2)continue;
+  uint64_t kMask=links[i][j];if(allowFour&&flag)kMask&=255;while(kMask){
+   int k=__builtin_ctzll(kMask);kMask&=kMask-1;
+   ++tries;const auto t=T[g.tail][k];const auto &ng=group(t,j);
+   if(mode==1){const int c=cover.common(ng.mask);if(c+flag<=1)dfs(t,j,a,b,d+1,cover,flag+c);}
+   else if(!cover.overlap(ng.mask))dfs(t,j,a,b,d+1,cover,flag||k>=8);
+  }
+ }
+}
+int main(int argc,char**argv){
+ if(argc!=8)return 2;
+ U=atoi(argv[2]);L=atoi(argv[3]);c0=atoi(argv[4]);limitK=atoi(argv[5]);allowFour=atoi(argv[6]);depthLimit=c0/6;mode=atoi(argv[7]);
+ corridors(3);if(allowFour)corridors(4);
+ fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
+ do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));
+ map<array<uint8_t,7>,int> cl;
+ for(int u=0;u<NS;u++){const auto &p=st[u];auto x=p;rotate(x.begin(),find(x.begin(),x.end(),0),x.end());auto [it,_]=cl.emplace(x,cl.size());cls[u]=it->second;
+   auto y=p;rotate(y.begin(),y.begin()+1,y.begin()+6);O[u]=ids[code(y)];
+   y={p[2],p[3],p[4],p[5],p[1],p[0],p[6]};A[u]=ids[code(y)];
+   for(int k=0;k<(int)normTargets.size();k++){
+    for(int j=0;j<6;j++)y[j]=p[normTargets[k][j]];
+    T[u][k]=ids[code(y)];
+   }
+   for(int j=0;j<NS;j++){const auto &q=st[j];int c=0;for(int k=0;k<6;k++)c=7*c+p[q[k]];change[u][j]=ids[c];}
+ }
+ ifstream in(argv[1]);int d,l;string steps;
+ while(in>>d>>l>>steps){Shape v{d,l,0,{0}};int u=0;for(int j=0;j<(int)steps.size();j++){for(int k=0;k<steps[j]-'0';k++){u=O[u];v.state.push_back(u);}if(j+1<(int)steps.size()){u=A[u];v.state.push_back(u);}}v.end=u;z.push_back(move(v));}
+ cache.resize(NS*z.size());links.assign(z.size(),vector<uint64_t>(z.size()));for(int d=0;d<=U;d++)for(int l=0;l<=L;l++)for(int j=0;j<(int)z.size();j++)if(z[j].d<=d&&z[j].l<=l)eligible[d][l].push_back(j);
+ for(int i=0;i<(int)z.size();i++)for(int j=0;j<(int)z.size();j++){
+  if(z[i].d+z[j].d>U||z[i].l+z[j].l>L)continue;
+  auto& g=group(0,i);
+  for(int k=0;k<8+44*allowFour;k++)if(const auto &ng=group(T[g.tail][k],j); mode==1?g.mask.common(ng.mask)<=1:!g.mask.overlap(ng.mask))links[i][j]|=1ULL<<k;
+ }
+
+ for(int i=0;i<(int)z.size();i++)dfs(0,i,z[i].d,z[i].l,0,Mask{},false);
+ cerr<<"calls "<<calls<<" tries "<<tries<<" unique "<<seen.size()<<endl;for(auto &x:seen)cout<<x<<'\n';
+}

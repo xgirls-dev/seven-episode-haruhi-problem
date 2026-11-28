@@ -329,3 +329,81 @@ The compiled path search visited 431,147,221 prefixes. The ordinary/weight-35 co
 A missing class on no currently usable ring must appear on the remaining path; adding path classes never makes a ring that already touches two path classes eligible again. At a late prefix where all loss and deficit are spent and $K=0$, every further chain has zero deficit and loss, so its reachable class union can be enumerated exactly. If the forced class set is not contained in that union, prune. A replay of deficit 19 with this test at depth six or later reduced stored profiles from 12,821 to 4,170, retaining the same 28 cover searches and outcomes. It barely changed the number of prefixes and was slower in the measured run (2.99 s vs. 2.25 s). A cheaper count-only test pruned none there. Neither test was used to obtain the deficit-21 result.
 
 This is still a restricted exclusion, not a solution of the unrestricted problem.
+
+## November 28, 2026: split the exact deficit-22 boundary
+
+Extend the simple A-chain census to $U=22$. The maximum A-count at deficit
+22 is 42, all losses are nonnegative, and odd chain deficits still cost at
+least two. An A-only cycle is encoded by omitting its closing A move, so its
+loss is that of the normalized chain with all its ordinary strands retained.
+Among closures with loss at most six, there are just the zero-loss
+weight-35 rotor and four shifts of the strand word `3555355535553555`.
+The latter is one type of cycle, with deficit eight, loss five, 16 A moves,
+72 ordinary moves, 88 distinct classes and weight 104. Relabeling gives
+1,260 distinct 88-class masks.
+
+For the usual $q=B=0$ normalization, the score is
+$31-M-K-6(S-K)-W$. Since the score is at least 24 and is 4 mod 5, the
+remaining cases are:
+
+| Score | Extra overlap $S-K$ | $W$ | $M+K$ |
+| --- | ---: | ---: | ---: |
+| 29 | 0 | 0 | 2 |
+| 24 | 0 | 5 | 2 |
+| 24 | 0 | 0 | 7 |
+| 24 | 1 | 0 | 1 |
+
+Here $W=5$ means exactly one length-four corridor. Write $D$ for the number
+of length-three and length-four corridors. The identity
+$R=6C+7A+8D+5-U+T_4$, with the previously established formula for $A$,
+gives $C=92-6D-7K$ in the first two rows, $C=98-6D-7K$ in the third,
+and $C=91-6D-7K$ in the fourth.
+
+**Overlap accounting.** Form a bipartite multigraph with one node per
+rotation class and one node for the path and for each cycle. A visit slot
+gives one incidence edge, counting multiplicity. This graph is connected.
+If $N$ is the total number of nonordinary cycles, its cycle rank is $S-N$:
+there are $1+O+T$ edges and $720+1+C+N$ vertices. Consequently, when $S=K$,
+all non-A corridors are on the path, and every piece is class-simple.
+When $S=K+1$ there is either one mixed cycle and an incidence tree, or no
+mixed cycle and an incidence graph of cycle rank one. In the latter case the
+path can repeat at most one class, since each repeated visit adds a parallel
+incidence edge.
+
+**First two rows.** All cycles are rotors. The even total deficit and the
+loss budget of two prohibit any odd path-chain deficits: odd deficits have
+to occur in pairs and would cost at least four. The class-simple path
+search gives 14 masks with no length-four corridor and 233 with one
+(201 with no rotor, 28 with one, 4 with two). None pass the eligible-cycle
+coverage test.
+
+**The weight-104 cycle in the third row.** The residual budget of seven
+allows either only rotors or exactly one weight-104 cycle and at most one
+rotor. In the latter case the path deficit is 14. If there are $k$ rotors,
+the path loss is $1-k$ and $C=91-6D-7k$. There are 792 path profiles at
+$k=0$ and 47 at $k=1$. Only 16 pass coverage, all at $k=0$. Each fails
+incidence-tree completion, with at most 85,964 nodes. This excludes the
+weight-104 case without assuming it can be replaced by a rotor.
+
+**Fourth row.** With $M+K=1$, all chain deficits are even and the only
+possible A-only cycle is a rotor. If all length-three corridors lie on
+the path, allowing even one class repeat gives no path profile. Otherwise
+there is exactly one mixed cycle. Cut both pieces at length-three
+corridors, normalize the open path at its start and the mixed cycle just
+after any corridor, and enumerate all class-simple masks. The final
+length-three corridor of a mixed cycle must return to its exact good state,
+not just its starting rotation class. The enumeration gives 67 normalized
+mixed-cycle profiles. After all relabelings, check the 23,895,060
+budget-compatible path and cycle mask pairs. Only 34 overlap in at most
+one class. None passes the remaining-cycle coverage test. An eligible
+ring or rotor may touch each of two disjoint fixed masks at most once;
+if the masks share a class, it may touch their connected union at most
+once. This is only a necessary coverage test, but it rejects all 34 pairs.
+
+
+These checks leave one branch at $U=22$: score 24, $S=K$, no length-four
+corridor, and all A-only cycles of weight 35. They do not exclude the
+entire boundary yet. Run `node research/dot/verify-u22.js` to reproduce
+the exclusions above (Node.js and C++20, compiler via `CXX`). The
+optional `--rotors` flag also runs the costlier search of the outstanding
+rotor-only branch. None of these checks uses the record catalogue.
