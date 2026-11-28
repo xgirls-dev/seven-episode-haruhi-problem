@@ -223,3 +223,24 @@ At total deficit 16, group paths by $D$ and covered class mask. There are 315 su
 - For the 134 survivors, assign every missing class exactly once to selected ordinary six-cycles, with each cycle assigned five classes except for at most one assigned four when slack is one. Never reuse a cycle; at completion require all selected pieces to connect to the path. Every connected completion admits such assignments by exposing pieces from the path and assigning first visits; the path and weight-35 cycle's classes are excluded from the assigned universe. Even if the weight-35 cycle is exposed after some ordinary cycles, each ordinary cycle still has at least one already seen class, so its assigned set has size at most five. All 134 exact covers were empty; the largest search took three nodes, with no cap hit.
 
 This does not exclude any $U\ge17$ decomposition or candidates using extra permutation arcs or type B corridors.
+
+
+## November 28, 2026: exclude the exact deficit-17 boundary
+
+**Claim.** No shortest word of at most 5,904 plays with $q=B=0$ admits a simple-piece decomposition with $U=17$. The same-omitted, no-repeat family from the preceding sections therefore requires $U\ge18$.
+
+The chain table extends to $f(17)=33$. All chain losses $4+2u-a$ are nonnegative for $u\le17$, and every chain with odd deficit has loss at least two. With the preceding notation, the score at $U=17$ and $q=B=0$ is
+$$
+4314-5R=26-M-K-6(S-K)-W.
+$$
+Here $M$ sums chain losses, $K$ counts A-only nonordinary cycles, and $W=5T_4+10T_5+15T_6$. The score is 4 modulo 5 and must be at least 24, so $R=858$, $S=K$, $W=0$ and $M+K=2$. Since the sum of the chain deficits is the odd number 17, some chain has odd deficit and spends at least two loss. Therefore $M=2$, $K=S=0$, and exactly one chain has odd deficit and loss two; all others have loss zero. As in the preceding boundary proof, any nonordinary cycle would consume a duplicate class slot on attachment, so there are none. All length-three corridors are on the open path, and the path visits distinct mandatory classes.
+
+Enumerate the 12 normalized chain shapes satisfying those per-chain loss conditions. Join them using the eight normalized length-three bridges, rejecting class overlaps. With $D=T_3$, the forced A count is $4D+36$ and the ordinary six-cycle count is $C=103-6D$. This gives $D\le17$. At total deficit 17 and loss two, deduplication by $(D,\text{class mask})$ leaves 196 profiles:
+
+| $D$ | 4 | 5 | 6 | 7 | 8 | 9 | 11 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Profiles | 4 | 44 | 56 | 55 | 28 | 7 | 2 |
+
+There are exactly $5C$ classes missing from each path. A connected fill must therefore add exactly five new classes per ordinary cycle. Any ring that meets two or more path classes is unusable. For every one of the 196 profiles, at least one missing class lies on no usable ring. No exact-cover call is needed.
+
+Reproduce the shape census, path enumeration and coverage test with `node research/dot/verify-u17.js` from the repository root. The search is independent of the record catalogue. This closes only the stated family, not the unrestricted 5,904 question.
