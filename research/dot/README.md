@@ -2258,3 +2258,66 @@ Replay these branches with
 The remaining single-core cases of excess five through seven
 are not excluded here. The unrestricted cutoff is still
 $U\ge22$.
+
+#### Deficit twenty-two is now fully excluded
+
+The unrestricted necessary cutoff at length at most 5,904
+is **$U\ge23$**. With the two-core branch and excesses
+three and four already closed, the remaining check is a
+single component through excess seven.
+
+An even core can spend all seven units. An odd core
+leaves odd deficit outside and therefore at least two
+more units of A-chain loss, so it spends at most five.
+The preceding odd-core replay already includes all such
+cores (562). For even deficits through 16 an exact
+special-only scan gives 11,592 spellings. The thin
+special-only census gives another 365, 164, and 50
+at deficits 18, 20 and 22 respectively. Its terminal
+charge bound at deficit 22 is 49. The expensive-chain
+test described above excludes every even core using an
+intrinsic term over 46 through this range. Thus the
+complete bank contains 12,733 viable core spellings.
+
+For the higher-deficit thin cases, tabulate the actual
+normalized next-chain shapes by resource and reversed
+adjacent-mask suffix bound. This table is only a
+pruning bound. At each physical prefix, map its class
+mask back to the next chain's normalization separately
+for $q$ and B. Test it against each candidate before
+relabelling the full accepted mask. The final test uses
+every class the path visits, and preserves its actual
+exit state. An encoded strand word includes a radix-six
+leading sentinel; this is injective at the observed chain
+lengths, and gives exact word lookup for reversal. The
+smaller streamed catalogue agrees byte for byte, after
+sorting, with the independent fixed-join enumerations
+through deficit 14.
+
+The repeat-cut bookkeeping still allows at most two cuts
+touching the surviving core, one at each side if there
+are two. Test both $q$ and B when their exact rebates
+fit, requiring one nontrivial repeated slot at each
+extension. For a mixed cycle, there is at most one such
+cycle and the core belongs to it. Test its actual raw
+closure at A or B before considering the other pieces.
+None of the 3,830 prospective mixed bodies closes.
+No open path with a repeat cut is physically feasible.
+
+For the open cases, couple the core and exact T3 wings
+and then test the ordinary-ring and rotor completion.
+Across the full single-core scan there are 101,460
+distinct mask-and-rotor profiles: 89,452 with no rotor,
+11,122 with one, 798 with two, and 88 with three. The
+connectivity, coverage and forced-forest tests settle all
+but 18 immediately. For those, exact rooted-forest
+branching finds impossibility, including the eligible
+rotor alternatives. Its largest visited node count for
+any of the 18 profiles is 9,387. No search crosses the
+10,000-node limit or returns undecided. In particular
+none is rejected merely for reaching the limit.
+
+Run `node research/dot/verify-u22-complete.js` for the
+complete single-core check, and the two-core replay
+above for the other branch. This excludes every deficit
+through 22, not every playlist shorter than 5,905.
