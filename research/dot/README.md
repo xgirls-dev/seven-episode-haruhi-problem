@@ -304,3 +304,28 @@ The third branch was exhausted with the following results:
 All 211 exact-cover searches finished, with no hits or caps. The largest took 7,434 nodes. Thus all three branches are empty, and a shortest word of at most 5,904 plays with $q=B=0$ must have $U\ge21$. The unrestricted question is open.
 
 Reproduce with `node research/dot/verify-u20.js` (Node.js and a C++20 compiler, default `g++`; set `CXX` to override). Add `--quick` to run only the chain census and the two zero-loss branches, with Node.js alone. The full search does not use the record catalogue.
+
+
+## November 28, 2026: exclude the exact deficit-21 boundary
+
+**Claim.** No shortest word of at most 5,904 plays with $q=B=0$ admits a simple-piece decomposition with $U=21$. The restricted family now requires $U\ge22$.
+
+The finite chain table gives $f(21)=40$, with all losses nonnegative through 21 and odd chain deficits costing at least two. The total deficit is odd, so $M\ge2$. The score is $30-M-K-6(S-K)-W$ and is 4 modulo 5; it must be at least 24. Score 29 cannot occur (it would leave only one unit for losses and attachments). At score 24, another duplicate slot or any length-four or longer corridor would leave fewer than two units for loss. Therefore $R=858$, $W=0$, $S=K$ and $M+K=6$.
+
+Every A-only closed cycle has even deficit: both ordinary rotation and A are odd permutations of the six positions, and a closed cycle with $a'$ A moves and deficit $u$ has $6a'-u$ such moves. Thus an odd-deficit chain lies on the open path and consumes at least two loss. It follows that $K\le4$ and, if $K>0$, each A-only cycle has loss at most three. The chain table confirms that only the weight-35 cycle closes at that loss. Since $S=K$, all length-three corridors lie on the open path, which visits distinct rotation classes. An even-deficit chain has loss at most four, leaving 2,171 normalized eligible shapes. With $D=T_3$, the ordinary six-cycle count is $C=99-6D-7K$, and the same zero-slack incidence-tree completion applies.
+
+| Weight-35 cycles $K$ | Path profiles | Fails coverage test | Exact-cover failures |
+| --- | ---: | ---: | ---: |
+| 0 | 241,477 | 241,196 | 281 |
+| 1 | 30,900 | 30,884 | 16 |
+| 2 | 2,459 | 2,459 | 0 |
+| 3 | 147 | 147 | 0 |
+| 4 | 0 | 0 | 0 |
+
+The compiled path search visited 431,147,221 prefixes. The ordinary/weight-35 coverage check agreed in two implementations. The 297 surviving covers were all empty, with no cap hit and a maximum of 6,127 search nodes. Run `node research/dot/verify-u21.js` (Node.js and C++20; set `CXX` if needed) to reproduce. No record catalogue is needed.
+
+### Prefix-pruning benchmark
+
+A missing class on no currently usable ring must appear on the remaining path; adding path classes never makes a ring that already touches two path classes eligible again. At a late prefix where all loss and deficit are spent and $K=0$, every further chain has zero deficit and loss, so its reachable class union can be enumerated exactly. If the forced class set is not contained in that union, prune. A replay of deficit 19 with this test at depth six or later reduced stored profiles from 12,821 to 4,170, retaining the same 28 cover searches and outcomes. It barely changed the number of prefixes and was slower in the measured run (2.99 s vs. 2.25 s). A cheaper count-only test pruned none there. Neither test was used to obtain the deficit-21 result.
+
+This is still a restricted exclusion, not a solution of the unrestricted problem.
