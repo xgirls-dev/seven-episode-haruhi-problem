@@ -281,3 +281,26 @@ The odd chain can have loss up to four and every even chain has loss at most two
 | 2 | 4 | 4 | 0 |
 
 The complete enumeration visited 16,195,582 path prefixes. The 28 cover searches finished in 2,344 nodes total, maximum 1,483, with no caps or successful fits. Run `node research/dot/verify-u19.js` from the repository root to reproduce the search. This is independent of the record catalogue and is not a new unrestricted lower bound.
+
+## November 28, 2026: the deficit-20 boundary and the four-step branch
+
+For $U=20$, $q=B=0$, the chain table extends to $f(20)=39$ and all individual losses are nonnegative. The exact score is $29-M-K-6(S-K)-W$, where $W=5T_4+10T_5+15T_6$. A word of at most 5,904 plays requires a score of at least 24 congruent to 4 modulo 5. Thus the two possible scores are 29 and 24. In either case $S=K$, since another duplicate slot would cost six. Every nonordinary cycle needs a slot to attach, so all length-three and length-four corridors are on the class-simple open path.
+
+- **Score 29 ($R=857$).** All losses, extra cycles, and $W$ vanish. The path consists solely of loss-zero chains joined by length-three corridors. If $D$ is the number of connectors, the ordinary six-cycle count is $94-6D$. The complete path enumeration has no deficit-20 profile.
+- **Score 24 ($R=858$), $W=5$.** There is exactly one length-four corridor, and $M=K=0$. Use all 44 possible normalized length-four bridges for that connector (and all eight length-three bridges elsewhere), again with loss-zero chains. If $D$ counts both kinds of connectors, the ordinary six-cycle count is again $94-6D$. The enumeration finds 16 distinct profiles; all leave a missing class on no usable six-cycle.
+- **Score 24 ($R=858$), $W=0$.** There are no longer corridors, and $M+K=5$. If $K>0$, each A-only cycle has loss at most four. The finite chain enumeration again finds just the weight-35 closure within that limit. The new deficit-eight closures with loss five cannot be selected, since the cycle itself also spends one unit via $K$. The open path has even total deficit, so any odd-deficit chain needs another one, each of which costs at least two. Thus an odd-deficit path chain has loss at most three. Here $D=T_3$, and $C=100-6D-7K$. Use the same exact tree fill as for deficit 18 and 19.
+
+The third branch was exhausted with the following results:
+
+| Weight-35 cycles $K$ | Distinct path profiles | Fails coverage test | Exact-cover failures |
+| --- | ---: | ---: | ---: |
+| 0 | 82,177 | 81,996 | 181 |
+| 1 | 13,158 | 13,128 | 30 |
+| 2 | 1,603 | 1,603 | 0 |
+| 3 | 98 | 98 | 0 |
+| 4 | 12 | 12 | 0 |
+| 5 | 0 | 0 | 0 |
+
+All 211 exact-cover searches finished, with no hits or caps. The largest took 7,434 nodes. Thus all three branches are empty, and a shortest word of at most 5,904 plays with $q=B=0$ must have $U\ge21$. The unrestricted question is open.
+
+Reproduce with `node research/dot/verify-u20.js` (Node.js and a C++20 compiler, default `g++`; set `CXX` to override). Add `--quick` to run only the chain census and the two zero-loss branches, with Node.js alone. The full search does not use the record catalogue.
