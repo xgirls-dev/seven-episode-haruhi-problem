@@ -2905,3 +2905,40 @@ Replay with `node research/dot/verify-u24-pure-four.js 2`.
 Zero or one rotor remain in the unmarked class-simple
 family. The marked cases and the minimum length
 are still open.
+
+### Deficit 24: one rotor excluded in the remaining unmarked branch
+
+At $K=1$, the class-simple open path has loss eight
+and $C=89-6D$, with $0\le D\le14$. The verified bank
+contributes 17,031 spellings after limiting each
+odd-deficit chain to loss six: another odd-deficit
+chain must use at least two loss.
+
+The native enumerator assigns each depth-three prefix
+a deterministic ticket and explores its extensions in
+exactly one of 32 logical shards, according to the
+ticket modulo 32. Profiles at lower depths are handled
+by shard zero. Since the ticket ordering is decided
+before the shard filter, batches of workers need not
+run at the same time. Each writes its result atomically.
+As a control, reassembling separate worker batches
+for $K=2$ through $D=3$ reproduces all 11,890 masks
+in the earlier census.
+
+The complete $K=1$ merge gives 1,005,684 distinct
+class masks, including three at the depth limit of
+14. The union coverage filter leaves 606 masks.
+The uncapped incidence-tree verifier rejects all
+606 in 15,912 nodes total, with at most 4,101 visits
+on any one mask.
+
+Run `bash research/dot/verify-u24-pure-one.sh prepare WORKDIR`.
+Then run `bash research/dot/verify-u24-pure-one.sh scan WORKDIR START COUNT`
+for disjoint consecutive ranges covering indices 0
+through 31; use at most 12 workers per invocation.
+Finally run `bash research/dot/verify-u24-pure-one.sh finish WORKDIR`,
+which checks that every shard exists before merging
+and running the coverage and exact completion tests.
+Only the zero-rotor case remains in the unmarked
+family. The marked deficit-24 cases and the minimum
+length remain open.
