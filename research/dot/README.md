@@ -105,3 +105,72 @@ $$
 where $A=T_2-B$ counts only the same-omitted-symbol length-two corridors. This is a structural necessary condition, not an improved lower bound on the minimum.
 
 **Checks.** Verified every corridor in the 98 archived words uses maximal overlap. Decomposed their supplementary good-state graphs and checked the identity for all 98. In these decompositions $S=0$, and $U$ ranges from 22 to 34. The principal witness has $O=716$, $q=0$, $C=66$, $T_2=64$, $T_3=5$, $U=30$ and $S=0$. The catalogue is a check, not a premise of the inequality. No claim of novelty relative to the superpermutation literature.
+
+## November 28, 2026: exclude short-deficit same-omitted runs
+
+Use the preceding corridor accounting. Let $A$ and $B$ be the two kinds of length-two corridor, $q$ the extra permutation arcs, and $U$ the unused ordinary-strand capacity. A shortest word of length at most 5,904 **cannot** have $q=B=0$ and admit a simple-piece decomposition with $U\le15$. This ranges over all words, not just the catalogue.
+
+Both ordinary arcs and type A corridors preserve the omitted letter. On six-letter permutations write $O(abcdef)=bcdefa$ and $A(abcdef)=cdefba$. A chain is a succession of blocks $O^mA$, $0\le m\le5$, and one **final** ordinary strand $O^m$ of the same maximum length. Its deficit is $\sum(5-m)$, including the final strand. All its good states are distinct. By relabeling, its initial state may be fixed to `123456`. The importance of the final strand is visible at deficit two: nine A moves are possible without pricing that strand, but only eight when it must fit the same budget.
+
+Let $f(u)$ be the maximum A count of a chain of exact deficit $u$. Exhaustive search gives, for $u=0,\ldots,15$,
+
+```
+f = 4 4 8 8 12 12 15 15 19 19 23 23 26 26 30 30
+F = 0 0 4 4 8 8 12 12 16 16 20 20 24 24 28 28
+```
+
+Here $F(U)$ is the maximum sum of the surpluses $f(u)-4$ over chains with total deficit at most $U$. It is computed by knapsack, allowing budget to go unused.
+
+Let $D=q+B+\sum_{j\ge3}T_j$ be the number of non-A connectors. Cut the open path and the mixed cycles at those connectors, yielding $D+1$ chains. Pure ordinary cycles were already separated. For each of the $K$ remaining cycles with A connectors only, omit one A arc to get one more chain; retaining its preceding ordinary strand makes it the final strand of that chain. These chains account for all the ordinary deficit and at most one omitted A per A-only cycle. Thus
+$$
+A\le4(D+1)+5K+F(U).
+$$
+Each of the $K$ A-only cycles must attach at an already reached mandatory class, so $S\ge K$ (these are not the pure ordinary attachments subtracted in the definition of $S$). Substitution in the corridor identity gives
+$$
+4314-5R\le9+F(U)-U+5B+4q-6S+5K-5T_4-10T_5-15T_6.
+$$
+For $B=q=0$ the right side is at most $9+F(U)-U$. Its maximum through deficit 15 is 23, whereas $R\le858$ requires at least 24. This excludes the stated family. In particular, the test does not exclude words with larger $U$, or prove a new unrestricted bound.
+
+### Reproduce the finite table (Python 3)
+
+```python
+from itertools import permutations
+states=list(permutations(range(6)))
+index={s:i for i,s in enumerate(states)}
+ordinary=[index[s[1:]+s[:1]] for s in states]
+a_edge=[index[s[2:]+(s[1],s[0])] for s in states]
+limit=15
+best=[-1]*(limit+1)
+used=bytearray(len(states))
+used[0]=1
+
+def walk(u, spent, a_count):
+    x=u
+    trail=[]
+    for m in range(6):
+        if m:
+            if used[x]:
+                break
+            used[x]=1
+            trail.append(x)
+        d=spent+5-m
+        if d<=limit:
+            best[d]=max(best[d],a_count)
+            v=a_edge[x]
+            if not used[v]:
+                used[v]=1
+                walk(v,d,a_count+1)
+                used[v]=0
+        x=ordinary[x]
+    for v in trail:
+        used[v]=0
+
+walk(0,0,0)
+envelope=[0]
+for u in range(1,limit+1):
+    envelope.append(max([envelope[u-1]]+
+                        [envelope[u-j]+best[j]-4 for j in range(1,u+1)]))
+print(best)
+print(envelope)
+assert max(9+envelope[u]-u for u in range(limit+1)) == 23
+```
