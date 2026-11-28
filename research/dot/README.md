@@ -2447,3 +2447,80 @@ Replay with `node research/dot/verify-u23-complete.js`.
 The census and temporary files require several gigabytes.
 This excludes every deficit through 23, not every
 playlist shorter than 5,905.
+
+### Deficit 24: three special components excluded
+
+For a shortest word of length at most 5,904 with $U=24$,
+the repeat-cut ledger has base 48 and at most nine further
+units. Take a winding-free representative as above: replacing
+a B winding would put the deficit below 24. Allowing for length
+below 5,904 can only lower the available margin. The A-chain
+census extends the maxima by 45 at deficit 24, so the loss
+remains nonnegative. An A-only cycle has even deficit also
+directly by parity: both O and A are odd position permutations,
+and a cyclic sequence of $k$ strands has $5k-u$ moves O and
+$k$ moves A. The nonnegative cycle-loss estimate from the
+preceding census still applies at all lower deficits, and
+the new A-chain maximum implies it at deficit 24.
+
+Each disjoint special component consumes positive deficit
+by the flank count $q+B\le u$. In a case with at least three
+such components no individual deficit can reach 23. The
+previous exact lower bounds therefore apply to each piece:
+excess at least three for an even component, at least four
+for an odd one. Four components cannot fit. Three exhaust
+all nine units: each is even with excess exactly three, and
+$P=X=K=W=0$. This leaves one open piece made up of the three
+components and neutral (zero-loss) A-chains between or outside
+them, with length-three joins. Every neutral chain also has
+even deficit.
+
+The even deficit of each component is at most 20, since the
+other two need at least two each. The preceding charge table
+excludes excess three at deficits 16, 18 and 20: the thin
+lower charges exceed $2u+3$, and an omitted heavy A-chain
+would itself cost at least 47. The remaining exact census at
+deficits 2, 4, 6, 8, 10, 12 and 14 gives respectively
+4, 10, 12, 3, 0, 0 and 0 distinct normalized
+(mask, literal exit state) components at excess three.
+
+Normalize the middle component. Independently enumerate each
+outward side as zero or more neutral chains, one other
+component, then zero or more neutral chains. Every join is
+one of the eight length-three transitions at the actual raw
+state. The left side is constructed in reversed orientation
+and its class mask is then reversed back. Each side is
+checked against the middle and against itself, before matching
+left and right at total deficit 24. All 327,393 paired side
+masks intersect. Consequently no ring completion is needed
+to exclude three components. Replay with
+`node research/dot/verify-u24-three.js`.
+
+### Deficit 24: unmarked low-loss branches
+
+If $q=B=0$, no repeat cut can recover a discount. Every
+mixed cycle contains a length-three-or-longer join; there
+is no discount from opening it at such a join. At $R\le857$
+the nine-unit margin is reduced to at most four. Hence
+$P=X=W=0$, and all A-only cycles are rotors: the exact
+$U\le24$, $m\le4$ census has only the closing word
+`55555` (which has $u=m=0$). Nonnegative loss and the
+score force $R=857$ and total path loss $4-K$. Its A-chains
+are linked by length-three joins. For $d$ joins, their class
+count is $30(d+1)+11U-6(4-K)$, so the incidence tree
+requires $90-6d-7K$ ordinary rings. The exact path census
+yields 614, 60, 5, 0 and 0 profiles for $K=0,1,2,3,4$;
+none has support from the eligible rings and rotors.
+
+At $R=858$, the same open-path/ordinary-ring/rotor family
+with $K\ge5$ has loss $9-K\le4$, and ordinary ring count
+$96-6d-7K$. Its paths are already included in the preceding
+low-loss census at $K-5$ with a weaker nonnegative ring
+count test. With the corrected count, the five profile totals
+are 603, 60, 5, 0 and 0. Again none passes eligible union
+coverage. This additional exclusion assumes only this family,
+not that all unmarked paths at 5,904 have this form.
+
+Replay with `node research/dot/verify-u24-unmarked-low.js`.
+These reductions do not rule out deficit 24 or prove the
+optimality of 5,905.
