@@ -1649,3 +1649,37 @@ $C+7K+q+6T_3+12T_4+18T_5+24T_6=102$, there can be at
 most 17 long joins if $K=0$, or at most 15 if $K=1$.
 The open counts are now **6 through 35** (up to 33 in the
 one-rotor case). The length optimum remains unresolved.
+
+#### Repeated classes pay for extra special joins on any open path
+
+The special-join estimate also works with repeats. For an
+open path let $U_p$ be the sum of its ordinary-strand
+deficits and $r_p$ the number of repeated class slots after
+trivial $q$ merges. Then
+\[
+q_p+B_p\le U_p+r_p.
+\]
+
+Process each run of special joins along its consecutive
+ordinary strands. Keep the current segment class-disjoint
+after trivial $q$ merges. If the next whole strand would
+create a repeat, cut the seam before it and reset the
+segment to that strand. Each cut can be charged to one
+repeated class slot in the new strand: that slot already
+occurred in the preceding segment, and it is not the
+trivial $q$-merged start. Charged slots for different cuts
+are distinct. In particular a boundary slot shared through
+$q$ is never charged as the new strand's start. Thus at
+most $r_p$ seams have been cut across all runs.
+
+No uncut join in any resulting segment is tight. The
+two minimal tight controls $O^5qO^5$ and $O^4BO^4$
+repeat a class even after the trivial $q$ merge (11
+slots in 10 classes and 10 in 9, respectively). A longer
+tight B strand contains one of these $O^4BO^4$ subwalks.
+The preceding minimal-interval argument therefore bounds
+the special joins in each segment by its strand deficit.
+Every whole ordinary strand is counted at most once, so
+the uncut special joins number at most $U_p$. Restoring
+the cuts proves the inequality. This assertion is for
+open paths, not cyclic windings.

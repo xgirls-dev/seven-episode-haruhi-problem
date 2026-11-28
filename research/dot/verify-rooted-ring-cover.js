@@ -332,6 +332,8 @@ function selfTest(file){
   hall.push(repeat);
  }
  assert.deepEqual(hall,[16,21,26,31,35]);
+ assert.equal(pathFrom([[-1,"5"],[1788,"5"]]).ids.length,10);
+ assert.equal(pathFrom([[-1,"4"],[1789,"4"]]).ids.length,9);
  console.log({rings:rings.length,rotors:rotors.length,unionFail,forcedFail,extensions,hall});
 
 }
