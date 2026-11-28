@@ -2524,3 +2524,43 @@ not that all unmarked paths at 5,904 have this form.
 Replay with `node research/dot/verify-u24-unmarked-low.js`.
 These reductions do not rule out deficit 24 or prove the
 optimality of 5,905.
+
+### Deficit 24: one length-four join, no rotors, at most four long joins
+
+Consider only the unmarked 5,904-play open-path plus
+ordinary-ring family with exactly one length-four join
+and all other joins of length three. There are no rotors
+($K=0$). The length-four penalty uses five of the nine
+excess units, so the A-chain losses sum to four. For
+$D$ total joins the open path contains $270+30D$
+classes and requires $90-6D$ ordinary rings.
+
+The normalized A-chain bank has 541 spellings with
+deficit at most 24 and loss at most four. Direct
+enumeration through deficit 16 supplies all of them.
+To check higher deficits, split at the strand boundary
+nearest half of the total deficit. A strand contributes
+between zero and five deficit units, so both halves
+have deficit at most 14. Removing the split A move
+makes the half losses sum to the original loss plus
+five. Since losses are nonnegative, each half has loss
+at most nine. The half census has 36,299 spellings;
+all 1,505,148 ordered pairs with total deficit 17–24
+and total loss 5–9 intersect when joined at the
+literal A seam.
+
+The bounded native census starts at phase `1234567`,
+uses the eight length-three or 44 length-four joins at
+the actual state, and checks class disjointness after
+every extension. For $D=1,2,3,4$, it finds respectively
+23, 42, 354 and 1,076 traces, representing 23, 40,
+256 and 621 distinct masks. Each trace independently
+replays to the reported class mask. For each mask,
+the union of the open path and all rings meeting it
+in at most one class omits a required class. The
+existing profile verifier also rejects all 940 masks
+with no undecided results and no forest search budget.
+
+Replay with `node research/dot/verify-u24-t4-bounded.js`.
+This replay does not decide $D=5$ through $15$ or close
+the full deficit-24 case.
