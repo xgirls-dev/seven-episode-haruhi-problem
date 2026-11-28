@@ -201,9 +201,9 @@ function corridorCatalogue(){
  return {d,to};
 }
 let corridor;
-function pathFrom(trace){
+function pathFrom(trace,start="1234567"){
  corridor??=corridorCatalogue();
- let s="1234567";
+ let s=start;
  const edges=[], ids=new Set([cls(s)]);
  function step(t,d){edges.push([s.slice(0,6),t.slice(0,6),d]);ids.add(cls(t));s=t;}
  for(const [k,w] of trace){
@@ -337,7 +337,7 @@ function selfTest(file){
  console.log({rings:rings.length,rotors:rotors.length,unionFail,forcedFail,extensions,hall});
 
 }
-module.exports={solve,verify,readProfile,labels,rings,rotors,pathFrom,makePath};
+module.exports={solve,verify,readProfile,labels,rings,rotors,pathFrom,makePath,corridorCatalogue};
 if(require.main===module&&process.argv[2]==="--self-test"){
  selfTest(process.argv[3]);
 }else if(require.main===module&&process.argv[2]==="--profiles"){

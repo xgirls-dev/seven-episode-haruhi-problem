@@ -1683,3 +1683,90 @@ Every whole ordinary strand is counted at most once, so
 the uncut special joins number at most $U_p$. Restoring
 the cuts proves the inequality. This assertion is for
 open paths, not cyclic windings.
+
+### Deficit eighteen excluded at any join count
+
+The unrestricted necessary cutoff for any shortest word of
+length at most 5,904 is now **$U\ge19$**. This closes the
+whole previous deficit-eighteen frontier, not just a fixed
+number of joins.
+
+The earlier classification reduces $U=18$ to $R=858$,
+$X=0$, no mixed or nonrotor A-only cycles, and $K\in\{0,1\}$
+rotors. In this branch the open-path charge is exactly
+$39-K$. Cut the open path at every long seam, retaining
+maximal components whose joins are all $q$ or B. An isolated
+A-chain is also a component. The whole charge is the sum
+of component charges plus the long penalty
+$W=\sum_{j=3}^6 5(j-3)T_j$. This splitting accounts for the
+endpoint weights exactly: each endpoint incident to a long
+seam is charged by its component instead of by that seam.
+
+For an isolated A-chain with deficit $u$, its endpoint-inclusive
+charge is $2u+m$. The complete affordable census
+($u\le18$ and intrinsic charge at most 39) has $m\ge0$.
+For any component that contains a special join, a marked
+adjacent-mask transfer, using **only** $q$ and B, gives these
+lower charges at deficits $0$ through $18$:
+\[
+ \infty,\ 8,\ 7,\ 10,\ 10,\ 14,\ 14,\ 18,\ 18,\ 22,\
+ 23,\ 27,\ 27,\ 31,\ 31,\ 35,\ 36,\ 39,\ 43.
+\]
+Every affordable component appears in the transfer: intrinsic,
+seam and endpoint charges are nonnegative, and the only
+geometric relaxation is to check neighboring masks instead
+of the whole component mask. The cap of 39 on partial
+charge cannot discard a component of total charge at most 39.
+
+Every special component therefore costs at least $2u+2$.
+Since the whole budget above $2U=36$ is at most three and
+the prior marker requires a special join, there is exactly
+one special component and $W=0$. All other joins are
+length three. The special component can have only
+\[
+ u\in\{2,4,6,8,10,12,14\}.
+\]
+The special-run bound $q+B\le u$ applies to this
+class-disjoint open component. The exact mask verifier
+checks each join count from one through $u$ for each of
+the seven permitted deficits. The 56 checks give only
+29 central spellings with charge at most $2u+3$; none has
+more than two joins.
+
+If a core spelling has excess $\delta$ over $2u$, the
+A-chains in the two remaining wings have total deficit
+$18-u$ and total $m$ at most $3-\delta\le1$. There are just
+three $m=0$ shapes and fifteen $m=1$ shapes in this
+range. Enumerate the right wing forwards from the core's
+last raw state and the left wing backwards from its reversed
+first raw state. Spelling reversal preserves ordinary
+and special move types and maps any maximal corridor
+to another of equal length. It reverses the class circles.
+This lets both wing enumerations use the same exact physical
+length-three catalogue. Reject class overlaps with the
+core and inside a wing. At each wing layer equal resource
+totals, full mask and actual exit state give identical
+future options, so retain one representative. Include
+empty wings and require the two wings to be disjoint and
+their deficits to sum to $18-u$. The number of rotors is
+$K=3-\delta-m_{\rm left}-m_{\rm right}$. Check the
+resulting join spelling and ring count against $R=858$.
+
+After resource matching, 27,434 wing-pair tests give
+168 class-disjoint combinations. Their join counts range
+from six to eleven. They reduce to 118 distinct complete
+path masks (all $K=0$). Each one fails the ordinary-ring
+connectivity test: after the path is contracted and rings
+meeting it twice are removed, required classes remain
+in distinct components. No covering search or cutoff is
+needed to reject any of the 118 masks. An independent full
+six-join scan across eight root shards produced 52
+spellings and the same count of 22 rejected root masks
+at that join count.
+
+Run `node research/dot/verify-u18-complete.js` to replay the
+census, relaxed charge table, exact core enumeration,
+physical assembly and connectivity tests. Together with
+the earlier unrestricted cutoffs, this excludes every
+deficit through eighteen. It does not yet establish the
+optimal length.
