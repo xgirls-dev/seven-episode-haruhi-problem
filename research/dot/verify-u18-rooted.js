@@ -25,10 +25,10 @@ try{
  const shapeData=fs.readFileSync(full,"utf8").replace(/ [01]$/gm,"");
  assert.equal(shapeData.split("\n").length-1,1317928);
  fs.writeFileSync(input,shapeData);
- const depths=process.argv.length>2?process.argv.slice(2).map(Number):[1,2,3,4];
- const checked=new Map([[1,975],[2,32442],[3,572560],[4,6848194]]);
+ const depths=process.argv.length>2?process.argv.slice(2).map(Number):[1,2,3,4,5];
+ const checked=new Map([[1,975],[2,32442],[3,572558],[4,6845590],[5,62021946]]);
  for(const n of depths){
-  assert(Number.isInteger(n)&&n>=1&&n<=47);
+  assert(Number.isInteger(n)&&n>=1&&n<=35);
   const out=path.join(tmp,"profiles");
   const [,report]=run(path.join(tmp,"verify-u18-rooted-path"),[input,n],out);
   assert.match(report,/truncated 0/);

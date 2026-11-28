@@ -302,13 +302,38 @@ function selfTest(file){
   }
   extensions.push(next.length);
   footprintCounts.push(new Set(next.map(t=>pathFrom(t).ids.sort((a,b)=>a-b).join())).size);
-  exitCounts.push(new Set(next.map(t=>pathFrom(t).tail)).size);
+  const exits=new Set(next.map(t=>pathFrom(t).tail));
+  exitCounts.push(exits.size);
+  if(next.length){
+   function rep(switchLast){
+    return [[-1,"55555"],...Array.from({length:n},(_,i)=>[switchLast&&i===n-1?6:0,"55555"])];
+   }
+   const check=[rep(false),rep(true)];
+   for(const t of check)assert(next.some(p=>JSON.stringify(p)===JSON.stringify(t)));
+   assert.deepEqual(new Set(check.map(t=>pathFrom(t).tail)),exits);
+  }
   traces=next;
  }
  assert.deepEqual(extensions,[2,4,8,0]);
  assert.deepEqual(footprintCounts,[1,1,1,0]);
  assert.deepEqual(exitCounts,[2,2,2,0]);
- console.log({rings:rings.length,rotors:rotors.length,unionFail,forcedFail,extensions});
+
+ const hall=[];
+ for(let n=1;n<=5;n++){
+  let s="1234567",step=0, repeat=0;
+  const seen=new Set([cls(s)]);
+  for(const op of "oooooq"+"ooooq".repeat(n)+"ooooo"){
+   step++;
+   if(op==="q"){s=rotate(s);continue;}
+   s=O(s);
+   if(seen.has(cls(s))){repeat=step;break;}
+   seen.add(cls(s));
+  }
+  hall.push(repeat);
+ }
+ assert.deepEqual(hall,[16,21,26,31,35]);
+ console.log({rings:rings.length,rotors:rotors.length,unionFail,forcedFail,extensions,hall});
+
 }
 module.exports={solve,verify,readProfile,labels,rings,rotors,pathFrom,makePath};
 if(require.main===module&&process.argv[2]==="--self-test"){

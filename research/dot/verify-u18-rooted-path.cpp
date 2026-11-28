@@ -5,6 +5,7 @@ struct Mask {
   uint64_t v[NZ]{};
   int common(const Mask&b)const{int n=0;for(int i=0;i<NZ&&n<2;i++)n+=__builtin_popcountll(v[i]&b.v[i]);return n;}
   void set(int x){v[x>>6]|=1ULL<<(x&63);}
+  bool has(int x)const{return (v[x>>6]>>(x&63))&1;}
   void clear(int x){v[x>>6]&=~(1ULL<<(x&63));}
   bool overlap(const Mask&b)const{for(int i=0;i<NZ;i++)if(v[i]&b.v[i])return true;return false;}
   Mask add(const Mask&b)const{Mask c;for(int i=0;i<NZ;i++)c.v[i]=v[i]|b.v[i];return c;}
@@ -12,7 +13,7 @@ struct Mask {
 };
 int ids[117649],cls[NS];
 array<uint8_t,7> st[NS];
-uint16_t change[NS][NS];
+uint16_t change[NS][NS],relClass[NS][NS];
 
 struct Shape{int d,l,end;vector<int> state;};
 vector<Shape> z;
@@ -41,7 +42,7 @@ const G& group(int s,int i){
  auto &g=cache[(key*11400714819323198485ull)>>(64-bits)];
  if(g.key==key)return g;
  g.key=key;g.mask=Mask{};
- const auto &h=z[i];for(int x:h.state)g.mask.set(cls[change[s][x]]);g.tail=change[s][h.end];return g;
+ const auto &h=z[i];for(int x:h.state)g.mask.set(relClass[s][x]);g.tail=change[s][h.end];return g;
 }
 
 int weight(int x){return x==0?0:x==1?4:5;}
@@ -52,10 +53,12 @@ int waste(int i,int j,int k){
  return w+(k<8?0:k<52?5:k<348?10:15);
 }
 int main(int argc,char**argv){
- if(argc!=3&&argc!=4)return 2;
+ if(argc!=3&&argc!=4&&argc!=6)return 2;
  U=18;R=858;E=39;const int depth=atoi(argv[2]);
- if(depth<1||depth>47)return 2;
- uint64_t limit=argc==4?stoull(argv[3]):0;
+ if(depth<1||depth>35)return 2;
+ uint64_t limit=argc>=4?stoull(argv[3]):0;
+ const int shard=argc==6?atoi(argv[4]):0, shards=argc==6?atoi(argv[5]):1;
+ if(shards<1||shard<0||shard>=shards)return 2;
  corridors(3);if(E>=5)corridors(4);if(E>=10)corridors(5);if(E>=15)corridors(6);ne=normTargets.size();
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
  do{ids[code(a)]=i;st[i++]=a;}while(next_permutation(a.begin(),a.end()));
@@ -71,6 +74,7 @@ int main(int argc,char**argv){
    y={p[2],p[3],p[4],p[5],p[1],p[6],p[0]};T[u][1789]=ids[code(y)];
    for(int j=0;j<NS;j++){const auto &q=st[j];int c=0;for(int k=0;k<6;k++)c=7*c+p[q[k]];change[u][j]=ids[c];}
  }
+ for(int u=0;u<NS;u++)for(int v=0;v<NS;v++)relClass[u][v]=cls[change[u][v]];
  ifstream in(argv[1]);int d,l;string steps;
  while(in>>d>>l>>steps){
   const int f=5-(steps.front()-'0'),b=5-(steps.back()-'0');
@@ -87,6 +91,8 @@ int main(int argc,char**argv){
 
  cache.resize(1u<<bits);
  const int n=z.size(),INF=999;
+ const int packed=find(words.begin(),words.end(),"55555")-words.begin();
+ assert(packed<n&&prices[packed].d==0&&prices[packed].e==0);
  array<array<array<int,3>,3>,19> minimum;
  for(auto& v:minimum)for(auto& w:v)w.fill(INF);
  vector<vector<int>> cells((U+1)*9);
@@ -133,6 +139,29 @@ int main(int argc,char**argv){
   return v;
  };
  auto len=[](int k){return k==1788?1:k==1789?2:k<8?3:k<52?4:k<348?5:6;};
+
+ using Option=pair<int,uint16_t>;
+ unordered_map<uint64_t,vector<Option>> tails;
+ auto finalOptions=[&](int i,int u,int need,int e)->const vector<Option>& {
+  const uint64_t key=((uint64_t(i)*(U+1)+u)*2+need)*(E+1)+e;
+  auto [it,inserted]=tails.try_emplace(key);
+  auto &v=it->second;
+  if(!inserted)return v;
+  const auto g=group(0,i);
+  for(auto [d,f,l,k,cap,su]:routes(1,u,prices[i].last,need,e)){
+   for(int j:cells[ci(d,f,l)]){
+    if(prices[j].e>cap)break;
+    const int first=k==1?1788:k==2?1789:0,stop=k<3?first+1:ne;
+    for(int r=first;r<stop;r++){
+     if(prices[j].e+waste(i,j,r)+su>e)break;
+     auto b=group(T[g.tail][r],j).mask;
+     if(r==1788)b.clear(cls[g.tail]);
+     if(!g.mask.overlap(b))v.push_back({j,r});
+    }
+   }
+  }
+  return v;
+ };
  vector<pair<int,int>> trace;
  uint64_t starts=0,visits=0,tested=0,hits=0;
  bool truncated=false;
@@ -154,6 +183,26 @@ int main(int argc,char**argv){
    return;
   }
   const auto g=group(s,i);
+  // For a maximal packed T3 run, canonical spellings use k=0
+  // throughout, or k=6 only as their last join. An independently
+  // replayed mask and exit check certifies identical continuations.
+  const bool afterSwitch=i==packed&&trace.size()>=2&&trace.back().second==6&&trace[trace.size()-2].first==packed;
+  if(h==1){
+   for(auto [j,r]:finalOptions(i,u,need,E-e)){
+    if(i==packed&&j==packed&&r<8&&(afterSwitch||(r!=0&&r!=6)))continue;
+    const int v=e+prices[j].e+waste(i,j,r),nextCost=cost+prices[j].cost+len(r);
+    if(nextCost>R)continue;
+    const int t=T[g.tail][r];auto b=group(t,j).mask;
+    if(r==1788)b.clear(cls[g.tail]);
+    ++tested;
+    if(mask.overlap(b))continue;
+    trace.push_back({j,r});
+    dfs(0,j,t,0,0,v,nextCost,mask.add(b));
+    trace.pop_back();
+    if(truncated)break;
+   }
+   return;
+  }
   for(auto [d,f,l,k,cap,su]:routes(h,u,prices[i].last,need,E-e)){
    if(truncated)return;
    for(int j:cells[ci(d,f,l)]){
@@ -161,12 +210,27 @@ int main(int argc,char**argv){
     if(cheap>cap||truncated)break;
     const int first=k==1?1788:k==2?1789:0,stop=k<3?first+1:ne;
     for(int r=first;r<stop;r++){
+     if(i==packed&&j==packed&&r<8&&(afterSwitch||(r!=0&&r!=6)))continue;
      const int v=e+cheap+waste(i,j,r),nextCost=cost+prices[j].cost+len(r);
      if(v+su>E)break;
      if(nextCost>R)continue;
-     const int t=T[g.tail][r];auto b=group(t,j).mask;
-     if(r==1788)b.clear(cls[g.tail]);
+     const int t=T[g.tail][r],mergeClass=r==1788?cls[g.tail]:-1;
      ++tested;
+     // On a cache miss, sample actual relabeled classes first.
+     // Discovering even one forbidden overlap is conclusive.
+     const uint64_t key=t*z.size()+j+1;
+     if(cache[(key*11400714819323198485ull)>>(64-bits)].key!=key){
+      const auto& raw=z[j].state;
+      const int stride=max(1,int(raw.size()/10));
+      bool collision=false;
+      for(int q=0;q<(int)raw.size();q+=stride){
+       int a=relClass[t][raw[q]];
+       if(a!=mergeClass&&mask.has(a)){collision=true;break;}
+      }
+      if(collision)continue;
+     }
+     auto b=group(t,j).mask;
+     if(mergeClass>=0)b.clear(mergeClass);
      if(mask.overlap(b))continue;
      trace.push_back({j,r});
      dfs(h-1,j,t,u-d,need&&(k==3),v,nextCost,mask.add(b));
@@ -182,8 +246,8 @@ int main(int argc,char**argv){
   if(e+lower[depth][U-p.d][p.last][1]<=E)root.push_back(i);
  }
  sort(root.begin(),root.end(),[](int i,int j){return prices[i].d>prices[j].d;});
- for(int i:root){
-  const auto p=prices[i];
+ for(size_t ix=shard;ix<root.size();ix+=shards){
+  const int i=root[ix];const auto p=prices[i];
   trace={{i,-1}};++starts;
   const auto first=group(0,i).mask;
   dfs(depth,i,0,U-p.d,1,p.e+weight(p.first),p.cost,first);

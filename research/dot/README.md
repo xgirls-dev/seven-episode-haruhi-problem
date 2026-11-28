@@ -1591,3 +1591,61 @@ path checks and ring controls. Pass a single integer to try
 a different number of joins. A surviving path profile need
 not have a completion. The verifier never equates a
 computational cutoff with an impossibility proof.
+
+### Deficit eighteen: five joins excluded, and a 35-join ceiling
+
+A disjoint run of consecutive zero-deficit, zero-slack
+`55555` chains linked by length-three seams has the same
+footprint for each fixed surviving length. For each of
+the lengths one, two and three, the two possible actual
+exit states are represented by using corridor index 0
+throughout, or index 6 only on the last join. The replay
+checks that both representatives really occur among the
+disjoint paths. Replacing a maximal run by the matching
+representative preserves its entire class footprint, entry,
+exit, joins, deficit, charge, and spelling length. The
+verifier now applies this rule, and memoizes the exact
+single-join suffix choices subject to the adjacent masks,
+while still testing the complete path mask at each step.
+
+The revised scan replays depths one through four and
+excludes **five joins** as well. At depth five six disjoint
+shards of the normalized first-block list visited
+62,021,946 feasible prefixes and found no complete path
+(473,849 starting shapes; no cutoff). A path must now
+have at least six joins.
+
+There is also a tighter upper bound. Divide the special
+joins into runs along ordinary strands, so two joins share
+a strand only when they both touch that very strand. An
+ordinary strand of length $\ell$ contributes $5-\ell$
+units of deficit. Every contiguous subrun with $m$ special
+joins must have total deficit at least $m$ on its $m+1$
+incident strands:
+
+1. Otherwise choose a violating interval minimal under
+   inclusion. Each end strand has deficit zero, since
+   removal of its incident join leaves a non-violating
+   proper subinterval. No internal deficit can be zero:
+   splitting at a zero would leave a shorter violation
+   on at least one side. Thus all internal deficits are
+   exactly one.
+2. A single join between deficit-zero strands is tight
+   and cannot occur at $X=0$. In a longer minimal violation
+   all joins must be $q$, since a B would need an endpoint
+   deficit at least two to avoid being tight.
+3. The resulting word is $O^5 q (O^4 q)^k O^5$ for $k\ge1$.
+   Ignoring only the trivial $q$-endpoint merges, the
+   normalized controls for $k=1,\ldots,5$ first revisit a
+   class at physical move 16, 21, 26, 31, and 35,
+   respectively. For $k>5$, move 35 lies in the next
+   internal $O^4$ rather than the final $O^5$; the prefix
+   through that move is identical. Thus all such words
+   contradict $X=0$.
+
+Different runs have disjoint sets of incident ordinary
+strands, so $q+B\le U=18$. Since
+$C+7K+q+6T_3+12T_4+18T_5+24T_6=102$, there can be at
+most 17 long joins if $K=0$, or at most 15 if $K=1$.
+The open counts are now **6 through 35** (up to 33 in the
+one-rotor case). The length optimum remains unresolved.
