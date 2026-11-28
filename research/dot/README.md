@@ -1329,3 +1329,71 @@ default. To replay only the last boundary, run
 The result is a restriction on any shortest sub-5,905
 solution. The optimum itself remains open.
 
+### A shared repeat ledger closes deficit sixteen
+
+The unrestricted cutoff for any shortest word of length
+at most 5,904 is now **$U\ge17$**. At $U=16$ the maximum
+budget is $H=33$. The filtered chain census has 231,891
+rows and ten A-only multisets. There are 116 no-mixed
+checks and 137 mixed checks.
+
+**Path without mixed cycles.** The unmarked path relaxation
+at $S=K=0$ can attain slack 32 against a budget of 33.
+This apparent witness ignores a necessary condition: if
+$q=B=0$, the preceding restricted certificate has already
+excluded every $U\le23$. In the no-mixed case all $q$ and B
+moves must be on the open path. Add a single flag to the
+finite graph recording whether either appears; minimize
+over marked arrivals only. The bound rises from 32 to 38.
+This excludes the open case, without assuming $q=B=0$ for
+the general proof. The verifier tests both graph versions
+where appropriate.
+
+**Mixed cycles.** The earlier independent convolution lets
+each piece use the whole repeat allowance, even though the
+actual pieces share it. Let $r_{\rm true}$ be a piece's
+within-piece repeated-class slots after the trivial $q$
+merges, $b_{\rm true}$ its tight forest-witness count, $v$
+its bonus value, and $e$ its intrinsic plus unused slack
+(including long-seam charges). If $X=S-N$, at fixed actual
+cycle counts the budget identity contains
+\[
+ \sum(e+5r_{\rm true}-v)+5\bigl(X-\sum r_{\rm true}\bigr).
+\]
+The last term is nonnegative. Drop it rather than assuming
+the entire available budget is used. It is safe to impose
+a common cap on the sum using $X'\ge X$, as in the
+nonrotor-multiset relaxation, but **not** to add the
+discarded penalty with $X'$ in place of $X$.
+
+To make this cheaper than complete-mask enumeration, retain
+the local Dijkstra ledger. For a reachable state let $a$
+be the adjacent overlap count, and $b$ the observed tight
+witness count. For an open path use a lower repeat count
+$r=\max(a,b)$. In a cyclic cut use
+$r=\max(0,\lceil(a-2)/2\rceil,b+\eta)$, where
+$\eta\in\{0,1\}$ allows the cut seam to hide one tight
+witness. The cut ignored all seam costs; granting that
+possible additional witness as if it had full reward five
+is a relaxation. For the open path take $\eta=0$.
+The Dijkstra cost already includes $5b-v$ on the observed
+part. Add $5(r-b-\eta)$ and the appropriate endpoint
+costs. For the actual piece and the choice of $\eta$
+equal to the hidden witness count, the result is no
+greater than its true charge $e+5r_{\rm true}-v$
+and $r\le r_{\rm true}$.
+
+Keep the minimum by $(u,r)$ and convolve over both deficit
+and repeat count, enforcing the one cap on the **sum** of
+the repeats. The fixed winding pieces use the existing
+charges and deficit debits; the ordinary/$q$ double winding
+is represented by the zero entry. The shared table rejects
+all 137 mixed checks at $U=16$ without requiring a
+full-mask fallback. The older eight deficit-15 fallback
+cases were also replayed with the shared ledger locally
+and remain empty.
+
+Run `node research/dot/verify-endpoint-frontier.js 16`.
+This is still a necessary restriction on a shorter
+playlist; 5,905 has not been proved optimal.
+

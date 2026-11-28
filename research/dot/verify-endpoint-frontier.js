@@ -64,7 +64,7 @@ function windingControls(){
 }
 windingControls();
 try{
- const source={shapes:"verify-frontier-shapes",path:"verify-frontier-path",mix:"verify-frontier-mixed",exact:"verify-frontier-small-exact"};
+ const source={shapes:"verify-frontier-shapes",path:"verify-frontier-path",mix:"verify-frontier-mixed",exact:"verify-frontier-small-exact",marked:"verify-frontier-marked",shared:"verify-frontier-shared"};
  const bin={};
  const flags=(process.env.HARUHI_CXX_FLAGS||"").trim().split(/\s+/).filter(Boolean);
  for(const [k,v] of Object.entries(source)){
@@ -72,9 +72,9 @@ try{
   run(process.env.CXX||"g++",["-O3","-std=c++20",...flags,path.join(__dirname,v+".cpp"),"-o",bin[k]]);
  }
  const args=process.argv.slice(2).map(Number);
- const targets=args.length?args:[13,14,15];
+ const targets=args.length?args:[13,14,15,16];
  for(const U of targets){
-  assert(Number.isInteger(U)&&U>=13&&U<=15);
+  assert(Number.isInteger(U)&&U>=13&&U<=16);
   const H=3*U-15;
   run(bin.shapes,[U,H],full);
   const rows=fs.readFileSync(full,"utf8").trim().split("\n").map(l=>l.split(" "));
@@ -95,7 +95,9 @@ try{
   let pathCalls=0,mixCases=0,fallback=0;
   for(const [d,e,k] of multisets){
    for(let x=0;x<=H-e-k;x++){
-    const out=values(run(bin.path,[input,U,858,x+k,k,d,e]));
+    const params=[input,U,858,x+k,k,d,e],marked=U===16&&d===0&&x===0;
+    let out=values(run(marked?bin.marked:bin.path,params));
+    if(U===16&&out[5]<=out[4])out=values(run(bin.marked,params));
     assert.deepEqual(out.slice(0,5),[U-d,858,x+k,k,H-e-x-k]);
     assert(out[5]>out[4],JSON.stringify({U,d,e,k,x,out}));
     pathCalls++;
@@ -107,6 +109,34 @@ try{
     const rem=U-d-7*b;if(rem<0)continue;
     for(let S=P+k;S<=H-5*P-27*b-e;S++){
      const E=H-S-5*P-27*b-e,X=S-P-k;
+     if(U===16){
+      function table(cyclic){
+       const id=[rem,E,X,cyclic].join(":");
+       if(!memo.has(id)){
+        const rows=run(bin.shared,[input,rem,E,X,cyclic]).split("\n").filter(Boolean).map(s=>s.split(":").map(Number));
+        assert(rows.every(a=>a.length===3&&a.every(Number.isInteger)));
+        memo.set(id,rows);
+       }
+       const a=memo.get(id);
+       if(cyclic)assert(a.some(r=>r[0]===0&&r[1]===0&&r[2]===0));
+       return a;
+      }
+      let m=new Map([["0:0",0]]);
+      for(let i=0;i<=P-b;i++){
+       const next=new Map();
+       for(const [key,v] of m){const [u,r]=key.split(":").map(Number);
+        for(const [du,rr,w] of table(i!==0?1:0)){
+         if(u+du>rem||r+rr>X||v+w>E)continue;
+         const key=(u+du)+":"+(r+rr);
+         next.set(key,Math.min(next.get(key)??Infinity,v+w));
+        }
+       }
+       m=next;
+      }
+      assert(![...m.keys()].some(k=>k.startsWith(rem+":")),JSON.stringify({U,d,e,k,P,S,E,X}));
+      mixCases++;
+      continue;
+     }
      function get(cyclic){
       const id=[rem,E,X,cyclic].join(":");
       if(!memo.has(id))memo.set(id,values(run(bin.mix,[input,rem,E,X,cyclic])));
