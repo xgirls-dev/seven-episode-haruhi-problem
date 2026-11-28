@@ -38,7 +38,9 @@ Two open cases in the restricted proof are paths using more than seven arcs outs
 
 The count and connectivity filters for pairs of cycles chosen from periods 64 and 104 are complete. Exact cover of the [4,226 surviving pairs](continuation/attachment-mixed64-104-pairs.jsonl) is now complete as well. Every row has `"length": null` and `"capped": false`. The maximum node count is 204. Of the 4,226 pairs, 4,074 use periods 64 and 104, and 152 use two period-64 cycles; the scan that wrote the list admits both. [Filter summary](continuation/attachment-mixed64-104-scan-summary.log) · [Exact-cover output](continuation/attachment-mixed64-104-results.jsonl)
 
-Further searches from 28 November 2026, all negative inside the families they name, are written up in the [continuation notes](continuation/README.md). They include ordinary-six-cycle completions of high-scoring archived paths with no exceptional cycle, a period-35 attachment search, and direct edits of the 98 record words. None produced a word of 5,904 or fewer.
+Further searches from 28 November 2026, all negative inside the families they name, are written up in the [continuation notes](continuation/README.md). They include ordinary-six-cycle completions of high-scoring archived paths with no exceptional cycle, a period-35 attachment search, and direct edits of the 98 record words. A later census found a simple cycle of period 173 and score 11; on the archived paths it produces one ordinary-six-cycle candidate, and that candidate has no completion. None of this produced a word of 5,904 or fewer.
+
+Checkable claims, each with a verifier that recomputes rather than rereads a log, are indexed in [certificates/README.md](certificates/README.md).
 
 A shorter construction should include the full word and the command output from the independent playlist checker. An exclusion should include the precise family it covers, a verifier we can rerun, and a record of any capped or unfinished runs.
 
