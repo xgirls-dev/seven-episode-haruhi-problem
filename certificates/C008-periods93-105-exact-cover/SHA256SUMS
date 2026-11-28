@@ -1,0 +1,9 @@
+cc6c34240a0c1ee19c8c09fb9afffde67b7de8b2414302c1aa735afb91893ba9  STATEMENT.md
+aeac566b53e7d084ee695ab1195b088f1959166f33e8e67c6844b2c3618fac2e  verify.py
+c7f667396b78bd78551e28228ed3b317dcb8389c3b2f32be88a5e07151cb71e2  pairs.jsonl
+3c3cf63f8fc014998f504f566b1d62696471fe1cfafe9e5893cca19570a2ffe9  ../../continuation/finish-attachments.py
+03219d1ca53294bb2410dbe490717ec629591d2231607db45296afcddfd47bfd  ../../continuation/scan_long_attachments.py
+917cc2c61a721b5ce40c106ada30eb68f91b655e4bf19777aefd42b188e5ee44  ../../research/turn3/dna/euler_mixed.py
+132544b81d8df7a6e6aab584dff944a3a1726b68cb649ec418a5068441231810  ../../research/turn3/dna/cycles-6.txt
+29e28029551d5590ba64381c839d8a5215762a5bfbb9cc72436e036a4aa62adc  ../../research/turn3/dna/cycles-12-12.txt
+7d04098779d7b60e82a3169965cff6bccdc72aab4b392a24b5382e2f5899f4c1  ../lemmas/six-cycle-fill.md
