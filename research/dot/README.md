@@ -1497,3 +1497,97 @@ Run `node research/dot/verify-endpoint-frontier.js 18` for this
 classification. The 5,905 construction remains the best
 witness in this repository; these restrictions are not an
 optimality proof.
+
+### Deficit eighteen: the path needs at least five joins
+
+In the remaining 5,904 case, cut the open path at every $q$,
+B or long corridor. The pieces are the same normalized A-chains
+as before. The exact check now excludes **one through four
+joins**. Zero joins was already excluded by the $q$/B marker.
+The check relabels each chain into the actual path and carries
+the whole 720-class mask. It discards only the class merge
+inherent in a $q$ join, not other overlaps. All possible
+maximum-overlap corridors are enumerated, including long
+ones; the small suffix table uses endpoint categories merely
+as a lower bound for pruning.
+
+| Joins | Exact prefixes visited | Complete paths |
+| ---: | ---: | ---: |
+| 1 | 975 | 0 |
+| 2 | 32,442 | 0 |
+| 3 | 572,560 | 0 |
+| 4 | 6,848,194 | 0 |
+
+There is also an upper bound on the number of joins in this
+branch. Let $C$ and $K$ count the ordinary rings and rotors,
+$A_p$ count A joins inside the open path, and $T_j$ count its
+long corridors of length $j$. The full open-path charge is
+$39-K$, and there are no tight $q$/B joins at $X=0$. The
+charge formula gives
+\[
+ A_p=37+K-B+4\sum_{j=3}^6 T_j+\sum_{j=3}^6 5(j-3)T_j.
+\]
+Combining this with $O_p=5(A_p+B+q+\sum T_j+1)-18$
+and the optional spelling length gives
+\[
+ C+7K+q+6T_3+12T_4+18T_5+24T_6=102.
+\]
+A non-tight $q$ requires at least one missing ordinary step
+on some endpoint strand, and a non-tight B requires at
+least two. Each strand has at most two incident joins.
+Consequently $q+2B\le36$, and the preceding identity gives
+$q+6\sum T_j\le102$. Together these give at most 47 joins.
+The exact count range still open here is **5 through 47**.
+
+The special packed chain `55555` has deficit and intrinsic
+slack zero and visits 30 classes. Between two such chains
+the only cheap non-tight joins are length-three corridors.
+Exactly two of their eight normalized choices keep the two
+masks disjoint. There are 2, 4, 8, and 0 disjoint extensions
+of one, two, three, and four consecutive length-three joins
+between these packed chains. Thus five such packed pieces
+in succession require a repeat or a more expensive join.
+At each of the three surviving lengths, every spelling
+covers the same class set and there are only two exit states.
+Thus a maximal cheap packed run can be represented by two
+exact transitions per surviving length rather than one per
+spelling. The bounded checks above did not rely on this
+compression.
+
+#### Completing a path with rings
+
+Contract all classes of a candidate path to one root. At
+$X=0$, selected rings and the optional rotor must form a
+tree in the class/piece incidence graph. In particular a ring
+touching a current component twice creates a cycle. Filter
+such rings, build the remaining incidence graph, and check
+connectivity. An incidence bridge separating two required
+class components forces its ring. Contract all forced rings
+and repeat. Two forced rings creating a cycle prove that
+the candidate cannot be completed. If propagation neither
+finishes nor contradicts it, branch on the rings incident to
+one unresolved component or report undecided.
+
+For $K=1$ there is a cheap screen before choosing a rotor.
+With the root already contracted, partition the classes by
+connectivity in the relaxed graph of eligible ordinary
+rings. A viable rotor must meet each part. For a part with
+$n_i$ class vertices and $a_i$ rotor ports, its selected
+ordinary rings form a forest with $a_i$ roots, so
+$n_i-a_i$ is a nonnegative multiple of five. After fixing a
+rotor, the same forced-ring propagation applies.
+
+The controls reconstruct a 5,905 word from the record's
+supplementary path and its 66 rings and check all 5,040
+permutations. They also replay valid contracted subforests and
+synthetic positive one-rotor controls. Among 400 one-class
+perturbations of the record root mask, the old ring-union
+check rejects 253. The new forced-ring test rejects another
+102 without branching. The perturbations are only test
+masks, not candidate playlists.
+
+Run `node research/dot/verify-u18-rooted.js` for the bounded
+path checks and ring controls. Pass a single integer to try
+a different number of joins. A surviving path profile need
+not have a completion. The verifier never equates a
+computational cutoff with an impossibility proof.
