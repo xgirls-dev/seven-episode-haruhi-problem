@@ -2806,3 +2806,43 @@ The open unmarked branch now has only ordinary
 rings and zero-deficit rotors, with $0\le K\le4$.
 The marked deficit-24 cases and the overall minimum
 remain open.
+
+### Deficit 24: four rotors excluded in the remaining unmarked branch
+
+With no nonrotor or mixed cycle, and $q=B=W=0$,
+$R=858$ and $S=K$, the path is class-simple. It spends
+all 24 deficit units and loss $9-K$. The ring count
+is $C=96-6D-7K$. For four rotors, the path therefore
+has loss five, with $C=68-6D$ and $0\le D\le11$.
+
+The complete normalized path-chain bank through
+deficit 24 and loss nine can be generated without a
+full deficit-24 DFS. A direct census through deficit
+18 gives 62,304 spellings. At each higher deficit,
+split at a boundary nearest half the total deficit.
+A strand contributes at most five, so both halves
+have deficit in the range 5–14. Their losses sum to
+the joined chain's loss plus five and are nonnegative.
+Each half thus has loss at most fourteen. Among the
+530,866 half spellings, 138,596,743 ordered pairs
+satisfy the split budgets for total deficits 19–24
+and joined loss at most nine. Relabel the left class
+mask into the phase following its seam A move and
+compare with the normalized right mask. There are
+164,867 disjoint pairs, giving 12,601 distinct higher
+spellings after deduplication. The deficit-19 portion
+agrees with a direct census. The completed bank has
+74,905 spellings.
+
+At $K=4$, restrict to loss at most five. Odd-deficit
+chains require loss at least two and occur in pairs,
+so an odd-deficit chain may use at most three loss.
+This leaves 889 chain spellings. The exact path census
+finds 3,777 distinct masks. In every instance even
+the enlarged union of all eligible ordinary rings
+and rotors misses a required class.
+
+Replay with `node research/dot/verify-u24-pure-four.js`.
+The $K=0$ through $3$ unmarked cases and the marked
+cases are not settled here. The best known length
+is still 5,905.
