@@ -2747,3 +2747,62 @@ bank to its requested loss cap. Replays give the same
 earlier results. The unmarked $S=K$, $W=0$ case and
 marked cases remain open, and 5,905 is still an upper
 bound.
+
+### Deficit 24: no unmarked nonrotor A-only cycle
+
+The remaining unmarked case has $q=B=W=0$, $R=858$,
+$S=K$, and $M+K=9$. The incidence network is a tree,
+so a literal cut of an A-only cycle at its closing A
+gives a class-simple A-chain. Its deficit is even by
+parity: if the cycle has $b$ strands, its $6b-u$
+moves are all odd position permutations. An existing
+cycle can have loss at most eight, because it uses
+one unit of $K$.
+
+Direct enumeration through deficit 18 gives the
+following literal A closures, with multiplicities of
+normalized spellings:
+
+| Deficit | Loss | Closures |
+| ---: | ---: | ---: |
+| 0 | 0 | 1 |
+| 2 | 7 | 1 |
+| 6 | 7 | 15 |
+| 8 | 5 | 4 |
+| 18 | 8 | 11 |
+
+For deficits 20, 22 and 24, split at a strand boundary
+nearest half the full deficit. Each half has deficit
+between 6 and 14. Their losses sum to the original
+loss plus five and are each nonnegative, so each is
+at most 13. Record each half's normalized permutation
+after its own closing A. The two permutations must
+be inverses for the juxtaposition to close literally.
+Among the 351,298 half spellings in the retained
+deficit range, 72,035 ordered pairs pass the arithmetic
+and inverse-phase filters. Every concatenation repeats
+a class. This completes the closure table.
+
+Every nonrotor has loss at least five, so there can
+be at most one. Write $k=K-1$ for the remaining
+rotors. The nonrotor and the open path together
+have deficit 24 and loss $8-k$; the path loss is at
+most three. With even total path deficit, this again
+allows only even-deficit path chains. The ring count
+is $C=89-6D-7k$, where all $D$ length-three joins are
+on the open path. Use the fixed-piece test above,
+with one literal nonrotor replacing the mixed cycle.
+Of 36,809,640 budget-compatible pairs, 329 pass the
+first coverage and overlap tests and 12 pass full
+union coverage. All 12 have $k=0$. Contract each
+fixed piece, retain every ordinary ring eligible
+against the contracted fixed pieces, and test
+connectivity in that relaxed graph. It is disconnected
+in every case (six profiles at $D=0$, four at $D=1$,
+two at $D=4$). Thus none completes.
+
+Replay with `node research/dot/verify-u24-nonrotor.js`.
+The open unmarked branch now has only ordinary
+rings and zero-deficit rotors, with $0\le K\le4$.
+The marked deficit-24 cases and the overall minimum
+remain open.
