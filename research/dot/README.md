@@ -244,3 +244,23 @@ Enumerate the 12 normalized chain shapes satisfying those per-chain loss conditi
 There are exactly $5C$ classes missing from each path. A connected fill must therefore add exactly five new classes per ordinary cycle. Any ring that meets two or more path classes is unusable. For every one of the 196 profiles, at least one missing class lies on no usable ring. No exact-cover call is needed.
 
 Reproduce the shape census, path enumeration and coverage test with `node research/dot/verify-u17.js` from the repository root. The search is independent of the record catalogue. This closes only the stated family, not the unrestricted 5,904 question.
+
+
+## November 28, 2026: exclude the exact deficit-18 boundary
+
+**Claim.** No shortest word of at most 5,904 plays with $q=B=0$ admits a simple-piece decomposition with $U=18$. The corresponding family therefore requires $U\ge19$.
+
+The chain table extends to $f(18)=35$, with nonnegative loss through 18. At $U=18$, the exact score is $27-M-K-6(S-K)-W$. As before it is 4 modulo 5 and must be at least 24. Thus $R=858$, $S=K$, $W=0$, and $M+K=3$. Every nonordinary cycle uses at least one duplicate slot. Hence all length-three corridors are on a class-simple open path, and the only allowed nonordinary cycles are the $K$ A-only cycles. Exhausting the chain shapes with loss at most three leaves just one shape that closes via A: the deficit-zero, 30-class, weight-35 cycle. Also, every odd-deficit chain costs at least two loss; an even total deficit of 18 would require an even number of odd chains, and two would exceed the loss budget. The path therefore uses only the 130 normalized even-deficit chain shapes with loss at most three.
+
+Enumerate their compatible sequences under the eight possible normalized length-three corridors, rejecting class overlap and totals over the deficit and loss allowances. With $D$ length-three corridors and $K=3-M$, the count of ordinary six-cycles is $C=102-6D-7K$, so at most 17 corridors are needed. Deduplication by $(K,D,\text{class mask})$ gives:
+
+| Weight-35 cycles $K$ | Path profiles | Fails coverage test | Exact-cover failures |
+| --- | ---: | ---: | ---: |
+| 0 | 6,231 | 6,209 | 22 |
+| 1 | 626 | 624 | 2 |
+| 2 | 32 | 32 | 0 |
+| 3 | 0 | 0 | 0 |
+
+For the simultaneous fill, the number of missing classes is exactly $5C+29K$. Contract the whole path to a root. In the incidence graph each chosen ordinary or weight-35 cycle meets six or 30 class vertices, counting parallel links after contraction. Connectedness requires a tree: the number of links minus vertices plus one is $5C+29K$ minus the missing class count, which is zero. Thus every valid fill can assign exactly five or 29 distinct new classes to each corresponding cycle, leaving one attachment class, and no cycle can touch two classes of the initial path. The union of these usable masks is the initial coverage test. For survivors, search the assignments with exact cycle counts, rejecting any choice that would introduce a loop into the incidence graph. All 24 exact-cover runs finished with no hit and no cap; the largest used 29 search nodes.
+
+Run `node research/dot/verify-u18.js` from the repository root to reproduce the mathematical enumeration. Neither the exclusion nor the verifier uses the record catalogue. This is not an unrestricted lower bound.
