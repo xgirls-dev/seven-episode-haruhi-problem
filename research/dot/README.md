@@ -2198,3 +2198,63 @@ Ordinary connectivity excludes 968, and forced-forest
 propagation excludes the other 15. No completion is left
 undecided. Run `node research/dot/verify-u22-two-replay.js`
 for this finite branch. The single-core case remains open.
+
+#### A single component of excess three or four is also excluded
+
+The cheap single-core frontier is now closed at both
+excesses three and four. The one surviving component at
+deficit 22 must therefore have **excess at least five**.
+
+The old physical core census contains every eligible
+component through excess four below deficit 22. At
+deficit 22, split the census by intrinsic charge per
+A-chain. On the thin side with all terms at most 46,
+the full-budget adjacent-mask transfer gives lower charge
+49, so it excludes excess three and four. On the heavy
+side there is exactly one term of charge at least 47.
+That term has deficit at least 11, since the intrinsic
+charge of an A-chain is at most $4+4u$. All remaining
+terms, their seam waste, and the outside endpoint weights
+have total charge at most four. The exact tail catalogue
+exhausts both sides at deficits up to 11 and charges up
+to four, using the 31 affordable small shapes. This gives
+29 tails including eligible empty tails. For each expensive
+central chain and resource-compatible tail pair, check the
+left mask in reversed orientation, the right mask in
+forward orientation, and all intersections with the central
+mask. There are 249,584 eligible expensive central shapes
+and 673,654 compatible tests; none gives a physical core
+in the checked even deficits (20 or 22) through excess
+seven. There is no expensive term at the smaller even
+deficits, and all required odd thresholds were checked
+in the preceding deficit-21 proof.
+
+The 29 excess-three and 281 excess-four spellings can
+now be assembled with their actual repeat-cut extensions
+and length-three wings. To reduce redundant work, reverse
+the whole physical word when necessary so the left wing
+has no greater total loss than the right. Its loss is
+then at most half the remaining budget. This orientation
+does not limit either wing's individual deficit; the sum
+must be the exact remaining deficit. A prospective right
+wing must be extendable to some resource-compatible
+left wing, and the final pair is checked for full
+mask disjointness. All cyclic attempts fail the literal
+A/B closure, and no repeat-cut open profile survives.
+
+At excess three, 18,832 physical combinations give
+14,231 distinct mask-and-rotor profiles. At excess
+four, 42,034 combinations give 29,708 distinct profiles.
+Every profile fails completion. Some require three rotors;
+the generalized check can reject when an outside class
+has neither an eligible ring nor any individually eligible
+rotor. Exact rotor tuple and rooted-forest checks are
+available if this necessary test does not settle a mask.
+Positive three- and four-rotor controls verify the
+extension. No profile was rejected by a time or node cutoff.
+
+Replay these branches with
+`node research/dot/verify-u22-two-replay.js --cheap`.
+The remaining single-core cases of excess five through seven
+are not excluded here. The unrestricted cutoff is still
+$U\ge22$.
