@@ -1286,3 +1286,46 @@ Run `node research/dot/verify-endpoint-frontier.js` for these
 boundaries. The earlier endpoint verifier covers $U\le12$.
 There is no new numerical lower bound on playlist length.
 
+### Deficit fifteen
+
+The unrestricted cutoff is now **$U\ge16$** for a shortest
+word of length at most 5,904. At $U=15$, $H=30$. The chain
+census has 96,264 rows and the same seven A-only multisets
+as at $U=14$. All 89 no-mixed checks fail. No B winding can
+fit, since its charge 32 plus one incidence would require
+at least 33 units.
+
+Of the 96 mixed checks, the fast transfer settles 88. In the
+other eight, discarding distant overlaps leaves a spurious
+route through the relaxed graph. They have no nonrotor A-only
+cycle and at most five remaining slack:
+
+| $P$ | $S$ | Remaining slack |
+| ---: | ---: | ---: |
+| 2 | 17 | 3 |
+| 2 | 18 | 2 |
+| 3 | 10 | 5 |
+| 3 | 11 | 4 |
+| 3 | 12 | 3 |
+| 3 | 13 | 2 |
+| 3 | 14 | 1 |
+| 3 | 15 | 0 |
+
+For these cases enumerate each piece with its complete
+rotation-class mask rather than counting only adjacent
+overlaps. The relaxed repeat budget per piece is still
+$S-P-k$. A $q$ entry merges its endpoint class during the
+scan; a cyclic closing $q$ merges one additional slot.
+Record each piece's deficit and intrinsic plus unused
+slack, adding the nonnegative $5-\mathrm{bonus}$ charge
+for its tight forest witnesses. The deficit-zero $q$
+winding control is again included with cost zero. After
+convolving the resulting minimum tables, none of the
+eight cases admits deficit fifteen within its budget.
+
+The frontier verifier now runs deficits 13, 14 and 15 by
+default. To replay only the last boundary, run
+`node research/dot/verify-endpoint-frontier.js 15`.
+The result is a restriction on any shortest sub-5,905
+solution. The optimum itself remains open.
+

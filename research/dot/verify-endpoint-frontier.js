@@ -64,7 +64,7 @@ function windingControls(){
 }
 windingControls();
 try{
- const source={shapes:"verify-frontier-shapes",path:"verify-frontier-path",mix:"verify-frontier-mixed"};
+ const source={shapes:"verify-frontier-shapes",path:"verify-frontier-path",mix:"verify-frontier-mixed",exact:"verify-frontier-small-exact"};
  const bin={};
  const flags=(process.env.HARUHI_CXX_FLAGS||"").trim().split(/\s+/).filter(Boolean);
  for(const [k,v] of Object.entries(source)){
@@ -72,9 +72,9 @@ try{
   run(process.env.CXX||"g++",["-O3","-std=c++20",...flags,path.join(__dirname,v+".cpp"),"-o",bin[k]]);
  }
  const args=process.argv.slice(2).map(Number);
- const targets=args.length?args:[13,14];
+ const targets=args.length?args:[13,14,15];
  for(const U of targets){
-  assert(Number.isInteger(U)&&U>=13&&U<=14);
+  assert(Number.isInteger(U)&&U>=13&&U<=15);
   const H=3*U-15;
   run(bin.shapes,[U,H],full);
   const rows=fs.readFileSync(full,"utf8").trim().split("\n").map(l=>l.split(" "));
@@ -92,7 +92,7 @@ try{
   const multisets=choose(types,H,U);
   fs.writeFileSync(input,rows.map(r=>r.slice(0,3).join(" ")).join("\n")+"\n");
   console.log("U",U,"shape rows",rows.length,"cycle census",JSON.stringify([...bucket]),"multisets",multisets.length);
-  let pathCalls=0,mixCases=0;
+  let pathCalls=0,mixCases=0,fallback=0;
   for(const [d,e,k] of multisets){
    for(let x=0;x<=H-e-k;x++){
     const out=values(run(bin.path,[input,U,858,x+k,k,d,e]));
@@ -101,7 +101,7 @@ try{
     pathCalls++;
    }
   }
-  const memo=new Map();
+  const memo=new Map(), exactMemo=new Map();
   for(const [d,e,k] of multisets){
    for(let P=1;P<=Math.floor(H/6);P++)for(let b=0;b<=P;b++){
     const rem=U-d-7*b;if(rem<0)continue;
@@ -119,11 +119,34 @@ try{
       const c=get(1);assert.equal(c[0],0);
       for(let i=0;i<P-b;i++)a=conv(a,c,rem);
      }
-     assert(a[rem]>E,JSON.stringify({U,d,e,k,P,b,S,E,lower:a[rem]}));
+     if(a[rem]<=E){
+      assert(E<=6,JSON.stringify({U,d,e,k,P,b,S,E,lower:a[rem]}));
+      function getExact(cyclic){
+       const id=[rem,E,X,cyclic].join(":");
+       if(!exactMemo.has(id)){
+        const raw=run(bin.exact,[input,E,X,cyclic,rem]);
+        const costs=Array(rem+1).fill(9999);
+        for(const row of raw.split("\n").filter(Boolean)){
+         const [u,e,rep,bon,count]=row.split(":").map(Number);
+         assert(Number.isInteger(u)&&u>=0&&u<=rem);
+         costs[u]=Math.min(costs[u],e+5*count-bon);
+        }
+        if(cyclic)costs[0]=0;
+        exactMemo.set(id,costs);
+       }
+       return exactMemo.get(id);
+      }
+      const firstLower=a[rem];
+      a=getExact(0);
+      for(let q=0;q<P-b;q++)a=conv(a,getExact(1),rem);
+      assert(a[rem]>E,JSON.stringify({U,d,e,k,P,b,S,E,firstLower,exactLower:a[rem]}));
+      fallback++;
+      console.log("Exact local fallback",JSON.stringify({U,d,e,k,P,b,S,E,X,firstLower,exactLower:a[rem]}));
+     }
      mixCases++;
     }
    }
   }
-  console.log("Excluded",U,"path checks",pathCalls,"mixed checks",mixCases,"table evaluations",memo.size);
+  console.log("Excluded",U,"path checks",pathCalls,"mixed checks",mixCases,"table evaluations",memo.size,"fallback checks",fallback);
  }
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
