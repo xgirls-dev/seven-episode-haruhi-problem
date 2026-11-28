@@ -136,6 +136,7 @@ Attaching those shapes to the archived paths, then filling with ordinary six-cyc
 | Cycles | Scan | Exact cover |
 | --- | --- | --- |
 | Periods 133, 139, 145, score at least 7. 100,800 relabelings, 1,723,966,918 comparisons, 159 density hits. | 18 candidates: 12 of period 133, 4 of period 145, 2 of period 139. | All 18 finished. Maximum 10 nodes. No word. [Output](attachment-score7-results.jsonl) |
+| Periods 138, 144, 150, score at least 6. 313,320 relabelings, 5,348,909,840 comparisons, 7,349 density hits. | 1,162 candidates: 270 of period 138, 93 of period 144, 799 of period 150. | All 1,162 finished. Maximum 24 nodes. No word. [Output](attachment-score6-results.jsonl) |
 | Periods 93 and 105, score at least 3. 245,280 relabelings, 1,980,711,389 comparisons, 1,364 density hits. | 519 candidates: 467 of period 93, 52 of period 105. | All 519 finished. Maximum 315 nodes. No word. [Output](attachment-93-105-results.jsonl) |
 
 A separate heuristic grew an open path from a repeated state of a period-133 cycle, refusing every state and class of that cycle. Beam width 200, at most 160 arcs, four shapes and two hubs each. The best score was 4, short of the 17 required for a zero-overlap attachment. This beam is not exhaustive. [Sample](beam-score7-sample.jsonl)
