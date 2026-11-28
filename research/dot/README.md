@@ -2587,5 +2587,61 @@ Replay with `node research/dot/verify-u24-t4-bounded.js`.
 Use two integers to replay just a slice, for example
 `node research/dot/verify-u24-t4-bounded.js 11 12`.
 `HARUHI_JOBS` selects the number of native workers
-(default four). These exclusions do not decide $D=13$
-through $15$ or close the full deficit-24 case.
+(default four). The extension below settles the remaining length-four cases.
+
+### Deficit 24: all positive long penalties excluded when unmarked
+
+For $q=B=0$ the exact global score at $U=24$ reads
+\[
+ 4314-5R=33-M-K-6(S-K)-W.
+\]
+Here $M$ is the sum of the losses of the cut A-chains
+(including those from A-only cycles) and $W$ is the
+long penalty. Each loss is nonnegative through deficit
+24, and $S\ge N\ge K$. Thus $W>0$ forces $R=858$,
+$W=5$, $S=K$, and $M=4-K$. The only possible positive
+penalty is exactly one length-four join; all other long
+joins have length three. Since every nonordinary cycle
+consumes an attachment slot and $S=K$, the only such
+cycles are the $K$ A-only cycles, and the open path
+is class-simple. The exact loss-at-most-four chain
+bank above has only one spelling that returns to its
+literal start via A: `55555`, the zero-loss,
+zero-deficit rotor. Thus all 24 deficit units and
+$4-K$ loss units are on the open path.
+
+There are $270+30D+6K$ classes on the open path. An
+incidence tree would require $90-6D-7K$ six-class
+ordinary rings, which caps $D$ in each row below.
+The depth-interval verifier uses bits indexed by number
+of remaining chains in the same arithmetic recurrence
+as above; accepting a bit is only a relaxation and
+every actual continuation uses literal phase and full
+class-disjointness checks. As a control, its $K=0$ run
+for $D=3$ through 5 matches all 3,801 sorted traces
+from the previous independent exact-depth checks.
+
+| Rotors $K$ | Newly checked joins $D$ | Class-simple traces | Distinct masks |
+| ---: | :--- | ---: | ---: |
+| 0 | 13–15 | 0 | 0 |
+| 1 | 1–13 | 2,120 | 507 |
+| 2 | 1–12 | 135 | 29 |
+| 3 | 1–11 | 8 | 2 |
+| 4 | 1–10 | 0 | 0 |
+
+Every surviving trace replays to its reported class
+mask. For all 538 new masks, a class is missing from the
+union of the open path and all eligible rings and rotors.
+An eligible cycle can intersect the path in at most
+one class, by the incidence tree condition when $S=K$.
+The union test is deliberately relaxed: it permits all
+rotors that pass this test when $K>0$, not just $K$ of
+them. Failure of this enlarged union excludes every
+exact completion.
+
+Replay the additional cases with
+`node research/dot/verify-u24-t4-bounded.js --finish`.
+This rules out every positive long penalty at $U=24$
+and $q=B=0$ for a shortest word of length at most 5,904.
+The $W=0$ unmarked remainder and the marked remainder
+are not settled, and 5,905 is not proved optimal.
