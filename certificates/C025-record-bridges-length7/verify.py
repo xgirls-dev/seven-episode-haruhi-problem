@@ -37,6 +37,8 @@ def main():
     for word in words:
         verts = [word[i:i + 6] for i in range(len(word) - 5)]
         n = len(verts)
+        if len(set(verts)) != n:
+            raise SystemExit("Record path is not simple")
         classes = [euler.classes.get(vertex) for vertex in verts]
         prefix = [0]
         for cls in classes:
@@ -65,12 +67,14 @@ def main():
                     cls = euler.classes.get(cursor)
                     if cls is not None:
                         walk |= 1 << cls
-                    for nxt in target:
+                    for step, nxt in enumerate(target, start=1):
                         if len(set(cursor + nxt)) == 7:
                             bad = True
                             break
                         cursor = cursor[1:] + nxt
                         if cursor == target:
+                            # The target must not occur among the six internal states.
+                            bad = step != len(target)
                             break
                         place = position.get(cursor)
                         if cursor in local or (place is not None and (place <= left or place >= right)):
@@ -90,7 +94,7 @@ def main():
                         best = budget
                     if budget >= 720:
                         raise SystemExit(f"Length-7 bridge meets the budget: {budget}")
-    if examined != 19647639 or best != 718:
+    if examined != 19642632 or best != 718:
         raise SystemExit(f"Unexpected totals examined {examined} best {best}")
     elapsed = time.time() - started
     print(f"C025 holds. {examined} length-7 bridges, max budget {best}, {elapsed:.1f}s.")

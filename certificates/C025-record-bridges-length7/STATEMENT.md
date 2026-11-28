@@ -2,7 +2,7 @@
 
 ## Claim
 
-On each of the 34 distinct paths in `paths.txt`, replace the states strictly between two path states by every de Bruijn walk of length 7. A length-7 walk is one free symbol followed by the six symbols of the target state. Discard walks that use a permutation arc, repeat a state, or use a state that remains on the path outside the replaced segment. For every remaining simple path, `a + 5 * floor((858 - p) / 6)` is at most 718, never 720 or more. There are 19,647,639 such walks.
+On each of the 34 distinct paths in `paths.txt`, replace the states strictly between two path states by every de Bruijn walk of length 7. A length-7 walk is one free symbol followed by the six symbols of the target state. Discard walks that use a permutation arc, repeat a state, or use a state that remains on the path outside the replaced segment. For every remaining simple path, `a + 5 * floor((858 - p) / 6)` is at most 718, never 720 or more. There are 19,642,632 such walks.
 
 ## Scope
 
