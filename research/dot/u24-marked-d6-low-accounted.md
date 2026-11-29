@@ -1,0 +1,9 @@
+# Deficit 24 at 5,904 plays: a lone cheap deficit-6 core with every cut accounted
+
+The [higher-excess replay](u24-marked-d6-high.md) excluded every deficit-six marked component of excess at least four. This replay treats the 12 excess-three spellings when the core is alone, all mixed-cycle and repeat cuts are accounted, and there is no nonrotor A-only cycle. The remaining branches are not assumed away in the overall problem.
+
+The six-unit margin cannot include a positive-deficit ordinary/q-only cycle. Such a cycle would need deficit at most three, all ruled out by the [winding-free closure check](verify-u24-small-q-cycles.js). A repeat cut between pure A-chains cannot fit their singleton-overlap bound: a B cut leaves at most five loss and a q cut at most four, both below the corresponding minima. Thus any repeat cut must touch the single marked core. An accounted mixed cycle has no T3 seam and must also contain the core. At both literal ends, the scan tests every affordable q/B singleton extension and every literal A/B closing edge, including closure after allowable repeat cuts. No repeat extension or mixed closure is physical.
+
+The remaining T3 wing scan uses all 4,001 A-chain shapes of deficit at most 18 and loss at most six. It enumerates 329,349,520 numerical meets and 76,968 physical ones. The transfer permits five and six rotors but finds no physical profile at those counts. Only 18 zero-rotor masks pass even eligible-ring union support. Exact completion rejects all 18.
+
+Replay with `bash research/dot/verify-u24-marked-d6-low-accounted.sh THIN46 BANK9 WORKDIR` using the complete banks in the [marked short replay](verify-u24-marked-short.sh). The cheap core with a second marked component, and the lone cheap core with an unaccounted cut or nonrotor, remain open. The overall minimum remains open.

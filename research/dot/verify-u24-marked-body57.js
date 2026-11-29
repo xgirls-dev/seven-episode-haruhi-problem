@@ -14,7 +14,7 @@ function cost(t){
 let thin=0,heavy=0;const goal=+(process.argv[4]||24);
 const all=new Set(),count=new Map();
 function save(d,e,b,s,t){
- a.equal(d,goal);a(e>=(goal===22?6:goal===14||goal===12||goal===10||goal===9||goal===8?3:goal===7||goal===6?4:5)&&e<=9);
+ a.equal(d,goal);a(e>=(goal===22?6:goal===14||goal===12||goal===10||goal===9||goal===8||goal===6?3:goal===7?4:5)&&e<=9);
  let key=[d,9-e,0,b.toString(16),s,t].join(" ");
  if(!all.has(key))count.set(e,(count.get(e)||0)+1);
  all.add(key);
