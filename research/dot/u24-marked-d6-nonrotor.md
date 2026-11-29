@@ -1,0 +1,9 @@
+# Deficit 24 at 5,904 plays: no lone cheap deficit-6 core with a nonrotor
+
+A sole deficit-six marked core of excess three leaves six units of margin. As in the [deficit-eight nonrotor case](u24-marked-d8-nonrotor.md), a nonrotor A-only cycle costs at least five in cycle loss plus one in cycle count. It must therefore be unique and have loss five. There is no repeat, rotor, mixed cycle, or positive long penalty. All exterior A-chains not on the nonrotor are neutral, and every other cycle is an ordinary ring.
+
+The [nonrotor census](verify-u24-nonrotor.js) gives four loss-five spellings, all of deficit eight. The neutral chains outside the core on the open path thus total ten deficit units. The literal T3 wing enumeration checks 18,130 budget-compatible meets: 478 survive the left/right overlap test, giving 296 distinct open-path masks. This agrees with the open-path census at exterior deficit ten in the [missed-cycle replay](u24-marked-d6-missed-cycle.md).
+
+All 5,040 relative relabelings of the four spellings produce 1,260 distinct nonrotor masks. Exactly 78 open-path/nonrotor pairs meet in at most one rotation class. If their fixed masks are disjoint, an ordinary ring can meet each at most once; if the masks touch, a ring can meet their union at most once, by the incidence-tree condition. For each of the 78 pairs, even the union over all individually eligible ordinary rings leaves at least one rotation class uncovered. Thus no exact ring completion is possible.
+
+Replay with `bash research/dot/verify-u24-marked-d6-nonrotor.sh THIN46 BANK9 WORKDIR` using the complete banks from the [marked short replay](verify-u24-marked-short.sh). This completes the lone cheap deficit-six case together with the fully accounted, missed-repeat, and missed-cycle replays. It does not rule out a cheap deficit-six core paired with another marked component, or prove optimality at 5,905.
