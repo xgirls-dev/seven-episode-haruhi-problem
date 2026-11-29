@@ -1,0 +1,7 @@
+# Deficit 24 at 5,904 plays: no deficit-23 marked component
+
+In the repeat-cut ledger the total excess is at most nine. If a surviving special component spends 23 deficit units, exactly one unit remains outside it. That odd deficit costs at least two excess: an unmarked A-chain has loss at least two for odd deficit, an odd special component costs at least four, an ordinary/q cycle costs twice its deficit in excess, and A-only cycles have even deficit. Thus the special component's charge is at most `2*23 + (9-2) = 53`.
+
+If a chain in the component has intrinsic charge at least 47, the previous [deficit-23 heavy census](verify-u23-complete.js) already covers it, including total charges through 54, without any physical match. Otherwise the complete thin bank includes all its chains. The [whole-component transfer](verify-u24-marked-thin57.cpp) applies with effective deficit 23 and charge cap 53. The physical scan makes 187 visits and tests 38,397 extensions without finding a spelling. At charge cap 54 the same replay recovers the previous 88 physical spellings, all with excess eight. Those would leave only one unit of excess for the odd exterior deficit, so none can occur here.
+
+Replay with `bash research/dot/verify-u24-marked-d23.sh THIN46 WORKDIR`. With the [whole-deficit exclusion](u24-marked-whole57.md), every surviving special component at 5,904 plays and total deficit 24 has deficit at most 22. Smaller marked components and the unmarked search remain open.
