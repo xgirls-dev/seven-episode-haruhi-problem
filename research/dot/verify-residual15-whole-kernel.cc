@@ -99,6 +99,7 @@ void walk(int last,int m,int h){
  }
  while(included--){used[cls[rev.back()]]=false;rev.pop_back();}
 }
+#ifndef HARUHI_WHOLE_KERNEL_HELPERS_ONLY
 int main(int argc,char**argv){
  if(argc>1&&string(argv[1])=="--exact")exact=true;
  else if(argc>1)return 2;
@@ -133,3 +134,4 @@ int main(int argc,char**argv){
   }
  }
 }
+#endif
