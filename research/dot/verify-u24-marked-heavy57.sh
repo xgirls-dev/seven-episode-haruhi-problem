@@ -40,7 +40,7 @@ const rows=fs.readFileSync(process.argv[3],"utf8").trim().split("\n");
 a.equal(rows.length,18);let visits=0;
 for(const row of rows){
  const [k,h]=row.split(":"),b=BigInt("0x"+h);a.equal(+k,0);
- const result=solveMany(labels.map((_,i)=>i).filter(i=>b&(1n<<BigInt(i))),0,0);
+ const result=solveMany(labels.map((_,i)=>i).filter(i=>b&(1n<<BigInt(i))),0,Infinity);
  a.equal(result.status,"impossible");visits+=result.nodes||0;
 }
 a.equal(visits,12);
