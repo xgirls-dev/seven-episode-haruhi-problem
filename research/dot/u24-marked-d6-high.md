@@ -1,0 +1,11 @@
+# Deficit 24 at 5,904 plays: deficit-6 cores of excess at least four are excluded
+
+A deficit-six marked core can spend charge at most 21, below the heavy chain threshold. The exact thin replay gives 3,655 normalized spellings. Twelve of excess three are **not excluded by this replay**. The remaining 3,643 have excess four through nine in counts 50, 98, 286, 607, 1,014 and 1,588.
+
+The [deficit-eight higher-excess analysis](u24-marked-d8-high.md) applies with exterior deficit 18. A lone core leaves at most five excess. Missed cuts, nonrotors, and positive-deficit ordinary/q-only cycles cannot fit, using the [small-cycle exclusion](verify-u24-small-q-cycles.js) at deficits one and two. Any affordable repeat cut must touch the marked core by the unmarked-chain pair bound. Six literal singleton-repeat assemblies survive the flank test, all with no remaining excess. They give 628 numerical wing meets but none is physical. No mixed A/B closure works. The no-repeat wing transfer finds 80,856 physical matches and 32 masks with eligible union support. All 32 fail exact completion.
+
+With two cores, the smaller must be even, use deficit at most six, and spend excess three through five. An odd second would need both at least four excess and at least two further units for the odd exterior. A third cannot fit. The complete smaller bank has 247 spellings. The primary's 434 eligible ends are retested with two spare units; the six lone-case repeats do not survive this smaller budget. The smaller's 1,566 exterior q/B checks give no repeat or mixed closure. The 9,098 direct core/core q/B checks also fail. With no affordable literal repeat or closure, the bridges are T3s, with only even A-chain transit as the even exterior cannot fit two odd losses.
+
+The grouped phase transfer gives 568,665 physical placements from 68,439,728 tests, or 801,078 distinct oriented bodies. The two-core wings yield 2,885 physical matches. No mask has eligible union support.
+
+Replay with `bash research/dot/verify-u24-marked-d6-high.sh THIN46 BANK9 WORKDIR` using the complete banks in the [marked short replay](verify-u24-marked-short.sh). The 12 excess-three deficit-six cores and all other unresolved families remain open. The minimum is not yet established.
