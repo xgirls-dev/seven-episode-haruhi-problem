@@ -3051,3 +3051,63 @@ The last two commands report `0 0 662595 2221`
 and `0 2221 244376 145572`, respectively.
 Only $D\le4$ is excluded here. The full zero-rotor
 case includes $D$ as high as 16 and is not closed.
+
+### Deficit 24 at 5,903 or fewer plays: the surviving special component
+
+For $U=24$ and $R\le857$, the repeat-cut ledger
+has at most four units beyond base 48. With no
+surviving special component, every open component
+is an A-chain and contributes nonnegative loss.
+A missed cycle or repeat cut costs at least six;
+a positive long penalty costs at least five.
+Consequently $J=P$, $c=X$, and $W=0$ in this branch.
+Any mixed cycle requiring a cut at A would retain
+its special join. A cut at B could remove the only
+special join only if the cycle consisted of O, A
+and one B. This does not close: O and A preserve
+the omitted symbol, while B changes it. Thus
+there is no such mixed cycle.
+
+If any repeat cut remains, it joins two A-chains
+with total loss at most three, since $X\ge1$ spends
+a unit. With $c=X$ it must account for exactly one
+nontrivial repeat. The complete pair test checks
+2,772 normalized pairs for each seam type. At total
+loss zero through three, the minima after ignoring
+the trivial $q$ merge are $27,21,10,8$ for $q$ and
+$27,22,11,9$ for B. No such cut exists. Without a
+surviving special component or a cut that removed
+one, the word is unmarked, already excluded at this
+length.
+
+Two surviving components would each have positive
+deficit below 24 and excess at least three by the
+previous proof. One odd component would leave odd
+deficit among the remaining A-chains (A-only cycles
+have even deficit), requiring at least two more
+units in addition to its own four. Thus any marked
+word at this bound must have exactly one even
+surviving special component. These conclusions do
+not assume the excess-three bound for a component
+that uses the entire deficit.
+
+If that component spends all 24 deficit units and
+has a single special seam, its charge is $48+m_L+
+m_R$ minus the seam rebate, four for $q$ or five
+for B. Charge at most 52 permits total chain loss
+at most eight or nine respectively. The complete
+loss-nine bank gives 52,211 ordered $q$ pairs and
+203,329 B pairs at these budgets. The physical
+mask test rejects all, ignoring only the shared
+endpoint class for $q$. Therefore any whole-deficit
+component has at least two special seams.
+
+Replay both pair checks with
+`node research/dot/verify-u24-marked-short-pairs.js BANK9`.
+Construct `BANK9` from the full low/high chain
+tables above, before applying any odd-deficit path
+filter (62,304 low and 12,601 high spellings).
+Components with two or more seams consuming all
+24 deficit units and smaller even-core cases still
+need completion checks. This is not a proof that
+5,903 is impossible, nor a new optimality bound.
