@@ -1,0 +1,9 @@
+# Deficit 24 at 5,904 plays: no cheap deficit-4 core paired with a second marked core
+
+Only the ten deficit-four forms of excess three remain, and the [lone-core replay](u24-marked-d4-low-accounted.md) has excluded them when they occur alone. A second has deficit at most four; if it has deficit four, it also has excess three by the [higher-excess exclusion](u24-marked-d4-high-pair.md). The three-core exclusion leaves at most two. Replaying the thin census with secondary excess at most six gives 87 secondary spellings after these restrictions.
+
+The [paired deficit-six argument](u24-marked-d6-pair.md) gives the loss constraints with exterior cap 20. An even second leaves at most three exterior excess; an odd second consumes at least four and leaves odd exterior deficit, requiring at least two more. Missed cuts and nonrotors do not fit. Positive ordinary/q-only cycles are also impossible by the small-cycle exclusion and available margin. Repeat cuts must touch a core. The 1,480 primary-end and 2,360 secondary-end literal tests find no affordable singleton extension or mixed closure. All 460 direct q/B singleton tests fail, and no two-core mixed cycle can fit. A T3 seam in such a cycle would require an unaffordable missed cut.
+
+With the reversal-closed primary bank and literal phases and masks, the T3 transit transfer finds 236,439 physical placements from 22,763,512 tests. This gives 356,446 distinct oriented bodies. The exterior wing transfer finds 232 physical matches from 12,243 budget-compatible tests, and none can cover all classes even with the union of the eligible rings and rotors.
+
+Replay with `bash research/dot/verify-u24-marked-d4-pair.sh THIN46 BANK9 WORKDIR`, using the banks from the [marked short replay](verify-u24-marked-short.sh). With the preceding exclusions, every surviving marked component at 5,904 plays and total deficit 24 has deficit at most three. Smaller marked, unmarked, and higher total deficit cases remain open.
