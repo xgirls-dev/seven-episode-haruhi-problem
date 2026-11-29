@@ -2999,3 +2999,55 @@ count above used the same walk without its reversal
 filter. This excludes only $D=0$ through $3$ here.
 The $D=4$ through $16$ cases and the marked
 deficit-24 branches remain open.
+
+### Deficit 24: four zero-rotor joins excluded
+
+A native enumerator uses the same first/last deficit
+reversal criterion. Once the remaining deficit is
+less than the first chain's, no further extension
+can end in the chosen orientation. The existing
+prefix may still be accepted if it already spends
+the full budget and its last chain qualifies.
+
+The pair-bridge table now allocates entries only for
+arithmetically compatible chain pairs. For each source
+budget, groups are indexed by the target deficit and
+loss plus a local rank inside that group. There are
+3,177,363 allocated pair entries instead of a dense
+1,916,600,841. This changes storage, not eligibility:
+each allocated entry still tests all eight T3 joins
+in the actual phase. An independent numerical table
+also gives the minimum number of remaining chains
+needed to spend any residual budget ignoring physical
+overlap. A prefix is pruned only when even that
+minimum exceeds the number of slots left.
+
+| $D$ | Canonical masks | Pass union coverage |
+| ---: | ---: | ---: |
+| 0 | 474 | 98 |
+| 1 | 5,328 | 307 |
+| 2 | 42,695 | 814 |
+| 3 | 176,406 | 724 |
+| 4 | 437,692 | 278 |
+
+The 724 supported depth-three masks agree with the
+separate JavaScript phase scan. The uncapped exact
+native fill rejects all 2,221 supported masks in the
+table, in 244,376 total nodes with maximum 145,572.
+
+Use the prepared `K0.bank` and cycle catalogue above.
+With the compiled `verify-u24-pure-zero-tight.cpp`
+as `zero`, replay the eight-worker census and
+completion check as follows (compile the existing
+`verify-u22-cover.cpp` and `verify-u22-fill.cpp`
+as `cover` and `fill`):
+```sh
+./zero K0.bank 24 9 24 0 0 0 0 8 zero4 3 0 8 1
+LC_ALL=C sort -u zero4.[0-7] > zero4.paths
+./cover WORKDIR/pure-cycles zero4.paths 96 0 > zero4.support
+./fill WORKDIR/pure-cycles zero4.support 96 0
+```
+The last two commands report `0 0 662595 2221`
+and `0 2221 244376 145572`, respectively.
+Only $D\le4$ is excluded here. The full zero-rotor
+case includes $D$ as high as 16 and is not closed.
