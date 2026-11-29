@@ -1,0 +1,9 @@
+# Deficit 24 at 5,904 plays: no lone cheap deficit-8 core with a nonrotor
+
+A deficit-eight marked component of excess three leaves six excess units. A nonrotor A-only cycle spends at least five of cycle loss and one of cycle count. Thus, if there is such a cycle, it is unique, its loss is exactly five, and every other excess term is zero. The only other cycle pieces are ordinary rings. There is no mixed cycle, repeat, or rotor, and all A-chains outside the marked core and nonrotor are neutral.
+
+The [independent nonrotor census](verify-u24-nonrotor.js) gives exactly four nonrotor spellings at loss five, all of deficit eight. The open path therefore contains the marked deficit-eight core and neutral A-chains totaling another eight deficit units. Enumerating literal T3 extensions on both flanks gives 3,942 numerical meets, 234 physical ones and 138 distinct open-path masks.
+
+Relabel the four cycle spellings by all 5,040 symbol permutations, using the actual cyclic-class map, to obtain 1,260 distinct cycle masks. The two fixed pieces may touch in one class but cannot meet twice in the rooted incidence tree. Exactly 30 path/cycle mask pairs have at most one shared class. For each, take the union of the eligible ordinary rings. If the fixed pieces are disjoint a ring can meet each at most once; if they touch, a ring can meet their merged component at most once. Not one of the 30 pairs can cover all classes even under this enlarged union test, so there is no exact completion.
+
+Replay with `bash research/dot/verify-u24-marked-d8-nonrotor.sh THIN46 BANK9 WORKDIR` and the complete banks in the [marked short replay](verify-u24-marked-short.sh). This complements the [fully accounted lone case](u24-marked-d8-low-accounted.md) and [missed-repeat case](u24-marked-d8-missed-repeat.md). The missed-cycle and paired cases remain open, as does the overall minimum.
