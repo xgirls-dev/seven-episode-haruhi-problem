@@ -1,0 +1,11 @@
+# Deficit 24 at 5,904 plays: no deficit-10 marked component
+
+The core may spend charge at most `2*10 + 9 = 29`, below the heavy-chain threshold. The complete thin replay gives 25,157 spellings or 25,153 normalized bodies. Excess four through nine occurs in counts 50, 156, 505, 2,141, 6,149 and 16,152.
+
+The [deficit-14 case analysis](u24-marked-d14.md) applies with exterior deficit 14. With one core, the five-unit margin precludes missed cuts and nonrotors. A positive O/q-only cycle can only fit at deficit one or two, both excluded by the [small-cycle replay](verify-u24-small-q-cycles.js). Any affordable repeat cut must touch the marked core by the unmarked-pair singleton bound. The literal cut replay finds no mixed closure. Unlike the larger cases, four singleton-repeat bodies do survive the flank test. Each has exhausted the available loss budget; the T3 wing transfer finds no budget-compatible meet for any of the four. The no-repeat bodies give 189,528 physical matches, with eligible union support at 140 zero-rotor and nine one-rotor masks; exact completion rejects all 149.
+
+With two cores, the smaller is even and has deficit two through ten and excess three through five. An odd second would require at least four excess and leave odd exterior requiring two more. A third cannot fit. Exactly 665 smaller spellings are generated. The combined margin is at most two, so first retest every eligible larger end under that cap: the four single-core repeats cannot occur here. The smaller has no affordable literal closure and fails all 2,274 exterior repeat tests. All 16,874 direct q/B singleton tests between cores also fail. Thus there is no mixed cycle or repeat cut in this two-core case.
+
+The grouped actual-phase T3 transit scan tests 32,308,616 placements, with 192,367 physical placements and 269,286 distinct oriented bodies. The two-core wings yield 22,851 physical matches. The eligible union leaves 54 zero-rotor and 18 one-rotor profiles, all rejected by exact completion without an undecided result.
+
+Replay with `bash research/dot/verify-u24-marked-d10.sh THIN46 BANK9 WORKDIR` from the full banks in the [marked short replay](verify-u24-marked-short.sh). With the [previous exclusions](u24-marked-d11.md), every surviving special component at 5,904 plays and total deficit 24 has deficit at most nine. The overall minimum remains open.
