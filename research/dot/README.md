@@ -3160,3 +3160,62 @@ earlier empty heavy scan. The short marked branch
 therefore only needs the smaller even core deficits
 2 through 20 and their literal assemblies. The overall
 minimum remains open.
+
+### Deficit 24 excluded at 5,903 or fewer plays
+
+Combining the unmarked exclusion at this length
+with the following marked check gives a necessary
+condition **$U\ge25$** for a shortest word of at most
+5,903 plays.
+
+The remaining unique special component has even
+deficit at most 20 and excess at least three.
+Thus $R=857$ (a lower $R$ leaves fewer than three
+units), every cut is accounted for, and $W=0$.
+There is no nonrotor cycle, and at most one unit of
+excess budget remains after the core. In particular
+$P+X+K\le1$.
+
+Run the complete thin core census with excess cap
+four. A chain of intrinsic charge 47 cannot enter
+any core of deficit at most 20 under this cap.
+The physical census gives respectively
+10, 33, 62, 63, 50, 24, 12, 0, 0 and 0 cores
+at deficits 2 through 20 in steps of two.
+The cuts use the same literal $q$/B conventions
+and reject every nontrivial internal overlap.
+
+If $P=1$, that unit and excess three use the
+whole margin. The opened mixed cycle must be the
+one core and must close at the literal A or B seam.
+None of the excess-three cores closes that way.
+If $X=1$, the repeat cut must touch the core:
+between two unmarked chains the low-loss overlap
+test already excludes it. The repeat is a single
+B cut since a $q$ cut costs an extra unit. The
+adjacent unmarked chain has zero loss. Testing
+both orientations finds no singleton-overlap
+extension.
+
+With $P=X=0$, attach T3 wings to the open core.
+The two wings use the remaining deficit and have
+combined loss at most one, drawn from 18 possible
+A-chain spellings. In the exact match, the core
+excess, both wing losses, and rotor count sum to
+four beyond base 48. The native wing census tests
+129,544 budget-compatible meets. Only six are
+globally class-disjoint, all without rotors. Even
+the enlarged union of all eligible ordinary rings
+misses a class in each of the six masks.
+
+Reproduce with
+`bash research/dot/verify-u24-marked-short.sh THIN46 BANK9 WORKDIR`,
+using the thin and loss-nine banks regenerated
+above. The complete short marked wrapper was
+replayed with the retained checksummed thin bank.
+
+This cutoff does not exclude every word of 5,903
+plays: deficits 25 and higher have not been ruled
+out. At 5,904 plays, parts of deficit 24 also remain
+open. The verified 5,905 construction is not yet
+proved optimal.
