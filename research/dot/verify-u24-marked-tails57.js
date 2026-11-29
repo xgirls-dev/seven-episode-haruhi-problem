@@ -1,7 +1,7 @@
 "use strict";
 const {labels,pathFrom,corridorCatalogue}=require("./verify-u22-ring.js");
 const fs=require("node:fs"),assert=require("node:assert/strict");
-const cap=+process.argv[3];assert(Number.isInteger(cap)&&cap>=0&&cap<=10);
+const cap=+process.argv[3],maxD=+(process.argv[4]||13);assert(Number.isInteger(cap)&&cap>=0&&cap<=10);
 const z=fs.readFileSync(process.argv[2],"utf8").trim().split("\n").map(s=>s.split(" ")).map(([u,m,w])=>{
  const f=5-Number(w[0]),l=5-Number(w.at(-1));
  return {u:+u,e:2*+u+ +m-W(f)-W(l),w,f,l};
@@ -28,7 +28,7 @@ for(let f=0;f<3;f++){
    out.set(p.slice(1,5).join(":"),p);
   }
   for(let j=0;j<z.length;j++){
-   const p=z[j];if(u+p.u>13)continue;
+   const p=z[j];if(u+p.u>maxD)continue;
    for(let k=0;k<2;k++){
     if(Math.max(l,p.f)<k+1)continue;
     const d=c+p.e+W(l)+W(p.f)-(4+k);

@@ -11,10 +11,10 @@ function cost(t){
  for(const [k,w] of t){const u=[...w].reduce((x,c)=>x+5-Number(c),0); d+=u;e+=5+2*u-w.length-(k===1788?4:k===1789?5:0)}
  return [d,e];
 }
-let thin=0,heavy=0;
+let thin=0,heavy=0;const goal=+(process.argv[4]||24);
 const all=new Set(),count=new Map();
 function save(d,e,b,s,t){
- a.equal(d,24);a(e>=5&&e<=9);
+ a.equal(d,goal);a(e>=(goal===22?6:5)&&e<=9);
  let key=[d,9-e,0,b.toString(16),s,t].join(" ");
  if(!all.has(key))count.set(e,(count.get(e)||0)+1);
  all.add(key);

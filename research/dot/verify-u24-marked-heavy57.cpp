@@ -60,7 +60,8 @@ int waste(int i,int j,int k){
  return w+(k<8?0:k<52?5:k<348?10:15);
 }
 int main(int argc,char**argv){
- if(argc!=4)return 2;
+ if(argc!=4&&argc!=5)return 2;
+ const int goal=argc==5?atoi(argv[4]):24;if(goal<1||goal>24)return 2;
  const int cap=atoi(argv[3]); if(cap<47||cap>57)return 2;
  ne=0;
  fill(ids,ids+117649,-1);array<uint8_t,7> a{0,1,2,3,4,5,6};int i=0;
@@ -116,7 +117,7 @@ int main(int argc,char**argv){
  for(int i=0;i<(int)v[f].size();i++)for(int j=0;j<(int)v[b].size();j++){
   const auto &l=v[f][i],&r=v[b][j];
   const int u=d+l.u+r.u,diff=e+l.e+r.e-2*u;
-  if(u!=24||diff>cap-48||(l.trace.empty()&&r.trace.empty()))continue;
+  if(u!=goal||diff>cap-2*goal||(l.trace.empty()&&r.trace.empty()))continue;
   list[d][e-47][f][b].push_back({i,j,u,diff});
  }
  ifstream full(argv[1]);int m,cy;
