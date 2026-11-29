@@ -41,6 +41,7 @@ Assignment hung(const Matrix &a) {
 }
 
 int calls;
+vector<int> feasible_tour;
 bool solve(Matrix &a,int b) {
   ++calls;
   auto d=hung(a);
@@ -55,7 +56,7 @@ bool solve(Matrix &a,int b) {
     for(int p=v;!seen[p];p=d.match[p]){
       seen[p]=true; c.push_back(p);
     }
-    if(int(c.size())==n)return true;
+    if(int(c.size())==n){feasible_tour=d.match;return true;}
     vector<bool> part(n);
     for(int p:c)part[p]=true;
     int gap=INF;
@@ -131,6 +132,7 @@ vector<array<int,7>> phase_costs(const vector<int>& es,
   return rem;
 }
 
+#ifndef HARUHI_TAIL_HELPERS_ONLY
 int main() {
   controls();
   prep();
@@ -177,3 +179,4 @@ int main() {
   assert(counts==expected);
   return 0;
 }
+#endif
