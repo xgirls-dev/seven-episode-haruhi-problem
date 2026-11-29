@@ -2942,3 +2942,60 @@ and running the coverage and exact completion tests.
 Only the zero-rotor case remains in the unmarked
 family. The marked deficit-24 cases and the minimum
 length remain open.
+
+### Deficit 24: initial slices of the zero-rotor branch
+
+The remaining unmarked branch has $K=0$, path loss
+nine and $C=96-6D$, so $0\le D\le16$. The
+verified chain bank has 43,779 spellings after
+requiring each odd-deficit chain to leave at least
+two loss units for another odd-deficit chain. At
+$D=0,1,2$, respectively 474, 9,641 and 77,052
+distinct masks occur without any orientation filter.
+Ordinary-ring union leaves 98, 582 and 1,445
+masks respectively. Every one fails exact completion.
+
+For $D=3$, there is a useful reversal symmetry.
+In a good state reverse the first six symbols and
+keep the omitted symbol. This conjugates reversal
+of O and A moves to forward O and A moves, and
+takes each irreducible length-three corridor to
+another such corridor in the opposite direction.
+On classes it reverses the cyclic order, permuting
+all ordinary rings. Thus a putative completion can
+always be oriented with the first A-chain deficit
+at most the last, hence with first deficit at most
+12. Both orientations are permitted when tied.
+
+| First chain deficit, $D=3$ | Distinct masks within slice | Pass union coverage |
+| :--- | ---: | ---: |
+| 0–3 | 101,311 | 371 |
+| 4–5 | 40,318 | 185 |
+| 6–7 | 19,556 | 94 |
+| 8–12 | 15,230 | 74 |
+
+All 724 supported masks fail the exact test. For
+each selected ring, orient its unique pivot toward
+the fixed path in the incidence tree. The five
+other classes must be covered exactly once. The
+verifier enumerates every such pivot assignment
+with exact cover, rejecting a selection whenever
+its ring connects a class component to itself.
+The 250,000-node budget was never reached in these
+replays; a budget hit would fail the verifier, not
+count as an exclusion.
+
+To regenerate the filtered bank, use the
+`prepare WORKDIR` command above, then run:
+```sh
+{ awk '$1<=18 {print $1,$2,$3}' WORKDIR/direct.tsv; cat WORKDIR/high.tsv; } |
+  awk '$2<=9 && ($1%2==0 || $2<=7)' | LC_ALL=C sort -u > K0.bank
+```
+Run `node research/dot/verify-u24-pure-zero-short.js K0.bank INDEX`.
+Indices 0–3 replay the four canonical $D=3$ slices;
+4 is a canonical $D=1$ control, 5 is the full $D=2$
+slice, and 6 checks $D=0$. The exhaustive $D=1$
+count above used the same walk without its reversal
+filter. This excludes only $D=0$ through $3$ here.
+The $D=4$ through $16$ cases and the marked
+deficit-24 branches remain open.
