@@ -4,8 +4,10 @@ This is a follow-up to the [residual-weight classification](residual15.md)
 and the [boundary check](residual15-join.md). In the dear branch with
 zero retained excess, the omitted dear part is a kernel suffix, with
 at most one ordinary attachment omitted as well. The exact complement
-of the retained classes determines at most one labeled suffix, even
-when that ordinary attachment is present.
+of the retained classes determines at most one labeled suffix **for each of the two choices** (suffix alone,
+or suffix plus ordinary attachment). Those two choices can coincide
+on the same complement at W=87 and V=39; see the
+[cross-weight certificate](residual15-tail-index.md).
 
 ## Certificate
 
