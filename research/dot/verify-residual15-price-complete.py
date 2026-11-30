@@ -38,17 +38,21 @@ def diffuse(data,sweeps=150):
  return v,unit,price.tolist(),rec
 
 def replay(d,r):
- assert [d['mask'],d['symbols'],d['borrow']]==[7,[0,6],'1345620']
+ assert d['symbols']==[0,6]
+ case=(d['mask'],d['borrow'])
  key=(d['anchor'][0],len(d['anchor']))
  nodes0={('1345620',2):9,('1345620',4):7,('1345620',5):7,('2134560',2):15,('2134560',3):7,('2134560',5):9,('2134560',6):9}
- expected=nodes0[key]
+ if case==(7,'1345620'):
+  expected=nodes0[key]; tiers={'12354':2,'13452':3,'15342':3}
+ else:
+  assert case==(8,'1356240')
+  expected,tiers={('1356240', 2): (19, {'12354': 2, '13452': 3, '13524': 3, '14235': 2}), ('1356240', 3): (3, {'12354': 2, '13452': 3, '13524': 3}), ('1356240', 4): (39, {}), ('2413560', 3): (19, {'12354': 2, '13452': 3, '13524': 3}), ('2413560', 4): (1, {'12354': 2, '13452': 3, '13524': 3}), ('2413560', 5): (3, {'12354': 2, '13452': 3, '13524': 3}), ('2413560', 6): (35, {}), ('4135620', 2): (15, {'12354': 2, '13452': 3, '13524': 3}), ('4135620', 3): (1, {'12354': 2, '13452': 3, '13524': 3}), ('4135620', 4): (3, {'12354': 2, '13452': 3, '13524': 3}), ('4135620', 5): (33, {})}[key]
  original=a.build(d,r);names,ns,eid,_,_,_,_,z=original
  lb,scale,prices,_=diffuse(original)
  check,minima=a.exact_prices(original,prices,scale)
  assert check==lb
  slack=(120-r[5])*scale-lb
  assert slack>=0
- tiers={'12354':2,'13452':3,'15342':3}
  ext={}
  for p,k in tiers.items():
   env=dict(os.environ,HARUHI_PORT_CELL=p,HARUHI_PORT_TIERS=str(k))
