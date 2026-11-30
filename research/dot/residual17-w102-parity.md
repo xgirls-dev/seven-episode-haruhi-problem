@@ -27,3 +27,5 @@ node research/dot/verify-residual17-w102-parity.js capD.txt capD_r.txt
 ```
 
 The command rebuilds the [cap overlay](defect17-sequence-cap-overlay.md) from the pinned tables. An optional final argument selects an individual check; for example `e4+e1+e1/h16`.
+
+Update: [the even 3+2+1 quota is now excluded](residual17-w102-e3-shards.md), leaving four of the sixteen quotas.
