@@ -1,0 +1,534 @@
+"use strict";
+const verified={
+  "e3-e1": {
+    "family": [
+      "e3",
+      "e1",
+      "o2",
+      "o2",
+      "o2",
+      "o2"
+    ],
+    "tag": "e3",
+    "shards": {
+      "16/1": [
+        [
+          0,
+          18,
+          84,
+          405,
+          632,
+          360,
+          112,
+          64,
+          0,
+          0,
+          0,
+          0
+        ],
+        18,
+        1675
+      ],
+      "14/1": [
+        [
+          0,
+          48,
+          438,
+          2156,
+          7226,
+          11887,
+          10326,
+          2728,
+          224,
+          0,
+          0,
+          0
+        ],
+        48,
+        35033
+      ],
+      "12/1": [
+        [
+          0,
+          60,
+          660,
+          3793,
+          12824,
+          31418,
+          29166,
+          7410,
+          270,
+          0,
+          0,
+          0
+        ],
+        60,
+        85601
+      ],
+      "10/1": [
+        [
+          0,
+          84,
+          1344,
+          9839,
+          40718,
+          100445,
+          112412,
+          28186,
+          2150,
+          0,
+          0,
+          0
+        ],
+        84,
+        295178
+      ],
+      "8/1": [
+        [
+          0,
+          84,
+          2292,
+          16562,
+          67190,
+          146889,
+          161184,
+          40224,
+          3169,
+          0,
+          0,
+          0
+        ],
+        84,
+        437594
+      ],
+      "6/1": [
+        [
+          0,
+          84,
+          3084,
+          31501,
+          169358,
+          358400,
+          344244,
+          49928,
+          2118,
+          0,
+          0,
+          0
+        ],
+        84,
+        958717
+      ],
+      "4/1": [
+        [
+          0,
+          66,
+          3126,
+          37513,
+          186298,
+          298263,
+          206246,
+          25331,
+          1258,
+          0,
+          0,
+          0
+        ],
+        66,
+        758101
+      ],
+      "2/1": [
+        [
+          0,
+          36,
+          2034,
+          30551,
+          170574,
+          246564,
+          139423,
+          11820,
+          348,
+          0,
+          0,
+          0
+        ],
+        36,
+        601350
+      ],
+      "0/1": [
+        [
+          0,
+          6,
+          894,
+          14861,
+          74568,
+          85825,
+          34336,
+          2268,
+          104,
+          0,
+          0,
+          0
+        ],
+        6,
+        212862
+      ]
+    }
+  },
+  "e2-e2": {
+    "family": [
+      "e2",
+      "e2",
+      "o2",
+      "o2",
+      "o2",
+      "o2"
+    ],
+    "tag": "e2",
+    "shards": {
+      "14/2": [
+        [
+          0,
+          18,
+          90,
+          220,
+          408,
+          372,
+          104,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        18,
+        1212
+      ],
+      "14/1": [
+        [
+          0,
+          18,
+          168,
+          1315,
+          2052,
+          2751,
+          970,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        18,
+        7274
+      ],
+      "12/2": [
+        [
+          0,
+          30,
+          174,
+          635,
+          1284,
+          1452,
+          1216,
+          160,
+          60,
+          0,
+          0,
+          0
+        ],
+        30,
+        5011
+      ],
+      "12/1": [
+        [
+          0,
+          30,
+          390,
+          2903,
+          8282,
+          13707,
+          7556,
+          280,
+          18,
+          0,
+          0,
+          0
+        ],
+        30,
+        33166
+      ],
+      "10/2": [
+        [
+          0,
+          42,
+          360,
+          1450,
+          3508,
+          5685,
+          5400,
+          1640,
+          232,
+          0,
+          0,
+          0
+        ],
+        42,
+        18317
+      ],
+      "10/1": [
+        [
+          0,
+          42,
+          810,
+          6844,
+          24902,
+          47015,
+          21748,
+          1549,
+          68,
+          0,
+          0,
+          0
+        ],
+        42,
+        102978
+      ],
+      "8/2": [
+        [
+          0,
+          42,
+          672,
+          4943,
+          20286,
+          56877,
+          64166,
+          9532,
+          138,
+          0,
+          0,
+          0
+        ],
+        42,
+        156656
+      ],
+      "8/1": [
+        [
+          0,
+          42,
+          1326,
+          15806,
+          87118,
+          169808,
+          64556,
+          3809,
+          14,
+          0,
+          0,
+          0
+        ],
+        42,
+        342479
+      ],
+      "6/2": [
+        [
+          0,
+          42,
+          594,
+          4541,
+          21036,
+          37432,
+          15478,
+          1249,
+          234,
+          0,
+          0,
+          0
+        ],
+        42,
+        80606
+      ],
+      "6/1": [
+        [
+          0,
+          42,
+          1080,
+          14293,
+          69216,
+          78957,
+          16944,
+          1049,
+          132,
+          0,
+          0,
+          0
+        ],
+        42,
+        181713
+      ],
+      "4/2": [
+        [
+          0,
+          30,
+          846,
+          9833,
+          48466,
+          49688,
+          9506,
+          468,
+          0,
+          0,
+          0,
+          0
+        ],
+        30,
+        118837
+      ],
+      "4/1": [
+        [
+          0,
+          30,
+          1062,
+          15391,
+          61160,
+          40699,
+          4150,
+          70,
+          0,
+          0,
+          0,
+          0
+        ],
+        30,
+        122562
+      ],
+      "2/2": [
+        [
+          0,
+          18,
+          702,
+          8599,
+          28450,
+          10899,
+          914,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        18,
+        49582
+      ],
+      "2/1": [
+        [
+          0,
+          18,
+          330,
+          2854,
+          8198,
+          2525,
+          152,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        18,
+        14077
+      ],
+      "0/2": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        0,
+        0
+      ],
+      "0/1": null
+    }
+  }
+};
+function prepareTenLinkCase(make,cap,shapes,family){
+ const label=(h,l)=>(h%2?"o":"e")+(5+2*h-l),allow=new Set(["e0",...family]),opt=shapes.filter(([h,l])=>allow.has(label(h,l)));
+ const a=make(cap,opt,true),b=make(cap,opt,false),eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+ if(!eq(a.db.map(g=>g.es),b.db.map(g=>g.es))||!eq(a.groups,b.groups))throw Error("catalogue mismatch");
+ const support=tag=>a.groups.filter(g=>label(g.h,g.l)===tag).map(g=>[g.h,g.ids.length]);
+ return {a,b,support,select};
+ function select(data,tag,h,m){
+  const count=family.filter(x=>x===tag).length;if(!count||m<1||m>count)throw Error("mark quota");
+  const other=family.filter(x=>x!==tag),unique=[...new Set(other)],labels=new Map(unique.map((x,i)=>[x,i+2+(m<count?1:0)]));
+  const init=Array(m).fill(1).concat(Array(count-m).fill(2),other.map(x=>labels.get(x)));
+  const groups=data.groups.flatMap(g=>{
+   const k=label(g.h,g.l);if(k==="e0")return [{...g,d:0}];
+   if(k===tag)return g.h>h||g.h<h&&m===count?[]:[{...g,d:g.h===h?1:2}];
+   if(!labels.has(k))throw Error("unexpected unmarked category");
+   return [{...g,d:labels.get(k)}];
+  });
+  const covered=new Set(groups.filter(g=>g.d).map(g=>g.d));return {data:{db:data.db,groups},init,missing:init.some(i=>!covered.has(i))};
+ }
+}
+function verifyQuota(D,P,near,central,name,shard){
+ const e=verified[name];if(!e)throw Error("unknown quota");
+ const N=11,H=42,L=127,target={N,H,L};
+ const cap=D.trim().split(/\r?\n/).find(x=>x.startsWith("0:")).split(":")[1].trim().split(/\s+/).map(Number);
+ if(!e.family.every(x=>/^[eo][1-9][0-9]*$/.test(x))||e.family.reduce((n,k)=>n+ +k.slice(1),0)!==12||e.family.filter(s=>s.startsWith("o")).length!==4)throw Error("wrong quota scope");
+ const bound=(k,h)=>k===0?h===0?0:-Infinity:P[k-1]?.[h]??-Infinity;
+ const raw=Array.from({length:N},()=>Array(H+1).fill(-Infinity));raw[0][0]=0;
+ for(let k=1;k<N;k++)for(let h=0;h<=H;h++)for(let x=0;x<=h;x++)raw[k][h]=Math.max(raw[k][h],raw[k-1][h-x]+cap[x]);
+ const shapes=[];
+ for(let h=0;h<=H;h++){
+  let sideMax=-Infinity;
+  for(let a=0;a<N;a++)for(let x=0;x<=H-h;x++)sideMax=Math.max(sideMax,bound(a,x)+bound(N-1-a,H-h-x));
+  for(let l=cap[h];l>=1;l--)if(l+raw[N-1][H-h]>=L&&l+sideMax>=L)shapes.push([h,l]);
+ }
+ const c=prepareTenLinkCase(near.makeCatalogue,cap,shapes,e.family);
+ const support=c.support(e.tag),m=e.family.filter(t=>t===e.tag).length,eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+ const must=support.flatMap(([h])=>Array.from({length:m},(_,i)=>h+"/"+(i+1))).sort();
+ if(!m||!eq(must,Object.keys(e.shards).sort()))throw Error("incomplete partition");
+ const norm=new Map(),refl=new Map();
+ for(const g of c.a.groups)for(const i of g.ids){
+  const key=c.a.db[i].es.join(",");
+  if(norm.has(key))throw Error("duplicate normalized template");
+  norm.set(key,{i,g});
+ }
+ for(const g of c.a.groups)for(const i of g.ids){
+  const rev=c.a.db[i].es.slice().reverse().map(s=>[...s.at(-1)+s.slice(0,-1)].reverse().join(""));
+  const letters=new Map([...rev[0]].map((k,j)=>[k,"0123456"[j]]));
+  const y=norm.get(rev.map(s=>[...s].map(t=>letters.get(t)).join("")).join(","));
+  if(!y||y.g.h!==g.h||y.g.l!==g.l)throw Error("reflection changes template shape");
+  refl.set(i,y.i);
+ }
+ for(const [i,j] of refl)if(refl.get(j)!==i)throw Error("reflection is not involutive");
+ return (shard?[shard]:must).map(k=>{
+  if(!must.includes(k))throw Error("unsupported shard");
+  const [h,m]=k.split("/").map(Number),expect=e.shards[k];
+  const a=c.select(c.a,e.tag,h,m),b=c.select(c.b,e.tag,h,m);
+  if(a.missing!==b.missing||a.missing!==!expect)throw Error("missing category");
+  if(a.missing)return {name,k,missing:true};
+  const x=central(a.data,target,a.init,P),y=central(b.data,target,b.init,P,{literal:true});
+  const fields=t=>[t.depth,t.roots.length,t.nodes];
+  if(x.limited||y.limited||x.full||y.full||!eq(x.roots,y.roots)||!eq(fields(x),expect)||!eq(fields(y),expect))throw Error("central replay "+name+"/"+k);
+  return {name,k,nodes:x.nodes,roots:x.roots.length};
+ });
+}
+if(typeof require!=="undefined"&&require.main===module){
+ const screen=require("./screen-defect17-complements.js"),sat=require("./verify-residual17-max-link-kernels.js"),near=require("./verify-residual17-near-max-kernel.js"),overlay=require("./verify-defect17-sequence-cap-overlay.js"),{central}=require("./verify-residual17-w102-ten-link-o6.js");
+ if(!process.argv[2]||!process.argv[3])throw Error("usage: node verify-residual17-w102-ten-link-four-odd.js capD.txt capD_r.txt [quota] [hole/multiplicity]");
+ const D=screen.read(process.argv[2],"7a586e78788179679737c6ffa961eb1e7fb00abb"),RX=screen.read(process.argv[3],"11a13730ed6624e7c5708348976bcbb304bada02");
+ const table=D.replace(/^R:.*$/m,RX.match(/^R:.*$/m)[0]),{combined}=overlay.deriveAll(table,D,screen,near,sat),{P}=screen.capRows(table);
+ for(const [s,p]of Object.entries(combined))for(const [h,v]of Object.entries(p))P[s][h]=Math.min(P[s][h],+h+5*s+v);
+ for(const name of (process.argv[4]?[process.argv[4]]:Object.keys(verified)))console.log(JSON.stringify(verifyQuota(D,P,near,central,name,process.argv[5])));
+}
+if(typeof module!=="undefined")module.exports={verifyQuota};
