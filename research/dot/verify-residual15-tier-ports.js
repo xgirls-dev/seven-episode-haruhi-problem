@@ -13,7 +13,9 @@ function cells(data,cap=150000){
  }
  if(map.size!==24)throw Error("cell count");
  
- return [...map].sort((x,y)=>x[0].localeCompare(y[0])).map(([c,ids])=>[c,...solveCell(ids,R,labels,ain,data,cap)]);
+ const focus=process.env.HARUHI_PORT_CELL;
+ if(focus&&!map.has(focus))throw Error("unknown target cell");
+ return [...map].filter(([c])=>!focus||c===focus).sort((x,y)=>x[0].localeCompare(y[0])).map(([c,ids])=>[c,...solveCell(ids,R,labels,ain,data,cap)]);
 }
 function solveCell(ids,R,labels,ain,data,cap){
  const ci=new Map(),gi=new Map(),ii=new Map(ids.map((v,i)=>[v,i])),c0=labels[ids[0]];
@@ -182,4 +184,3 @@ if(require.main===module){
  }
  })().catch(e=>{console.error(e);process.exitCode=1;});
 }
-
