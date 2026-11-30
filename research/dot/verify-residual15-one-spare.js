@@ -462,11 +462,12 @@ function emit(m,j,k,b,v,vs){
   if(z.reason){result=z.reason;break;}
   dd+=z.dead;aa+=z.arcs;rr+=z.drop;
   if(!z.dead&&!z.arcs){
-   if(z.localLower===119){
+   if(z.localLower===119&&!process.env.HARUHI_DUMP_BOUND){
     const ans=slackAudit(z.rows,coverGroups());
     slackSeen++;if(!ans.alive){slackDead++;exactLatest.push([j,k,b]);}
     branchSum+=ans.total;branchTest+=ans.rec;
    }
+   if(process.env.HARUHI_DUMP_BOUND&&z.localLower===+process.env.HARUHI_DUMP_BOUND)dumpRows(j,k,b,z.rows,coverGroups(),z.localLower);
    break;
   }
   if(!matching(vs,m.u,b,true)){result=2;break;}
@@ -491,11 +492,20 @@ for(const i of ix){
  for(let q=0;q<2;q++)allTight[q]+=tight[q];
  const row=[slackSeen,slackDead,branchSum,branchTest,hardTests,hardDead,hardNodes];
  for(let j=0;j<row.length;j++)joint[j]+=row[j];
- console.log(JSON.stringify({i,r,outcomes,totals,tight,slackSeen,slackDead,branchSum,branchTest,hardTests,hardDead,hardNodes,exactLatest}));
+ (process.env.HARUHI_DUMP_BOUND?console.error:console.log)(JSON.stringify({i,r,outcomes,totals,tight,slackSeen,slackDead,branchSum,branchTest,hardTests,hardDead,hardNodes,exactLatest}));
 }
 
 if(id0<0){
- console.log("totals",JSON.stringify({all,allTight,joint}));
- if(String(joint)!=="292,292,35037,35037,1,1,15")throw Error("one-spare audit regression");
+ (process.env.HARUHI_DUMP_BOUND?console.error:console.log)("totals",JSON.stringify({all,allTight,joint}));
+ if(!process.env.HARUHI_DUMP_BOUND&&String(joint)!=="292,292,35037,35037,1,1,15")throw Error("one-spare audit regression");
  if(String(all)!=="4493,85,0,0,6,46"||String(allTight)!=="0,129")throw Error("row audit regression");
+}
+
+// Export the exact concrete rows and admissible seams at the audit fixed point.
+function dumpRows(j,k,b,rows,data,bound){
+ const rr=rows.filter(r=>r.alive),lb=localBurden(rr,data);
+ if(lb.total!==bound)throw Error("bound mismatch");
+ const id=new Map(rr.map((r,i)=>[r,i]));
+ const groups=lb.tabs.map(d=>d[d.length-1]);
+ process.stdout.write(JSON.stringify({symbols:[j,k],borrow:ps[b],bound,groups,rows:rr.map(r=>[r.group,r.cs,r.out.filter(q=>id.has(q)).map(q=>id.get(q)),r.seq.map(p=>ps[p])])})+"\n");
 }
