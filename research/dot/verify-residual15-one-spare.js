@@ -462,11 +462,12 @@ function emit(m,j,k,b,v,vs){
   if(z.reason){result=z.reason;break;}
   dd+=z.dead;aa+=z.arcs;rr+=z.drop;
   if(!z.dead&&!z.arcs){
-   if(z.localLower===119&&!process.env.HARUHI_DUMP_BOUND){
+   if(z.localLower===119&&!process.env.HARUHI_DUMP_BOUND&&!slotScreen){
     const ans=slackAudit(z.rows,coverGroups());
     slackSeen++;if(!ans.alive){slackDead++;exactLatest.push([j,k,b]);}
     branchSum+=ans.total;branchTest+=ans.rec;
    }
+   if(slotScreen&&z.localLower<=111)checkSlot(m,j,k,b,z.rows,z.localLower);
    if(process.env.HARUHI_DUMP_BOUND&&z.localLower===+process.env.HARUHI_DUMP_BOUND)dumpRows(j,k,b,z.rows,coverGroups(),z.localLower);
    break;
   }
@@ -479,6 +480,9 @@ function emit(m,j,k,b,v,vs){
  if(initial===120)tight[histo(result)]++;
  if(result)latest.push([j,k,b,initial,result,loops,high]);
 }
+const slotScreen=!!process.env.HARUHI_SLOT_SCREEN;
+const slotTotals={}; let slotPerBound={},slotRejected=[];
+if(slotScreen)checkAttachmentIdentities();
 const id0=+(process.argv[2]??-1);
 const data0=[...masks.values()];
 const ix=id0<0?data0.keys():[id0];
@@ -486,18 +490,28 @@ const all=[0,0,0,0,0,0],allTight=[0,0],joint=[0,0,0,0,0,0,0];
 for(const i of ix){
  slackSeen=slackDead=branchSum=branchTest=hardTests=hardDead=hardNodes=0;exactLatest=[];
  tight=[0,0];outcomes=[0,0,0,0,0,0];totals=[0,0,0];latest=[];
+ slotPerBound={};slotRejected=[];
  const r=scan(data0[i]);
  if(outcomes.reduce((a,b)=>a+b,0)!==r.kept)throw Error("incomplete audit");
  for(let q=0;q<outcomes.length;q++)all[q]+=outcomes[q];
  for(let q=0;q<2;q++)allTight[q]+=tight[q];
  const row=[slackSeen,slackDead,branchSum,branchTest,hardTests,hardDead,hardNodes];
  for(let j=0;j<row.length;j++)joint[j]+=row[j];
- (process.env.HARUHI_DUMP_BOUND?console.error:console.log)(JSON.stringify({i,r,outcomes,totals,tight,slackSeen,slackDead,branchSum,branchTest,hardTests,hardDead,hardNodes,exactLatest}));
+
+ if(slotScreen){
+  console.log(JSON.stringify({i,slots:slotPerBound,slotRejected}));
+  for(const [b,values] of Object.entries(slotPerBound)){
+   const cur=slotTotals[b]??(slotTotals[b]={});
+   for(const [key,v] of Object.entries(values))cur[key]=(cur[key]||0)+v;
+  }
+ }else
+  (process.env.HARUHI_DUMP_BOUND?console.error:console.log)(JSON.stringify({i,r,outcomes,totals,tight,slackSeen,slackDead,branchSum,branchTest,hardTests,hardDead,hardNodes,exactLatest}));
 }
 
 if(id0<0){
  (process.env.HARUHI_DUMP_BOUND?console.error:console.log)("totals",JSON.stringify({all,allTight,joint}));
- if(!process.env.HARUHI_DUMP_BOUND&&String(joint)!=="292,292,35037,35037,1,1,15")throw Error("one-spare audit regression");
+ if(!process.env.HARUHI_DUMP_BOUND&&!slotScreen&&String(joint)!=="292,292,35037,35037,1,1,15")throw Error("one-spare audit regression");
+ if(slotScreen)console.log("slot totals",JSON.stringify(slotTotals));
  if(String(all)!=="4493,85,0,0,6,46"||String(allTight)!=="0,129")throw Error("row audit regression");
 }
 
@@ -508,4 +522,42 @@ function dumpRows(j,k,b,rows,data,bound){
  const id=new Map(rr.map((r,i)=>[r,i]));
  const groups=lb.tabs.map(d=>d[d.length-1]);
  process.stdout.write(JSON.stringify({symbols:[j,k],borrow:ps[b],bound,groups,rows:rr.map(r=>[r.group,r.cs,r.out.filter(q=>id.has(q)).map(q=>id.get(q)),r.seq.map(p=>ps[p])])})+"\n");
+}
+
+
+// For a single hanging component, every valid zero/one-cost attachment
+// inserts sigma(slot). The inserted block cannot constitute its own row.
+function checkSlot(m,j,k,b,rows,bound){
+ const v=slotPerBound[bound]??(slotPerBound[bound]={cases:0,bothEntry:0,oneEntry:0,anchorless:0,reject:0,geoReject:0,h0:0,h1:0,either:0,post:0});
+ v.cases++;
+ const n=m.ys.filter(y=>y.includes(b)).length;
+ if(n===2)v.bothEntry++;
+ if(n===1)v.oneEntry++;
+ let h0=false,h1=false;
+ for(const r of rows)if(r.alive&&r.seq.length>=2){
+  const i=r.seq.indexOf(b);
+  if(i<0)continue;
+  if(i===0||i===r.seq.length-1)h1=true;else h0=true;
+ }
+ if(!h0&&!h1)v.anchorless++;
+ if(h0)v.h0++;
+ if(h1)v.h1++;
+ if(h0||h1)v.either++;
+ const badGeo=h0||h1?n:2;
+ v.geoReject+=badGeo;
+ if(badGeo===2){v.reject++;slotRejected.push([j,k,ps[b],bound,n,!h0&&!h1]);}
+ else v.post++;
+}
+function checkAttachmentIdentities(){
+ for(let p=0;p<5040;p++){
+  const v=end[p],q0=idx.get(v.slice(2)+v.slice(0,2)),q1=idx.get(v.slice(2)+v[1]+v[0]);
+  if(W(p,q0)!==2||W(p,q1)!==2||cls[q0]!==cls[p]||cls[q1]===cls[p]||q1!==tau[p])throw Error("cross-class step");
+  const prev=unt[p],next=tau[p],rot=v.slice(1)+v[0];
+  if(rot!==ps[p]||wt(end[prev],rot)!==2||wt(v,ps[next])!==2)throw Error("reverse cut");
+  for(const z of F[p])if(wt(v,ps[z])!==3)throw Error("H1 last end");
+  for(const z of B[p])if(wt(end[z],rot)!==3)throw Error("H1 first end");
+  for(const e of phases[cls[p]])if((end[e]===v)!==(e===p))throw Error("slot rotation");
+ }
+ const loose=idx.get("4012356"),m=[...masks.values()][0];
+ if(!m.ys.every(y=>y.includes(loose)))throw Error("loose slot regression");
 }
