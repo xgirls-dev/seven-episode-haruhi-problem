@@ -18,4 +18,4 @@ The relative bit-mask and explicit-class procedures independently check all lite
 node research/dot/verify-residual17-w102-slack.js capD.txt
 ```
 
-Use the same pinned zero-link cap table as the [98/99 replay](residual17-near-max-kernel.md). The optional final argument names a verified quota, for example `e3+e3`. The other thirteen quotas remain open.
+Use the same pinned zero-link cap table as the [98/99 replay](residual17-near-max-kernel.md). The optional final argument names a verified quota, for example `e3+e3`. Two more quotas are excluded in the [cap-based continuation](residual17-w102-cap-splice.md).
