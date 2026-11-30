@@ -17,7 +17,8 @@ for(let x=0;x<=B;x++)for(let s=0;x+6*s<=B;s++){
 return {cap,P};
 }
 
-function census(table,overlay={}){
+function census(table,overlay={},hitting=null){
+const prior=[0,0,0,0],priorHigh=[0,0,0,0],byHitting={};
 const B=102,E=3,V=35,{cap,P}=capRows(table);
 for(const [k,levels] of Object.entries(overlay))for(const [h,v] of Object.entries(levels)){
  if(!Number.isSafeInteger(v)||P[k]?.[h]===undefined)throw Error("invalid overlay cell");
@@ -52,7 +53,16 @@ function rec(start,budget,avail,value){
  for(let b=0;b<=budget;b++)for(let k of bins[b]){
   let capv=value+k[2];if(capv<V)continue
   const e=E-avail, W=B-budget+b, R=B-W;seen[e]++
-  const ps=[k,...chosen], upper=limit(ps,capv);
+  const ps=[k,...chosen], oldUpper=limit(ps,capv);
+  if(oldUpper<V)continue;
+  let upper=oldUpper;
+  if(hitting!==null){
+   prior[e]++;if(W>=91)priorHigh[e]++;
+   const d=hitting(ps);
+   if(!Number.isSafeInteger(d)||d<0)throw Error("invalid joint attainment lower bound");
+   upper=Math.min(oldUpper,capv-d);
+   if(d)byHitting[d]=(byHitting[d]??0)+1;
+  }
   if(upper<V)continue
   left[e]++
   if(W<91)continue
@@ -72,7 +82,7 @@ function rec(start,budget,avail,value){
 }
 rec(0,B,E,0)
 
-return {seen,left,high,killed,grid,vals}
+return {seen,left,high,killed,grid,vals,...(hitting===null?{}:{prior,priorHigh,byHitting})}
 
 }
 function read(path, hash) {
