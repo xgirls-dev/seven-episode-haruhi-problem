@@ -1,4 +1,4 @@
-# Even quotas with a shortfall-three chain at weight 102
+# Weight-102 even quotas with a distinguished chain
 
 This eliminates the quota `e3+e2+e1` in the [eleven-link case](residual17-w102-parity.md): 126 rows, 36 holes, and twelve chains separated by weight-four links. A chain with (h) holes and (r) rows has shortfall (5+2h-r). The remaining nine chains have shortfall zero. No conclusion about the unrestricted optimum follows from this exclusion alone.
 
@@ -42,4 +42,21 @@ The same nine-way partition also eliminates this quota, with the unique shortfal
 | 14 | 26 | 66,096 |
 | 16 | 21 | 59,757 |
 
-Use `ones/h16` (or another even hole count from 0 to 16) as the optional final checker argument to replay one of these checks. Three of sixteen quotas remain: `1+1+1+1+1+1`, `2+1+1+1+1`, and `2+2+1+1`. The unrestricted bounds are unchanged.
+Use `ones/h16` (or another even hole count from 0 to 16) as the optional final checker argument to replay one of these checks. After this exclusion, three of sixteen quotas remain: `1+1+1+1+1+1`, `2+1+1+1+1`, and `2+2+1+1`. The unrestricted bounds are unchanged.
+
+## Even shortfalls 2+1+1+1+1
+
+A third application distinguishes the unique shortfall-two chain. Its literal catalogue has exactly eight even hole counts between 0 and 14. Reversal again permits restricting the distinguished chain to the first six positions. Both exact searches exhaust each shard and agree on all counters, with no full sequence.
+
+| Holes in the shortfall-two chain | Normalized chains available | Prefixes checked per replay |
+|---:|---:|---:|
+| 0 | 19 | 1,037,310 |
+| 2 | 21 | 1,085,683 |
+| 4 | 23 | 797,777 |
+| 6 | 25 | 260,040 |
+| 8 | 25 | 326,685 |
+| 10 | 25 | 81,893 |
+| 12 | 23 | 74,236 |
+| 14 | 21 | 73,277 |
+
+The optional checker argument for a shard in this family is `two-ones/h14` or another supported hole count. Two of the sixteen quotas remain: `1+1+1+1+1+1` and `2+2+1+1`. This is still a restricted branch result.
