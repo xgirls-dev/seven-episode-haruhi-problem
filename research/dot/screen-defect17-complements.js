@@ -64,7 +64,7 @@ function rec(start,budget,avail,value){
    if(d)byHitting[d]=(byHitting[d]??0)+1;
   }
   if(upper<V)continue
-  if(observe&&W>=91&&capv===V)observe(ps,W,e);
+  if(observe&&W>=89&&capv===V)observe(ps,W,e);
   left[e]++
   if(W<91)continue
   high[e]++; const row=grid[W]??=Array(7).fill(0);row[0]++;
