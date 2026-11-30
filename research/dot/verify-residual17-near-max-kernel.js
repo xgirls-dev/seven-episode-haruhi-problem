@@ -1,6 +1,10 @@
 
 "use strict";
-const ABC="0123456",H=33,L=123,N=12;
+const ABC="0123456";
+const targets={
+ 98:{H:32,L:122,N:12,capSum:124,shapes:17,ch:56,prefixes:201042,lastDepth:10},
+ 99:{H:33,L:123,N:12,capSum:124,shapes:18,ch:79,prefixes:355385,lastDepth:9}
+};
 const cls=p=>{const x=p.indexOf("0");return p.slice(x)+p.slice(0,x);};
 const tau=p=>p.slice(1,-1)+p[0]+p.at(-1),inverse=p=>p.at(-1)+p.slice(0,-1);
 const rename=(e,p)=>[...e].map(c=>p[+c]).join("");
@@ -8,13 +12,13 @@ function permutations(p,t,cb){if(!t){cb(p);return;}for(let j=0;j<t.length;j++)pe
 function weight(a,b){for(let j=1;j<=7;j++)if(a.slice(j)===b.slice(0,7-j))return j;}
 function successors(a,w){const out=[];permutations(a.slice(w),a.slice(0,w),p=>{if(weight(a,p)!==w)throw Error("bad seam");out.push(p);});return out;}
 
-function shapeOptions(cap){
+function shapeOptions(cap,{H,L,N,capSum,shapes}){
  const d=Array.from({length:N+1},()=>Array(H+1).fill(-Infinity));d[0][0]=0;
  for(let k=1;k<=N;k++)for(let h=0;h<=H;h++)for(let b=0;b<=h;b++)d[k][h]=Math.max(d[k][h],d[k-1][h-b]+cap[b]);
- if(d[N][H]!==124)throw Error("wrong cap");
+ if(d[N][H]!==capSum)throw Error("wrong cap");
  const opts=[];
  for(let h=0;h<=H;h++)for(let l=cap[h];l>=Math.max(1,L-d[N-1][H-h]);l--)opts.push([h,l]);
- if(opts.length!==18)throw Error("wrong shape family");
+ if(opts.length!==shapes)throw Error("wrong shape family");
  return opts;
 }
 
@@ -48,19 +52,21 @@ function makeCatalogue(cap,options,intervals){
  return {db,groups};
 }
 
-function splice({db,groups},optimized){
+function splice({db,groups},optimized,{H,L,N}){
  const id=new Map();permutations("0","123456",p=>id.set(p,id.size));
  const d=Array.from({length:N+1},()=>Array(H+1).fill(0n));d[0][0]=1n;
  const clip=(1n<<BigInt(L+1))-1n;
  for(let k=1;k<=N;k++)for(let h=0;h<=H;h++)for(const g of groups)if(g.h<=h)d[k][h]|=(d[k-1][h-g.h]<<BigInt(g.l))&clip;
  const has=(k,h,l)=>h>=0&&l>=0&&(d[k][h]&(1n<<BigInt(l)))!==0n;
- const S=new Map(),relative=new Map(),cache=new Map(),used=new Uint8Array(720),depth=Array(N+1).fill(0);
+ const S=new Map(),relative=new Map(),cache=new Map(),maps=new Map(),used=new Uint8Array(720),depth=Array(N+1).fill(0);
+ const words=[...id.keys()], canonical=db.map(t=>t.es.map(e=>id.get(cls(e))));
  const next=e=>{if(!S.has(e))S.set(e,successors(e,4));return S.get(e);};
  function geo(i,p){
   const key=i+":"+p;if(cache.has(key))return cache.get(key);
-  const es=db[i].es.map(e=>id.get(cls(rename(e,p)))),exit=rename(db[i].exit,p);
-  let bits=0n;for(const x of es)bits|=1n<<BigInt(x);
-  const state={es,exit,bits};cache.set(key,state);return state;
+  if(!maps.has(p))maps.set(p,Uint16Array.from(words,e=>id.get(cls(rename(e,p)))));
+  const map=maps.get(p),es=Uint16Array.from(canonical[i],x=>map[x]),exit=rename(db[i].exit,p);
+  let bits=0n;if(optimized)for(const x of es)bits|=1n<<BigInt(x);
+  const state={es:optimized?null:es,exit,bits};if(cache.size>=120000)cache.clear();cache.set(key,state);return state;
  }
  function pair(a,i){
   const key=a+":"+i;if(relative.has(key))return relative.get(key);
@@ -90,19 +96,20 @@ function splice({db,groups},optimized){
  walk(0,-1,"","",H,L,0n);
  return {full,depth};
 }
-function checkNearMax(text){
+function checkNearMax(text,W=99){
+ const target=targets[W];if(!target)throw Error("supported retained weights are 98 and 99");
  const cap=text.trim().split(/\r?\n/).find(s=>s.startsWith("0:")).split(":")[1].trim().split(/\s+/).map(Number);
- if(cap.length<H+1||cap.some(x=>!Number.isSafeInteger(x)))throw Error("invalid cap table");
- const o=shapeOptions(cap),a=makeCatalogue(cap,o,true),b=makeCatalogue(cap,o,false);
+ if(cap.length<target.H+1||cap.some(x=>!Number.isSafeInteger(x)))throw Error("invalid cap table");
+ const o=shapeOptions(cap,target),a=makeCatalogue(cap,o,true),b=makeCatalogue(cap,o,false);
  if(JSON.stringify(a.db.map(x=>x.es))!==JSON.stringify(b.db.map(x=>x.es))||JSON.stringify(a.groups)!==JSON.stringify(b.groups))throw Error("catalogue disagreements");
- const fast=splice(a,true),plain=splice(b,false);
- if(JSON.stringify(fast)!==JSON.stringify(plain)||fast.full!==0||fast.depth.reduce((a,b)=>a+b,0)!==355385)throw Error("splice regression");
- return {shapes:a.groups.map(g=>[g.h,g.l,g.ids.length]),normalizedChains:a.db.length,...fast};
+ const fast=splice(a,true,target),plain=splice(b,false,target);
+ if(JSON.stringify(fast)!==JSON.stringify(plain)||fast.full!==0||fast.depth.reduce((a,b)=>a+b,0)!==target.prefixes||a.db.length!==target.ch||fast.depth.findLastIndex(x=>x>0)!==target.lastDepth)throw Error("splice regression");
+ return {W,shapes:a.groups.map(g=>[g.h,g.l,g.ids.length]),normalizedChains:a.db.length,...fast};
 }
 if(typeof require!=="undefined"&&require.main===module){
  const fs=require("node:fs"),crypto=require("node:crypto"),raw=fs.readFileSync(process.argv[2]);
  const id=crypto.createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
  if(id!=="7a586e78788179679737c6ffa961eb1e7fb00abb")throw Error("unexpected source table");
- console.log(JSON.stringify(checkNearMax(raw.toString("utf8"))));
+ console.log(JSON.stringify(checkNearMax(raw.toString("utf8"),process.argv[3]===undefined?99:Number(process.argv[3]))));
 }
 if(typeof module!=="undefined")module.exports={checkNearMax,shapeOptions,makeCatalogue,splice};
