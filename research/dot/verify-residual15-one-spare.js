@@ -462,11 +462,12 @@ function emit(m,j,k,b,v,vs){
   if(z.reason){result=z.reason;break;}
   dd+=z.dead;aa+=z.arcs;rr+=z.drop;
   if(!z.dead&&!z.arcs){
-   if(z.localLower===119&&!process.env.HARUHI_DUMP_BOUND&&!slotScreen){
+   if(z.localLower===119&&!process.env.HARUHI_DUMP_BOUND&&!slotScreen&&!anchorMode){
     const ans=slackAudit(z.rows,coverGroups());
     slackSeen++;if(!ans.alive){slackDead++;exactLatest.push([j,k,b]);}
     branchSum+=ans.total;branchTest+=ans.rec;
    }
+   if(anchorMode&&z.localLower<=111)checkAnchored(m,j,k,b,z.rows,z.localLower);
    if(slotScreen&&z.localLower<=111)checkSlot(m,j,k,b,z.rows,z.localLower);
    if(process.env.HARUHI_DUMP_BOUND&&z.localLower===+process.env.HARUHI_DUMP_BOUND)dumpRows(j,k,b,z.rows,coverGroups(),z.localLower);
    break;
@@ -480,9 +481,10 @@ function emit(m,j,k,b,v,vs){
  if(initial===120)tight[histo(result)]++;
  if(result)latest.push([j,k,b,initial,result,loops,high]);
 }
-const slotScreen=!!process.env.HARUHI_SLOT_SCREEN;
+const slotScreen=!!process.env.HARUHI_SLOT_SCREEN,anchorMode=!!process.env.HARUHI_ANCHOR_SCREEN;
+let atot={},ats=[];
 const slotTotals={}; let slotPerBound={},slotRejected=[];
-if(slotScreen)checkAttachmentIdentities();
+if(slotScreen||anchorMode)checkAttachmentIdentities();
 const id0=+(process.argv[2]??-1);
 const data0=[...masks.values()];
 const ix=id0<0?data0.keys():[id0];
@@ -490,7 +492,7 @@ const all=[0,0,0,0,0,0],allTight=[0,0],joint=[0,0,0,0,0,0,0];
 for(const i of ix){
  slackSeen=slackDead=branchSum=branchTest=hardTests=hardDead=hardNodes=0;exactLatest=[];
  tight=[0,0];outcomes=[0,0,0,0,0,0];totals=[0,0,0];latest=[];
- slotPerBound={};slotRejected=[];
+ slotPerBound={};slotRejected=[];atot={};ats=[];
  const r=scan(data0[i]);
  if(outcomes.reduce((a,b)=>a+b,0)!==r.kept)throw Error("incomplete audit");
  for(let q=0;q<outcomes.length;q++)all[q]+=outcomes[q];
@@ -498,7 +500,8 @@ for(const i of ix){
  const row=[slackSeen,slackDead,branchSum,branchTest,hardTests,hardDead,hardNodes];
  for(let j=0;j<row.length;j++)joint[j]+=row[j];
 
- if(slotScreen){
+ if(anchorMode)console.log(JSON.stringify({i,atot,ats}));
+ else if(slotScreen){
   console.log(JSON.stringify({i,slots:slotPerBound,slotRejected}));
   for(const [b,values] of Object.entries(slotPerBound)){
    const cur=slotTotals[b]??(slotTotals[b]={});
@@ -510,7 +513,7 @@ for(const i of ix){
 
 if(id0<0){
  (process.env.HARUHI_DUMP_BOUND?console.error:console.log)("totals",JSON.stringify({all,allTight,joint}));
- if(!process.env.HARUHI_DUMP_BOUND&&!slotScreen&&String(joint)!=="292,292,35037,35037,1,1,15")throw Error("one-spare audit regression");
+ if(!process.env.HARUHI_DUMP_BOUND&&!slotScreen&&!anchorMode&&String(joint)!=="292,292,35037,35037,1,1,15")throw Error("one-spare audit regression");
  if(slotScreen)console.log("slot totals",JSON.stringify(slotTotals));
  if(String(all)!=="4493,85,0,0,6,46"||String(allTight)!=="0,129")throw Error("row audit regression");
 }
@@ -560,4 +563,186 @@ function checkAttachmentIdentities(){
  }
  const loose=idx.get("4012356"),m=[...masks.values()][0];
  if(!m.ys.every(y=>y.includes(loose)))throw Error("loose slot regression");
+}
+
+function anchorBounds(rows){
+ const on=new Uint8Array(5040),next=new Uint8Array(5040);
+ const seg=new Int16Array(5040);seg.fill(-1);
+ for(const r of rows)for(let j=0;j<r.seq.length;j++){
+  const p=r.seq[j];on[p]=1;
+  if(j+1<r.seq.length){if(r.seq[j+1]!==tau[p])throw Error("not tau");next[p]=1;}
+ }
+ const by=Array.from({length:720},()=>[]);
+ let ns=0;
+ for(let p=0;p<5040;p++)if(on[p]&&seg[p]<0){
+  seg[p]=ns;
+  for(let q=p;next[q]&&seg[tau[q]]<0;q=tau[q])seg[tau[q]]=ns;
+  for(let q=p;next[unt[q]]&&seg[unt[q]]<0;q=unt[q])seg[unt[q]]=ns;
+  ns++;
+ }
+ for(let p=0;p<5040;p++)if(on[p])by[cls[p]].push(p);
+ const mandatory=new Uint8Array(ns),pair=new Int16Array(ns);pair.fill(-1);
+ const adj=Array.from({length:ns},()=>[]);
+ let nclasses=0;
+ for(const v of by)if(v.length){
+  nclasses++;
+  if(v.length>2)throw Error("three choices");
+  if(v.length===1)mandatory[seg[v[0]]]=1;
+ }
+ if(nclasses!==639)throw Error("class count");
+ for(const pp of by)if(pp.length===2){
+  const [p,q]=pp;let a=seg[p],b=seg[q];
+  if(a===b||sym[p]===sym[q])throw Error("cover not bipartite");
+  if(mandatory[a]||mandatory[b])continue;
+  if(sym[p]>sym[q])[a,b]=[b,a];
+  adj[a].push(b);
+ }
+ const seen=new Int32Array(ns),partner=new Int16Array(ns);partner.fill(-1);
+ let stamp=0;
+ function aug(a){
+  for(const b of adj[a])if(seen[b]!==stamp){
+   seen[b]=stamp;
+   if(partner[b]<0||aug(partner[b])){partner[b]=a;return true;}
+  }
+  return false;
+ }
+ for(let a=0;a<ns;a++)if(adj[a].length){stamp++;aug(a);}
+ const keys=[];
+ for(let s=0;s<ns;s++)if(mandatory[s]){pair[s]=keys.length;keys.push([]);}
+ for(let s=0;s<ns;s++)if(partner[s]>=0){
+  const a=partner[s];
+  if(pair[s]>=0||pair[a]>=0||!adj[a].includes(s))throw Error("invalid cover");
+  pair[s]=pair[a]=keys.length;keys.push([]);
+ }
+ const L=keys.length;
+ if(L>120)return {L,actual:L};
+ for(let c=0;c<720;c++){
+  const v=by[c];if(!v.length)continue;
+  const a=pair[seg[v[0]]];
+  if(v.length===1||a>=0&&pair[seg[v[1]]]===a)keys[a].push(c);
+ }
+ if(keys.some(k=>!k.length||k.length>6))throw Error("group keys");
+ const masks=keys.map(()=>new Set());
+ for(const r of rows){
+  const g=pair[seg[r.p]];
+  if(g<0)continue;
+  let b=0;const k=keys[g];
+  for(let j=0;j<k.length;j++)if(r.cs.includes(k[j]))b|=1<<j;
+  if(b)masks[g].add(b);
+ }
+ let actual=0;const lows=[];
+ for(let g=0;g<keys.length;g++){
+  const mm=1<<keys[g].length, dp=new Uint8Array(mm);dp.fill(127);dp[0]=0;
+  for(let s=1;s<mm;s++)for(const m of masks[g]){
+   const t=s&~m;if(t!==s&&dp[t]+1<dp[s])dp[s]=dp[t]+1;
+  }
+  actual+=dp[mm-1];lows.push(dp[mm-1]);
+ }
+ return {L,actual,lows,seg,pair};
+}
+
+function anchorScreen(rows,b,tag){
+ const base=rows.filter(r=>r.alive), bar=base.filter(r=>r.seq.length>=2&&r.seq.includes(b));
+ for(let i=0;i<base.length;i++)base[i].id=i;
+ const n=base.length, mark=new Uint8Array(n), allowed=new Uint8Array(n),classmark=new Uint8Array(720);
+ let best=128,kept=0,sumnodes=0;
+ const fail=[0,0,0,0],sig=[];
+ for(const r of bar){
+  for(const q of base)allowed[q.id]=q===r||disj(q,r);
+  mark.fill(0);mark[r.id]=1;
+  const st=[r];
+  while(st.length){const u=st.pop();for(const q of u.out)if(q.alive&&allowed[q.id]&&!mark[q.id]){mark[q.id]=1;st.push(q);}}
+  st.push(r);mark[r.id]=2;
+  while(st.length){const u=st.pop();for(const q of u.in)if(q.alive&&mark[q.id]===1){mark[q.id]=2;st.push(q);}}
+  classmark.fill(0);const vv=[];
+  for(const q of base)if(mark[q.id]===2){vv.push(q);for(const c of q.cs)classmark[c]=1;}
+  const count=classmark.reduce((a,c)=>a+c,0);
+  if(count!==639){fail[0]++;continue;}
+  const prop=fixedRowPrune(vv,r,base);
+  if(!prop){fail[3]++;continue;}
+  const bd=anchorBounds(prop.rows);
+  if(bd.L>120){fail[1]++;continue;}
+  if(bd.actual>120){fail[2]++;continue;}
+  if(process.env.HARUHI_ANCHOR_DUMP&&tag[3]>=110)exportAnchor(prop,r,bd,tag);
+  kept++;sumnodes+=prop.rows.length;best=Math.min(best,bd.actual);
+  sig.push([ps[r.p],r.seq.length,bd.L,bd.actual,prop.rows.length,prop.nfix]);
+ }
+ return {anchors:bar.length,kept,best,fail,sumnodes,sig};
+}
+
+function checkAnchored(m,j,k,b,rows,bound){
+ if(m.ys.every(y=>y.includes(b))||!rows.some(r=>r.alive&&r.seq.length>=2&&r.seq.includes(b)))return;
+ const a=anchorScreen(rows,b,[j,k,ps[b],bound]);
+ const t=atot[bound]??(atot[bound]={cases:0,rejected:0,anchors:0,kept:0,fail:[0,0,0,0],hist:{},sumnodes:0});
+ t.cases++;t.anchors+=a.anchors;t.kept+=a.kept;t.sumnodes+=a.sumnodes;
+ for(let i=0;i<a.fail.length;i++)t.fail[i]+=a.fail[i];
+ if(!a.kept){t.rejected++;ats.push([j,k,ps[b],bound,a.anchors,a.fail]);}
+ else t.hist[a.best]=(t.hist[a.best]||0)+1;
+ if(process.env.HARUHI_ANCHOR_KEYS)console.error(JSON.stringify([j,k,ps[b],bound,a]));
+}
+
+function fixedRowPrune(vv,root,base){
+ const n=base.length,live=new Uint8Array(n),chosen=new Uint8Array(n);
+ const ci=new Int16Array(n),co=new Int16Array(n),nc=new Int16Array(720);
+ const by=Array.from({length:720},()=>[]);
+ for(const r of vv)live[r.id]=1;
+ for(const r of vv){
+  for(const c of r.cs){by[c].push(r);nc[c]++;}
+  for(const q of r.in)if(q.alive&&live[q.id])ci[r.id]++;
+  for(const q of r.out)if(q.alive&&live[q.id])co[r.id]++;
+ }
+ const drop=[],force=[root];
+ for(let c=0;c<720;c++)if(nc[c]===1)force.push(by[c][0]);
+ let nfix=0,failed=false;
+ function checkEnd(r){
+  const i=r.id;
+  if(!ci[i]||!co[i]){drop.push(r);return;}
+  if(chosen[i]){
+   if(ci[i]===1)force.push(r.in.find(q=>q.alive&&live[q.id]));
+   if(co[i]===1)force.push(r.out.find(q=>q.alive&&live[q.id]));
+  }
+ }
+ function remove(r){
+  const i=r.id;
+  if(!live[i])return;
+  if(chosen[i]){failed=true;return;}
+  live[i]=0;
+  for(const c of r.cs){
+   if(--nc[c]===0){failed=true;return;}
+   if(nc[c]===1)force.push(by[c].find(q=>live[q.id]));
+  }
+  for(const q of r.in)if(q.alive&&live[q.id]){co[q.id]--;checkEnd(q);}
+  for(const q of r.out)if(q.alive&&live[q.id]){ci[q.id]--;checkEnd(q);}
+ }
+ function select(r){
+  const i=r.id;
+  if(!live[i]){failed=true;return;}
+  if(chosen[i])return;
+  chosen[i]=1;if(++nfix>120){failed=true;return;}
+  for(const c of r.cs)for(const q of by[c])if(q!==r){remove(q);if(failed)return;}
+  checkEnd(r);
+ }
+ function endpoints(){
+  while(!failed&&(drop.length||force.length)){
+   if(drop.length)remove(drop.pop());else select(force.pop());
+  }
+ }
+ for(;;){
+  endpoints();if(failed)return null;
+  const mark=new Uint8Array(n),st=[root];mark[root.id]=1;
+  while(st.length){const u=st.pop();for(const q of u.out)if(q.alive&&live[q.id]&&!mark[q.id]){mark[q.id]=1;st.push(q);}}
+  mark[root.id]=2;st.push(root);
+  while(st.length){const u=st.pop();for(const q of u.in)if(q.alive&&live[q.id]&&mark[q.id]===1){mark[q.id]=2;st.push(q);}}
+  for(const r of vv)if(live[r.id]&&mark[r.id]!==2)drop.push(r);
+  if(!drop.length)break;
+ }
+ return {rows:vv.filter(r=>live[r.id]),nfix,fixed:vv.filter(r=>chosen[r.id])};
+}
+
+function exportAnchor(prop,root,bd,tag){
+ const id=new Map(prop.rows.map((r,i)=>[r,i]));
+ const [j,k,b,bound]=tag;
+ const data={symbols:[j,k],borrow:b,prior_bound:bound,bound:bd.actual,groups:bd.lows,anchor:root.seq.map(p=>ps[p]),required_rows:prop.fixed.map(r=>id.get(r)),
+  rows:prop.rows.map(r=>[bd.pair[bd.seg[r.p]],r.cs,r.out.filter(q=>id.has(q)).map(q=>id.get(q)),r.seq.map(p=>ps[p])])};
+ console.error(JSON.stringify(data));
 }

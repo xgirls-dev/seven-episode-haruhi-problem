@@ -83,6 +83,7 @@ def solve(data,seconds,budget=120,nclasses=639,connect=True):
   p=(w[-1],w[0])
   if p in edgeid:a(f"(or (not {x[i]}) (not {y[edgeid[p]]}))")
  a(pb("eq",y,budget))
+ for i in data.get("required_rows",[]):a(x[i])
  t=time.monotonic()
  cfg=cfg_new();ctx=ctx_new(cfg);cfg_drop(cfg)
  sol=snew(ctx,symbol(ctx,b"QF_FD"));sinc(ctx,sol)
@@ -139,3 +140,4 @@ if __name__=="__main__":
  for i,l in enumerate(inp):
   d=json.loads(l)
   print(json.dumps([i,d["symbols"],d["borrow"],d["bound"],*solve(d,float(seconds))]),flush=True)
+

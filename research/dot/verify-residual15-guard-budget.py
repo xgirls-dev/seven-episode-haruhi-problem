@@ -65,6 +65,7 @@ def solve(data,seconds,budget=120,nclass=639):
  for i,(_,_,out,_) in enumerate(R):
   a(f"(=> {x[i]} {OR([x[j] for j in out])})")
   a(f"(=> {x[i]} {OR([x[j] for j in incoming[i]])})")
+ for i in data.get("required_rows",[]):a(x[i])
  t=time.monotonic()
  cfg=cfg_new();cfg_set(cfg,b"unsat_core",b"true");ctx=ctx_new(cfg);cfg_drop(cfg)
  sol=snew(ctx,symbol(ctx,b"QF_FD"));sinc(ctx,sol)
@@ -86,4 +87,5 @@ if __name__=="__main__":
   if i>=take: break
   d=json.loads(l)
   print(json.dumps([i,d["symbols"],d["borrow"],len(d["rows"]),*solve(d,float(seconds))]),flush=True)
+
 
