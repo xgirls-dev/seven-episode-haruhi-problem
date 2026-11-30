@@ -20,11 +20,18 @@ function spliceQuota({db,groups},optimized,{H,L,N},initial,opts={}){
  }
  const quotas=initial.reduce((a,d)=>a+(1<<shifts[d]),0),hasSlot=(q,d)=>d===0||((q>>shifts[d])&7)>0;
  const pay=(q,d)=>d===0?q:q-(1<<shifts[d]);
+ const gapOf=[0,null,null,null];
+ for(const g of groups){const d=5+2*g.h-g.l;if(gapOf[g.d]!==null&&gapOf[g.d]!==d)throw Error("quota gap");gapOf[g.d]=d;}
+ let suffixDPReject=0;
  function can(k,h,q){
   if(h<0)return false;
   if(!k)return h===0&&q===0;
   const key=(k*(H+1)+h)*512+q;
   if(reserve.has(key))return reserve.get(key);
+  if(opts.future&&opts.futureDP){
+   let delta=0;for(let d=1;d<=3;d++)delta+=((q>>shifts[d])&7)*(gapOf[d]??0);
+   if(5*k+2*h-delta>rows[k-1][h]){suffixDPReject++;reserve.set(key,false);return false;}
+  }
   const possible=groups.some(g=>hasSlot(q,g.d)&&(k!==1||endpoint(g))&&can(k-1,h-g.h,pay(q,g.d)));
   reserve.set(key,possible);return possible;
  }
@@ -95,7 +102,7 @@ function spliceQuota({db,groups},optimized,{H,L,N},initial,opts={}){
   }
  }
  walk(0,-1,"","",H,L,0n,quotas);
- return {full,depth,nodes,limited,tails,intervalCuts,endCuts,futureCuts,ms:Date.now()-t0};
+ return {full,depth,nodes,limited,tails,intervalCuts,endCuts,futureCuts,suffixDPReject,ms:Date.now()-t0};
 }
 
 const verifiedCaps={
@@ -239,6 +246,289 @@ const verifiedCaps={
    0,
    0
   ]
+ },
+ "e5+e1": {
+  "labels": [
+   "e5",
+   "e1"
+  ],
+  "chains": 727,
+  "whole": true,
+  "depth": [
+   1,
+   24,
+   785,
+   8301,
+   33091,
+   89316,
+   123149,
+   132166,
+   30124,
+   26908,
+   10760,
+   0,
+   0
+  ],
+  "tails": {},
+  "intervalCuts": [
+   0,
+   11,
+   23,
+   148,
+   1743,
+   4739,
+   10289,
+   5416,
+   1838,
+   2436,
+   800,
+   0,
+   0
+  ],
+  "endCuts": [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "futureCuts": [
+   0,
+   107,
+   2753,
+   36487,
+   125740,
+   319071,
+   235758,
+   447768,
+   10250,
+   5832,
+   0,
+   0,
+   0
+  ]
+ },
+ "o2+o2+e2": {
+  "labels": [
+   "o2",
+   "o2",
+   "e2"
+  ],
+  "chains": 50,
+  "whole": true,
+  "depth": [
+   1,
+   26,
+   295,
+   4273,
+   16837,
+   61337,
+   88466,
+   78819,
+   18126,
+   5716,
+   1580,
+   0,
+   0
+  ],
+  "tails": {},
+  "intervalCuts": [
+   0,
+   0,
+   27,
+   101,
+   285,
+   742,
+   1739,
+   2141,
+   2218,
+   2244,
+   0,
+   0,
+   0
+  ],
+  "endCuts": [
+   6,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "futureCuts": [
+   0,
+   65,
+   127,
+   12097,
+   38985,
+   163100,
+   201104,
+   292070,
+   25020,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "e2+e2+e2": {
+  "labels": [
+   "e2",
+   "e2",
+   "e2"
+  ],
+  "chains": 41,
+  "whole": true,
+  "depth": [
+   1,
+   26,
+   688,
+   6731,
+   31728,
+   103378,
+   239329,
+   268603,
+   64074,
+   41238,
+   6944,
+   16,
+   0
+  ],
+  "tails": {
+   "14:31:1": 16
+  },
+  "intervalCuts": [
+   0,
+   48,
+   333,
+   1912,
+   4523,
+   10574,
+   14994,
+   18557,
+   8692,
+   2760,
+   396,
+   0,
+   0
+  ],
+  "endCuts": [
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "futureCuts": [
+   0,
+   0,
+   2545,
+   28991,
+   132641,
+   342775,
+   560675,
+   1049285,
+   87864,
+   79160,
+   0,
+   0,
+   0
+  ]
+ },
+ "o2+o3+e1": {
+  "labels": [
+   "o2",
+   "o3",
+   "e1"
+  ],
+  "chains": 79,
+  "whole": true,
+  "dp": true,
+  "depth": [
+   1,
+   18,
+   206,
+   7126,
+   41807,
+   162327,
+   249635,
+   230732,
+   31910,
+   6590,
+   256,
+   0,
+   0
+  ],
+  "tails": {},
+  "intervalCuts": [
+   0,
+   8,
+   69,
+   507,
+   3409,
+   12406,
+   23162,
+   25312,
+   7080,
+   4576,
+   0,
+   0,
+   0
+  ],
+  "endCuts": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "futureCuts": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "suffixDPReject": 304
  }
 };
 
@@ -254,10 +544,10 @@ function checkW102Caps(text,rows,label,near){
  const a=near.makeCatalogue(cap,shapes,true),b=near.makeCatalogue(cap,shapes,false);
  if(a.db.length!==e.chains||JSON.stringify(a.db.map(x=>x.es))!==JSON.stringify(b.db.map(x=>x.es)))throw Error("literal catalogue");
  for(const c of [a,b])c.groups=c.groups.map(g=>({...g,d:idx.get(tags(g.h,g.l))??0}));
- const flags={rows,ends:e.whole,future:e.whole},p=spliceQuota(a,true,t,init,flags),q=spliceQuota(b,false,t,init,flags);
+ const flags={rows,ends:e.whole,future:e.whole,futureDP:Boolean(e.dp)},p=spliceQuota(a,true,t,init,flags),q=spliceQuota(b,false,t,init,flags);
  const h=x=>JSON.stringify(Object.entries(x).sort());
  for(const x of [p,q]){
-  if(x.limited||x.full||String(x.depth)!==String(e.depth)||h(x.tails)!==h(e.tails)||String(x.intervalCuts)!==String(e.intervalCuts)||String(x.endCuts)!==String(e.endCuts)||String(x.futureCuts)!==String(e.futureCuts))throw Error("splice regression");
+  if(x.limited||x.full||String(x.depth)!==String(e.depth)||h(x.tails)!==h(e.tails)||String(x.intervalCuts)!==String(e.intervalCuts)||String(x.endCuts)!==String(e.endCuts)||String(x.futureCuts)!==String(e.futureCuts)||x.suffixDPReject!==(e.suffixDPReject??0))throw Error("splice regression");
  }
  return {label,depth:p.depth,tails:p.tails,intervalCuts:p.intervalCuts,endpointCuts:p.endCuts,futureCuts:p.futureCuts};
 }

@@ -1,22 +1,28 @@
-# Two more weight-102 eleven-link quotas, using the tighter caps
+# Six additional weight-102 eleven-link quotas checked with tighter caps
 
-Scope: a sequence with eleven weight-four links, 36 holes and 126 rows, giving weight 102 and value 35. The [first three quotas](residual17-w102-slack.md) are already excluded. This checks two additional quotas of the sixteen: one even-hole chain of shortfall six, and an even-hole shortfall-four chain plus an even-hole shortfall-two chain. Eleven quotas and the unrestricted lower-bound target remain open.
+Scope: a sequence with eleven weight-four links, 36 holes and 126 rows, yielding weight 102 and value 35. Including the [first three quotas](residual17-w102-slack.md), nine of the sixteen are excluded. Seven remain. This does not change the unrestricted lower bound.
 
-## Use the caps before literal joins
+## Apply the caps before literal joins
 
-At every extension, every already-built consecutive interval of chains is itself a sequence of the inherited kind. A span of `q` chains has `q-1` weight-four links. Its holes and rows are the sums for those chains. Compare its row count to the [verified cap overlay](defect17-sequence-cap-overlay.md) at that link/hole count before trying the literal relabellings for the next chain. It suffices to check intervals ending at the new chain, since earlier ones were checked before.
+At every extension, each already-built consecutive interval is itself a sequence. For its `q` chains, add the actual holes and rows and use the [verified row cap](defect17-sequence-cap-overlay.md) at `q-1` links. Only intervals ending at the new chain need to be checked. This condition is valid for any physical prefix without assuming it can be completed.
 
-For the even 4+2 quota, check two further necessary conditions **for a complete target**. A first or last shape may occur there only if removing it leaves an eleven-chain sequence within the resulting cap. Also, the as-yet unbuilt suffix itself must fit its cap at its exact remaining holes, links and rows. These tests are valid for the full sequence; unlike the already-built interval check, they cannot be used to assert unfiltered prefix emptiness. The even 6 quota uses just the actual-interval test.
+The whole-target checks also bound the hypothetical remainder after removing a first or last shape, and the still-unbuilt suffix at its exact remaining resources. In the o2+o3+e1 quota the suffix test is applied inside the resource dynamic program: for `k` remaining chains, `h` remaining holes and total remaining shortfall `d`, the suffix must fit `5k+2h-d` rows. As the arithmetic program recurses through any proposed suffix ordering, it checks the caps of its further suffixes too. These tests are necessary for a full target, but cannot be used to assert unconditional prefix emptiness.
 
-| Quota | Local normalized chains | Prefix checks per replay | Depth-eleven prefixes | Remaining chain at depth eleven |
+| Quota | Normalized chains | Prefix checks per replay | Depth-eleven prefixes | Filtering |
 |---|---:|---:|---:|---|
-| e6 | 2,651 | 1,421,661 | 32 | 22 holes, 43 rows, shortfall 6 |
-| e4 + e2 | 264 | 502,492 | 64 | 14 holes, 31 rows, shortfall 2 |
+| e6 | 2,651 | 1,421,661 | 32 | Actual intervals only |
+| e4 + e2 | 264 | 502,492 | 64 | Whole target |
+| e5 + e1 | 727 | 454,625 | 0 | Whole target |
+| o2 + o2 + e2 | 50 | 275,476 | 0 | Whole target |
+| e2 + e2 + e2 | 41 | 762,756 | 16 | Whole target |
+| o2 + o3 + e1 | 79 | 730,608 | 0 | Whole target, suffix DP |
 
-Both the relative bit-mask and separate explicit-class stencils agree on the full depth vectors and the cap rejection counts. No prefix accepts the required twelfth chain. The even 4+2 slice previously hit a search cap without the whole-target checks; that earlier partial run is not used here.
+The relative-bit-mask and independent explicit-class splices agree on complete depth vectors and cap rejection counts. No state has a twelfth chain. The depth-eleven residues are 22 holes and 43 rows for e6, and 14 holes and 31 rows for e4+e2 and e2+e2+e2. Earlier incomplete searches are not used as certificates.
+
+The seven remaining quotas are even `1+1+1+1+1+1`, `2+1+1+1+1`, `2+2+1+1`, `3+1+1+1`, `3+2+1`, `4+1+1`, and mixed `o2+o2+e1+e1`.
 
 ```sh
 node research/dot/verify-residual17-w102-cap-splice.js capD.txt capD_r.txt
 ```
 
-The replay rebuilds the combined cap overlay from the pinned D and RX tables, then checks both literal catalogues and both splices. An optional last argument selects `e6` or `e4+e2`.
+The replay rebuilds the combined cap overlay from the pinned tables. An optional last argument selects one verified quota.
