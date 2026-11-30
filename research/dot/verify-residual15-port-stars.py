@@ -16,7 +16,7 @@ def pareto(xs):
   if not any(all(a<=b for a,b in zip(y,x,strict=True)) for y in keep):keep.append(x)
  return keep
 
-def frontier(d,r):
+def frontier(d,r,three=True):
  assert r[1:5]==[d['symbols'],d['borrow'],d['anchor'],d['bound']]
  labels={x[0] for x in r[7]}
  colors=set(map(str,d['symbols']))
@@ -94,6 +94,7 @@ def frontier(d,r):
    multi[p,q]=(vv,pareto(clauses))
  # The two outer cells in each length-two path are nonadjacent (parity).
  triples={}
+ if not three:return ns,escape,star,multi,triples
  for p in sorted(ns):
   back=[tables[q][ns[q].index(p)] for q in ns[p]]
   for i,j in combinations(range(len(ns[p])),2):
