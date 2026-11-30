@@ -260,3 +260,12 @@ function verifyExpandedCappedSupportCensus(scope,one,two,three,triples,prior,sup
  return out;
 }
 module.exports.verifyExpandedCappedSupportCensus=verifyExpandedCappedSupportCensus;
+
+
+function quickShortfallCensus(scope,one,two,three,triples,support,newOverlay,screen){
+ const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,supportCaps:support.caps});
+ const a=screen.census(scope.table,scope.combined),b=screen.census(scope.table,newOverlay);
+ const c=screen.census(scope.table,scope.combined,hit),d=screen.census(scope.table,newOverlay,hit);
+ return [a,b,c,d].map(x=>({profiles:x.left,weight91plus:x.high}));
+}
+module.exports.quickShortfallCensus=quickShortfallCensus;
