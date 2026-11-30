@@ -43,6 +43,21 @@ Marked category: `e2`. Quota: `e2+e2+o2+o2+o2+o2`.
 | 14/1 | 18 | 7,274 |
 | 14/2 | 18 | 1,212 |
 
+### e2-e1-e1
+
+Marked category: `e2`. Quota: `e2+e1+e1+o2+o2+o2+o2`.
+
+| Maximum holes / multiplicity | Eligible normalized roots | Visited states per mode |
+|:--|--:|--:|
+| 0/1 | 6 | 1,898,438 |
+| 2/1 | 18 | 2,603,917 |
+| 4/1 | 30 | 1,983,449 |
+| 6/1 | 42 | 681,029 |
+| 8/1 | 42 | 789,877 |
+| 10/1 | 42 | 56,383 |
+| 12/1 | 30 | 13,913 |
+| 14/1 | 18 | 2,960 |
+
 ```sh
 node research/dot/verify-residual17-w102-ten-link-four-odd.js capD.txt capD_r.txt
 ```
