@@ -1,6 +1,6 @@
 # Three weight-100 kernel slices ruled out by local row shortfalls
 
-Scope: a standard-configuration sequence with 11 exact weight-four links, 34 holes and 124 rows, hence retained weight 100 and value 35. Cutting the links gives twelve link-free chains. These three slices of that sequence stratum are excluded. The rest of the weight-100 stratum, and the unrestricted 5,902 lower bound, remain open.
+Scope: a standard-configuration sequence with 11 exact weight-four links, 34 holes and 124 rows, hence retained weight 100 and value 35. Cutting the links gives twelve link-free chains. These three slices of that sequence stratum are excluded. The other three slices are excluded in the [continuation](residual17-w100-quota.md), which completes this sequence stratum. The unrestricted 5,902 lower bound remains open.
 
 ## Partition the local arithmetic
 
@@ -20,7 +20,7 @@ For each slice, enumerate every normalized literal chain in its local shapes. Ru
 | One shortfall-four chain | 226 | 217,684 | 10 | 16 |
 | Four shortfall-one chains | 18 | 835,610 | 10 | 13,844 |
 
-None reaches twelve chains. The remaining slices all have even hole counts, with positive shortfalls partitioned as `3+1`, `2+2`, or `2+1+1`. There is no claim about them here.
+None reaches twelve chains. The remaining slices all have even hole counts, with positive shortfalls partitioned as `3+1`, `2+2`, or `2+1+1`. They are checked separately in the [continuation](residual17-w100-quota.md).
 
 ```sh
 node research/dot/verify-residual17-w100-slack.js capD.txt

@@ -104,7 +104,9 @@ function check(capText){
  if(String(ways)!=="43252,171106")throw Error("profile census");
  const T=chains(cap),a=exactSplice(T,true),b=exactSplice(T,false);
  if(JSON.stringify(a)!==JSON.stringify(b))throw Error("independent enumeration mismatch");
- return {ways,owned:[0,2,4].map(h=>T[h].entries.length),tested:a.nodes,holesForTwelve:a.by[12],maxChains:12};
+ const maxHoles=a.by.map(x=>Math.max(-1,...Object.keys(x).map(Number)));
+ if(String(maxHoles)!=="0,4,8,12,12,16,16,16,16,14,14,14,16,-1")throw Error("prefix hole envelope");
+ return {ways,owned:[0,2,4].map(h=>T[h].entries.length),tested:a.nodes,holesForTwelve:a.by[12],maxChains:12,maxHoles};
 }
 if(typeof require!=="undefined"&&require.main===module){
  const fs=require("node:fs"),crypto=require("node:crypto");
