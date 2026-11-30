@@ -9,11 +9,15 @@ function perm(p,s,cb){
  for(let j=0;j<s.length;j++)perm(p+s[j],s.slice(0,j)+s.slice(j+1),cb);
 }
 
-function makeInput(D,P,near,gap=11,step=1,literal=false){
+function makeInput(D,P,near,gap=11,step=1,literal=false,lowOdd=false){
  const outside=12-gap;
- if(!Number.isInteger(gap)||gap<1||gap>12||!Number.isInteger(step)||step<1||outside%step)throw Error("bad shortfall parameters");
+ if(!Number.isInteger(gap)||gap<1||gap>12||!Number.isInteger(step)||step<1||outside%step||lowOdd&&outside!==step)throw Error("bad shortfall parameters");
  const c0=D.trim().split(/\r?\n/).find(s=>s.startsWith("0:")).split(":")[1].trim().split(/\s+/).map(Number);
- const opts=[];for(let h=0;h<=H;h+=2)for(let d=0;d<=(outside?step:0);d+=step)if(5+2*h-d<=c0[h])opts.push([h,5+2*h-d]);
+ const opts=[];
+ for(let h=0;h<=H;h+=lowOdd?1:2){
+  const first=lowOdd?(h%2)*step:0,last=lowOdd?first:outside?step:0;
+  for(let d=first;d<=last;d+=step)if(5+2*h-d<=c0[h])opts.push([h,5+2*h-d]);
+ }
  const id=new Map();perm("0","123456",w=>id.set(w,id.size));
  const B=Array.from({length:720},(_,i)=>1n<<BigInt(i));
  const runsFor=literal=>{
@@ -63,12 +67,12 @@ function makeInput(D,P,near,gap=11,step=1,literal=false){
 if(require.main===module){
  const fs=require("node:fs"),crypto=require("node:crypto");
  const screen=require("./screen-defect17-complements.js"),sat=require("./verify-residual17-max-link-kernels.js"),near=require("./verify-residual17-near-max-kernel.js"),overlay=require("./verify-defect17-sequence-cap-overlay.js");
- const [dPath,rPath,out,gap,step,mode]=process.argv.slice(2);
- if(!dPath||!rPath||!out||!gap||!step||!["bits","literal"].includes(mode))throw Error("usage: node INPUT.js capD.txt capD_r.txt output.bin gap low-step bits|literal");
+ const [dPath,rPath,out,gap,step,mode,parity]=process.argv.slice(2);
+ if(!dPath||!rPath||!out||!gap||!step||!["bits","literal"].includes(mode)||parity!==undefined&&parity!=="odd")throw Error("usage: node INPUT.js capD.txt capD_r.txt output.bin gap low-step bits|literal [odd]");
  const D=screen.read(dPath,"7a586e78788179679737c6ffa961eb1e7fb00abb"),RX=screen.read(rPath,"11a13730ed6624e7c5708348976bcbb304bada02");
  const table=D.replace(/^R:.*$/m,RX.match(/^R:.*$/m)[0]),{combined}=overlay.deriveAll(table,D,screen,near,sat),{P}=screen.capRows(table);
  for(const [s,p]of Object.entries(combined))for(const [h,v]of Object.entries(p))P[s][h]=Math.min(P[s][h],+h+5*s+v);
- const {grid,data}=makeInput(D,P,near,+gap,+step,mode==="literal");
+ const {grid,data}=makeInput(D,P,near,+gap,+step,mode==="literal",parity==="odd");
  fs.writeFileSync(out,data);
  console.log(JSON.stringify({grid,sha256:crypto.createHash("sha256").update(data).digest("hex")}));
 }

@@ -10,12 +10,13 @@ function permutations(p,s,fn){
  if(!s){fn(p);return;}
  for(let j=0;j<s.length;j++)permutations(p+s[j],s.slice(0,j)+s.slice(j+1),fn);
 }
-function verifyEndpoint(D,P,near,shortfall=11,step=1){
+function verifyEndpoint(D,P,near,shortfall=11,step=1,lowOdd=false){
  const outside=12-shortfall;
- if(!Number.isInteger(shortfall)||shortfall<1||shortfall>12||!Number.isInteger(step)||step<1||outside%step)throw Error("bad shortfall parameters");
+ if(!Number.isInteger(shortfall)||shortfall<1||shortfall>12||!Number.isInteger(step)||step<1||outside%step||lowOdd&&outside!==step)throw Error("bad shortfall parameters");
  const c0=D.trim().split(/\r?\n/).find(x=>x.startsWith("0:")).split(":")[1].trim().split(/\s+/).map(Number);
  const options=[];
- for(let d=0;d<=(outside?step:0);d+=step)for(let h=0;h<=H;h+=2)if(5+2*h-d<=c0[h])options.push([h,5+2*h-d]);
+ if(lowOdd){for(let h=0;h<=H;h++){const d=(h%2)*step;if(5+2*h-d<=c0[h])options.push([h,5+2*h-d]);}}
+ else for(let d=0;d<=(outside?step:0);d+=step)for(let h=0;h<=H;h+=2)if(5+2*h-d<=c0[h])options.push([h,5+2*h-d]);
  const ps=[],rank=new Map(),id=new Map();
  permutations("",A,p=>{rank.set(p,ps.length);ps.push(p);if(p.startsWith("0"))id.set(p,id.size);});
  const cls=ps.map(p=>id.get(canonical(p))),next=ps.map(p=>rank.get(tau(p))),inv=ps.map(p=>rank.get(inverse(p)));
@@ -81,11 +82,11 @@ function verifyEndpoint(D,P,near,shortfall=11,step=1){
 }
 if(require.main===module){
  const screen=require("./screen-defect17-complements.js"),sat=require("./verify-residual17-max-link-kernels.js"),near=require("./verify-residual17-near-max-kernel.js"),overlay=require("./verify-defect17-sequence-cap-overlay.js");
- const [dPath,rPath,gap,step]=process.argv.slice(2);
- if(!dPath||!rPath||!gap||!step)throw Error("usage: node ENDPOINT.js capD.txt capD_r.txt gap low-step");
+ const [dPath,rPath,gap,step,parity]=process.argv.slice(2);
+ if(!dPath||!rPath||!gap||!step||parity!==undefined&&parity!=="odd")throw Error("usage: node ENDPOINT.js capD.txt capD_r.txt gap low-step [odd]");
  const D=screen.read(dPath,"7a586e78788179679737c6ffa961eb1e7fb00abb"),RX=screen.read(rPath,"11a13730ed6624e7c5708348976bcbb304bada02");
  const table=D.replace(/^R:.*$/m,RX.match(/^R:.*$/m)[0]),{combined}=overlay.deriveAll(table,D,screen,near,sat),{P}=screen.capRows(table);
  for(const [s,p]of Object.entries(combined))for(const [h,v]of Object.entries(p))P[s][h]=Math.min(P[s][h],+h+5*s+v);
- console.log(JSON.stringify(verifyEndpoint(D,P,near,+gap,+step)));
+ console.log(JSON.stringify(verifyEndpoint(D,P,near,+gap,+step,parity==="odd")));
 }
 module.exports={verifyEndpoint};

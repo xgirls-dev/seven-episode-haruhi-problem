@@ -16,11 +16,17 @@ struct Run{int end;vector<int> p,d,classes;Mask bits{};};
 int encode(const P& p){int v=0;for(int a:p)v=v*7+a;return v;}
 inline bool overlap(const Mask&a,const Mask&b){for(int k=0;k<12;k++)if(a[k]&b[k])return true;return false;}
 int main(int argc,char**argv){
- if(argc!=7&&argc!=8)throw runtime_error("usage: fill input.bin gap low-step split from to [literal]");
+ if(argc<7||argc>9)throw runtime_error("usage: fill input.bin gap low-step split from to [literal] [odd]");
+ bool literal=false,lowOdd=false;
+ for(int i=7;i<argc;i++){
+  const string mode=argv[i];
+  if(mode=="literal"&&!literal)literal=true;
+  else if(mode=="odd"&&!lowOdd)lowOdd=true;
+  else throw runtime_error("bad ownership or parity mode");
+ }
  const int gap=stoi(argv[2]),step=stoi(argv[3]),outside=12-gap;
  int split=stoi(argv[4]),right=10-split,lo=stoi(argv[5]),hi=stoi(argv[6]);
- if(gap<1||gap>12||step<1||outside%step||split<1||split>5||lo<0||lo>hi||(argc==8&&string(argv[7])!="literal"))throw runtime_error("bad shard");
- const bool literal=argc==8;
+ if(gap<1||gap>12||step<1||outside%step||split<1||split>5||lo<0||lo>hi||(lowOdd&&outside!=step))throw runtime_error("bad shard");
  ifstream f(argv[1],ios::binary);
  auto one=[&](){
   array<unsigned char,4> b{};
@@ -41,8 +47,8 @@ int main(int argc,char**argv){
    r.end=one();const int np=one(),nc=one();
    if(r.end<0||r.end>=823543||np!=k+1||nc<0||nc>720)throw runtime_error("bad run header");
    r.p.resize(np);r.d.resize(np);r.classes.resize(nc);
-   for(int i=0;i<np;i++){int h=one();if(h<0||h>42||(!i&&h)||(i&&(h-r.p[i-1]<0||h-r.p[i-1]>42||(h-r.p[i-1])%2)))throw runtime_error("bad hole prefix");r.p[i]=h;}
-   for(int i=0;i<np;i++){int q=one();if(q<0||q>outside||(!i&&q)||(i&&q!=r.d[i-1]&&q-r.d[i-1]!=step))throw runtime_error("bad debt prefix");r.d[i]=q;}
+   for(int i=0;i<np;i++){int h=one();if(h<0||h>42||(!i&&h)||(i&&(h-r.p[i-1]<0||h-r.p[i-1]>42)))throw runtime_error("bad hole prefix");r.p[i]=h;}
+   for(int i=0;i<np;i++){int q=one();if(q<0||q>outside||(!i&&q)||(i&&q!=r.d[i-1]&&q-r.d[i-1]!=step))throw runtime_error("bad debt prefix");if(i&&((r.p[i]-r.p[i-1])%2!=int(lowOdd&&q!=r.d[i-1])))throw runtime_error("wrong low-chain parity");r.d[i]=q;}
    if(nc!=6*(5*k+2*r.p.back()-r.d.back())-r.p.back())throw runtime_error("bad class count");
    int last=-1;
    for(int&x:r.classes){x=one();if(x<=last||x>=720)throw runtime_error("bad class index");r.bits[x>>6]|=1ull<<(x&63);last=x;}
