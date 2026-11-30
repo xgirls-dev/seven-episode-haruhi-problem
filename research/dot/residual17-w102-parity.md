@@ -30,4 +30,4 @@ The command rebuilds the [cap overlay](defect17-sequence-cap-overlay.md) from th
 
 Update: [the even 3+2+1, 3+1+1+1, and 2+1+1+1+1 quotas are now excluded](residual17-w102-e3-shards.md), leaving two of the sixteen quotas.
 
-The [all-ones quota is also excluded](residual17-w102-final-quotas.md), leaving only `2+2+1+1` in this branch.
+The [all-ones quota is also excluded](residual17-w102-final-quotas.md), and that replay also excludes `2+2+1+1`. All sixteen quotas are now closed for this branch.
