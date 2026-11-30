@@ -3,7 +3,6 @@ from pathlib import Path
 import json,os,subprocess,sys
 d=json.load(open(sys.argv[1]));p=sys.argv[2];seam=sys.argv[3].split(':')
 r=d['rows']; assert len(seam)==2
-assert [d['mask'],d['symbols'],d['borrow'],d['anchor']]==[2,[4,6],'6501234',['3650124','6501234']]
 count=0
 for row in r:
  if row[3][-1]!=seam[0]:continue

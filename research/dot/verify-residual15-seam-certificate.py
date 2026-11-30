@@ -42,7 +42,7 @@ get_bool=bind("get_bool_value",C.c_int,ptr,ptr)
 
 
 
-def solve(d,r,seconds,oldcuts=(),replay=None):
+def solve(d,r,seconds,oldcuts,replay,forced):
  from functools import lru_cache
  from collections import Counter
  R=d["rows"];markers=set(map(str,d["symbols"]))
@@ -141,7 +141,7 @@ def solve(d,r,seconds,oldcuts=(),replay=None):
    a(OR([f"(not {levels[p][j-1]})" for p,j in cut]))
 
  a(pb("le",E,120))
- a(eid["2136504:3650124"])
+ for t in forced:a(eid[t])
  t=time.monotonic();cfg=cfg_new();ctx=ctx_new(cfg);cfg_drop(cfg)
  sol=bind("mk_solver",ptr,ptr)(ctx) if os.getenv("HARUHI_REFINE_DEFAULT") else snew(ctx,symbol(ctx,b"QF_FD"));sinc(ctx,sol)
  parse(ctx,sol,"\n".join(st).encode());B=btype(ctx)
@@ -187,9 +187,12 @@ if __name__=="__main__":
  from pathlib import Path
  import subprocess
  d=json.load(open(sys.argv[1]));r=json.load(open(sys.argv[2]))
- assert [d['mask'],d['symbols'],d['borrow'],d['anchor']]==[2,[4,6],'6501234',['3650124','6501234']]
+ data=json.loads(gzip.decompress(base64.b85decode(Path(sys.argv[3]).read_bytes().strip())))
+ old=[2,[4,6],'6501234',['3650124','6501234']]
+ assert [d['mask'],d['symbols'],d['borrow'],d['anchor']]==data.get('case',old)
  assert r[1:5]==[d['symbols'],d['borrow'],d['anchor'],d['bound']]
  force=Path(__file__).with_name('verify-residual15-forced-port.py')
- subprocess.run([sys.executable,str(force),sys.argv[1],'01235','2136504:3650124'],check=True)
- data=json.loads(gzip.decompress(base64.b85decode(Path(sys.argv[3]).read_bytes().strip())))
- solve(d,r,int(sys.argv[4]),data['oldcuts'],data['cuts'])
+ forced=data.get('force',[['01235','2136504:3650124']])
+ for p,seam in forced:
+  subprocess.run([sys.executable,str(force),sys.argv[1],p,seam],check=True)
+ solve(d,r,int(sys.argv[4]),data['oldcuts'],data['cuts'],[s for _,s in forced])
