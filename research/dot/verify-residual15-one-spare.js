@@ -666,7 +666,10 @@ function anchorScreen(rows,b,tag){
   const bd=anchorBounds(prop.rows);
   if(bd.L>120){fail[1]++;continue;}
   if(bd.actual>120){fail[2]++;continue;}
-  if(process.env.HARUHI_ANCHOR_DUMP&&tag[3]>=110)exportAnchor(prop,r,bd,tag);
+  const filter=process.env.HARUHI_ANCHOR_DUMP_KEYS;
+  if(process.env.HARUHI_ANCHOR_DUMP&&(filter
+     ?filter.split(",").includes(tag.slice(0,3).join(":"))
+     :tag[3]>=110))exportAnchor(prop,r,bd,tag);
   kept++;sumnodes+=prop.rows.length;best=Math.min(best,bd.actual);
   sig.push([ps[r.p],r.seq.length,bd.L,bd.actual,prop.rows.length,prop.nfix]);
  }
