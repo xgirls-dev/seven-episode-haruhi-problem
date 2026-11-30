@@ -1,4 +1,4 @@
-"""Exact replay of the last seven anchors, with targeted complete port tiers."""
+"""Exact replay of selected ring anchors with targeted complete port tiers."""
 import json,os,sys,subprocess
 from importlib import import_module
 from functools import lru_cache
@@ -42,7 +42,13 @@ def replay(d,r):
  case=(d['mask'],d['borrow'])
  key=(d['anchor'][0],len(d['anchor']))
  nodes0={('1345620',2):9,('1345620',4):7,('1345620',5):7,('2134560',2):15,('2134560',3):7,('2134560',5):9,('2134560',6):9}
- if case==(7,'1345620'):
+ if case==(8,'1536420'):
+  expected={('1536420',2):93,('1536420',3):15,('1536420',4):13,
+            ('2153640',2):61,('2153640',3):53,('2153640',4):47,('2153640',5):17,
+            ('4215360',3):61,('4215360',4):51,('4215360',5):9,('4215360',6):15}[key]
+  tiers={'12354':2,'13452':3}
+  if key in {('1536420',3),('4215360',5)}:tiers['15342']=3
+ elif case==(7,'1345620'):
   expected=nodes0[key]; tiers={'12354':2,'13452':3,'15342':3}
  else:
   assert case==(8,'1356240')
