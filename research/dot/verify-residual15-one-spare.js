@@ -467,7 +467,7 @@ function emit(m,j,k,b,v,vs){
     slackSeen++;if(!ans.alive){slackDead++;exactLatest.push([j,k,b]);}
     branchSum+=ans.total;branchTest+=ans.rec;
    }
-   if(anchorMode&&z.localLower<=111)checkAnchored(m,j,k,b,z.rows,z.localLower);
+   if(anchorMode&&(!sixMode&&z.localLower<=111||sixMode&&z.localLower===114&&sixKeys.has([m.maskIndex,j,k,ps[b]].join(':'))))checkAnchored(m,j,k,b,z.rows,z.localLower);
    if(slotScreen&&z.localLower<=111)checkSlot(m,j,k,b,z.rows,z.localLower);
    if(process.env.HARUHI_DUMP_BOUND&&z.localLower===+process.env.HARUHI_DUMP_BOUND)dumpRows(j,k,b,z.rows,coverGroups(),z.localLower);
    break;
@@ -482,11 +482,14 @@ function emit(m,j,k,b,v,vs){
  if(result)latest.push([j,k,b,initial,result,loops,high]);
 }
 const slotScreen=!!process.env.HARUHI_SLOT_SCREEN,anchorMode=!!process.env.HARUHI_ANCHOR_SCREEN;
+const sixMode=!!process.env.HARUHI_ANCHOR_SIX;
+if(sixMode&&!anchorMode)throw Error('HARUHI_ANCHOR_SIX requires HARUHI_ANCHOR_SCREEN');
+const sixKeys=new Set(sixMode?require('./residual15-six-spare-open.json').timed_out.map(x=>x.join(':')):[]);
 let atot={},ats=[];
 const slotTotals={}; let slotPerBound={},slotRejected=[];
 if(slotScreen||anchorMode)checkAttachmentIdentities();
 const id0=+(process.argv[2]??-1);
-const data0=[...masks.values()];
+const data0=[...masks.values()];data0.forEach((m,i)=>{m.maskIndex=i;});
 const ix=id0<0?data0.keys():[id0];
 const all=[0,0,0,0,0,0],allTight=[0,0],joint=[0,0,0,0,0,0,0];
 for(const i of ix){
@@ -672,7 +675,7 @@ function anchorScreen(rows,b,tag){
 
 function checkAnchored(m,j,k,b,rows,bound){
  if(m.ys.every(y=>y.includes(b))||!rows.some(r=>r.alive&&r.seq.length>=2&&r.seq.includes(b)))return;
- const a=anchorScreen(rows,b,[j,k,ps[b],bound]);
+ const a=anchorScreen(rows,b,[j,k,ps[b],bound,m.maskIndex]);
  const t=atot[bound]??(atot[bound]={cases:0,rejected:0,anchors:0,kept:0,fail:[0,0,0,0],hist:{},sumnodes:0});
  t.cases++;t.anchors+=a.anchors;t.kept+=a.kept;t.sumnodes+=a.sumnodes;
  for(let i=0;i<a.fail.length;i++)t.fail[i]+=a.fail[i];
@@ -741,8 +744,8 @@ function fixedRowPrune(vv,root,base){
 
 function exportAnchor(prop,root,bd,tag){
  const id=new Map(prop.rows.map((r,i)=>[r,i]));
- const [j,k,b,bound]=tag;
- const data={symbols:[j,k],borrow:b,prior_bound:bound,bound:bd.actual,groups:bd.lows,anchor:root.seq.map(p=>ps[p]),required_rows:prop.fixed.map(r=>id.get(r)),
+ const [j,k,b,bound,mask]=tag;
+ const data={mask,symbols:[j,k],borrow:b,prior_bound:bound,bound:bd.actual,groups:bd.lows,anchor:root.seq.map(p=>ps[p]),required_rows:prop.fixed.map(r=>id.get(r)),
   rows:prop.rows.map(r=>[bd.pair[bd.seg[r.p]],r.cs,r.out.filter(q=>id.has(q)).map(q=>id.get(q)),r.seq.map(p=>ps[p])])};
  console.error(JSON.stringify(data));
 }
