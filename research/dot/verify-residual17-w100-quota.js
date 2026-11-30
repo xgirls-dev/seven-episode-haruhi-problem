@@ -104,4 +104,4 @@ if(typeof require!=="undefined"&&require.main===module){
  if(id!=="7a586e78788179679737c6ffa961eb1e7fb00abb")throw Error("unexpected source table");
  for(const mode of process.argv[3]?[process.argv[3]]:Object.keys(expected))console.log(JSON.stringify(checkQuotaWork(raw.toString("utf8"),mode,tool)));
 }
-if(typeof module!=="undefined")module.exports={checkQuotaWork};
+if(typeof module!=="undefined")module.exports={checkQuotaWork,spliceQuota};
