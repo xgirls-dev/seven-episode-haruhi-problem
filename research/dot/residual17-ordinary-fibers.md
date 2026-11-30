@@ -4,9 +4,9 @@ Scope: ordinary one-row hanging components in the [standard-configuration model]
 
 ## Fibers and incompatible pairs
 
-A physical class is a cyclic ordering of the seven labels. Fix a label (m) and a cyclic order of the other six. The corresponding **fiber** consists of the six classes obtained by inserting (m) in each gap. There are 120 fibers for each of the seven labels.
+A physical class is a cyclic ordering of the seven labels. Fix a label `m` and a cyclic order of the other six. The corresponding **fiber** consists of the six classes obtained by inserting `m` in each gap. There are 120 fibers for each of the seven labels.
 
-An ordinary attachment has a slot class (h) in one fiber and owns the other five classes of that fiber. To see this in literal entries, normalize the slot to `0123456`. The first block entry is `2345610` (the unique weight-two successor); four weight-two row steps give the other owned classes, all with the same last label, and the final return has exact weight two. Thus the omitted label is the first label of the slot. There is one literal slot for each choice of host and fiber.
+An ordinary attachment has a slot class `h` in one fiber and owns the other five classes of that fiber. To see this in literal entries, normalize the slot to `0123456`. The first block entry is `2345610` (the unique weight-two successor); four weight-two row steps give the other owned classes, all with the same last label, and the final return has exact weight two. Thus the omitted label is the first label of the slot. There is one literal slot for each choice of host and fiber.
 
 Two different fibers of the same label are disjoint. For two different labels, erase them both. For an intersection, the two projected orders must agree on the remaining five labels. They also specify a gap for each of the two labels in that common order. Different gaps allow only one interleaving, and the same gap allows both orders. Consequently distinct fibers meet in at most two classes.
 
@@ -16,9 +16,9 @@ The union of such a fiber pair is a ten-class missing mask with no ordinary two-
 
 ## Use before the retained geometry is complete
 
-Let (A) contain the classes that may still be omitted, (M\subseteq A) the classes that must be omitted, and let (k) be the number of ordinary components still needed. Keep each tile whose five owned classes lie in (A). Mark all classes reachable from potential retained roots by repeatedly following a viable tile from its host to its five owned classes. Respect the phase of any known fixed root; when a root's eventual phase is unknown, leave that phase unconstrained for this test. Every real attachment can be reached by following its parent chain.
+Let `A` contain the classes that may still be omitted. Let `M` be the subset of `A` that must be omitted, and `k` the number of ordinary components still needed. Keep each tile whose five owned classes lie in `A`. Mark all classes reachable from potential retained roots by repeatedly following a viable tile from its host to its five owned classes. Respect the phase of any known fixed root; when a root's eventual phase is unknown, leave that phase unconstrained for this test. Every real attachment can be reached by following its parent chain.
 
-Thus every class of (M) must be reached, and at least (5k) distinct classes of (A) must be reached. An unreached class of (A) is forced retained in an ordinary-only completion. Passing this test is not sufficient: it deliberately ignores disjointness between different possible tiles. To use it in a mixed complement, fix the exceptional components first or explicitly include their admissible host/owned moves.
+Thus every class of `M` must be reached, and at least `5k` distinct classes of `A` must be reached. An unreached class of `A` is forced retained in an ordinary-only completion. Passing this test is not sufficient: it deliberately ignores disjointness between different possible tiles. To use it in a mixed complement, fix the exceptional components first or explicitly include their admissible host/owned moves.
 
 The [checker](verify-residual17-ordinary-fibers.js) regenerates the 720 physical classes, 840 fibers and 5,040 literal tiles, verifies the overlap census, checks the mutual-parent condition for every disjoint placement on an intersecting pair, and checks that all 2,520 corresponding missing masks fail the root test.
 
