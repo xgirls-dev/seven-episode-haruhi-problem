@@ -2514,6 +2514,135 @@ const verified={
       8,
       10
     ]
+  },
+  "o5-e1": {
+    "family": [
+      "e1",
+      "o5",
+      "o2",
+      "o2",
+      "o2"
+    ],
+    "tag": "e1",
+    "shards": {
+      "0/1": [
+        [
+          0,
+          6,
+          8371,
+          131321,
+          441717,
+          373097,
+          146780,
+          60545,
+          36263,
+          2801,
+          200,
+          0
+        ],
+        6,
+        1201101
+      ],
+      "2/1": [
+        [
+          0,
+          12,
+          10357,
+          175379,
+          721369,
+          684523,
+          353140,
+          217696,
+          104305,
+          9158,
+          1220,
+          0
+        ],
+        12,
+        2277159
+      ],
+      "4/1": [
+        [
+          0,
+          18,
+          10921,
+          148621,
+          731317,
+          1079819,
+          568300,
+          364042,
+          259003,
+          30440,
+          1328,
+          0
+        ],
+        18,
+        3193809
+      ],
+      "6/1": [
+        [
+          0,
+          24,
+          7370,
+          59568,
+          242690,
+          339230,
+          148868,
+          41748,
+          24064,
+          2512,
+          80,
+          0
+        ],
+        24,
+        866154
+      ],
+      "8/1": [
+        [
+          0,
+          13,
+          3832,
+          25409,
+          101819,
+          214492,
+          143312,
+          49273,
+          42573,
+          11064,
+          864,
+          0
+        ],
+        13,
+        592651
+      ],
+      "10/1": [
+        [
+          0,
+          2,
+          52,
+          219,
+          677,
+          863,
+          492,
+          56,
+          0,
+          0,
+          0,
+          0
+        ],
+        2,
+        2361
+      ]
+    },
+    "quotient": true,
+    "tripleH": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
   }
 };
 function prepareTenLinkCase(make,cap,shapes,family){
@@ -2581,7 +2710,7 @@ function verifyQuota(D,P,near,central,name,shard){
   }
   if(a.missing!==b.missing||a.missing!==!expect)throw Error("missing category");
   if(a.missing)return {name,k,missing:true};
-  const tripleRoles=e.tripleH?.includes(h)??false,mirrorFrame=e.frameKeys?.includes(k)??false,options={tripleRoles,earliest:mirrorFrame,mirrorFrame,anchorCut:e.anchorCutKeys?.includes(k)??false};
+  const tripleRoles=e.tripleH?.includes(h)??false,mirrorFrame=e.frameKeys?.includes(k)??false,options={tripleRoles,earliest:mirrorFrame,mirrorFrame,anchorCut:e.anchorCutKeys?.includes(k)??false,quotient:e.quotient??false};
   const x=central(a.data,target,a.init,P,options),y=central(b.data,target,b.init,P,{...options,literal:true});
   const fields=t=>[t.depth,t.roots.length,t.nodes];
   if(x.limited||y.limited||x.full||y.full||!eq(x.roots,y.roots)||!eq(fields(x),expect)||!eq(fields(y),expect))throw Error("central replay "+name+"/"+k);

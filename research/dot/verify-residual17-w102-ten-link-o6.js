@@ -4,8 +4,14 @@ function permutations(p,t,cb){if(!t){cb(p);return;}for(let j=0;j<t.length;j++)pe
 function weight(a,b){for(let j=1;j<=7;j++)if(a.slice(j)===b.slice(0,7-j))return j;}
 function successors(a,w){const out=[];permutations(a.slice(w),a.slice(0,w),p=>{if(weight(a,p)!==w)throw Error("bad seam");out.push(p);});return out;}
 
-function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,literal=false,tripleRoles=false,earliest=false,mirrorFrame=false,anchorCut=false}={}){
+function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,literal=false,tripleRoles=false,earliest=false,mirrorFrame=false,anchorCut=false,quotient=false}={}){
  const A="0123456",maps=new Map(),mask=new Map(),R=new Map(),F=new Map(),C=new Map(),joints=new Map(),pc=new Map(),sc=new Map();
+ if(quotient)groups=groups.map(g=>{
+  const keep=new Set(),ids=g.ids.filter(i=>{
+   const t=db[i],classes=t.es.map(cls).sort();if(t.es[0]!==A||new Set(classes).size!==6*g.l-g.h)throw Error("nonliteral quotient input");
+   const signature=t.exit+":"+classes.join(",");if(keep.has(signature))return false;keep.add(signature);return true;
+  });return {...g,ids};
+ });
  const classes=[],rank=new Map();permutations("0","123456",p=>{rank.set(p,classes.length);classes.push(p);});
  const indices=db.map(t=>t.es.map(w=>rank.get(cls(w)))),ones=classes.map((_,i)=>1n<<BigInt(i));
  const types=Math.max(0,...initial),gap=Array(types+1).fill(null),shifts=Array.from({length:types+1},(_,i)=>3*Math.max(0,i-1)),rad=2**(3*types);
