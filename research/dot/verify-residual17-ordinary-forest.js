@@ -39,7 +39,7 @@ function inspectOrdinaryForest(m,ids,missing,rootEntries,complete=true,blockedSl
  return {status:"pass",ownedUnion:seen,moves:out};
 }
 
-function exactOrdinaryForest(m,missing,rootEntries,limit=50000,blockedSlots=new Set()){
+function exactOrdinaryForest(m,missing,rootEntries,limit=50000,blockedSlots=new Set(),allowedFibers=null){
  if(!Number.isSafeInteger(limit)||limit<1)throw Error("node limit");
  for(const x of missing)if(!Number.isInteger(x)||!m.classes[x])throw Error("unknown class");
  for(let i=0;i<m.classes.length;i++)if(!missing.has(i)){
@@ -48,6 +48,7 @@ function exactOrdinaryForest(m,missing,rootEntries,limit=50000,blockedSlots=new 
  if(missing.size%5)return {status:"unsat",nodes:0};
  const k=missing.size/5,bym=Array.from({length:m.classes.length},()=>[]);
  const active=m.F.flatMap((f,i)=>{
+  if(allowedFibers!==null&&!allowedFibers.has(i))return [];
   const rest=f.X.filter(x=>!missing.has(x));if(rest.length>1)return [];
   if(rest.length===1&&rootEntries.get(rest[0])?.at(-1)===f.m)return [];
   for(const x of f.X)if(missing.has(x))bym[x].push(i);
