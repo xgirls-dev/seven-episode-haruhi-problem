@@ -1,6 +1,6 @@
-# Five weight-101 shortfall slices
+# First five weight-101 shortfall slices
 
-Scope: the sequence stratum with 11 exact weight-four links, 35 holes and 125 rows, hence retained weight 101 and value 35. The whole weight-101 stratum and the unrestricted lower-bound target remain open.
+Scope: the sequence stratum with 11 exact weight-four links, 35 holes and 125 rows, hence retained weight 101 and value 35. The [last two slices](residual17-w101-odd-shards.md) finish this sequence stratum. The unrestricted lower-bound target remains open.
 
 Cut at the links into twelve link-free chains. For each chain write its local shortfall as `d = 5 + 2h - r`. The arithmetic cap test gives 53 local shapes. Each shortfall is nonnegative, and every odd-hole chain spends at least two. There are 35 holes and total shortfall five, so the number of odd-hole chains is exactly one.
 
@@ -16,7 +16,7 @@ Label an odd-hole chain with shortfall `d` by `o<d>`, and an even-hole chain by 
 
 The [quota method](residual17-w100-quota.md) now tracks parity and shortfall together. Both the relative seam/bit-mask procedure and the all-24 literal-successor procedure with explicit class marks complete, agree on the entire depth vector, and find no prefix of length eleven or twelve. Local catalogues regenerated with and without interval cap pruning agree. These are exclusions of the sequence itself, independent of any remaining attachments.
 
-The two open quotas are `o2+e2+e1` and `o3+e1+e1`. Neither a capped search nor a partial prefix count rules out any of those quotas.
+The final quotas `o2+e2+e1` and `o3+e1+e1` are checked in the [continuation](residual17-w101-odd-shards.md).
 
 ```sh
 node research/dot/verify-residual17-w101-slack.js capD.txt
