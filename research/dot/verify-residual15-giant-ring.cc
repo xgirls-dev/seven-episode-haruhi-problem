@@ -52,6 +52,8 @@ void check_rest(){
  borrowed_class_pass+=n;
 }
 
+void (*on_giant_kernel)()=check_rest;
+
 void enumerate_kernels(int last,int rows){
  const size_t size0=backward_kernel.size();
  for(int j=0;j<6&&!used[cls[last]];++j,last=unt[last]){
@@ -63,7 +65,7 @@ void enumerate_kernels(int last,int rows){
      full.insert(full.end(),es.begin(),es.end());
      ++kernels_seen;
      if(freecut(full))++shorter;
-     else check_rest();
+     else on_giant_kernel();
    }else
      for(int q:backward[backward_kernel.back()][3])if(!used[cls[q]])enumerate_kernels(q,rows+1);
  }
@@ -73,7 +75,7 @@ void enumerate_kernels(int last,int rows){
  }
 }
 
-int main(){
+void setup_giant_kernel(){
  prep();
  plain(0,1,0,9);
  for(const auto& suf:dear[2])if(suf.size()==52){
@@ -93,6 +95,11 @@ int main(){
  }
  for(int p:es)used[cls[p]]=true;
  for(int p=0;p<5040;++p)if(!used[cls[p]]&&w(p,es.front())==5)enumerate_kernels(p,1);
+}
+
+#ifndef HARUHI_GIANT_RING_HELPERS_ONLY
+int main(){
+ setup_giant_kernel();
  assert(kernels_seen==24 && shorter==2);
  assert(tested==12628 && degree_fail==3168 && scc_fail==4 && passing==9456);
  assert(borrowed_class_pass==1804);
@@ -101,3 +108,4 @@ int main(){
      <<" component reject "<<scc_fail<<" pass "<<passing<<"\n";
  return 0;
 }
+#endif
