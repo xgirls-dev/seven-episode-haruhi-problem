@@ -1,6 +1,6 @@
-# Four two-anchor exclusions in mask 8
+# All nine two-anchor cases in mask 8
 
-Scope: the cost-137 W88/V38 single-hanger two-marker giant-ring branch. Four original-bound-109 cases with markers `(0,6)` are excluded. Each case had three candidate anchor rows before the anchored audit and exactly two run rows after it. Both were excluded for each case, leaving 904 triples in this restricted branch. The unrestricted playlist-length bound does not change.
+Scope: the cost-137 W88/V38 single-hanger two-marker giant-ring branch. 9 original-bound-109 cases with markers `(0,6)` are excluded. Each case had three candidate anchor rows before the anchored audit and exactly two run rows after it. Both were excluded for each case, leaving 899 triples in this restricted branch. This is the entire group in that mask and marker pair with exactly two surviving anchor rows. The unrestricted playlist-length bound does not change.
 
 | Borrow | Initial anchor options | Surviving literal row | Independently checked tree nodes |
 |---|---:|---|---:|
@@ -12,6 +12,16 @@ Scope: the cost-137 W88/V38 single-hanger two-marker giant-ring branch. Four ori
 | 1523460 | 3 | 1523460, 5234610, 2346150, 3461520 | 9 |
 | 1543260 | 3 | 1543260, 5432610 | 33 |
 | 1543260 | 3 | 1543260, 5432610, 4326150, 3261540 | 7 |
+| 6125340 | 3 | 4612530, 6125340 | 29 |
+| 6125340 | 3 | 5346120, 3461250, 4612530, 6125340 | 15 |
+| 6132540 | 3 | 2546130, 5461320, 4613250, 6132540 | 5 |
+| 6132540 | 3 | 4613250, 6132540 | 19 |
+| 6135240 | 3 | 4613520, 6135240 | 23 |
+| 6135240 | 3 | 5246130, 2461350, 4613520, 6135240 | 11 |
+| 6153420 | 3 | 2615340, 6153420 | 15 |
+| 6153420 | 3 | 3426150, 4261530, 2615340, 6153420 | 37 |
+| 6154320 | 3 | 2615430, 6154320 | 29 |
+| 6154320 | 3 | 4326150, 3261540, 2615430, 6154320 | 7 |
 
 ## Certificate and replay
 
