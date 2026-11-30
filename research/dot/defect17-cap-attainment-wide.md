@@ -25,3 +25,9 @@ node research/dot/verify-defect17-cap-attainment-wide.js capD.txt capD_r.txt
 ```
 
 Append `rules-only` to skip the census.
+
+## Extension to small weights
+
+Four further incompatible cap pairs are `34+4`, `34+6`, `34+7`, and `36+6`. The replay derives the literal catalogues for weights 4, 6, 7, 34, and 36. For each pair it checks both orders of fixing one template at identity. All 544,320 relabeling tests reject, so these four weight pairs also require at least one row deficit at their pinned caps.
+
+Adding the four inequalities yields census counts [316038, 498197, 230449, 19503], a further decrease of **138 relaxed profiles**, including 99 at weight at least 91. The unrestricted interval is unchanged.

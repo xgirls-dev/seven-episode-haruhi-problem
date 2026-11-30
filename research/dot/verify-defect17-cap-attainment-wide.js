@@ -62,13 +62,13 @@ function verifyWidePacking(D,near,plan,{checkPairs=true,checkTriples=true}={}){
 }
 const original=[[16,16,16],[16,16,14],[16,16,12],[16,16,10],[16,16,8],[16,14,14],[16,14,12],[16,14,10],[16,14,8],[16,12,12],[16,12,10],[16,12,8],[16,10,10],[16,10,8],[16,8,8],[14,14,14],[14,14,12],[14,14,10],[14,14,8],[14,12,12],[14,12,10],[14,10,10,10],[14,10,10,8],[14,12,8,8,8],[14,10,8,8,8],[14,8,8,8,8],[12,12,12,12,8],[12,12,12,10,10],[12,12,12,10,8],[12,12,12,8,8],[12,12,10,10,10],[12,12,10,10,8],[12,12,10,8,8],[12,12,8,8,8],[12,10,10,10,10],[12,10,10,10,8],[12,10,10,8,8],[12,10,8,8,8],[12,8,8,8,8],[10,10,10,10,10],[10,10,10,10,8],[10,10,10,8,8],[10,10,8,8,8],[10,8,8,8,8],[8,8,8,8,8]];
 const allowed={"16+12+12":[16],"16+12+10":[16],"16+12+8":[16],"16+10+10":[16],"16+10+8":[16],"16+8+8":[16,8],"14+12+10":[12]};
-function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true}={}){
+function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,extraWeights=[]}={}){
  const type=[8,10,12,14,16],smallType=new Map(type.map((w,i)=>[w,1<<(4*i)])),old=new Map(),memo=new Map();
  for(const r of original)old.set(r.reduce((n,h)=>n+smallType.get(h),0),new Set(allowed[r.join("+")]??[]));
- const pi=new Set((pairs?widePairs:[]).map(([a,b])=>a*64+b)),tr=new Set((triples?wideTriples:[]).map(([a,b,c])=>(a*64+b)*64+c)),allowedW=new Set([8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36]);
+ const pi=new Set((pairs?widePairs:[]).map(([a,b])=>a*64+b)),tr=new Set((triples?wideTriples:[]).map(([a,b,c])=>(a*64+b)*64+c)),allowedW=new Set([...extraWeights,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36]);
  return function(pieces){
   const items=[];for(const p of pieces)if(p[0]===0&&allowedW.has(p[1])&&p[2]===cap[p[1]]-p[1])items.push(p[1]);
-  if(items.length<2)return 0;if(items.length>12)throw Error("too many candidates");
+  if(items.length<2)return 0;if(items.length>16)throw Error("too many candidates");
   items.sort((a,b)=>b-a);const k=items.join(",");if(memo.has(k))return memo.get(k);const edges=[];
   for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
    const pair=items[i]*64+items[j];
@@ -98,15 +98,40 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true}={
   throw Error("no bounded solution");
  };
 }
+const lowPairs=[[34,4],[34,6],[34,7],[36,6]];
+function verifyLowPairs(D,near){
+ const support=[4,6,7,34,36],cap=D.split(/\r?\n/).find(s=>s.startsWith("0:")).split(":")[1].trim().split(/\s+/).map(Number);
+ const opts=support.map(h=>[h,cap[h]]),A=near.makeCatalogue(cap,opts,true),B=near.makeCatalogue(cap,opts,false),eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+ if(!eq(A.db.map(g=>g.es),B.db.map(g=>g.es))||!eq(A.groups,B.groups)||String(A.groups.map(g=>g.ids.length))!=="1,4,14,2,4")throw Error("low literal catalogue");
+ const classes=[],perms=[],ix=new Map(),maps=new Uint16Array(720*5040);
+ near.permutations("0","123456",w=>{ix.set(w,classes.length);classes.push(w);});near.permutations("","0123456",p=>perms.push(p));
+ for(let p=0;p<5040;p++)for(let c=0;c<720;c++){let w="";for(const x of classes[c])w+=perms[p][+x];maps[p*720+c]=ix.get(near.cls(w));}
+ const cat=x=>new Map(x.groups.map(g=>[g.h,g.ids.map(i=>Uint16Array.from(x.db[i].es,e=>ix.get(near.cls(e))))])),a=cat(A),b=cat(B),mark=new Uint8Array(720);
+ let checks=0;
+ function negative(i,j){
+  for(const x of a.get(i)){
+   for(const k of x)mark[k]=1;
+   for(const y of b.get(j))for(let p=0;p<maps.length;p+=720){
+    checks++;let q=0;while(q<y.length&&!mark[maps[p+y[q]]])q++;
+    if(q===y.length)throw Error("low pair packs "+i+","+j);
+   }
+   for(const k of x)mark[k]=0;
+  }
+ }
+ for(const [i,j]of lowPairs){negative(i,j);negative(j,i);}
+ if(checks!==544320)throw Error("low pair replay total");
+ return {pairs:lowPairs.length,checks};
+}
 function verifyWideCensus(D,RX,screen,near,sat,overlay){
  const table=D.replace(/^R:.*$/m,RX.match(/^R:.*$/m)[0]),{combined}=overlay.deriveAll(table,D,screen,near,sat),{cap}=screen.capRows(table);
- const expected=[[322475,514556,245346,23955],[316314,499250,231554,19907],[316077,498264,230481,19503]];
- const flags=[{pairs:false,triples:false},{pairs:true,triples:false},{pairs:true,triples:true}];
+ const expected=[[322475,514556,245346,23955],[316314,499250,231554,19907],[316077,498264,230481,19503],[316038,498197,230449,19503]];
+ const flags=[{pairs:false,triples:false},{pairs:true,triples:false},{pairs:true,triples:true},{pairs:true,triples:true,extraWeights:[4,6,7]}];
  const out=flags.map((f,i)=>{
-  const r=screen.census(table,combined,widePackingScreen(plan.pairs,plan.triples,cap[0],f));
+  const r=screen.census(table,combined,widePackingScreen(i===3?[...plan.pairs,...lowPairs]:plan.pairs,plan.triples,cap[0],f));
   if(String(r.left)!==String(expected[i]))throw Error("census layer "+i+": "+r.left);
   return {profiles:r.left,weight91plus:r.high};
  });
+ if(out[2].weight91plus.reduce((n,x,i)=>n+x-out[3].weight91plus[i],0)!==99)throw Error("low pair census");
  if(out[0].weight91plus.reduce((n,x,i)=>n+x-out[2].weight91plus[i],0)!==35624)throw Error("high census");
  return out;
 }
@@ -118,6 +143,7 @@ if(typeof require!=="undefined"&&require.main===module){
  const D=screen.read(process.argv[2],"7a586e78788179679737c6ffa961eb1e7fb00abb"),RX=screen.read(process.argv[3],"11a13730ed6624e7c5708348976bcbb304bada02");
  const near={...base,permutations,cls:rotationClass};
  console.log(JSON.stringify(verifyWidePacking(D,near,plan)));
+ console.log(JSON.stringify(verifyLowPairs(D,near)));
  if(process.argv[4]!=="rules-only")console.log(JSON.stringify(verifyWideCensus(D,RX,screen,near,sat,overlay)));
 }
-if(typeof module!=="undefined")module.exports={verifyWidePacking,verifyWideCensus,plan};
+if(typeof module!=="undefined")module.exports={verifyWidePacking,verifyWideCensus,verifyLowPairs,plan};
