@@ -58,10 +58,15 @@ function verifyOneLinkPacking(D,P,near){
 }
 const original=[[16,16,16],[16,16,14],[16,16,12],[16,16,10],[16,16,8],[16,14,14],[16,14,12],[16,14,10],[16,14,8],[16,12,12],[16,12,10],[16,12,8],[16,10,10],[16,10,8],[16,8,8],[14,14,14],[14,14,12],[14,14,10],[14,14,8],[14,12,12],[14,12,10],[14,10,10,10],[14,10,10,8],[14,12,8,8,8],[14,10,8,8,8],[14,8,8,8,8],[12,12,12,12,8],[12,12,12,10,10],[12,12,12,10,8],[12,12,12,8,8],[12,12,10,10,10],[12,12,10,10,8],[12,12,10,8,8],[12,12,8,8,8],[12,10,10,10,10],[12,10,10,10,8],[12,10,10,8,8],[12,10,8,8,8],[12,8,8,8,8],[10,10,10,10,10],[10,10,10,10,8],[10,10,10,8,8],[10,10,8,8,8],[10,8,8,8,8],[8,8,8,8,8]];
 const allowed={"16+12+12":[16],"16+12+10":[16],"16+12+8":[16],"16+10+10":[16],"16+10+8":[16],"16+8+8":[16,8],"14+12+10":[12]};
-function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,extraWeights=[],repairNeg=[],oneCaps=[],oneNeg=[]}={}){
+function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,extraWeights=[],repairNeg=[],oneCaps=[],oneNeg=[],twoCaps=[],twoNeg=[]}={}){
  const pairCode=(a,b)=>Math.max(a,b)*256+Math.min(a,b);
  const mixed=new Set(oneNeg.map(([a,s,b])=>pairCode(100+a,s?100+b:b)));
  const oneEligible=new Set(oneNeg.flatMap(([a,s,b])=>s?[a,b]:[a]));
+ const twoEligible=new Set();
+ for(const [a,s,b]of twoNeg){
+  twoEligible.add(a);if(s===2)twoEligible.add(b);if(s===1)oneEligible.add(b);
+  mixed.add(pairCode(160+a,s===2?160+b:s===1?100+b:b));
+ }
  const bad=new Set(repairNeg.map(z=>z.join("/")));
  const type=[8,10,12,14,16],smallType=new Map(type.map((w,i)=>[w,1<<(4*i)])),old=new Map(),memo=new Map();
  for(const r of original)old.set(r.reduce((n,h)=>n+smallType.get(h),0),new Set(allowed[r.join("+")]??[]));
@@ -71,6 +76,7 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,ex
    const [s,w,v]=p;
    if(s===0&&allowedW.has(w)&&v===cap[w]-w)items.push(w);
    const h=w-6;if(s===1&&oneEligible.has(h)&&v===oneCaps[h]-h-5)items.push(100+h);
+   const h2=w-12;if(s===2&&twoEligible.has(h2)&&v===twoCaps[h2]-h2-10)items.push(160+h2);
   }
   if(items.length<2)return 0;if(items.length>16)throw Error("too many candidates");
   items.sort((a,b)=>b-a);const k=items.join(",");if(memo.has(k))return memo.get(k);const edges=[];
@@ -145,4 +151,19 @@ if(typeof require!=="undefined"&&require.main===module){
  console.log(JSON.stringify({catalogue:g.catalogue,negative:g.neg.length,footprintPairs:g.footprintPairs,digest:g.digest}));
  if(process.argv[4]!=="rules-only")console.log(JSON.stringify(verifyOneLinkCensus(scope,g,screen)));
 }
-if(typeof module!=="undefined")module.exports={buildOneLinkScene,verifyOneLinkPacking,verifyOneLinkCensus,makeRows};
+if(typeof module!=="undefined")module.exports={buildOneLinkScene,verifyOneLinkPacking,verifyOneLinkCensus,makeRows,verifyTwoLinkCensus};
+
+function verifyTwoLinkCensus(scope,one,two,screen){
+ const {table,combined,cap}=scope,out=[];
+ const expected=[
+  ["308381,481467,217867,16590","267409,425662,199848,16590"],
+  ["305525,475243,214477,16480","264808,420177,196853,16480"]
+ ];
+ for(const [i,twoNeg]of [[],two.neg].entries()){
+  const hit=widePackingScreen(baseline.pairList,baseline.triples,cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg});
+  const q=screen.census(table,combined,hit);
+  if(String(q.left)!==expected[i][0]||String(q.high)!==expected[i][1])throw Error("two-link mixed census "+i+": "+q.left+" / "+q.high);
+  out.push({profiles:q.left,weight91plus:q.high});
+ }
+ return out;
+}
