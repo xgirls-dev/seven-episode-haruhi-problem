@@ -2057,4 +2057,4 @@ if(typeof require!=="undefined"&&require.main===module){
  for(const [s,p]of Object.entries(combined))for(const [h,v]of Object.entries(p))P[s][h]=Math.min(P[s][h],+h+5*s+v);
  for(const k of process.argv[4]?[process.argv[4]]:Object.keys(verifiedCaps))console.log(JSON.stringify(checkW102Caps(D,P,k,near)));
 }
-if(typeof module!=="undefined")module.exports={checkW102Caps};
+if(typeof module!=="undefined")module.exports={checkW102Caps,spliceQuota};
