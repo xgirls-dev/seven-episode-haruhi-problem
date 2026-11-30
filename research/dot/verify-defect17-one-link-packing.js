@@ -246,3 +246,17 @@ function verifyCappedSupportCensus(scope,one,two,three,triples,support,screen){
  }
  return out;
 }
+
+
+function verifyExpandedCappedSupportCensus(scope,one,two,three,triples,prior,support,screen){
+ const {table,combined,cap}=scope,out=[];
+ for(const [i,rules]of [prior,support].entries()){
+  const hit=widePackingScreen(baseline.pairList,baseline.triples,cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:rules.neg,supportCaps:rules.caps});
+  const q=screen.census(table,combined,hit);
+  if(i===0&&(String(q.left)!=="304267,471969,212049,16119"||String(q.high)!=="263617,417204,194601,16119"))throw Error("expanded support baseline "+q.left+" / "+q.high);
+  if(i===1&&(String(q.left)!=="304267,471841,211760,16025"||String(q.high)!=="263617,417118,194375,16025"))throw Error("expanded support revised census "+q.left+" / "+q.high);
+  out.push({profiles:q.left,weight91plus:q.high});
+ }
+ return out;
+}
+module.exports.verifyExpandedCappedSupportCensus=verifyExpandedCappedSupportCensus;
