@@ -26,12 +26,12 @@ function twoLinkCatalogues(D,P,near){
   }
   return out;
  }
- function at(s,h){
-  const R=row(s,h),raw=build(s,h,R),fp=new Map();
+ function at(s,h,exact){
+  const R=exact??row(s,h),raw=build(s,h,R),fp=new Map();
   for(const a of raw){const q=a.classes.slice().sort();fp.set(q.join(","),q);}
   return {R,raw:raw.length,rows:[...fp.values()]};
  }
- return {at};
+ return {at,capAt:row};
 }
 
 function verifyTwoLinkPacking(D,P,near){
