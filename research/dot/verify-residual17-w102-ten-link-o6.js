@@ -4,7 +4,7 @@ function permutations(p,t,cb){if(!t){cb(p);return;}for(let j=0;j<t.length;j++)pe
 function weight(a,b){for(let j=1;j<=7;j++)if(a.slice(j)===b.slice(0,7-j))return j;}
 function successors(a,w){const out=[];permutations(a.slice(w),a.slice(0,w),p=>{if(weight(a,p)!==w)throw Error("bad seam");out.push(p);});return out;}
 
-function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,literal=false,tripleRoles=false}={}){
+function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,literal=false,tripleRoles=false,earliest=false,mirrorFrame=false,anchorCut=false}={}){
  const A="0123456",maps=new Map(),mask=new Map(),R=new Map(),F=new Map(),C=new Map(),joints=new Map(),pc=new Map(),sc=new Map();
  const classes=[],rank=new Map();permutations("0","123456",p=>{rank.set(p,classes.length);classes.push(p);});
  const indices=db.map(t=>t.es.map(w=>rank.get(cls(w)))),ones=classes.map((_,i)=>1n<<BigInt(i));
@@ -13,6 +13,9 @@ function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,liter
  gap[0]=0;
  for(const g of groups){const w=5+2*g.h-g.l;if(gap[g.d]!==null&&gap[g.d]!==w)throw Error("quota weight");gap[g.d]=w;}
  if(!initial.includes(1)||new Set(initial).size!==types||initial.some(d=>initial.filter(x=>x===d).length>7))throw Error("invalid quotas");
+ if(anchorCut&&!mirror)throw Error("anchor cutoff requires reversal");
+ if(mirrorFrame&&(!earliest||!mirror))throw Error("frame needs earliest and reversal");
+ let anchorIndex=0;
  const q0=initial.reduce((s,i)=>s+(1<<shifts[i]),0);
  const has=(q,d)=>d===0||((q>>shifts[d])&7)>0,pay=(q,d)=>d===0?q:q-(1<<shifts[d]);
  function row(k,h,q){let z=5*k+2*h;for(let d=1;d<=types;d++)z-=((q>>shifts[d])&7)*(gap[d]??0);return z;}
@@ -30,10 +33,10 @@ function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,liter
   C.set(q,a);return a;
  }
  function sides(u,v,h,q){
-  if(h<0)return false;if(!u)return possible(v,h,q);if(!v)return possible(u,h,q);
+  if(h<0||mirrorFrame&&((q>>shifts[1])&7)>Math.max(0,v-anchorIndex))return false;if(!u)return possible(v,h,q);if(!v)return (!earliest||!has(q,1))&&possible(u,h,q);
   const key=((u*(N+1)+v)*(H+1)+h)*rad+q;
   if(sc.has(key))return sc.get(key);
-  for(const a of subquotas(q))for(let x=0;x<=h;x++)if(possible(u,x,a)&&possible(v,h-x,q-a)){sc.set(key,true);return true;}
+  for(const a of subquotas(q))if(!earliest||!has(a,1))for(let x=0;x<=h;x++)if(possible(u,x,a)&&possible(v,h-x,q-a)){sc.set(key,true);return true;}
   sc.set(key,false);return false;
  }
  function shape(i,p){
@@ -93,7 +96,7 @@ function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,liter
   const left=u>0&&(v===0||u<=v),nextU=u-(left?1:0),nextV=v-(left?0:1),dir=left?-1:1;
   const i0=left?li:ri,p0=left?lp:rp;
   for(const g of groups){
-   if(!has(q,g.d)||g.h>h||g.l>r||!interval(g,left))continue;
+   if((earliest&&left&&g.d===1)||!has(q,g.d)||g.h>h||g.l>r||!interval(g,left))continue;
    if((left?u:v)===1&&!cap(N-1,H-g.h,L-g.l))continue;
    const q2=pay(q,g.d);if(!sides(nextU,nextV,h-g.h,q2))continue;
    for(const i of g.ids)if(posFits(i,left?u-1:N-v))for(const z of compatible(dir,i0,i)){
@@ -107,8 +110,8 @@ function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,liter
    }
   }
  }
- for(const g of groups)if(g.d===1)for(let u=0;u<(mirror?Math.ceil(N/2):N);u++){
-  const v=N-1-u,q=pay(q0,1);
+ for(const g of groups)if(g.d===1)for(let u=0;u<(mirror?(anchorCut?Math.floor((N-initial.filter(t=>t===1).length)/2)+1:Math.ceil(N/2)):N);u++){
+  anchorIndex=u;const v=N-1-u,q=pay(q0,1);
   if((!u||!v)&&!cap(N-1,H-g.h,L-g.l))continue;
   if(!sides(u,v,H-g.h,q))continue;
   for(const i of g.ids){

@@ -2031,6 +2031,233 @@ const verified={
       12,
       14
     ]
+  },
+  "o3-pair-e1s": {
+    "family": [
+      "e1",
+      "e1",
+      "o3",
+      "o3",
+      "o2",
+      "o2"
+    ],
+    "tag": "e1",
+    "shards": {
+      "0/1": null,
+      "0/2": [
+        [
+          0,
+          5,
+          645,
+          17307,
+          85882,
+          87358,
+          31472,
+          10567,
+          1506,
+          104,
+          0,
+          0
+        ],
+        5,
+        234846
+      ],
+      "2/1": [
+        [
+          0,
+          12,
+          1222,
+          42150,
+          309286,
+          496467,
+          288823,
+          93220,
+          15833,
+          774,
+          0,
+          0
+        ],
+        12,
+        1247787
+      ],
+      "2/2": [
+        [
+          0,
+          10,
+          1000,
+          41656,
+          386533,
+          829797,
+          536359,
+          173574,
+          30987,
+          1564,
+          0,
+          0
+        ],
+        10,
+        2001480
+      ],
+      "4/1": [
+        [
+          0,
+          18,
+          1371,
+          48501,
+          516966,
+          1497871,
+          1381997,
+          574820,
+          131683,
+          6256,
+          0,
+          0
+        ],
+        18,
+        4159483
+      ],
+      "4/2": [
+        [
+          0,
+          15,
+          1125,
+          39316,
+          437603,
+          1613772,
+          1857747,
+          848747,
+          190354,
+          9708,
+          0,
+          0
+        ],
+        15,
+        4998387
+      ],
+      "6/1": [
+        [
+          0,
+          24,
+          1221,
+          32861,
+          340569,
+          1096022,
+          1006515,
+          357856,
+          57247,
+          2684,
+          0,
+          0
+        ],
+        24,
+        2894999
+      ],
+      "6/2": [
+        [
+          0,
+          24,
+          1125,
+          26819,
+          232849,
+          770459,
+          753865,
+          262149,
+          52747,
+          1107,
+          0,
+          0
+        ],
+        24,
+        2101144
+      ],
+      "8/1": [
+        [
+          0,
+          18,
+          705,
+          16149,
+          154041,
+          609036,
+          877213,
+          569057,
+          196775,
+          14356,
+          0,
+          0
+        ],
+        18,
+        2437350
+      ],
+      "8/2": [
+        [
+          0,
+          18,
+          603,
+          12076,
+          87384,
+          323455,
+          493569,
+          343942,
+          146621,
+          16328,
+          0,
+          0
+        ],
+        18,
+        1423996
+      ],
+      "10/1": [
+        [
+          0,
+          12,
+          36,
+          928,
+          7478,
+          17568,
+          11318,
+          1606,
+          180,
+          0,
+          0,
+          0
+        ],
+        12,
+        39126
+      ],
+      "10/2": [
+        [
+          0,
+          12,
+          36,
+          763,
+          4544,
+          9621,
+          10756,
+          980,
+          112,
+          0,
+          0,
+          0
+        ],
+        12,
+        26824
+      ]
+    },
+    "tripleH": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "frameKeys": [
+      "0/2",
+      "2/2"
+    ],
+    "anchorCutKeys": [
+      "4/2"
+    ]
   }
 };
 function prepareTenLinkCase(make,cap,shapes,family){
@@ -2098,8 +2325,8 @@ function verifyQuota(D,P,near,central,name,shard){
   }
   if(a.missing!==b.missing||a.missing!==!expect)throw Error("missing category");
   if(a.missing)return {name,k,missing:true};
-  const tripleRoles=e.tripleH?.includes(h)??false;
-  const x=central(a.data,target,a.init,P,{tripleRoles}),y=central(b.data,target,b.init,P,{literal:true,tripleRoles});
+  const tripleRoles=e.tripleH?.includes(h)??false,mirrorFrame=e.frameKeys?.includes(k)??false,options={tripleRoles,earliest:mirrorFrame,mirrorFrame,anchorCut:e.anchorCutKeys?.includes(k)??false};
+  const x=central(a.data,target,a.init,P,options),y=central(b.data,target,b.init,P,{...options,literal:true});
   const fields=t=>[t.depth,t.roots.length,t.nodes];
   if(x.limited||y.limited||x.full||y.full||!eq(x.roots,y.roots)||!eq(fields(x),expect)||!eq(fields(y),expect))throw Error("central replay "+name+"/"+k);
   return {name,k,nodes:x.nodes,roots:x.roots.length};
