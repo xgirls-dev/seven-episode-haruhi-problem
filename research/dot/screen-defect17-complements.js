@@ -2,10 +2,10 @@
 const fs = require("node:fs");
 const crypto = require("node:crypto");
 const assert = require("node:assert/strict");
-function census(table) {
+function capRows(table) {
 
 const cap = Object.fromEntries(table.trim().split('\n').map(x=>{let [k,v]=x.split(':');return [k,v.trim().split(/\s+/).map(Number)]}))
-const B=102, E=3, V=35, P=Array.from({length:18},()=>[])
+const B=102, P=Array.from({length:18},()=>[])
 for(let x=0;x<=B;x++)for(let s=0;x+6*s<=B;s++){
  let p=cap[s]?.[x]
  if(p===undefined){
@@ -13,6 +13,15 @@ for(let x=0;x<=B;x++)for(let s=0;x+6*s<=B;s++){
   else {p=Infinity;for(let c=1;c<x-4;c++){let t=-Infinity;for(let d=c;d<c+5;d++)t=Math.max(t,P[0][d]+P[0][x-d]);p=Math.min(p,t)}}
  }
  P[s][x]=x+6*s<=96?Math.min(p,x+5*s+39):p
+}
+return {cap,P};
+}
+
+function census(table,overlay={}){
+const B=102,E=3,V=35,{cap,P}=capRows(table);
+for(const [k,levels] of Object.entries(overlay))for(const [h,v] of Object.entries(levels)){
+ if(!Number.isSafeInteger(v)||P[k]?.[h]===undefined)throw Error("invalid overlay cell");
+ P[k][h]=Math.min(P[k][h],Number(h)+5*Number(k)+v);
 }
 const kernel=[], extra=[], bins=Array.from({length:B+1},()=>[]);
 for(let s=0;s<P.length;s++)for(let x=0;x<P[s].length;x++){const w=x+6*s,v=P[s][x]-x-5*s;bins[w].push([s,w,v,0,0,0,0]);kernel.push([s,w,v]);}
@@ -72,6 +81,7 @@ function read(path, hash) {
   assert.equal(crypto.createHash("sha1").update(hdr).update(raw).digest("hex"), hash);
   return raw.toString("utf8");
 }
+if(require.main===module){
 const [, , dPath, rxPath] = process.argv;
 if (!dPath || !rxPath) throw Error("usage: node screen-defect17-complements.js capD.txt capD_r.txt");
 const d = read(dPath, "7a586e78788179679737c6ffa961eb1e7fb00abb");
@@ -82,3 +92,6 @@ console.log("D", JSON.stringify(base));
 const exact = census(d.replace(/^R:.*$/m, rx.match(/^R:.*$/m)[0]));
 assert.deepEqual(exact, {"seen":[324157,571924,322682,58130],"left":[324157,517497,247090,24323],"high":[279610,454791,225585,24304],"killed":[0,0,0,0],"grid":{"91":[27999,86225,50206,27999,22207,0,0],"92":[32716,102601,59136,32716,26420,0,0],"93":[38607,122135,70479,38607,31872,0,0],"94":[46108,144812,83157,46108,37049,0,0],"95":[53751,170745,97401,53751,43650,0,0],"96":[63240,201448,63240,63240,0,0,0],"97":[75491,281407,75491,75491,0,0,0],"98":[89129,383989,89129,89129,0,0,0],"99":[105507,471665,105507,105507,0,0,0],"100":[125082,561014,125082,125082,0,0,0],"101":[149406,667354,149406,149406,0,0,0],"102":[177254,793140,177254,177254,0,0,0]},"vals":{"0":1177152,"1":1877517,"2":872623,"3":59243}});
 console.log("RX", JSON.stringify(exact));
+
+}
+module.exports={census,capRows,read};
