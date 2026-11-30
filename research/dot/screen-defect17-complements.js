@@ -17,7 +17,7 @@ for(let x=0;x<=B;x++)for(let s=0;x+6*s<=B;s++){
 return {cap,P};
 }
 
-function census(table,overlay={},hitting=null){
+function census(table,overlay={},hitting=null,observe=null){
 const prior=[0,0,0,0],priorHigh=[0,0,0,0],byHitting={};
 const B=102,E=3,V=35,{cap,P}=capRows(table);
 for(const [k,levels] of Object.entries(overlay))for(const [h,v] of Object.entries(levels)){
@@ -64,6 +64,7 @@ function rec(start,budget,avail,value){
    if(d)byHitting[d]=(byHitting[d]??0)+1;
   }
   if(upper<V)continue
+  if(observe&&W>=91&&capv===V)observe(ps,W,e);
   left[e]++
   if(W<91)continue
   high[e]++; const row=grid[W]??=Array(7).fill(0);row[0]++;

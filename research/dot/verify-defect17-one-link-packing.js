@@ -276,3 +276,10 @@ function mixedShortfallOnly(scope,one,two,three,triples,support,overlay,screen){
  return {profiles:q.left,weight91plus:q.high};
 }
 module.exports.mixedShortfallOnly=mixedShortfallOnly;
+
+function traceCapTightOrdinary(scope,one,two,three,mixedTriples,screen,observe){
+ const {table,combined,cap}=scope;
+ const hit=widePackingScreen(baseline.pairList,baseline.triples,cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples});
+ return screen.census(table,combined,hit,observe);
+}
+module.exports.traceCapTightOrdinary=traceCapTightOrdinary;
