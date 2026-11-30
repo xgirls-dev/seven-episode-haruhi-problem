@@ -4,7 +4,7 @@ function permutations(p,t,cb){if(!t){cb(p);return;}for(let j=0;j<t.length;j++)pe
 function weight(a,b){for(let j=1;j<=7;j++)if(a.slice(j)===b.slice(0,7-j))return j;}
 function successors(a,w){const out=[];permutations(a.slice(w),a.slice(0,w),p=>{if(weight(a,p)!==w)throw Error("bad seam");out.push(p);});return out;}
 
-function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,literal=false}={}){
+function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,literal=false,tripleRoles=false}={}){
  const A="0123456",maps=new Map(),mask=new Map(),R=new Map(),F=new Map(),C=new Map(),joints=new Map(),pc=new Map(),sc=new Map();
  const classes=[],rank=new Map();permutations("0","123456",p=>{rank.set(p,classes.length);classes.push(p);});
  const indices=db.map(t=>t.es.map(w=>rank.get(cls(w)))),ones=classes.map((_,i)=>1n<<BigInt(i));
@@ -52,6 +52,32 @@ function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,liter
   else {if(!R.has(db[a].exit))R.set(db[a].exit,successors(db[a].exit,4));options=R.get(db[a].exit);}
   options=options.filter(p=>{const b=shape(i,p);return literal?b.every(x=>!mark.has(x)):(target&b)===0n;});joints.set(key,options);return options;
  }
+ let roles=null;
+ if(tripleRoles){
+  if(N<3)throw Error("triple bound requires at least three chains");
+   roles=new Uint8Array(db.length);
+   for(const g of groups){
+    if(!has(q0,g.d))continue;
+    const q=pay(q0,g.d);
+    for(const middle of g.ids){
+     const left=[],right=[];
+     for(const k of groups)if(has(q,k.d)&&cap(2,g.h+k.h,g.l+k.l)){
+      for(const i of k.ids){
+       for(const p of compatible(-1,middle,i)){const b=shape(i,p);left.push({i,k,b,mark:literal?new Set(b):null});}
+       for(const p of compatible(1,middle,i))right.push({i,k,b:shape(i,p)});
+      }
+     }
+     for(const a of left)for(const b of right){
+      if(!has(pay(q,a.k.d),b.k.d)||Number(!g.d)+Number(!a.k.d)+Number(!b.k.d)>N-initial.length)continue;
+      if(((roles[a.i]&1)&&(roles[middle]&2)&&(roles[b.i]&4))||!cap(3,g.h+a.k.h+b.k.h,g.l+a.k.l+b.k.l))continue;
+      if(literal?b.b.some(i=>a.mark.has(i)):Boolean(a.b&b.b))continue;
+      roles[a.i]|=1;roles[middle]|=2;roles[b.i]|=4;
+     }
+    }
+   }
+  groups=groups.map(g=>({...g,ids:g.ids.filter(i=>roles[i])})).filter(g=>g.ids.length);
+ }
+ const posFits=(i,k)=>!roles||Boolean(roles[i]&(k===0?1:k===N-1?4:2));
  const list=[],depth=Array(N+1).fill(0),roots=[],t0=Date.now();let full=0,nodes=0,limited=false;const usedLiteral=new Uint8Array(720);
  function interval(g,left){
   let h=g.h,r=g.l;
@@ -70,7 +96,7 @@ function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,liter
    if(!has(q,g.d)||g.h>h||g.l>r||!interval(g,left))continue;
    if((left?u:v)===1&&!cap(N-1,H-g.h,L-g.l))continue;
    const q2=pay(q,g.d);if(!sides(nextU,nextV,h-g.h,q2))continue;
-   for(const i of g.ids)for(const z of compatible(dir,i0,i)){
+   for(const i of g.ids)if(posFits(i,left?u-1:N-v))for(const z of compatible(dir,i0,i)){
     const p=rename(z,p0),b=shape(i,p);
     if(literal){if(b.some(i=>usedLiteral[i]))continue;for(const i of b)usedLiteral[i]=1;}else if(b&used)continue;
     if(left)list.unshift(g);else list.push(g);
@@ -86,6 +112,7 @@ function central({db,groups},{H,L,N},initial,rows,{ms=Infinity,mirror=true,liter
   if((!u||!v)&&!cap(N-1,H-g.h,L-g.l))continue;
   if(!sides(u,v,H-g.h,q))continue;
   for(const i of g.ids){
+   if(!posFits(i,u))continue;
    roots.push([i,u]);list.push(g);const b=shape(i,A);if(literal)for(const i of b)usedLiteral[i]=1;
     go(u,v,H-g.h,L-g.l,q,i,A,i,A,literal?0n:b);
     if(literal)for(const i of b)usedLiteral[i]=0;list.pop();

@@ -1132,6 +1132,131 @@ const verified={
         138301
       ]
     }
+  },
+  "o3-e1s": {
+    "family": [
+      "o3",
+      "e1",
+      "e1",
+      "e1",
+      "o2",
+      "o2",
+      "o2"
+    ],
+    "tag": "o3",
+    "shards": {
+      "1/1": [
+        [
+          0,
+          12,
+          900,
+          22870,
+          271628,
+          1412973,
+          2804534,
+          888835,
+          80626,
+          11210,
+          0,
+          0
+        ],
+        12,
+        5493588
+      ],
+      "3/1": [
+        [
+          0,
+          36,
+          1491,
+          26905,
+          243647,
+          1037906,
+          2010504,
+          699461,
+          44231,
+          3216,
+          0,
+          0
+        ],
+        36,
+        4067397
+      ],
+      "5/1": [
+        [
+          0,
+          72,
+          2424,
+          36729,
+          302800,
+          1418067,
+          3635676,
+          1762718,
+          214489,
+          31128,
+          0,
+          0
+        ],
+        72,
+        7404103
+      ],
+      "7/1": [
+        [
+          0,
+          84,
+          1998,
+          23156,
+          149770,
+          535226,
+          1154100,
+          609549,
+          102643,
+          14390,
+          0,
+          0
+        ],
+        84,
+        2590916
+      ],
+      "9/1": [
+        [
+          0,
+          72,
+          1626,
+          17430,
+          93246,
+          322174,
+          801350,
+          576757,
+          129200,
+          16922,
+          0,
+          0
+        ],
+        72,
+        1958777
+      ],
+      "11/1": [
+        [
+          0,
+          36,
+          372,
+          2492,
+          10508,
+          25221,
+          43398,
+          27858,
+          3820,
+          184,
+          0,
+          0
+        ],
+        36,
+        113889
+      ]
+    },
+    "tripleH": [
+      3
+    ]
   }
 };
 function prepareTenLinkCase(make,cap,shapes,family){
@@ -1191,7 +1316,8 @@ function verifyQuota(D,P,near,central,name,shard){
   const a=c.select(c.a,e.tag,h,m),b=c.select(c.b,e.tag,h,m);
   if(a.missing!==b.missing||a.missing!==!expect)throw Error("missing category");
   if(a.missing)return {name,k,missing:true};
-  const x=central(a.data,target,a.init,P),y=central(b.data,target,b.init,P,{literal:true});
+  const tripleRoles=e.tripleH?.includes(h)??false;
+  const x=central(a.data,target,a.init,P,{tripleRoles}),y=central(b.data,target,b.init,P,{literal:true,tripleRoles});
   const fields=t=>[t.depth,t.roots.length,t.nodes];
   if(x.limited||y.limited||x.full||y.full||!eq(x.roots,y.roots)||!eq(fields(x),expect)||!eq(fields(y),expect))throw Error("central replay "+name+"/"+k);
   return {name,k,nodes:x.nodes,roots:x.roots.length};
