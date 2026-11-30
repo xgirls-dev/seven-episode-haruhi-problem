@@ -1,6 +1,6 @@
 # Six additional weight-102 eleven-link quotas checked with tighter caps
 
-Scope: a sequence with eleven weight-four links, 36 holes and 126 rows, yielding weight 102 and value 35. Including the [first three quotas](residual17-w102-slack.md), nine of the sixteen are excluded. Seven remain. This does not change the unrestricted lower bound.
+Scope: a sequence with eleven weight-four links, 36 holes and 126 rows, yielding weight 102 and value 35. Including the [first three quotas](residual17-w102-slack.md), nine of the sixteen are excluded. The [parity continuation](residual17-w102-parity.md) rules out two more. This does not change the unrestricted lower bound.
 
 ## Apply the caps before literal joins
 
@@ -19,7 +19,7 @@ The whole-target checks also bound the hypothetical remainder after removing a f
 
 The relative-bit-mask and independent explicit-class splices agree on complete depth vectors and cap rejection counts. No state has a twelfth chain. The depth-eleven residues are 22 holes and 43 rows for e6, and 14 holes and 31 rows for e4+e2 and e2+e2+e2. Earlier incomplete searches are not used as certificates.
 
-The seven remaining quotas are even `1+1+1+1+1+1`, `2+1+1+1+1`, `2+2+1+1`, `3+1+1+1`, `3+2+1`, `4+1+1`, and mixed `o2+o2+e1+e1`.
+The seven quotas remaining at this stage were even `1+1+1+1+1+1`, `2+1+1+1+1`, `2+2+1+1`, `3+1+1+1`, `3+2+1`, `4+1+1`, and mixed `o2+o2+e1+e1`.
 
 ```sh
 node research/dot/verify-residual17-w102-cap-splice.js capD.txt capD_r.txt
