@@ -1,0 +1,195 @@
+{
+  "profiles": {
+    "closed": 14,
+    "open": [
+      "e1+e1+e1+e1+e1+e1",
+      "e1+e1+e1+e1+e2"
+    ],
+    "rows": [
+      {
+        "quota": "e1+e1+e1+e1+e1+o2",
+        "outs": [
+          {
+            "removable": "o2",
+            "trimmed": "e1+e1+e1+e1+e1+e1"
+          }
+        ]
+      },
+      {
+        "quota": "e1+e1+e1+e1+o3",
+        "outs": [
+          {
+            "removable": "o3",
+            "trimmed": "e1+e1+e1+e1+e2"
+          }
+        ]
+      },
+      {
+        "quota": "e1+e1+e1+e2+o2",
+        "outs": [
+          {
+            "removable": "o2",
+            "trimmed": "e1+e1+e1+e1+e2"
+          }
+        ]
+      },
+      {
+        "quota": "e1+e1+e1+o4",
+        "outs": []
+      },
+      {
+        "quota": "e1+e1+e2+o3",
+        "outs": []
+      },
+      {
+        "quota": "e1+e1+e3+o2",
+        "outs": []
+      },
+      {
+        "quota": "e1+e1+o5",
+        "outs": []
+      },
+      {
+        "quota": "e1+e2+e2+o2",
+        "outs": []
+      },
+      {
+        "quota": "e1+e2+o4",
+        "outs": []
+      },
+      {
+        "quota": "e1+o2+o2+o2",
+        "outs": []
+      },
+      {
+        "quota": "e1+e4+o2",
+        "outs": []
+      },
+      {
+        "quota": "e1+e3+o3",
+        "outs": []
+      },
+      {
+        "quota": "e1+o6",
+        "outs": []
+      },
+      {
+        "quota": "e2+e2+o3",
+        "outs": []
+      },
+      {
+        "quota": "e2+e3+o2",
+        "outs": []
+      },
+      {
+        "quota": "e2+o5",
+        "outs": []
+      },
+      {
+        "quota": "o2+o2+o3",
+        "outs": []
+      },
+      {
+        "quota": "e5+o2",
+        "outs": []
+      },
+      {
+        "quota": "e3+o4",
+        "outs": []
+      },
+      {
+        "quota": "e4+o3",
+        "outs": []
+      },
+      {
+        "quota": "o7",
+        "outs": []
+      }
+    ],
+    "withAllowance": [
+      {
+        "key": "e1+e1+e1+e1+e1+o2",
+        "removable": "o2",
+        "trimmed": "e1+e1+e1+e1+e1+e1"
+      },
+      {
+        "key": "e1+e1+e1+e1+o3",
+        "removable": "o3",
+        "trimmed": "e1+e1+e1+e1+e2"
+      },
+      {
+        "key": "e1+e1+e1+e2+o2",
+        "removable": "o2",
+        "trimmed": "e1+e1+e1+e1+e2"
+      }
+    ]
+  },
+  "small": {
+    "groups": [
+      {
+        "h": 1,
+        "d": 2,
+        "chains": 2,
+        "kept": 0
+      },
+      {
+        "h": 3,
+        "d": 2,
+        "chains": 3,
+        "kept": 1
+      },
+      {
+        "h": 5,
+        "d": 2,
+        "chains": 4,
+        "kept": 2
+      },
+      {
+        "h": 1,
+        "d": 3,
+        "chains": 2,
+        "kept": 0
+      },
+      {
+        "h": 3,
+        "d": 3,
+        "chains": 6,
+        "kept": 2
+      },
+      {
+        "h": 5,
+        "d": 3,
+        "chains": 12,
+        "kept": 6
+      },
+      {
+        "h": 7,
+        "d": 3,
+        "chains": 14,
+        "kept": 6
+      },
+      {
+        "h": 9,
+        "d": 3,
+        "chains": 12,
+        "kept": 6
+      },
+      {
+        "h": 11,
+        "d": 3,
+        "chains": 6,
+        "kept": 2
+      }
+    ],
+    "counts": {
+      "2": {
+        "chains": 9,
+        "noFive": 3
+      },
+      "3": {
+        "chains": 52,
+        "noFive": 22
+      }
+    }
+  }
+}
