@@ -58,7 +58,7 @@ function verifyOneLinkPacking(D,P,near){
 }
 const original=[[16,16,16],[16,16,14],[16,16,12],[16,16,10],[16,16,8],[16,14,14],[16,14,12],[16,14,10],[16,14,8],[16,12,12],[16,12,10],[16,12,8],[16,10,10],[16,10,8],[16,8,8],[14,14,14],[14,14,12],[14,14,10],[14,14,8],[14,12,12],[14,12,10],[14,10,10,10],[14,10,10,8],[14,12,8,8,8],[14,10,8,8,8],[14,8,8,8,8],[12,12,12,12,8],[12,12,12,10,10],[12,12,12,10,8],[12,12,12,8,8],[12,12,10,10,10],[12,12,10,10,8],[12,12,10,8,8],[12,12,8,8,8],[12,10,10,10,10],[12,10,10,10,8],[12,10,10,8,8],[12,10,8,8,8],[12,8,8,8,8],[10,10,10,10,10],[10,10,10,10,8],[10,10,10,8,8],[10,10,8,8,8],[10,8,8,8,8],[8,8,8,8,8]];
 const allowed={"16+12+12":[16],"16+12+10":[16],"16+12+8":[16],"16+10+10":[16],"16+10+8":[16],"16+8+8":[16,8],"14+12+10":[12]};
-function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,extraWeights=[],repairNeg=[],oneCaps=[],oneNeg=[],twoCaps=[],twoNeg=[],threeCaps=[],threeNeg=[],mixedTriples=[],ordinarySupports=[],ordinaryDemands=[],supportCaps={}}={}){
+function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,extraWeights=[],repairNeg=[],oneCaps=[],oneNeg=[],twoCaps=[],twoNeg=[],threeCaps=[],threeNeg=[],mixedTriples=[],ordinarySupports=[],ordinaryDemands=[],ordinaryDemandThree=[],supportCaps={}}={}){
  const pairCode=(a,b)=>Math.max(a,b)*256+Math.min(a,b);
  const mixed=new Set(oneNeg.map(([a,s,b])=>pairCode(100+a,s?100+b:b)));
  const oneEligible=new Set(oneNeg.flatMap(([a,s,b])=>s?[a,b]:[a]));
@@ -78,7 +78,7 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,ex
   return (a[0]*256+a[1])*256+a[2];
  }));
  const supportTypes=new Set(),trie={next:new Map(),done:false};
- for(const [sig,demand] of [...ordinarySupports.map(sig=>[sig,1]),...ordinaryDemands.map(sig=>[sig,2])]){
+ for(const [sig,demand] of [...ordinarySupports.map(sig=>[sig,1]),...ordinaryDemands.map(sig=>[sig,2]),...ordinaryDemandThree.map(sig=>[sig,3])]){
   let n=trie;
   const ids=sig.map(x=>{const s=x>>6,h=x&63,c=offset[s]+h;supportTypes.add(c);return c;}).sort((a,b)=>b-a);
   for(const id of ids){if(!n.next.has(id))n.next.set(id,{next:new Map(),done:false});n=n.next.get(id);}
@@ -138,15 +138,16 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,ex
   }
   if(!edges.length){memo.set(k,0);return 0;}
   edges.sort((a,b)=>a.ids.length-b.ids.length||b.r-a.r);
-  const d=new Uint8Array(items.length),pow=Array.from(d,(_,i)=>3**i);
-  for(let limit=1;limit<=2*items.length;limit++){
+  const maxDeficit=ordinaryDemandThree.length?3:2;
+  const d=new Uint8Array(items.length),pow=Array.from(d,(_,i)=>(maxDeficit+1)**i);
+  for(let limit=1;limit<=maxDeficit*items.length;limit++){
    const seen=new Set();
    function fit(n,key){
     if(seen.has(key))return false;seen.add(key);
     let fail=null;
     for(const e of edges){let r=0;for(let j=0;j<e.ids.length;j++)r+=d[e.ids[j]]*e.f[j];if(r<e.r){fail=e;break;}}
     if(!fail)return true;if(!n)return false;
-    for(const i of fail.ids){if(d[i]===2)continue;d[i]++;const ok=fit(n-1,key+pow[i]);d[i]--;if(ok)return true;}
+    for(const i of fail.ids){if(d[i]===maxDeficit)continue;d[i]++;const ok=fit(n-1,key+pow[i]);d[i]--;if(ok)return true;}
     return false;
    }
    if(fit(limit,0)){memo.set(k,limit);return limit;}
@@ -264,7 +265,7 @@ module.exports.verifyExpandedCappedSupportCensus=verifyExpandedCappedSupportCens
 
 
 function quickShortfallCensus(scope,one,two,three,triples,support,newOverlay,screen){
- const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],supportCaps:support.caps});
+ const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],ordinaryDemandThree:support.demands3??[],supportCaps:support.caps});
  const a=screen.census(scope.table,scope.combined),b=screen.census(scope.table,newOverlay);
  const c=screen.census(scope.table,scope.combined,hit),d=screen.census(scope.table,newOverlay,hit);
  return [a,b,c,d].map(x=>({profiles:x.left,weight91plus:x.high}));
@@ -272,7 +273,7 @@ function quickShortfallCensus(scope,one,two,three,triples,support,newOverlay,scr
 module.exports.quickShortfallCensus=quickShortfallCensus;
 
 function mixedShortfallOnly(scope,one,two,three,triples,support,overlay,screen){
- const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],supportCaps:support.caps});
+ const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],ordinaryDemandThree:support.demands3??[],supportCaps:support.caps});
  const q=screen.census(scope.table,overlay,hit);
  return {profiles:q.left,weight91plus:q.high};
 }
