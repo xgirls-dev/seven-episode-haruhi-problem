@@ -13,6 +13,6 @@ The replay independently enumerates all eight rows by distributing the remaining
 | 8 | 2 + 8 | 2 | [Excluded](residual17-w102-ten-link-two-odd-high-282.md) |
 | 8 | 2 + 8 | 1 + 1 | Open |
 | 8 | 3 + 8 | 1 | Open |
-| 8 | 4 + 8 | none | Open |
+| 8 | 4 + 8 | none | [Excluded](residual17-w102-ten-link-two-odd-high-48.md) |
 
-**5 of 8** profiles excluded here.
+**6 of 8** profiles excluded here.
