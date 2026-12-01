@@ -1,0 +1,61 @@
+{
+  "entries": 5040,
+  "precedingWeight3": 181440,
+  "precedingWeight4": 725760,
+  "chains": 10339,
+  "deletedRows": 4377,
+  "chainsChanged": 3800,
+  "caps": {
+    "8:36": {
+      "firstForbidden": 5,
+      "checked": [
+        37,
+        37,
+        35,
+        36,
+        34
+      ]
+    },
+    "8:37": {
+      "firstForbidden": 6,
+      "checked": [
+        41,
+        37,
+        37,
+        35,
+        36,
+        34
+      ]
+    },
+    "9:36": {
+      "firstForbidden": 3,
+      "checked": [
+        38,
+        38,
+        34
+      ]
+    },
+    "9:37": {
+      "firstForbidden": 4,
+      "checked": [
+        41,
+        38,
+        38,
+        34
+      ]
+    },
+    "10:36": {
+      "firstForbidden": 1,
+      "checked": [
+        34
+      ]
+    },
+    "10:37": {
+      "firstForbidden": 2,
+      "checked": [
+        41,
+        34
+      ]
+    }
+  }
+}
