@@ -517,11 +517,31 @@ int main(int argc,char**argv){
    return r;
   };
   auto inverse=[&](int t){return labelsInverse[t];};
+  // Both are necessary tests already implied by match().  They may
+  // safely be applied to one role before building/computing signatures.
+  const bool endCaps=getenv("HARUHI_EARLY_ENDPOINT_CAPS")!=nullptr;
+  const bool midDebt=midpoint&&getenv("HARUHI_EARLY_MIDPOINT_DEBT")!=nullptr;
+  const auto eligible=[&](const Run& r,bool left){
+   const int q=r.d.back();
+   if(midDebt&&(left ? 2*q>outside : 2*q<outside))return false;
+   if(!endCaps)return true;
+   const int len=int(r.p.size())-1;
+   for(int j=0;j<=len;j++){
+    const int h=42-(left?r.p[j]:r.p[len]-r.p[len-j]);
+    const int d=12-(left?r.d[j]:r.d[len]-r.d[len-j]);
+    const int n=11-j;
+    if(h<0||h>42||d<0||5*n+2*h-d>row[n-1][h])return false;
+   }
+   return true;
+  };
+  uint64_t keptLeft=0,keptRight=0;
   unordered_map<OrbitKey,vector<int>,OrbitHash> index;index.reserve(hi-lo);
   const int fixed=(0*7+1)*7+2;
   array<array<bool,13>,43> exists{};
   for(int b=lo;b<hi;b++){
    const auto& r=bb[b];
+   if(!eligible(r,false))continue;
+   ++keptRight;
    exists[r.p.back()][r.d.back()]=true;
    index[orbit(r.bits,fixed,r.p.back(),r.d.back())].push_back(b);
   }
@@ -538,7 +558,10 @@ int main(int argc,char**argv){
   auto scatterClass=[](int a,int b){return (317*a)%720<(317*b)%720;};
   uint64_t considered=0,disjoint=0,query=0,hit=0,trials=0;
   for(int a=0;a<(int)aa.size();a++){
-   const auto& r=aa[a];const int invA=inverse(ix[r.end]);
+   const auto& r=aa[a];
+   if(!eligible(r,true))continue;
+   ++keptLeft;
+   const int invA=inverse(ix[r.end]);
    const Mask L=transformMask(r.bits,invA);
    vector<int> visited;
    for(int w=0;w<12;w++)for(uint64_t z=L[w];z;z&=z-1)visited.push_back(w*64+countr_zero(z));
@@ -583,6 +606,8 @@ int main(int argc,char**argv){
     }
    }
   }
+  if(endCaps||midDebt)
+   cerr<<"EARLY "<<split<<" "<<aa.size()<<" "<<keptLeft<<" "<<(hi-lo)<<" "<<keptRight<<endl;
   cout<<"JOIN "<<split<<" "<<lo<<" "<<hi<<" "<<aa.size()<<" "<<index.size()<<" "<<considered<<" "<<disjoint<<" "<<query<<" "<<hit<<" "<<trials<<endl;
   return 0;
  }
