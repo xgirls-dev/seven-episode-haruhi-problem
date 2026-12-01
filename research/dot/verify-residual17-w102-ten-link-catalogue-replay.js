@@ -2,8 +2,8 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process");
 const [certificate,roles,grid,engine,mode]=process.argv.slice(2);
-if(!certificate||!roles||!grid||!engine||![undefined,"coverage-only"].includes(mode)){
- throw Error("Usage: node REPLAY.js CERTIFICATE.json ROLE_DIR CATALOGUE_GRID ENGINE [coverage-only]");
+if(!certificate||!roles||!grid||!engine||![undefined,"coverage-only","shards"].includes(mode)){
+ throw Error("Usage: node REPLAY.js CERTIFICATE.json ROLE_DIR CATALOGUE_GRID ENGINE [coverage-only|shards]");
 }
 const m=JSON.parse(fs.readFileSync(certificate,"utf8"));
 const oddProfile=m.family==="odd-3-4-even-5";
@@ -62,19 +62,23 @@ async function sha(f){
   }
  }
  const n=m.roles[5].counts[2];
- let covered=0,eligible=0;
+ let covered=0,eligible=0,visits=0,maxVisits=0,maxDepth=0;
  for(const t of m.endpointDfs){
   assert.ok(t.length===9&&integers(t));
   assert.equal(t[0],10);assert.equal(t[1],covered);
   assert.ok(t[2]>covered&&t[2]<=n);covered=t[2];
   assert.equal(t[3],t[4]);assert.equal(t[4],t[5]);eligible+=t[3];
-  if(mode!=="coverage-only")
+  visits+=t[6];maxVisits=Math.max(maxVisits,t[7]);maxDepth=Math.max(maxDepth,t[8]);
+  if(mode==="shards")
    for(const own of ["bits","literal"])assert.equal(run(10,t[1],t[2],common,own).stdout.trim(),t.join(" "));
  }
  assert.equal(covered,n);
  assert.deepEqual(m.endpointLookup,[10,0,n,eligible,eligible,eligible,0,0,0]);
  if(mode==="coverage-only"){console.log("all six input hashes and coverage verified");return;}
+ const dfs=[10,0,n,eligible,eligible,eligible,visits,maxVisits,maxDepth];
+ assert.ok(integers(dfs));
  for(const own of ["bits","literal"]){
+  if(mode!=="shards")assert.equal(run(10,0,n,common,own).stdout.trim(),dfs.join(" "));
   assert.equal(run(10,0,n,{...withCatalogue,HARUHI_DEFERRED_CATALOGUE_PRUNE:"1"},own).stdout.trim(),m.endpointLookup.join(" "));
   const test=run(5,0,0,{...withCatalogue,HARUHI_DEFERRED_CATALOGUE_CONTROL:"1"},own).stderr.trim();
   const want=oddProfile?"40 20 20 17016":major===6?"44 22 22 63552":"52 26 26 217296";
