@@ -1,0 +1,92 @@
+"use strict";
+const fs=require("node:fs"),assert=require("node:assert/strict"),pack=require("./verify-defect17-one-link-packing.js"),screen=require("./screen-defect17-complements.js");
+const joint=require("./verify-defect17-joint-proven-support.js");
+const old=require("./defect17-ordinary-triple-repairs.json"),oldClaims=require("./verify-defect17-ordinary-triple-repairs.js").claims(old);
+const prev=require("./defect17-ordinary-triple-deeper.json"),deep=require("./verify-defect17-ordinary-triple-deeper.js").validate(prev);
+const [d,r]=process.argv.slice(2);assert.ok(d&&r);
+const proof=require("./defect17-native-full-load-pairs.json");
+const packed=proof.pairs.map((ids,i)=>{
+ const t=proof.chosen[i],role=ids.map(id=>t.role.find(x=>x.id===id));
+ assert.ok(role.every(Boolean));return {ids,role};
+});
+const q=joint.prepare(d,r);
+const {scope,overlay,joint:J,g1,g2,g3}=q;
+for(const p of old.plans)for(const {id,cap}of p.groups[0].role){
+ if(id in J.caps)assert.equal(J.caps[id],cap);else J.caps[id]=cap;
+}
+J.neg.push(...oldClaims.fresh);
+J.demands=[...(J.demands??[]),...oldClaims.repairs,...deep[2]];
+J.demands3=[...J.demands3,...deep[3]];
+const screenIt=X=>pack.mixedShortfallOnly(scope,g1,g2,g3,joint.triples,X,overlay,screen);
+assert.deepEqual(proof.census.before,prev.after);
+const extra={...J,caps:{...J.caps},neg:J.neg.slice()};
+const key=a=>a.slice().sort((x,y)=>x-y).join(",");
+const have=new Set(J.neg.map(key));
+for(const p of packed){
+ assert.ok(!have.has(key(p.ids)));have.add(key(p.ids));
+ for(const {id,cap}of p.role){
+  if(id in extra.caps)assert.equal(cap,extra.caps[id]);else extra.caps[id]=cap;
+  assert.equal(cap,scope.P[id>>6][id&63]);
+ }
+ extra.neg.push(p.ids);
+}
+
+const repair=require("./defect17-native-pair-repairs.json");
+const proved2=repair.neg;
+assert.ok(proved2.every(ids=>proof.pairs.some(p=>key(ids)===key(p))));
+const fresh=require("./defect17-ranked-new-pairs.json");
+const final={...extra,demands:[...extra.demands,...proved2],neg:extra.neg.slice(),caps:{...extra.caps}};
+for(const p of fresh.chosen){
+ if(!fresh.neg.some(ids=>key(ids)===key(p.ids)))continue;
+ const k=key(p.ids);assert.ok(!have.has(k));have.add(k);
+ final.neg.push(p.ids);
+ for(const {id,cap} of p.role){
+  assert.equal(cap,scope.P[id>>6][id&63]);
+  if(id in final.caps)assert.equal(final.caps[id],cap);else final.caps[id]=cap;
+ }
+}
+
+const more=require("./defect17-ranked-pair-repairs.json");
+const oldNeg=new Set(final.neg.map(key)),oldD2=new Set([...final.demands,...final.demands3,...final.demands4].map(key));
+assert.ok(more.neg.every(ids=>oldNeg.has(key(ids))&&!oldD2.has(key(ids))));
+for(const p of more.chosen)for(const g of p.groups)for(const {id,cap} of g.role){
+ assert.equal(cap,scope.P[id>>6][id&63]);
+ if(id in final.caps)assert.equal(final.caps[id],cap);else final.caps[id]=cap;
+}
+const afterRepair={...final,demands:[...final.demands,...more.neg]};
+
+const bundle=require("./defect17-ranked-pair-two-loss.json");
+const oldRepairs=new Set(more.neg.map(key));
+assert.ok(bundle.demand3.every(p=>oldRepairs.has(key(p))));
+assert.ok(bundle.lossBoxes.every(([a,b,u,v])=>oldRepairs.has(key([a,b]))&&u+v===2));
+const one={...afterRepair,demands3:[...afterRepair.demands3,...bundle.demand3]};
+const expanded={...one,lossBoxes:bundle.lossBoxes};
+assert.deepEqual(certPrior(),bundle.census.after);
+function certPrior(){return require("./defect17-cached-pair-closure.json").census.before;}
+const cert=require("./defect17-cached-pair-closure.json");
+const p0={...expanded,neg:expanded.neg.slice(),caps:{...expanded.caps}};
+const exists=new Set(expanded.neg.map(key));
+for(const p of cert.chosen){
+ const k=key(p.ids);if(!cert.neg.some(ids=>key(ids)===k))continue;
+ assert.ok(!exists.has(k));exists.add(k);p0.neg.push(p.ids);
+ for(const {id,cap}of p.role){
+  if(id in p0.caps)assert.equal(p0.caps[id],cap);else p0.caps[id]=cap;
+  assert.equal(cap,scope.P[id>>6][id&63]);
+ }
+}
+const before=screenIt(p0);assert.deepEqual(before,cert.census.after);
+const tail=require("./read-defect17-cached-pair-tail.js")();
+const next={...p0,neg:p0.neg.slice(),caps:{...p0.caps}};
+const denied=new Set(tail.neg.map(key));
+for(const p of tail.chosen){
+ const k=key(p.ids);if(!denied.has(k))continue;assert.ok(!exists.has(k));exists.add(k);
+ next.neg.push(p.ids);
+ for(const {id,cap} of p.role){
+  assert.equal(cap,scope.P[id>>6][id&63]);
+  if(id in next.caps)assert.equal(cap,next.caps[id]);else next.caps[id]=cap;
+ }
+}
+const after=screenIt(next);
+assert.ok(after.profiles.every((x,i)=>x<=before.profiles[i]));
+assert.deepEqual({before,after},tail.census);
+console.log(JSON.stringify({before,after,negative:tail.neg.length}));
