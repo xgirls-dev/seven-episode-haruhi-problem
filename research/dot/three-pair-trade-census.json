@@ -1,0 +1,30 @@
+{
+  "catalogue_sha256": "05e524cc01ded9f33ea127ea4b9fd98afc117da0b1d9cae42bf7b35089f81718",
+  "control": {
+    "complete": [
+      "CONTROL complete 0 0 5 6453888 38",
+      "CONTROL complete 0 1 4 576240 31",
+      "CONTROL complete 3 0 3 329280 25"
+    ],
+    "fragment": [
+      "CONTROL fragment 1 0 5 6453888 37",
+      "CONTROL fragment 1 1 4 4033680 30",
+      "CONTROL fragment 2 0 3 329280 25"
+    ]
+  },
+  "scopes": {
+    "complete": {
+      "best_5905": 98,
+      "groups": 99134,
+      "improvements": 0,
+      "ties": 147
+    },
+    "fragment": {
+      "best_5906": 80,
+      "best_5907": 18,
+      "groups": 55258,
+      "improvements": 0,
+      "ties": 0
+    }
+  }
+}
