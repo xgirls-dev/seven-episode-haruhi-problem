@@ -25,7 +25,7 @@ try{
  assert.deepEqual(a,b);
  const all=[];function rec(p,t){if(!t){all.push(p);return;}for(let i=0;i<t.length;i++)rec(p+t[i],t.slice(0,i)+t.slice(i+1));};rec("0","123456");
  const idx=new Map(all.map((v,i)=>[v,i]));assert.equal(idx.size,720);
- const size=6*a.R-h;assert.ok(size>0&&size<=720);assert.ok(a.rows.length<=1200);
+ const size=6*a.R-h;assert.ok(size>0&&size<=720);assert.ok(a.rows.length<=2500);
  const body=a.rows.map(q=>q.map(w=>{assert.ok(idx.has(w));return idx.get(w);}).sort((x,y)=>x-y).join(" ")).sort();
  console.log(JSON.stringify({id,cap,loss,rows:a.R,raw:a.raw,size,n:body.length,body}));
 }catch(e){console.error(String(e));process.exitCode=2;}

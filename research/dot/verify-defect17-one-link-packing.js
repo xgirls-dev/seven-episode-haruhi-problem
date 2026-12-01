@@ -58,7 +58,7 @@ function verifyOneLinkPacking(D,P,near){
 }
 const original=[[16,16,16],[16,16,14],[16,16,12],[16,16,10],[16,16,8],[16,14,14],[16,14,12],[16,14,10],[16,14,8],[16,12,12],[16,12,10],[16,12,8],[16,10,10],[16,10,8],[16,8,8],[14,14,14],[14,14,12],[14,14,10],[14,14,8],[14,12,12],[14,12,10],[14,10,10,10],[14,10,10,8],[14,12,8,8,8],[14,10,8,8,8],[14,8,8,8,8],[12,12,12,12,8],[12,12,12,10,10],[12,12,12,10,8],[12,12,12,8,8],[12,12,10,10,10],[12,12,10,10,8],[12,12,10,8,8],[12,12,8,8,8],[12,10,10,10,10],[12,10,10,10,8],[12,10,10,8,8],[12,10,8,8,8],[12,8,8,8,8],[10,10,10,10,10],[10,10,10,10,8],[10,10,10,8,8],[10,10,8,8,8],[10,8,8,8,8],[8,8,8,8,8]];
 const allowed={"16+12+12":[16],"16+12+10":[16],"16+12+8":[16],"16+10+10":[16],"16+10+8":[16],"16+8+8":[16,8],"14+12+10":[12]};
-function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,extraWeights=[],repairNeg=[],oneCaps=[],oneNeg=[],twoCaps=[],twoNeg=[],threeCaps=[],threeNeg=[],mixedTriples=[],ordinarySupports=[],ordinaryDemands=[],ordinaryDemandThree=[],ordinaryDemandFour=[],supportCaps={}}={}){
+function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,extraWeights=[],repairNeg=[],oneCaps=[],oneNeg=[],twoCaps=[],twoNeg=[],threeCaps=[],threeNeg=[],mixedTriples=[],ordinarySupports=[],ordinaryDemands=[],ordinaryDemandThree=[],ordinaryDemandFour=[],ordinaryLossBoxes=[],supportCaps={}}={}){
  const pairCode=(a,b)=>Math.max(a,b)*256+Math.min(a,b);
  const mixed=new Set(oneNeg.map(([a,s,b])=>pairCode(100+a,s?100+b:b)));
  const oneEligible=new Set(oneNeg.flatMap(([a,s,b])=>s?[a,b]:[a]));
@@ -84,12 +84,19 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,ex
   for(const id of ids){if(!n.next.has(id))n.next.set(id,{next:new Map(),done:false});n=n.next.get(id);}
   n.done=Math.max(n.done,demand);
  }
+ const boxes=new Map();
+ for(const [a,b,u,v] of ordinaryLossBoxes){
+  if(![a,b,u,v].every(Number.isSafeInteger)||a<0||b<0||a>=256||b>=256||a===b||u<0||v<0||u>2||v>2)throw Error("invalid ordinary loss box");
+  const lo=Math.min(a,b),hi=Math.max(a,b),k=256*hi+lo;
+  const z=boxes.get(k)??[];z.push(a===hi?[u,v]:[v,u]);boxes.set(k,z);
+  for(const id of [a,b])supportTypes.add(offset[id>>6]+(id&63));
+ }
  const bad=new Set(repairNeg.map(z=>z.join("/")));
  const type=[8,10,12,14,16],smallType=new Map(type.map((w,i)=>[w,1<<(4*i)])),old=new Map(),memo=new Map();
  for(const r of original)old.set(r.reduce((n,h)=>n+smallType.get(h),0),new Set(allowed[r.join("+")]??[]));
  const pi=new Set((pairs?widePairs:[]).map(([a,b])=>a*64+b)),tr=new Set((triples?wideTriples:[]).map(([a,b,c])=>(a*64+b)*64+c)),allowedW=new Set([...extraWeights,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36]);
  return function(pieces){
-  const items=[],unloaned=[];for(const p of pieces){
+  const items=[],unloaned=[],typed=[];for(const p of pieces){
    const before=items.length;
    const [s,w,v]=p;
    if(s===0&&(allowedW.has(w)||zeroEligible.has(w))&&v===cap[w]-w)items.push(w);
@@ -99,15 +106,16 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,ex
    if(supportTypes.size){
     const z=w-6*s;
     if(items.length===before&&!p[3]&&s>=0&&s<offset.length&&z>=0&&z<64&&supportTypes.has(offset[s]+z)&&v===supportCaps[64*s+z]-z-5*s)items.push(offset[s]+z);
-    if(items.length>before)unloaned.push(!p[3]);
+    if(items.length>before){unloaned.push(!p[3]);typed.push(supportCaps[64*s+z]===v+z+5*s?64*s+z:-1);}
    }
   }
   if(items.length<2)return 0;if(items.length>16)throw Error("too many candidates");
   if(supportTypes.size){
    const ix=items.map((_,i)=>i).sort((a,b)=>items[b]-items[a]||+unloaned[b]-+unloaned[a]),t=ix.map(i=>items[i]),flags=ix.map(i=>unloaned[i]);
    items.splice(0,items.length,...t);unloaned.splice(0,unloaned.length,...flags);
+   if(boxes.size){const ids=ix.map(i=>typed[i]);typed.splice(0,typed.length,...ids);}
   }else items.sort((a,b)=>b-a);
-  const k=supportTypes.size?items.map((w,i)=>w+":"+Number(unloaned[i])).join(","):items.join(",");
+  const k=supportTypes.size?items.map((w,i)=>w+":"+Number(unloaned[i])+(boxes.size?":"+typed[i]:"")).join(","):items.join(",");
   if(memo.has(k))return memo.get(k);const edges=[];
   if(supportTypes.size){
    const ids=[];
@@ -120,6 +128,11 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,ex
    match(trie,0);
   }
   for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+   if(boxes.size&&unloaned[i]&&unloaned[j]&&typed[i]>=0&&typed[j]>=0&&typed[i]<256&&typed[j]<256){
+    const a=typed[i],b=typed[j],ux=Math.max(a,b),uy=Math.min(a,b);
+    const z=boxes.get(256*ux+uy);
+    if(z)for(const bound of z)edges.push({r:Math.max(...bound)+1,ids:a===ux?[i,j]:[j,i],box:bound});
+   }
    if(items[i]>=256||items[j]>=256)continue;
    if(mixed.has(pairCode(items[i],items[j])))edges.push({r:1,ids:[i,j],f:[1,1]});
    if(mixedTriple.size)for(let k=j+1;k<items.length;k++)if(mixedTriple.has((items[i]*256+items[j])*256+items[k]))edges.push({r:1,ids:[i,j,k],f:[1,1,1]});
@@ -138,14 +151,17 @@ function widePackingScreen(widePairs,wideTriples,cap,{pairs=true,triples=true,ex
   }
   if(!edges.length){memo.set(k,0);return 0;}
   edges.sort((a,b)=>a.ids.length-b.ids.length||b.r-a.r);
-  const maxDeficit=ordinaryDemandFour.length?4:ordinaryDemandThree.length?3:2;
+  const maxDeficit=ordinaryDemandFour.length?4:(ordinaryDemandThree.length||boxes.size)?3:2;
   const d=new Uint8Array(items.length),pow=Array.from(d,(_,i)=>(maxDeficit+1)**i);
   for(let limit=1;limit<=maxDeficit*items.length;limit++){
    const seen=new Set();
    function fit(n,key){
     if(seen.has(key))return false;seen.add(key);
     let fail=null;
-    for(const e of edges){let r=0;for(let j=0;j<e.ids.length;j++)r+=d[e.ids[j]]*e.f[j];if(r<e.r){fail=e;break;}}
+    for(const e of edges){
+     if(e.box){if(d[e.ids[0]]<=e.box[0]&&d[e.ids[1]]<=e.box[1]){fail=e;break;}continue;}
+     let r=0;for(let j=0;j<e.ids.length;j++)r+=d[e.ids[j]]*e.f[j];if(r<e.r){fail=e;break;}
+    }
     if(!fail)return true;if(!n)return false;
     for(const i of fail.ids){if(d[i]===maxDeficit)continue;d[i]++;const ok=fit(n-1,key+pow[i]);d[i]--;if(ok)return true;}
     return false;
@@ -265,7 +281,7 @@ module.exports.verifyExpandedCappedSupportCensus=verifyExpandedCappedSupportCens
 
 
 function quickShortfallCensus(scope,one,two,three,triples,support,newOverlay,screen){
- const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],ordinaryDemandThree:support.demands3??[],ordinaryDemandFour:support.demands4??[],supportCaps:support.caps});
+ const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],ordinaryDemandThree:support.demands3??[],ordinaryDemandFour:support.demands4??[],ordinaryLossBoxes:support.lossBoxes??[],supportCaps:support.caps});
  const a=screen.census(scope.table,scope.combined),b=screen.census(scope.table,newOverlay);
  const c=screen.census(scope.table,scope.combined,hit),d=screen.census(scope.table,newOverlay,hit);
  return [a,b,c,d].map(x=>({profiles:x.left,weight91plus:x.high}));
@@ -273,7 +289,7 @@ function quickShortfallCensus(scope,one,two,three,triples,support,newOverlay,scr
 module.exports.quickShortfallCensus=quickShortfallCensus;
 
 function mixedShortfallOnly(scope,one,two,three,triples,support,overlay,screen){
- const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],ordinaryDemandThree:support.demands3??[],ordinaryDemandFour:support.demands4??[],supportCaps:support.caps});
+ const hit=widePackingScreen(baseline.pairList,baseline.triples,scope.cap[0],{extraWeights:[4,5,6,7],repairNeg:baseline.neg,oneCaps:one.R,oneNeg:one.neg,twoCaps:two.R,twoNeg:two.neg,threeCaps:three.R,threeNeg:three.neg,mixedTriples:triples,ordinarySupports:support.neg,ordinaryDemands:support.demands??[],ordinaryDemandThree:support.demands3??[],ordinaryDemandFour:support.demands4??[],ordinaryLossBoxes:support.lossBoxes??[],supportCaps:support.caps});
  const q=screen.census(scope.table,overlay,hit);
  return {profiles:q.left,weight91plus:q.high};
 }
