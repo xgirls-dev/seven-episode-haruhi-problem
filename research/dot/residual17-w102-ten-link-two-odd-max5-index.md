@@ -15,7 +15,7 @@ For each sorted odd pair `(a,b)`, enumerate integer partitions of `12-a-b` using
 | (3,5) | 5 | [even 4](residual17-w102-ten-link-two-odd-35-even4.md); [even 2 + 2](residual17-w102-ten-link-two-odd-35-even22.md) |
 | (4,4) | 0 | 0 |
 | (4,5) | 3 | [even 3](residual17-w102-ten-link-two-odd-45-even3.md); [even 2 + 1](residual17-w102-ten-link-two-odd-45-even21.md) |
-| (5,5) | 2 | [even 2](residual17-w102-ten-link-two-odd-55-even2.md) |
-| **Total** | **25** | **16** |
+| (5,5) | 2 | [even 2](residual17-w102-ten-link-two-odd-55-even2.md); [even 1 + 1](residual17-w102-ten-link-two-odd-55-even11.md) |
+| **Total** | **25** | **17** |
 
 These counts are not part of the [all-even proof index](residual17-w102-ten-link-even-index.md). The bound for the unrestricted problem is unchanged.
