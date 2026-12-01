@@ -6,21 +6,42 @@ if(!certificate||!roles||!grid||!engine||![undefined,"coverage-only","shards"].i
  throw Error("Usage: node REPLAY.js CERTIFICATE.json ROLE_DIR CATALOGUE_GRID ENGINE [coverage-only|shards]");
 }
 const m=JSON.parse(fs.readFileSync(certificate,"utf8"));
-const oddProfile=m.family==="odd-3-4-even-5";
-const [major,...parts]=oddProfile?[5,4,3]:m.family.split("+").map(Number);
+const master=m.family==="two-odd-max5";
+const oddProfile=master||m.family==="odd-3-4-even-5";
+let deferredParity=0;
+if(master){
+ const table=JSON.parse(fs.readFileSync(path.join(__dirname,"two-odd-max5-profiles.json"),"utf8"));
+ assert.equal(table.length,25);
+ assert.ok(Number.isInteger(m.step)&&m.step<=-100&&m.step>=-124);
+ assert.deepEqual(m.profile,table[-100-m.step]);
+ assert.deepEqual(m.profile.odd,[...m.profile.odd].sort((a,b)=>a-b));
+ assert.ok(m.profile.odd.length===2&&m.profile.odd.every(x=>2<=x&&x<=5));
+ const all=m.profile.odd.concat(m.profile.even);
+ assert.ok(all.length<=11&&all.every(x=>Number.isInteger(x)&&x>=1&&x<=5));
+ assert.equal(all.reduce((a,b)=>a+b),12);
+ assert.equal(Math.max(...all),5);
+ deferredParity=Number(!m.profile.even.includes(5));
+ assert.equal(m.profile.deferredParity,deferredParity);
+ const c=Array(12).fill(0);
+ for(const d of m.profile.odd)c[6+d]++;
+ for(const d of m.profile.even)c[d]++;
+ c[5+6*deferredParity]--;
+ assert.deepEqual(c,m.profile.counts);
+}
+const [major,...parts]=master?[5,...m.profile.counts.flatMap((n,i)=>Array(n).fill(i%6))]:oddProfile?[5,4,3]:m.family.split("+").map(Number);
 assert.equal(major,m.gap);
 assert.ok([5,6,7].includes(major));
 assert.ok(parts.length&&parts.every(x=>Number.isInteger(x)&&x>=1));
 assert.equal(major+parts.reduce((a,b)=>a+b,0),12);
 const typed={"1+4":-5,"4+1":-5,"3+2":-6,"3+1+1":-7,"2+2+1":-8,"2+1+1+1":-9,"4+2":-10,"4+1+1":-11,"3+2+1":-12,"3+1+1+1":-13,"2+2+1+1":-14,"2+1+1+1+1":-15,"5+1":-16};
-const step=oddProfile?-35:parts.every(x=>x===parts[0])?parts[0]:typed[parts.join("+")];
+const step=master?m.profile.step:oddProfile?-35:parts.every(x=>x===parts[0])?parts[0]:typed[parts.join("+")];
 assert.equal(m.step,step);
 const splits=[1,2,3,4,5,10];
 assert.deepEqual(m.roles.map(r=>r.counts[0]),splits);
 assert.equal(m.joins.length,5);
 const catalogueSha=oddProfile?"e024205c6b0946b0420afad03295db4b40cac180b3e715102512aa9d40c4b2a2":"80101b1b7116fe1801aaca292c6f5bf9841ffe7086164d8f1873e6f4a3c70dbc";
 assert.equal(m.catalogue.sha256,catalogueSha);
-assert.equal(m.catalogue.normalized,oddProfile?709:major===6?2648:9054);
+assert.equal(m.catalogue.normalized,oddProfile?(deferredParity?946:709):major===6?2648:9054);
 assert.equal(m.catalogue.embedded,24*m.catalogue.normalized);
 const common=Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith("HARUHI_")));
 common.HARUHI_FILL_LOAD_ROLES="1";
@@ -81,7 +102,7 @@ async function sha(f){
   if(mode!=="shards")assert.equal(run(10,0,n,common,own).stdout.trim(),dfs.join(" "));
   assert.equal(run(10,0,n,{...withCatalogue,HARUHI_DEFERRED_CATALOGUE_PRUNE:"1"},own).stdout.trim(),m.endpointLookup.join(" "));
   const test=run(5,0,0,{...withCatalogue,HARUHI_DEFERRED_CATALOGUE_CONTROL:"1"},own).stderr.trim();
-  const want=oddProfile?"40 20 20 17016":major===6?"44 22 22 63552":"52 26 26 217296";
+  const want=oddProfile?(deferredParity?"40 20 20 22704":"40 20 20 17016"):major===6?"44 22 22 63552":"52 26 26 217296";
   assert.equal(test,"catalogue_controls "+want);
  }
  for(const row of m.joins){
