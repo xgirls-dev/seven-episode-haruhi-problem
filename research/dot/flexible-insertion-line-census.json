@@ -1,0 +1,104 @@
+{
+  "catalogue_sha256": "05e524cc01ded9f33ea127ea4b9fd98afc117da0b1d9cae42bf7b35089f81718",
+  "scopes": {
+    "complete-2": {
+      "after_position_lower_bound": 1833076,
+      "at_or_below_5905": 0,
+      "groups": 317562,
+      "improvements": 0,
+      "internal_endpoint_pairs": 5880,
+      "seams": 249368160,
+      "ties": 0
+    },
+    "complete-3": {
+      "after_position_lower_bound": 94516,
+      "at_or_below_5905": 0,
+      "groups": 353255,
+      "improvements": 0,
+      "internal_endpoint_pairs": 1708,
+      "seams": 277039870,
+      "ties": 0
+    },
+    "complete-4": {
+      "after_position_lower_bound": 30446,
+      "at_or_below_5905": 0,
+      "groups": 340760,
+      "improvements": 0,
+      "internal_endpoint_pairs": 336,
+      "seams": 266896604,
+      "ties": 0
+    },
+    "complete-5": {
+      "after_position_lower_bound": 244172,
+      "at_or_below_5905": 0,
+      "groups": 330204,
+      "improvements": 0,
+      "internal_endpoint_pairs": 2296,
+      "seams": 258295715,
+      "ties": 0
+    },
+    "complete-6": {
+      "after_position_lower_bound": 4013688,
+      "at_or_below_5905": 5124,
+      "groups": 54691,
+      "improvements": 0,
+      "internal_endpoint_pairs": 32424,
+      "seams": 42726076,
+      "ties": 5124
+    },
+    "fragment-2": {
+      "after_position_lower_bound": 21400,
+      "at_or_below_5905": 1008,
+      "groups": 76104,
+      "improvements": 0,
+      "internal_endpoint_pairs": 10920,
+      "seams": 59682750,
+      "ties": 1008
+    },
+    "fragment-3": {
+      "after_position_lower_bound": 48105,
+      "at_or_below_5905": 392,
+      "groups": 103859,
+      "improvements": 0,
+      "internal_endpoint_pairs": 4361,
+      "seams": 81332010,
+      "ties": 392
+    },
+    "fragment-4": {
+      "after_position_lower_bound": 8744,
+      "at_or_below_5905": 392,
+      "groups": 128065,
+      "improvements": 0,
+      "internal_endpoint_pairs": 2660,
+      "seams": 100145749,
+      "ties": 392
+    },
+    "fragment-5": {
+      "after_position_lower_bound": 2016,
+      "at_or_below_5905": 0,
+      "groups": 149464,
+      "improvements": 0,
+      "internal_endpoint_pairs": 2856,
+      "seams": 116714537,
+      "ties": 0
+    },
+    "fragment-6": {
+      "after_position_lower_bound": 3125540,
+      "at_or_below_5905": 0,
+      "groups": 27629,
+      "improvements": 0,
+      "internal_endpoint_pairs": 74760,
+      "seams": 21543892,
+      "ties": 0
+    }
+  },
+  "totals": {
+    "after_position_lower_bound": 9421703,
+    "at_or_below_5905": 6916,
+    "groups": 1881593,
+    "improvements": 0,
+    "internal_endpoint_pairs": 138201,
+    "seams": 1473745363,
+    "ties": 6916
+  }
+}
