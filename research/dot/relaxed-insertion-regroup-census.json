@@ -1,0 +1,71 @@
+{
+  "catalogue_sha256": "05e524cc01ded9f33ea127ea4b9fd98afc117da0b1d9cae42bf7b35089f81718",
+  "scopes": {
+    "complete-2": {
+      "after_lower_bound": 20048,
+      "endpoint_pairs": 224,
+      "groups": 317562,
+      "positions": 249368160
+    },
+    "complete-3": {
+      "after_lower_bound": 5320,
+      "endpoint_pairs": 0,
+      "groups": 353255,
+      "positions": 277039870
+    },
+    "complete-4": {
+      "after_lower_bound": 2212,
+      "endpoint_pairs": 0,
+      "groups": 340760,
+      "positions": 266896604
+    },
+    "complete-5": {
+      "after_lower_bound": 34152,
+      "endpoint_pairs": 280,
+      "groups": 330204,
+      "positions": 258295715
+    },
+    "complete-6": {
+      "after_lower_bound": 355588,
+      "endpoint_pairs": 882,
+      "groups": 54691,
+      "positions": 42726076
+    },
+    "fragment-2": {
+      "after_lower_bound": 1904,
+      "endpoint_pairs": 2688,
+      "groups": 76104,
+      "positions": 59682750
+    },
+    "fragment-3": {
+      "after_lower_bound": 4449,
+      "endpoint_pairs": 672,
+      "groups": 103859,
+      "positions": 81332010
+    },
+    "fragment-4": {
+      "after_lower_bound": 5156,
+      "endpoint_pairs": 700,
+      "groups": 128065,
+      "positions": 100145749
+    },
+    "fragment-5": {
+      "after_lower_bound": 1008,
+      "endpoint_pairs": 280,
+      "groups": 149464,
+      "positions": 116714537
+    },
+    "fragment-6": {
+      "after_lower_bound": 323872,
+      "endpoint_pairs": 24612,
+      "groups": 27629,
+      "positions": 21543892
+    }
+  },
+  "totals": {
+    "after_lower_bound": 753709,
+    "endpoint_pairs": 30338,
+    "groups": 1881593,
+    "positions": 1473745363
+  }
+}
