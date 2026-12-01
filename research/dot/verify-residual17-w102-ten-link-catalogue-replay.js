@@ -11,7 +11,7 @@ assert.equal(major,m.gap);
 assert.ok([6,7].includes(major));
 assert.ok(parts.length&&parts.every(x=>Number.isInteger(x)&&x>=1));
 assert.equal(major+parts.reduce((a,b)=>a+b,0),12);
-const typed={"1+4":-5,"3+2":-6,"3+1+1":-7,"2+2+1":-8,"2+1+1+1":-9};
+const typed={"1+4":-5,"4+1":-5,"3+2":-6,"3+1+1":-7,"2+2+1":-8,"2+1+1+1":-9};
 const step=parts.every(x=>x===parts[0])?parts[0]:typed[parts.join("+")];
 assert.equal(m.step,step);
 const splits=[1,2,3,4,5,10];
