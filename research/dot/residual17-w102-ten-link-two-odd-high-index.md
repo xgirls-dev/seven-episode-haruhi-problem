@@ -7,7 +7,7 @@ The replay independently enumerates all eight rows by distributing the remaining
 | Maximum | Odd shortfalls | Nonzero even shortfalls | Status |
 |---:|---:|---:|:---|
 | 10 | 2 + 10 | none | [Excluded](residual17-w102-ten-link-two-odd-high-210.md) |
-| 9 | 2 + 9 | 1 | Open |
+| 9 | 2 + 9 | 1 | [Excluded](residual17-w102-ten-link-two-odd-high-291.md) |
 | 9 | 3 + 9 | none | [Excluded](residual17-w102-ten-link-two-odd-high-39.md) |
 | 8 | 2 + 2 | 8 | [Excluded](residual17-w102-ten-link-two-odd-high-22even8.md) |
 | 8 | 2 + 8 | 2 | Open |
@@ -15,4 +15,4 @@ The replay independently enumerates all eight rows by distributing the remaining
 | 8 | 3 + 8 | 1 | Open |
 | 8 | 4 + 8 | none | Open |
 
-**3 of 8** profiles excluded here.
+**4 of 8** profiles excluded here.
