@@ -1,0 +1,280 @@
+{
+  "bounds": {
+    "8:36": [
+      {
+        "outerHoles": 0,
+        "holes": 36,
+        "cap": 41,
+        "trimmedValue": 34,
+        "excluded": false
+      },
+      {
+        "outerHoles": 1,
+        "holes": 35,
+        "cap": 37,
+        "trimmedValue": 35,
+        "excluded": false
+      },
+      {
+        "outerHoles": 2,
+        "holes": 34,
+        "cap": 37,
+        "trimmedValue": 36,
+        "excluded": false
+      },
+      {
+        "outerHoles": 3,
+        "holes": 33,
+        "cap": 35,
+        "trimmedValue": 37,
+        "excluded": true
+      },
+      {
+        "outerHoles": 4,
+        "holes": 32,
+        "cap": 36,
+        "trimmedValue": 38,
+        "excluded": true
+      },
+      {
+        "outerHoles": 5,
+        "holes": 31,
+        "cap": 34,
+        "trimmedValue": 39,
+        "excluded": true
+      }
+    ],
+    "8:37": [
+      {
+        "outerHoles": 0,
+        "holes": 37,
+        "cap": 40,
+        "trimmedValue": 34,
+        "excluded": false
+      },
+      {
+        "outerHoles": 1,
+        "holes": 36,
+        "cap": 41,
+        "trimmedValue": 35,
+        "excluded": false
+      },
+      {
+        "outerHoles": 2,
+        "holes": 35,
+        "cap": 37,
+        "trimmedValue": 36,
+        "excluded": false
+      },
+      {
+        "outerHoles": 3,
+        "holes": 34,
+        "cap": 37,
+        "trimmedValue": 37,
+        "excluded": false
+      },
+      {
+        "outerHoles": 4,
+        "holes": 33,
+        "cap": 35,
+        "trimmedValue": 38,
+        "excluded": true
+      },
+      {
+        "outerHoles": 5,
+        "holes": 32,
+        "cap": 36,
+        "trimmedValue": 39,
+        "excluded": true
+      }
+    ],
+    "9:36": [
+      {
+        "outerHoles": 0,
+        "holes": 36,
+        "cap": 41,
+        "trimmedValue": 34,
+        "excluded": false
+      },
+      {
+        "outerHoles": 1,
+        "holes": 35,
+        "cap": 38,
+        "trimmedValue": 35,
+        "excluded": false
+      },
+      {
+        "outerHoles": 2,
+        "holes": 34,
+        "cap": 38,
+        "trimmedValue": 36,
+        "excluded": false
+      },
+      {
+        "outerHoles": 3,
+        "holes": 33,
+        "cap": 34,
+        "trimmedValue": 37,
+        "excluded": true
+      },
+      {
+        "outerHoles": 4,
+        "holes": 32,
+        "cap": 35,
+        "trimmedValue": 38,
+        "excluded": true
+      },
+      {
+        "outerHoles": 5,
+        "holes": 31,
+        "cap": 32,
+        "trimmedValue": 39,
+        "excluded": true
+      }
+    ],
+    "9:37": [
+      {
+        "outerHoles": 0,
+        "holes": 37,
+        "cap": 40,
+        "trimmedValue": 34,
+        "excluded": false
+      },
+      {
+        "outerHoles": 1,
+        "holes": 36,
+        "cap": 41,
+        "trimmedValue": 35,
+        "excluded": false
+      },
+      {
+        "outerHoles": 2,
+        "holes": 35,
+        "cap": 38,
+        "trimmedValue": 36,
+        "excluded": false
+      },
+      {
+        "outerHoles": 3,
+        "holes": 34,
+        "cap": 38,
+        "trimmedValue": 37,
+        "excluded": false
+      },
+      {
+        "outerHoles": 4,
+        "holes": 33,
+        "cap": 34,
+        "trimmedValue": 38,
+        "excluded": true
+      },
+      {
+        "outerHoles": 5,
+        "holes": 32,
+        "cap": 35,
+        "trimmedValue": 39,
+        "excluded": true
+      }
+    ],
+    "10:36": [
+      {
+        "outerHoles": 0,
+        "holes": 36,
+        "cap": 41,
+        "trimmedValue": 34,
+        "excluded": false
+      },
+      {
+        "outerHoles": 1,
+        "holes": 35,
+        "cap": 34,
+        "trimmedValue": 35,
+        "excluded": true
+      },
+      {
+        "outerHoles": 2,
+        "holes": 34,
+        "cap": 34,
+        "trimmedValue": 36,
+        "excluded": true
+      },
+      {
+        "outerHoles": 3,
+        "holes": 33,
+        "cap": 32,
+        "trimmedValue": 37,
+        "excluded": true
+      },
+      {
+        "outerHoles": 4,
+        "holes": 32,
+        "cap": 32,
+        "trimmedValue": 38,
+        "excluded": true
+      },
+      {
+        "outerHoles": 5,
+        "holes": 31,
+        "cap": 30,
+        "trimmedValue": 39,
+        "excluded": true
+      }
+    ],
+    "10:37": [
+      {
+        "outerHoles": 0,
+        "holes": 37,
+        "cap": 40,
+        "trimmedValue": 34,
+        "excluded": false
+      },
+      {
+        "outerHoles": 1,
+        "holes": 36,
+        "cap": 41,
+        "trimmedValue": 35,
+        "excluded": false
+      },
+      {
+        "outerHoles": 2,
+        "holes": 35,
+        "cap": 34,
+        "trimmedValue": 36,
+        "excluded": true
+      },
+      {
+        "outerHoles": 3,
+        "holes": 34,
+        "cap": 34,
+        "trimmedValue": 37,
+        "excluded": true
+      },
+      {
+        "outerHoles": 4,
+        "holes": 33,
+        "cap": 32,
+        "trimmedValue": 38,
+        "excluded": true
+      },
+      {
+        "outerHoles": 5,
+        "holes": 32,
+        "cap": 32,
+        "trimmedValue": 39,
+        "excluded": true
+      }
+    ]
+  },
+  "controls": {
+    "chains": 10339,
+    "trimmedEnds": 20674,
+    "counts": [
+      17962,
+      2368,
+      310,
+      30,
+      4,
+      0
+    ]
+  }
+}
