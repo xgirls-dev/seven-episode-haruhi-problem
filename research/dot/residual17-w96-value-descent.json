@@ -1,0 +1,189 @@
+{
+  "w96Old": 41,
+  "view": "max retained value",
+  "w96New": 34,
+  "trim": [
+    {
+      "H": 36,
+      "x": 1,
+      "h": 35,
+      "old": 34,
+      "least": 35,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 36,
+      "x": 2,
+      "h": 34,
+      "old": 34,
+      "least": 36,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 36,
+      "x": 3,
+      "h": 33,
+      "old": 32,
+      "least": 37,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 36,
+      "x": 4,
+      "h": 32,
+      "old": 32,
+      "least": 38,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 36,
+      "x": 5,
+      "h": 31,
+      "old": 30,
+      "least": 39,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 37,
+      "x": 1,
+      "h": 36,
+      "old": 41,
+      "least": 35,
+      "rule": "new W96 cap"
+    },
+    {
+      "H": 37,
+      "x": 2,
+      "h": 35,
+      "old": 34,
+      "least": 36,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 37,
+      "x": 3,
+      "h": 34,
+      "old": 34,
+      "least": 37,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 37,
+      "x": 4,
+      "h": 33,
+      "old": 32,
+      "least": 38,
+      "rule": "pinned cap"
+    },
+    {
+      "H": 37,
+      "x": 5,
+      "h": 32,
+      "old": 32,
+      "least": 39,
+      "rule": "pinned cap"
+    }
+  ],
+  "descents": [
+    {
+      "H": 36,
+      "V": 36,
+      "shortfall": 5,
+      "maxSingleRows": 1,
+      "to": 35
+    },
+    {
+      "H": 36,
+      "V": 37,
+      "shortfall": 4,
+      "maxSingleRows": 1,
+      "to": 36
+    },
+    {
+      "H": 36,
+      "V": 38,
+      "shortfall": 3,
+      "maxSingleRows": 0,
+      "to": 37
+    },
+    {
+      "H": 36,
+      "V": 39,
+      "shortfall": 2,
+      "maxSingleRows": 0,
+      "to": 38
+    },
+    {
+      "H": 36,
+      "V": 40,
+      "shortfall": 1,
+      "maxSingleRows": 0,
+      "to": 39
+    },
+    {
+      "H": 36,
+      "V": 41,
+      "shortfall": 0,
+      "maxSingleRows": 0,
+      "to": 40
+    },
+    {
+      "H": 37,
+      "V": 36,
+      "shortfall": 6,
+      "maxSingleRows": 1,
+      "to": 35
+    },
+    {
+      "H": 37,
+      "V": 37,
+      "shortfall": 5,
+      "maxSingleRows": 1,
+      "to": 36
+    },
+    {
+      "H": 37,
+      "V": 38,
+      "shortfall": 4,
+      "maxSingleRows": 1,
+      "to": 37
+    },
+    {
+      "H": 37,
+      "V": 39,
+      "shortfall": 3,
+      "maxSingleRows": 0,
+      "to": 38
+    },
+    {
+      "H": 37,
+      "V": 40,
+      "shortfall": 2,
+      "maxSingleRows": 0,
+      "to": 39
+    },
+    {
+      "H": 37,
+      "V": 41,
+      "shortfall": 1,
+      "maxSingleRows": 0,
+      "to": 40
+    },
+    {
+      "H": 37,
+      "V": 42,
+      "shortfall": 0,
+      "maxSingleRows": 0,
+      "to": 41
+    }
+  ],
+  "drops": [
+    {
+      "s": 10,
+      "h": 36,
+      "weight": 96,
+      "old": 40,
+      "new": 34
+    }
+  ]
+}
