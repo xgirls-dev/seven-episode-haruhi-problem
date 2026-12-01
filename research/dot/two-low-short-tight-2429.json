@@ -1,0 +1,109 @@
+{
+  "pathHist": {
+    "18": 240,
+    "19": 34,
+    "22": 39,
+    "23": 17,
+    "24": 8817,
+    "25": 913,
+    "26": 496,
+    "27": 247
+  },
+  "donorHist": {
+    "1": 216,
+    "2": 53,
+    "3": 55
+  },
+  "raw": {
+    "24": {
+      "paths": 313,
+      "shapePairs": 1382714,
+      "orderedAttached": 0,
+      "disjointSecond": 0,
+      "quotients": 0,
+      "available": 0,
+      "negative": 0,
+      "nodes": 0
+    },
+    "29": {
+      "paths": 10490,
+      "shapePairs": 49347578,
+      "orderedAttached": 482580,
+      "disjointSecond": 0,
+      "quotients": 0,
+      "available": 0,
+      "negative": 0,
+      "nodes": 0
+    }
+  },
+  "directByScore": {
+    "24:2": {
+      "paths": 8817,
+      "placed": 319182560,
+      "passed": 0
+    },
+    "24:3": {
+      "paths": 8817,
+      "placed": 297109004,
+      "passed": 12
+    },
+    "18:3": {
+      "paths": 240,
+      "placed": 6389755,
+      "passed": 0
+    },
+    "23:3": {
+      "paths": 17,
+      "placed": 511285,
+      "passed": 0
+    },
+    "22:1": {
+      "paths": 39,
+      "placed": 5683400,
+      "passed": 0
+    },
+    "27:1": {
+      "paths": 247,
+      "placed": 45363417,
+      "passed": 0
+    },
+    "19:2": {
+      "paths": 34,
+      "placed": 1298167,
+      "passed": 0
+    },
+    "19:3": {
+      "paths": 34,
+      "placed": 1230866,
+      "passed": 0
+    },
+    "25:1": {
+      "paths": 913,
+      "placed": 164808691,
+      "passed": 0
+    },
+    "25:2": {
+      "paths": 913,
+      "placed": 35666045,
+      "passed": 0
+    },
+    "25:3": {
+      "paths": 913,
+      "placed": 33368184,
+      "passed": 0
+    },
+    "26:1": {
+      "paths": 496,
+      "placed": 90730518,
+      "passed": 0
+    },
+    "26:2": {
+      "paths": 496,
+      "placed": 19646405,
+      "passed": 0
+    }
+  },
+  "caps": [],
+  "positives": [],
+  "kept": []
+}
