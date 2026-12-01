@@ -1,0 +1,145 @@
+{
+  "holes": 37,
+  "value": 35,
+  "targets": [
+    {
+      "weight": 91,
+      "links": 9,
+      "rows": 117
+    },
+    {
+      "weight": 97,
+      "links": 10,
+      "rows": 122
+    }
+  ],
+  "coverage": [
+    {
+      "profile": "o7",
+      "report": "residual17-w97-single-mark.md",
+      "mode": "single-mark padding"
+    },
+    {
+      "profile": "o2^3+e1",
+      "report": "residual17-w97-three-odd.md",
+      "mode": "resource padding"
+    },
+    {
+      "profile": "o2^2+o3",
+      "report": "residual17-w97-three-odd.md",
+      "mode": "resource padding"
+    },
+    {
+      "profile": "o2+e1^5",
+      "report": "residual17-w97-o211111.md",
+      "mode": "resource padding"
+    },
+    {
+      "profile": "o2+e2+e1^3",
+      "report": "residual17-w97-low-odd2.md",
+      "mode": "resource padding"
+    },
+    {
+      "profile": "o2+e2^2+e1",
+      "report": "residual17-w97-low-odd2.md",
+      "mode": "resource padding"
+    },
+    {
+      "profile": "o2+e3+e1^2",
+      "report": "residual17-w97-o2311.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o2+e3+e2",
+      "report": "residual17-w97-o232.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o2+e4+e1",
+      "report": "residual17-w97-o241.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o2+e5",
+      "report": "residual17-w97-o25.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o3+e1^4",
+      "report": "residual17-w97-o31111.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o3+e2+e1^2",
+      "report": "residual17-w97-o3211.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o3+e2^2",
+      "report": "residual17-w97-o322.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o3+e3+e1",
+      "report": "residual17-w97-o331.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o3+e4",
+      "report": "residual17-w97-o34.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o4+e1^3",
+      "report": "residual17-w97-o4111.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o4+e2+e1",
+      "report": "residual17-w97-o421.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o4+e3",
+      "report": "residual17-w97-o43.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o5+e1^2",
+      "report": "residual17-w97-o511.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o5+e2",
+      "report": "residual17-w97-o52.md",
+      "mode": "dual target"
+    },
+    {
+      "profile": "o6+e1",
+      "report": "residual17-w97-o61.md",
+      "mode": "dual target"
+    }
+  ],
+  "descent": {
+    "weight": 97,
+    "links": 10,
+    "holes": 37,
+    "maxValue": 34,
+    "caps": [
+      34,
+      34,
+      34,
+      32,
+      32
+    ],
+    "descendsFrom": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  }
+}
