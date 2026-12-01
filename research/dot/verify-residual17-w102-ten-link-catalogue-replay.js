@@ -6,20 +6,21 @@ if(!certificate||!roles||!grid||!engine||![undefined,"coverage-only"].includes(m
  throw Error("Usage: node REPLAY.js CERTIFICATE.json ROLE_DIR CATALOGUE_GRID ENGINE [coverage-only]");
 }
 const m=JSON.parse(fs.readFileSync(certificate,"utf8"));
-const [major,...parts]=m.family.split("+").map(Number);
+const oddProfile=m.family==="odd-3-4-even-5";
+const [major,...parts]=oddProfile?[5,4,3]:m.family.split("+").map(Number);
 assert.equal(major,m.gap);
-assert.ok([6,7].includes(major));
+assert.ok([5,6,7].includes(major));
 assert.ok(parts.length&&parts.every(x=>Number.isInteger(x)&&x>=1));
 assert.equal(major+parts.reduce((a,b)=>a+b,0),12);
-const typed={"1+4":-5,"4+1":-5,"3+2":-6,"3+1+1":-7,"2+2+1":-8,"2+1+1+1":-9};
-const step=parts.every(x=>x===parts[0])?parts[0]:typed[parts.join("+")];
+const typed={"1+4":-5,"4+1":-5,"3+2":-6,"3+1+1":-7,"2+2+1":-8,"2+1+1+1":-9,"4+2":-10,"4+1+1":-11,"3+2+1":-12,"3+1+1+1":-13,"2+2+1+1":-14,"2+1+1+1+1":-15,"5+1":-16};
+const step=oddProfile?-35:parts.every(x=>x===parts[0])?parts[0]:typed[parts.join("+")];
 assert.equal(m.step,step);
 const splits=[1,2,3,4,5,10];
 assert.deepEqual(m.roles.map(r=>r.counts[0]),splits);
 assert.equal(m.joins.length,5);
-const catalogueSha="80101b1b7116fe1801aaca292c6f5bf9841ffe7086164d8f1873e6f4a3c70dbc";
+const catalogueSha=oddProfile?"e024205c6b0946b0420afad03295db4b40cac180b3e715102512aa9d40c4b2a2":"80101b1b7116fe1801aaca292c6f5bf9841ffe7086164d8f1873e6f4a3c70dbc";
 assert.equal(m.catalogue.sha256,catalogueSha);
-assert.equal(m.catalogue.normalized,major===6?2648:9054);
+assert.equal(m.catalogue.normalized,oddProfile?709:major===6?2648:9054);
 assert.equal(m.catalogue.embedded,24*m.catalogue.normalized);
 const common=Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith("HARUHI_")));
 common.HARUHI_FILL_LOAD_ROLES="1";
@@ -76,7 +77,7 @@ async function sha(f){
  for(const own of ["bits","literal"]){
   assert.equal(run(10,0,n,{...withCatalogue,HARUHI_DEFERRED_CATALOGUE_PRUNE:"1"},own).stdout.trim(),m.endpointLookup.join(" "));
   const test=run(5,0,0,{...withCatalogue,HARUHI_DEFERRED_CATALOGUE_CONTROL:"1"},own).stderr.trim();
-  const want=major===6?"44 22 22 63552":"52 26 26 217296";
+  const want=oddProfile?"40 20 20 17016":major===6?"44 22 22 63552":"52 26 26 217296";
   assert.equal(test,"catalogue_controls "+want);
  }
  for(const row of m.joins){

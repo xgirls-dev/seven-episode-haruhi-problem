@@ -1,0 +1,21 @@
+# Exactly-two-odd profiles with maximum shortfall five
+
+This is a separate branch of retained weight 102, value 35, ten weight-four joins, eleven chains, 42 holes, and 127 rows. Exactly two of the chains have odd holes. The two odd-chain shortfalls are each at least two, and the total over all chains is 12. This index counts only profiles with maximum shortfall exactly five; the lower maxima have separate proofs.
+
+For each sorted odd pair `(a,b)`, enumerate integer partitions of `12-a-b` using at most nine positive parts at most five. Pad with zeros for the nine even-hole chains, and keep only the profiles where the maximum among both parities is five. The profile counts are:
+
+| Odd-chain shortfalls | Total profiles | Excluded here |
+|---:|---:|---:|
+| (2,2) | 3 | 0 |
+| (2,3) | 2 | 0 |
+| (2,4) | 1 | 0 |
+| (2,5) | 7 | 0 |
+| (3,3) | 1 | 0 |
+| (3,4) | 1 | [1](residual17-w102-ten-link-two-odd-34-even5.md) |
+| (3,5) | 5 | 0 |
+| (4,4) | 0 | 0 |
+| (4,5) | 3 | 0 |
+| (5,5) | 2 | 0 |
+| **Total** | **25** | **1** |
+
+These counts are not part of the [all-even proof index](residual17-w102-ten-link-even-index.md). The bound for the unrestricted problem is unchanged.
