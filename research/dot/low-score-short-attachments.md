@@ -32,4 +32,4 @@ No quotient from these three groups remained to search. The 26,983 normalized pa
 node research/dot/verify-low-score-short-attachments.js
 ```
 
-The replay checks the pinned input digests, then matches the full certificate. Only T=30 remains outside this particular calculation. The unrestricted seven-episode minimum is not resolved.
+The replay checks the pinned input digests, then matches the full certificate. T=30 is outside this particular replay and is [excluded in a separate complete check](low-score-short-raw30.md). The unrestricted seven-episode minimum is not resolved.

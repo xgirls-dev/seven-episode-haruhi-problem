@@ -1,0 +1,44 @@
+{
+  "expectedPaths": 386,
+  "paths": 386,
+  "normalPairs": 26983,
+  "raw": 135994320,
+  "overlapAtLeastTwo": 135992429,
+  "counts": {
+    "repeatHub": {
+      "matched": 0,
+      "mandatory": 0,
+      "quotients": 0,
+      "available": 0,
+      "negative": 0,
+      "nodes": 0
+    },
+    "oneClass": {
+      "matched": 285,
+      "mandatory": 233,
+      "quotients": 233,
+      "available": 0,
+      "negative": 0,
+      "nodes": 0
+    },
+    "twoAnchors": {
+      "matched": 1606,
+      "mandatory": 1366,
+      "quotients": 1358,
+      "available": 62,
+      "negative": 62,
+      "nodes": 195
+    }
+  },
+  "capped": [],
+  "exits": [],
+  "directPlacementChecks": 1891,
+  "independent": {
+    "tested": 62,
+    "nodes": 195
+  },
+  "controls": {
+    "tested": 750,
+    "positive": 418
+  }
+}
