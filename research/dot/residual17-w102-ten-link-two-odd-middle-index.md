@@ -23,7 +23,7 @@ Defer one chain of maximum shortfall of the stated parity. This does not assume 
 | 6 | 2 + 6 | 3 + 1 | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-26-even31.md) |
 | 6 | 2 + 6 | 2 + 2 | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-26-even22.md) |
 | 6 | 2 + 6 | 2 + 1 + 1 | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-26-even211.md) |
-| 6 | 2 + 6 | 1 + 1 + 1 + 1 | odd | Open |
+| 6 | 2 + 6 | 1 + 1 + 1 + 1 | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-26-even1111.md) |
 | 6 | 3 + 3 | 6 | even | [Excluded](residual17-w102-ten-link-two-odd-middle-33-even6.md) |
 | 6 | 3 + 6 | 3 | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-36-even3.md) |
 | 6 | 3 + 6 | 2 + 1 | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-36-even21.md) |
@@ -33,4 +33,4 @@ Defer one chain of maximum shortfall of the stated parity. This does not assume 
 | 6 | 5 + 6 | 1 | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-56-even1.md) |
 | 6 | 6 + 6 | none | odd | [Excluded](residual17-w102-ten-link-two-odd-middle-66-none.md) |
 
-**25 of 26** profiles excluded here.
+**26 of 26** profiles excluded here.
