@@ -1,0 +1,232 @@
+[
+  {
+    "begin": 0,
+    "end": 128,
+    "expected": 6415,
+    "paths": 128,
+    "trial": [
+      0,
+      0,
+      34191360,
+      35481600
+    ],
+    "kept": {
+      "3:0:0": 297,
+      "3:2:0": 21,
+      "3:1:0": 6,
+      "2:0:0": 30
+    },
+    "pathControls": {
+      "0:0": 80,
+      "0:1": 36,
+      "1:1": 10,
+      "1:0": 2
+    },
+    "opts": {},
+    "byRaw": {
+      "35": {
+        "pairTrials": 505,
+        "overlapOK": 3,
+        "anchorOK": 0,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      },
+      "36": {
+        "pairTrials": 8314,
+        "overlapOK": 17,
+        "anchorOK": 15,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      }
+    },
+    "hits": [],
+    "unresolved": []
+  },
+  {
+    "begin": 128,
+    "end": 1024,
+    "expected": 6415,
+    "paths": 896,
+    "trial": [
+      0,
+      0,
+      239339520,
+      248371200
+    ],
+    "kept": {
+      "3:0:0": 6651,
+      "2:1:0": 417,
+      "3:2:0": 1091,
+      "2:0:0": 1277,
+      "3:1:0": 351
+    },
+    "pathControls": {
+      "0:0": 455,
+      "1:1": 184,
+      "0:1": 228,
+      "1:0": 29
+    },
+    "opts": {},
+    "byRaw": {
+      "35": {
+        "pairTrials": 84937,
+        "overlapOK": 908,
+        "anchorOK": 0,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      },
+      "36": {
+        "pairTrials": 292081,
+        "overlapOK": 7410,
+        "anchorOK": 3870,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      }
+    },
+    "hits": [],
+    "unresolved": []
+  },
+  {
+    "begin": 1024,
+    "end": 2304,
+    "expected": 6415,
+    "paths": 1280,
+    "trial": [
+      0,
+      0,
+      341913600,
+      354816000
+    ],
+    "kept": {
+      "3:0:0": 17211,
+      "2:0:0": 1904,
+      "3:2:0": 2711,
+      "3:1:0": 1493,
+      "2:1:0": 415,
+      "3:1:1": 1,
+      "3:2:1": 1
+    },
+    "pathControls": {
+      "0:1": 338,
+      "1:1": 326,
+      "0:0": 593,
+      "1:0": 23
+    },
+    "opts": {},
+    "byRaw": {
+      "35": {
+        "pairTrials": 231588,
+        "overlapOK": 387,
+        "anchorOK": 0,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      },
+      "36": {
+        "pairTrials": 1393806,
+        "overlapOK": 2195,
+        "anchorOK": 1184,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      }
+    },
+    "hits": [],
+    "unresolved": []
+  },
+  {
+    "begin": 2304,
+    "end": 4096,
+    "expected": 6415,
+    "paths": 1792,
+    "trial": [
+      0,
+      0,
+      0,
+      277200
+    ],
+    "kept": {
+      "3:0:0": 23,
+      "3:1:0": 16,
+      "3:2:0": 22
+    },
+    "pathControls": {
+      "nonempty": 1
+    },
+    "opts": {},
+    "byRaw": {
+      "36": {
+        "pairTrials": 1891,
+        "overlapOK": 0,
+        "anchorOK": 0,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      }
+    },
+    "hits": [],
+    "unresolved": [],
+    "probe": {
+      "requested": 1792,
+      "negative": 1791,
+      "maps": 57444823
+    }
+  },
+  {
+    "begin": 4096,
+    "end": 6415,
+    "expected": 6415,
+    "paths": 2319,
+    "trial": [
+      0,
+      0,
+      0,
+      277200
+    ],
+    "kept": {
+      "3:0:0": 2,
+      "3:2:0": 2
+    },
+    "pathControls": {
+      "nonempty": 1
+    },
+    "opts": {},
+    "byRaw": {
+      "36": {
+        "pairTrials": 10,
+        "overlapOK": 0,
+        "anchorOK": 0,
+        "mandatory": 0,
+        "quotient": 0,
+        "available": 0,
+        "negative": 0,
+        "nodes": 0
+      }
+    },
+    "hits": [],
+    "unresolved": [],
+    "probe": {
+      "requested": 2319,
+      "negative": 2318,
+      "maps": 74315748
+    }
+  }
+]
