@@ -1,0 +1,24 @@
+{
+  "scan": [
+    "INPUT 17623 94 414120 10584 7 8",
+    "COUNTS 7324729608 17936940 31 0",
+    "MODE 0 25319 7455 17864 7454 6 0",
+    "MODE 1 613296 47874 565422 47874 25 0",
+    "MODE 2 95951 8 95943 8 0 0"
+  ],
+  "forest": {
+    "dead": 31,
+    "forced_separator": 48,
+    "negative": 31,
+    "nodes": 79,
+    "tested": 31
+  },
+  "controls": {
+    "branches": 910,
+    "dead": 405,
+    "forced_separator": 469,
+    "negatives": 205,
+    "positives": 515
+  },
+  "candidatesSha256": "2fb95757d097feef9570ec7efbf3299cb4ae048444fbd80b160b0aa0d80d8b35"
+}

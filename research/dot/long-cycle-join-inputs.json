@@ -1,0 +1,47 @@
+{
+  "kernel-donors.txt": {
+    "path": "research/turn3/dna/kernel-donors.txt",
+    "sha": "e9243ec4d59ced2662fad44dbc68cf9f570c5036",
+    "sha256": "e247d070b1968091029b17aed4b0ba12285d03dbba0d39f12e675e9f887f8652"
+  },
+  "long-cycles.jsonl": {
+    "path": "continuation/cycles-125-150-score6.jsonl",
+    "sha": "3417e2842eb7ab0eee855b7a52fc97794583c901",
+    "sha256": "5ef7617fe8953f9d2d076f2945f7a8fe45770781d6bfc1ff68928c175488c3b4"
+  },
+  "record-paths.txt": {
+    "path": "continuation/record-open-paths.txt",
+    "sha": "30b2edb63a4716771af76c066ca60afddd1b36fc",
+    "sha256": "ad878183670cb95f6832b16492252f68dab095d6225141a998d0055020aa0c67"
+  },
+  "short-cycles.jsonl": {
+    "path": "continuation/cycles-7-109.jsonl",
+    "sha": "9fd95c42ddedd163da2d2248baca6476e2e43ece",
+    "sha256": "d7d3d9e6e7384749dcc5dcf0d7f4aacc8898b8f45fe3cdc5e4f577b662680bea"
+  },
+  "target-density-words.txt": {
+    "path": "research/round3/forest/target-density-words.txt",
+    "sha": "fe9488f103f389f5d4fe4526126c9176de78d74f",
+    "sha256": "a1bc7987d4353f9bc287efd7a35ce27182efbfec30afc5fcda9b2ce560a7d633"
+  },
+  "top-density-words.txt": {
+    "path": "research/round3/forest/top-density-words.txt",
+    "sha": "409d4dece2b27603639e0efa4c8e0e934155ba49",
+    "sha256": "08673204b9eb0a5c0be46666e73b5052a9deb6173533081545b6df8e6fe21c63"
+  },
+  "trim-donors.txt": {
+    "path": "research/turn3/dna/trim-donors.txt",
+    "sha": "d34004ef8f7e88537287889cf2b7a93eca6e232e",
+    "sha256": "c8b3fa14ace1c8411db6ccf28f325eeb36789755a5e10680d7381fce6ec48bd0"
+  },
+  "varied-density-words.txt": {
+    "path": "research/round3/forest/varied-density-words.txt",
+    "sha": "a67ac9a34f924a010a223a40bb7e50384dff904c",
+    "sha256": "a7840dc9d35173ceb08d5dbe46ba78224a32b68edb2b4eecd0c23f3e8517e571"
+  },
+  "words-extend91.txt": {
+    "path": "research/turn3/dna/words-extend91.txt",
+    "sha": "98d9245632e6bda0a5977b68cc8d024283f04be0",
+    "sha256": "ee423bbd60072ce9b2bfa12d2dfd050ed85d13d1acf678c66be6240057feffb0"
+  }
+}
