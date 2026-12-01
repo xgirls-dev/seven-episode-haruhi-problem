@@ -10,9 +10,9 @@ The replay independently enumerates all eight rows by distributing the remaining
 | 9 | 2 + 9 | 1 | [Excluded](residual17-w102-ten-link-two-odd-high-291.md) |
 | 9 | 3 + 9 | none | [Excluded](residual17-w102-ten-link-two-odd-high-39.md) |
 | 8 | 2 + 2 | 8 | [Excluded](residual17-w102-ten-link-two-odd-high-22even8.md) |
-| 8 | 2 + 8 | 2 | Open |
+| 8 | 2 + 8 | 2 | [Excluded](residual17-w102-ten-link-two-odd-high-282.md) |
 | 8 | 2 + 8 | 1 + 1 | Open |
 | 8 | 3 + 8 | 1 | Open |
 | 8 | 4 + 8 | none | Open |
 
-**4 of 8** profiles excluded here.
+**5 of 8** profiles excluded here.
