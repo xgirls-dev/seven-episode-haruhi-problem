@@ -1,0 +1,359 @@
+{
+  "exact": {
+    "holes": 38,
+    "value": 35,
+    "weights": [
+      92,
+      98
+    ],
+    "quotas": [
+      {
+        "file": "residual17-w98-e1-e2-e5.json",
+        "quota": "e1^1+e2^1+e5^1",
+        "odd": 0,
+        "groups": 11
+      },
+      {
+        "file": "residual17-w98-e1-e2-o23.json",
+        "quota": "e1^1+e2^1+o2^1+o3^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e1-e22-e3.json",
+        "quota": "e1^1+e2^2+e3^1",
+        "odd": 0,
+        "groups": 10
+      },
+      {
+        "file": "residual17-w98-e1-e3-e4.json",
+        "quota": "e1^1+e3^1+e4^1",
+        "odd": 0,
+        "groups": 11
+      },
+      {
+        "file": "residual17-w98-e1-e3-o22.json",
+        "quota": "e1^1+e3^1+o2^2",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e1-e7.json",
+        "quota": "e1^1+e7^1",
+        "odd": 0,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e1-o25.json",
+        "quota": "e1^1+o2^1+o5^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e1-o34.json",
+        "quota": "e1^1+o3^1+o4^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e11-e2-e4.json",
+        "quota": "e1^2+e2^1+e4^1",
+        "odd": 0,
+        "groups": 10
+      },
+      {
+        "file": "residual17-w98-e11-e2-o22.json",
+        "quota": "e1^2+e2^1+o2^2",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e11-e222.json",
+        "quota": "e1^2+e2^3",
+        "odd": 0,
+        "groups": 10
+      },
+      {
+        "file": "residual17-w98-e11-e33.json",
+        "quota": "e1^2+e3^2",
+        "odd": 0,
+        "groups": 9
+      },
+      {
+        "file": "residual17-w98-e11-e6.json",
+        "quota": "e1^2+e6^1",
+        "odd": 0,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e11-o24.json",
+        "quota": "e1^2+o2^1+o4^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e11-o33.json",
+        "quota": "e1^2+o3^2",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e111-e2-e3.json",
+        "quota": "e1^3+e2^1+e3^1",
+        "odd": 0,
+        "groups": 10
+      },
+      {
+        "file": "residual17-w98-e111-e5.json",
+        "quota": "e1^3+e5^1",
+        "odd": 0,
+        "groups": 5
+      },
+      {
+        "file": "residual17-w98-e111-o23.json",
+        "quota": "e1^3+o2^1+o3^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e1111-e22.json",
+        "quota": "e1^4+e2^2",
+        "odd": 0,
+        "groups": 8
+      },
+      {
+        "file": "residual17-w98-e1111-e4.json",
+        "quota": "e1^4+e4^1",
+        "odd": 0,
+        "groups": 5
+      },
+      {
+        "file": "residual17-w98-e1111-o22.json",
+        "quota": "e1^4+o2^2",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e11111-e3.json",
+        "quota": "e1^5+e3^1",
+        "odd": 0,
+        "groups": 5
+      },
+      {
+        "file": "residual17-w98-e111111-e2.json",
+        "quota": "e1^6+e2^1",
+        "odd": 0,
+        "groups": 5
+      },
+      {
+        "file": "residual17-w98-e11111111.json",
+        "quota": "e1^8",
+        "odd": 0,
+        "groups": 4
+      },
+      {
+        "file": "residual17-w98-e2-e33.json",
+        "quota": "e2^1+e3^2",
+        "odd": 0,
+        "groups": 10
+      },
+      {
+        "file": "residual17-w98-e2-e6.json",
+        "quota": "e2^1+e6^1",
+        "odd": 0,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e2-o24.json",
+        "quota": "e2^1+o2^1+o4^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e2-o33.json",
+        "quota": "e2^1+o3^2",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e22-e4.json",
+        "quota": "e2^2+e4^1",
+        "odd": 0,
+        "groups": 6
+      },
+      {
+        "file": "residual17-w98-e22-o22.json",
+        "quota": "e2^2+o2^2",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e2222.json",
+        "quota": "e2^4",
+        "odd": 0,
+        "groups": 6
+      },
+      {
+        "file": "residual17-w98-e3-e5.json",
+        "quota": "e3^1+e5^1",
+        "odd": 0,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e3-o23.json",
+        "quota": "e3^1+o2^1+o3^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e4-o22.json",
+        "quota": "e4^1+o2^2",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e44.json",
+        "quota": "e4^2",
+        "odd": 0,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-e8.json",
+        "quota": "e8^1",
+        "odd": 0,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-o2222.json",
+        "quota": "o2^4",
+        "odd": 4,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-o26.json",
+        "quota": "o2^1+o6^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-o35.json",
+        "quota": "o3^1+o5^1",
+        "odd": 2,
+        "groups": 1
+      },
+      {
+        "file": "residual17-w98-o44.json",
+        "quota": "o4^2",
+        "odd": 2,
+        "groups": 1
+      }
+    ]
+  },
+  "trims": [
+    {
+      "x": 1,
+      "h": 37,
+      "cap": 34,
+      "minAtV35": 35
+    },
+    {
+      "x": 2,
+      "h": 36,
+      "cap": 34,
+      "minAtV35": 36
+    },
+    {
+      "x": 3,
+      "h": 35,
+      "cap": 34,
+      "minAtV35": 37
+    },
+    {
+      "x": 4,
+      "h": 34,
+      "cap": 34,
+      "minAtV35": 38
+    },
+    {
+      "x": 5,
+      "h": 33,
+      "cap": 32,
+      "minAtV35": 39
+    }
+  ],
+  "descent": [
+    {
+      "value": 36,
+      "shortfall": 7,
+      "to": 35
+    },
+    {
+      "value": 37,
+      "shortfall": 6,
+      "to": 36
+    },
+    {
+      "value": 38,
+      "shortfall": 5,
+      "to": 37
+    },
+    {
+      "value": 39,
+      "shortfall": 4,
+      "to": 38
+    },
+    {
+      "value": 40,
+      "shortfall": 3,
+      "to": 39
+    },
+    {
+      "value": 41,
+      "shortfall": 2,
+      "to": 40
+    },
+    {
+      "value": 42,
+      "shortfall": 1,
+      "to": 41
+    },
+    {
+      "value": 43,
+      "shortfall": 0,
+      "to": 42
+    }
+  ],
+  "w98Upper": 34,
+  "nineLinkNonfull": [
+    {
+      "x": 1,
+      "h": 37,
+      "cap": 40,
+      "minAtV36": 36
+    },
+    {
+      "x": 2,
+      "h": 36,
+      "cap": 41,
+      "minAtV36": 37
+    },
+    {
+      "x": 3,
+      "h": 35,
+      "cap": 38,
+      "minAtV36": 38
+    },
+    {
+      "x": 4,
+      "h": 34,
+      "cap": 38,
+      "minAtV36": 39
+    },
+    {
+      "x": 5,
+      "h": 33,
+      "cap": 34,
+      "minAtV36": 40
+    }
+  ]
+}
