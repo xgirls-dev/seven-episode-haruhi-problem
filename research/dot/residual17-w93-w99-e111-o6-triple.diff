@@ -1,0 +1,47 @@
+--- verify-residual17-w93-w99-o2-seven-ones.js
++++ w99-pair-core.cjs
+@@ -161,6 +161,14 @@
+  }
+ 
+  const permitted=new Set([""]),orientedNeeds=new Map(),orientedCache=new Map(),auditWords=[];
++ const prefixDepth=opt.prefixDepth??2;
++ if(prefixDepth!==2&&prefixDepth!==3)throw Error("unsupported mark-prefix depth");
++ const twoMarkCounts=new Map();
++ let admittedWords=0;
++ const twoMarks=opt.twoMarks===undefined?null:new Set(opt.twoMarks);
++ if(twoMarks&&(opt.reflection!=="resource"||!Array.isArray(opt.twoMarks)||!twoMarks.size||
++   twoMarks.size!==opt.twoMarks.length||opt.firstMark!==undefined||opt.firstMarks!==undefined))
++  throw Error("invalid two-mark group");
+  if(opt.orientedSuffix&&opt.reflection!=="resource")throw Error("suffix refinement requires resource reflection");
+  if(opt.reflection){
+   const left=typed.map(x=>x.n),markOrder=[],need=left.reduce((a,b)=>a+b,0);
+@@ -173,6 +181,12 @@
+    if(markOrder.length===need){
+     if(resources&&(markHoles>H||H-markHoles>4*zero||(H-markHoles)%2))return;
+     if(canonical(markOrder)){
++     if(resources&&need>=prefixDepth){
++      const key=markOrder.slice(0,prefixDepth).join(",");
++      twoMarkCounts.set(key,(twoMarkCounts.get(key)??0)+1);
++      if(twoMarks&&!twoMarks.has(key))return;
++     }else if(twoMarks)throw Error("fewer eligible marks than the prefix depth");
++     admittedWords++;
+      if(opt.auditSuffix)auditWords.push(markOrder.slice());
+      let future=markHoles;
+      for(let k=0;k<=markOrder.length;k++){
+@@ -195,6 +209,11 @@
+   }
+   orders();
+  }
++ if(twoMarks&&[...twoMarks].some(key=>!twoMarkCounts.has(key)))throw Error("unknown two-mark prefix");
++ if(opt.listTwoMarks){
++  if(opt.reflection!=="resource")throw Error("two-mark inventory requires resource orientation");
++  return {admittedWords,counts:[...twoMarkCounts].sort(([a],[b])=>a<b?-1:a>b?1:0)};
++ }
+  if(opt.auditSuffix){
+   if(!opt.orientedSuffix||auditWords.length>5000)throw Error("unsupported suffix audit");
+   for(const [prefix,m] of orientedNeeds){
+@@ -361,3 +380,4 @@
+   console.log(JSON.stringify({tokens,literal,tested:x.tested,depth:x.results.map(r=>r.depth.findLastIndex(c=>c>0))}));
+  }
+ }
++
