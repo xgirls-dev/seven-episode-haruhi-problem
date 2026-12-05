@@ -1,0 +1,13 @@
+5fbe024135c1f4d004ba35280cf503d479dcb7a8957d0a8f9f5cc8542774494b  STATEMENT.md
+97d2577aa74575f91d8aced450e800c4aefb27e91d0e09bbc55e158b0dc4a8ab  replay.py
+fcb6a56977337d5e082e9b0f57afdceb4e3a468b69add71f1a973317484df208  single.cjs
+13a5cbebf82653417522e0e26102b2304a8bbae227818d34e277dc8e20f22955  direct-pair.cjs
+e3b3a625fdc1938d9d64ea886d56bd08f7684b056cd1df1c2a1563f118163160  proof.json.gz
+191826d1df9535777e764342d2b3eb61b012ae9f29144bf42c49cff9f99062f6  ../../research/dot/defect17-sequence-cap-overlay.json
+2e6390d70abbdac5fbc384007849fc8756feba06fa7a2fb0aaacdaa25e9a593a  ../../research/dot/defect17-shortfall-budget6.json
+4ade82a1af5d2aa0c025714a28fe86c967f45f0df18cdedf77f50e03e35082ed  ../../research/dot/residual17-w102-315-interior-4-42-conditioned.cjs
+049e83fe2349f66e0f9d70cfd10091a6b35edf53349d4eaf9fd1b831d79a8a89  ../../research/dot/residual17-w102-315-interior-4-42-pair.cjs
+48f04e2879c668cd8b1e60d5290a729b9c956bb2626a13b99438cd9856f03516  ../../research/dot/residual17-w102-315-interior-4-42-reach.cjs
+87f133ab7021892c0cc99df9f9fe339f9118601204209775a84bee4748820879  ../../research/dot/residual17-w102-315-interior-6-40-collect.cjs
+9c44e873dc0f21ff288162daad1feeb70c24e111ba691464d2818e27e993294b  ../../research/dot/residual17-w102-315-interior-6-40-restore.cjs
+61bd7df485a6847b458f829b14542293ab4fcace789eab56c022112efc2eda7e  ../../research/dot/residual17-w102-nine-link-315-even-2-42-capD.txt
