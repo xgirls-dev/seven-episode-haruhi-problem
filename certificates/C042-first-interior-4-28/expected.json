@@ -1,0 +1,20 @@
+{
+  "pair": [
+    4,
+    28
+  ],
+  "rightCount": 996,
+  "joinAttempts": 6632640,
+  "work": 6995293,
+  "legal": 4440,
+  "signatures": 462,
+  "profiles": 9554,
+  "orbits": 312,
+  "pilotDigest": "c4f359c85363810ffa4f7d34238c5b4f559727f2e99dbc0ef4df9851604c083f",
+  "reachDigest": "78afa56b1c8b2617be9835f0a6c1045b7d90093d28ab183af15dfca6e3329e37",
+  "reachOrbits": 110,
+  "reachPlacements": 1272,
+  "phaseOrbits": 202,
+  "phasePlacements": 3168,
+  "minExcess": 19862
+}
