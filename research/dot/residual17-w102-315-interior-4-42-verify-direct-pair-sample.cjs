@@ -1,0 +1,32 @@
+"use strict";
+const a=require("node:assert/strict"), f=require("node:fs"), p=require("node:path");
+const os=require("node:os"), cp=require("node:child_process");
+const head=p.join(__dirname,"residual17-w102-315-interior-4-42");
+const read=name=>JSON.parse(f.readFileSync(name,"utf8"));
+const reach=read(process.argv[2]??"reach.json");
+const cert=read(process.argv[3]??head+"-direct-pair-sample.json");
+a.deepEqual(reach.pair,[4,42]);
+a.equal(reach.orbits,5750);
+const candidates=reach.open.filter(x=>x.key===cert.key);
+a.equal(candidates.length,1,"sample must match one regenerated open orbit");
+const [state]=candidates;
+a.equal(state.count,128);
+a.equal(state.R,74);
+a.equal(state.rootList,undefined);
+a.equal(cert.method,"dual");
+a.equal(cert.R,37);
+const work=f.mkdtempSync(p.join(os.tmpdir(),"haruhi-direct-pair-"));
+const save=(name,value)=>f.writeFileSync(p.join(work,name),JSON.stringify(value));
+const run=(program,...args)=>cp.execFileSync(process.execPath,[program,...args],{cwd:work,timeout:120000,stdio:"pipe"});
+const pair=head+"-pair.cjs", restore=p.join(__dirname,"residual17-w102-315-interior-6-40-restore.cjs");
+try {
+  save("input.json",[state]);
+  save("compact.json",[cert]);
+  run(pair,"pairflow","input.json");
+  run(restore,"flow.json","compact.json","restored.json");
+  run(pair,"pairreplay","input.json","restored.json","checked.json");
+  const {c,weak,todo}=read(p.join(work,"checked.json"));
+  a.equal(c.length,1);a.equal(c[0].key,cert.key);
+  a.equal(weak.length,0);a.equal(todo.length,0);
+  console.log(JSON.stringify({parent:cert.key,normalizedPlacements:state.count,...c[0].exact}));
+}finally{f.rmSync(work,{recursive:true,force:true});}

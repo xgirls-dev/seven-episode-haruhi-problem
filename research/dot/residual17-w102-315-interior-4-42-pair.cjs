@@ -95,7 +95,7 @@ function packPairs(x){
  return {...x,R:x.R/2,classes:g.classes,rows,starts,ends,links,roots:starts.filter(q=>rr.has(q)),terminals:ends.filter(e=>tt.has(e)),trials};
 }
 function exactPair(x,z,expected){
- a188.equal(x.R,72);a188.equal(z.R,36);const {root,end,live,classes}=scope(x),P=z.scale;
+ a188.ok(x.R===72||x.R===74);a188.equal(z.R,x.R/2);const {root,end,live,classes}=scope(x),P=z.scale;
  const q00=new Set(),e00=new Set(),sets=new Set();
  const map=(u,test)=>{const m=new Map();for(const [i,v] of u){a188.ok(test(i)&&Number.isSafeInteger(v)&&!m.has(i));m.set(i,v);}return m;};
  const cls=new Set(classes),W=map(z.W,i=>cls.has(i)),A=map(z.A,i=>live.has(i)),D=map(z.B,i=>live.has(i));
@@ -128,11 +128,11 @@ function exactPair(x,z,expected){
  let seams=0;
  for(const e of e00){if(end.has(e))a188.ok(z.t<=D0(e),'terminal inequality');for(const q of next(e))if(q00.has(q)){a188.ok(A0(q)+D0(e)>=0,'seam inequality');seams++;}}
  a188.equal(seams,expected.links.length);
- const v=[...W.values()].reduce((s,x)=>s+x,z.s+z.t);a188.ok(Number.isSafeInteger(v)&&v>36*P,'threshold inequality');
- return {value:v,threshold:36*P,rows:sets.size,seams};
+ const v=[...W.values()].reduce((s,x)=>s+x,z.s+z.t);a188.ok(Number.isSafeInteger(v)&&v>(x.R/2)*P,'threshold inequality');
+ return {value:v,threshold:(x.R/2)*P,rows:sets.size,seams};
 }
 if(mode==='pairflow'){
- const gs=inputs.map(x=>{a188.equal(x.R,72);const g=packPairs(x);console.log(JSON.stringify({k:x.key.slice(-16),rows:g.rows.length,links:g.links.length,trials:g.trials}));return g;});
+ const gs=inputs.map(x=>{a188.ok(x.R===72||x.R===74);const g=packPairs(x);console.log(JSON.stringify({k:x.key.slice(-16),rows:g.rows.length,links:g.links.length,trials:g.trials}));return g;});
  fs.writeFileSync('flow.json',JSON.stringify(gs));
 }else if(mode==='pairreplay'){
  const g=new Map(JSON.parse(fs.readFileSync('flow.json')).map(x=>[x.key,x])),cert=JSON.parse(fs.readFileSync(process.argv[4]??'results-f.json'));
