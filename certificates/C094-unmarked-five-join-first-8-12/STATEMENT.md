@@ -1,0 +1,7 @@
+# C094: An unmarked five-join, zero-rotor exclusion
+
+This certificate applies at deficit $U=24$ with no marked connectors ($q=B=0$), no long penalty ($W=0$), no rotors ($K=0$), and no extra incidence slots. The open path has loss nine, exactly five length-three joins, and six A-chains. In the canonical orientation the first chain's deficit is at most the last's. This certificate covers only first-chain deficits 8 through 12, inclusive. Reversal justifies the orientation as in the [zero-rotor analysis](../../research/dot/README.md#deficit-24-initial-slices-of-the-zero-rotor-branch).
+
+The original path enumerator, restricted only at its starting-chain loop and capped at five joins, produces 12,310 distinct normalized path masks at depth five in this slice. The open path covers 390 rotation classes. A completion would require 66 ordinary six-class rings in the zero-slack incidence tree; any eligible ring can touch the path in at most one class. Even the union of **all** such eligible rings misses a class for every mask. A second, direct integer-bitset check agrees with the existing native coverage verifier. The other five-join orientations with smaller first-chain deficits and the deeper cases are not covered. The unrestricted lower bound is unchanged.
+
+From a full checkout run `sha256sum -c SHA256SUMS && bash verify.sh` here. The replay regenerates the bank, cycle catalogue and complete scoped mask set. It requires Bash, Node.js, Python 3 and a C++20 compiler (override with `CXX`).
