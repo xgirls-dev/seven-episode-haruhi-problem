@@ -1,0 +1,95 @@
+"""Replay the first-interior (10,36) exclusion."""
+from collections import defaultdict
+import hashlib
+import json
+import lzma
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FLOW = HERE / "compact-phase.cjs"
+COLLECTOR = HERE.parent / "C043-first-interior-0-32" / "check-cached.cjs"
+LEGACY = HERE.parents[1] / "research" / "dot"
+CASES = ((10, 40, 640, 3225600, 3231993, 124160, 3880, 970, 512, 65536, 458, 58624, '4bbb5a769047089543c3f5decab4329e5638c9f66f19cd97823c6a7f5ca3e248', '9b7153e6b11388e7ff0387ce3bbcfeca82fa4023c7acf4c9265ca53b8a7e6b12'),)
+
+def require(ok, reason):
+    if not ok:
+        raise SystemExit("C093 failed: " + reason)
+
+
+def main():
+    require(hashlib.sha256(COLLECTOR.read_bytes()).hexdigest() ==
+            "85f627910a101e8ee630f8ae71ec763392ede38ba50af31bdca0303966ed57dd",
+            "collector digest")
+    require(hashlib.sha256(FLOW.read_bytes()).hexdigest() ==
+            "dfaf1aa764b852dc5cbb41f98e227ec9f0e364973a1e337b7b7c48eeb4dff8c5", "integer checker digest")
+    files = ['proofs-00.json.xz', 'proofs-01.json.xz', 'proofs-02.json.xz', 'proofs-03.json.xz']
+    proofs = [z for n in files for z in json.loads(lzma.decompress((HERE / n).read_bytes()))]
+    require(len(proofs) == 108 and len({z["key"] for z in proofs}) == 108, "distinct mask receipts")
+    bounds = LEGACY / "residual17-w102-nine-link-315-even-2-42-capD.txt"
+    env = dict(os.environ)
+    env.pop("RIGHT_ONLY", None)
+    for light, profiles, right, joins, work, legal, signatures, orbits, closed, reach_count, singles, single_count, pilot_sha, reach_sha in CASES:
+        with tempfile.TemporaryDirectory(prefix="haruhi-c093-") as td:
+            d = Path(td)
+            for name in ("defect17-sequence-cap-overlay.json", "defect17-shortfall-budget6.json"):
+                shutil.copyfile(LEGACY / name, d / name)
+            shutil.copyfile(COLLECTOR, d / "check.cjs")
+
+            def run(script, *args):
+                subprocess.run(["node", str(script), *args], cwd=d, env=env, check=True,
+                               timeout=390, stdout=subprocess.DEVNULL)
+
+            def fixed_json(name, digest):
+                raw = (d / name).read_bytes()
+                require(hashlib.sha256(raw).hexdigest() == digest, name + " digest")
+                return json.loads(raw)
+
+            run(d / "check.cjs", str(bounds), str(light), "36", "80000000")
+            x = fixed_json("pilot.json", pilot_sha)
+            require(x["pair"] == [light, 36] and x["hit"] is False and x["endpointY"] == "0123456"
+                    and len(x["profiles"]) == len(x["details"]) == profiles
+                    and x["rightCount"] == right and x["joinAttempts"] == joins and x["work"] == work
+                    and x["legal"] == legal and x["signatures"] == len(x["records"]) == signatures,
+                    "unclipped exterior census")
+            for name in ("reach.cjs", "reach-literal.cjs"):
+                run(HERE / name, "pilot.json")
+                q = fixed_json("reach.json", reach_sha)
+                require(q["pair"] == [light, 36] and q["raw"] == signatures
+                        and q["orbits"] == len(q["closed"]) + len(q["open"]) == orbits
+                        and len(q["closed"]) == closed and len(q["open"]) == singles
+                        and sum(z["count"] for z in q["closed"]) == reach_count
+                        and all(type(z["missing"]) is int and 0 <= z["missing"] < 720 and z["R"] == 62
+                                for z in q["closed"]), "exact reachability partition")
+            (d / "single-input.json").write_text(json.dumps(q["open"], separators=(",", ":")))
+            by = defaultdict(list)
+            for z in q["open"]:
+                by[z["mask"]].append(z)
+            lookup = {z["key"]: z for z in proofs}
+            rows = []
+            for mask, members in sorted(by.items()):
+                suffixes = sorted(z["suffix"] for z in members)
+                require(len(set(suffixes)) == len(members), "exact distinct suffixes")
+                group_key = mask + ":" + ",".join(suffixes)
+                require(group_key in lookup, "missing mask receipt")
+                z = lookup.pop(group_key)
+                require(set(z) == {"key", "R", "method", "W", "scale", "net"}
+                        and z["method"] == "dual" and z["R"] == 62, "exact receipt format")
+                rows.extend(dict(z, key=x["key"]) for x in members)
+            require(not lookup and len(rows) == singles, "exact projection coverage")
+            (d / "compact.json").write_text(json.dumps(rows, separators=(",", ":")))
+            run(FLOW, "exact", "single-input.json", "compact.json", "checked.json")
+            c = json.loads((d / "checked.json").read_bytes())
+            require(not c["weak"] and not c["todo"] and len(c["c"]) == singles
+                    and sum(z["count"] for z in c["c"]) == single_count
+                    and all(z["exact"]["value"] > z["exact"]["threshold"] for z in c["c"])
+                    and reach_count + single_count == legal,
+                    "strict integer bounds complete the coverage")
+    print("C093 verified: all first-interior (10,36) placements are excluded.")
+
+
+if __name__ == "__main__":
+    main()
