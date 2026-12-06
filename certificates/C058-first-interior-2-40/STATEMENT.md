@@ -1,0 +1,9 @@
+# C058: Complete first-interior (2,40) exclusion
+
+In the cost-137 W102/V35, H48/R128 slice with one open nonborrowed chain, nine links and marked shortfalls 3+15, no completion exists with the heavy chain at zero-based position 1 and light/heavy hole counts (2,40). Reversal excludes the corresponding mirror case.
+
+The uncapped literal and bitset traversals agree on 834 arithmetic profiles, 24,512 right exteriors and 146,119,680 relative joins. There are 4,248,064 disjoint normalized placements, 317,873 raw signatures and 115,410 symmetry orbits. Two-sided reachability excludes 3,273,760 placements in 92,189 orbits. The remaining cases are covered by 3,523 same-mask proofs for 695,936 placements, 1,718 block-envelope proofs for 188,672 placements, 2,475 individual seam-potential proofs for 89,600 placements, and 3 adjacent-row proofs for 96 placements.
+
+Each block envelope combines two full mask groups (a group can be a singleton). It allows the union of their allowed classes and first suffixes, and requires only the intersection of their required classes. Every completion of either original group satisfies the relaxation. The verifier reconstructs the partition, rejects repeated assignments, and checks the integer inequalities against the 70-row budget. For the adjacent-row proofs, only disjoint consecutive rows can be joined. The verifier sums bounded integer weights along such seams, including the start and end, so the required class coverage would need more than 70 rows. Archived compact weights are rescaled with integer rounding and verified as archived.
+
+Run `sha256sum -c SHA256SUMS && python3 verify.py` with Node.js and Python 3. The replay does not use an optimizer. See the [first-interior reduction](../../research/dot/residual17-w102-315-first-interior.md). This does not improve the unrestricted lower bound.
