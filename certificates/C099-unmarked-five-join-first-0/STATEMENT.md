@@ -1,0 +1,9 @@
+# C099: An unmarked five-join exclusion, first deficit 0
+
+Scope: deficit $U=24$, no marked connectors ($q=B=0$), no long penalty ($W=0$), no rotors ($K=0$), and no extra incidence slots. The open path has loss nine, six A-chains and exactly five length-three joins. As in [the zero-rotor analysis](../../research/dot/README.md#deficit-24-initial-slices-of-the-zero-rotor-branch), reversal permits the canonical orientation where the first chain's deficit is at most the last's. This certificate covers canonical first-chain deficit 0.
+
+The complete scoped path census gives 359,401 distinct normalized masks, each with 390 classes. A completion would require 66 six-class ordinary rings. Native and independent integer-bitset checks agree: seven masks survive the relaxed union of all eligible rings. The exact incidence-tree search rejects all seven in 19 nodes total, at most four for a single mask. It assigns each selected ring a pivot toward the path and checks that the remaining classes are covered exactly once, rejecting cycles by component tracking.
+
+Together with [C098](../C098-unmarked-five-join-first-1/STATEMENT.md), [C097](../C097-unmarked-five-join-first-2/STATEMENT.md), [C096](../C096-unmarked-five-join-first-3/STATEMENT.md), [C095](../C095-unmarked-five-join-first-4-7/STATEMENT.md), and [C094](../C094-unmarked-five-join-first-8-12/STATEMENT.md), this completes the scoped five-join family: the canonical first deficit is nonnegative and at most 12, since it is at most the last deficit and all deficits sum to 24. Six or more joins remain outside this conclusion. The unrestricted lower bound is unchanged.
+
+From a full checkout run `sha256sum -c SHA256SUMS && bash verify.sh` here. The verifier regenerates the bank, cycle catalogue, masks, and exact-cover inputs. It requires Bash, Node.js, Python 3 and a C++20 compiler (override with `CXX`).
