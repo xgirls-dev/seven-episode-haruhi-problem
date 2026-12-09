@@ -464,5 +464,6 @@ The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-
 | [C456](C456-unmarked-eleven-join-flat-first-corridors-3-4-flat-second/STATEMENT.md) | The flat second chain repeats a class; closes eleven unmarked joins in this scope | Unmarked deficit 24; flat first and second; first corridors 3/4 | Exact first-corridor equivalence, direct repeated-class check and full bank | `sha256sum -c SHA256SUMS && bash verify.sh` | ~23 s |
 | [C457](C457-unmarked-twelve-join-first-8-12/STATEMENT.md) | No class-disjoint exact-budget paths | Unmarked deficit 24; twelve joins; first deficit 8–12 | Full bank, reversal and exact remaining-budget search | `sha256sum -c SHA256SUMS && bash verify.sh` | ~44 s |
 | [C458](C458-unmarked-twelve-join-first-6-7/STATEMENT.md) | No class-disjoint exact-budget paths | Unmarked deficit 24; twelve joins; first deficit 6–7 | Full bank, reversal and exact remaining-budget search | `sha256sum -c SHA256SUMS && bash verify.sh` | ~111 s |
+| [C459](C459-unmarked-twelve-join-first-5-loss-4-plus/STATEMENT.md) | No class-disjoint exact-budget paths | Unmarked deficit 24; twelve joins; first deficit 5/loss ≥4 | Full bank, reversal and exact remaining-budget search | `sha256sum -c SHA256SUMS && bash verify.sh` | ~38 s |
 
 Runtimes are from one run on this machine, one core, and are not part of the claim.
