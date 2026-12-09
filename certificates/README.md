@@ -466,5 +466,6 @@ The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-
 | [C458](C458-unmarked-twelve-join-first-6-7/STATEMENT.md) | No class-disjoint exact-budget paths | Unmarked deficit 24; twelve joins; first deficit 6–7 | Full bank, reversal and exact remaining-budget search | `sha256sum -c SHA256SUMS && bash verify.sh` | ~111 s |
 | [C459](C459-unmarked-twelve-join-first-5-loss-4-plus/STATEMENT.md) | No class-disjoint exact-budget paths | Unmarked deficit 24; twelve joins; first deficit 5/loss ≥4 | Full bank, reversal and exact remaining-budget search | `sha256sum -c SHA256SUMS && bash verify.sh` | ~38 s |
 | [C460](C460-unmarked-twelve-join-first-5-loss-3/STATEMENT.md) | No class-disjoint exact-budget paths | Unmarked deficit 24; twelve joins; first deficit 5/loss 3 | Full bank, reversal and exact remaining-budget search | `sha256sum -c SHA256SUMS && bash verify.sh` | ~49 s |
+| [C461](C461-unmarked-twelve-join-first-5-loss-2/STATEMENT.md) | No class-disjoint exact-budget paths; canonical first deficit 5 closed | Unmarked deficit 24; twelve joins; first deficit 5/loss 2 | Full bank, reversal and exact remaining-budget search | `sha256sum -c SHA256SUMS && bash verify.sh` | ~62 s |
 
 Runtimes are from one run on this machine, one core, and are not part of the claim.
