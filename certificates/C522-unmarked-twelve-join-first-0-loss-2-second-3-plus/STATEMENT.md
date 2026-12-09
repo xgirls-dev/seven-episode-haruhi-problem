@@ -1,4 +1,4 @@
-# C521: Twelve unmarked joins, first deficit zero/loss two, second deficit at least three
+# C522: Twelve unmarked joins, first deficit zero/loss two, second deficit at least three
 
 Scope: total deficit 24, main-path loss nine, no marked connectors, no long penalty, no rotors, no extra incidence slots, and a class-disjoint main path of thirteen A-chains joined by twelve length-three corridors. Reversal lets us impose first deficit no greater than last deficit. This slice covers first deficit 0 with first-chain loss 2 and second-chain deficit at least 3; choices after the second chain are unrestricted within the scope.
 
