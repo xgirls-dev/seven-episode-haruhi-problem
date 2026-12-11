@@ -52,7 +52,7 @@ once(" cache.resize(cacheSize);", """ suffix[0][0][0]=true;
   for(int x=0;x<=u;x++)for(int y=0;y<=l;y++)
    if(binsize[x][y]&&suffix[n-1][u-x][l-y])suffix[n][u][l]=true;
  cache.resize(cacheSize);""")
-once("for(int j:next){","for(int j:next){ if(d==0&&(z[j].d!=0||z[j].l!=0))continue; if(d==1&&(z[j].d!=0||z[j].l!=0))continue; if(d==2&&(z[j].d!=0||z[j].l!=0))continue;")
+once("for(int j:next){","for(int j:next){ if(d==0&&z[j].d<5)continue;")
 Path("zero-sliced.cpp").write_text(s)
 PY
 compile zero-sliced.cpp zero
