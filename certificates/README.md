@@ -2,6 +2,10 @@
 
 Each certificate states its scope in `STATEMENT.md`. Run the command listed for that certificate to recompute the result. Use a checkout with LF line endings for the SHA-256 checks.
 
+### Corridor blocks
+
+* [Low-excess blocks at arbitrary deficit](corridor-blocks/STATEMENT.md) gives the inequality $U+5R-4305\ge2(U\bmod 2)$ and reconstructs 375,080 spellings through excess nine. [Counts by deficit and excess](corridor-blocks/counts.tsv). Run `python -B certificates/corridor-blocks/verify.py` from the repository root.
+
 ### Deficit 24
 
 * [Small marked components](U24-small-marked/STATEMENT.md) covers a single core of deficit one or a single core of deficit two with excess at least four. Two enumerators agree on the core catalogue. All four surviving path masks fail after at most three forced ordinary rings. Run `python certificates/U24-small-marked/verify.py` from the repository root.

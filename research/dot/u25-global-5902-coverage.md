@@ -14,7 +14,7 @@ The score identity gives \(4314-5R=5+T-6J_{\rm long}-U-6S\). Substitution yields
 \[
  U+C+q+7S+6T_3+12T_4+18T_5+24T_6=6R-5028\le102.
 \]
-In particular \(25\le U\le102\), and the number of corridors of length at least three is at most 12. These are necessary resource bounds, not evidence that all those deficits are feasible. A table verified only for \(U\le24\) cannot silently be extended to any of them.
+The [unrestricted-deficit block census](../../certificates/corridor-blocks/STATEMENT.md) gives \(U+5R-4305\ge2(U\bmod 2)\). For \(R\le855\) this leaves **\(U=30\) or \(32\le U\le102\)**. There are at most 12 corridors of length at least three, with 12 possible only at \(U=30\). This is a necessary resource bound. The census uses a prefix argument with no input ceiling on \(U\).
 
 ## Independent complete model: Halfar defect 17
 
