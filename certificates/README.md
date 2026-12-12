@@ -1,6 +1,12 @@
 # Certificates
 
-Each directory is one claim. `STATEMENT.md` states it. `SHA256SUMS` names the files the claim depends on. `verify.py` recomputes the claim and exits 0 only when it holds. A verifier that only rereads a results log is not used.
+Each certificate states its scope in `STATEMENT.md`. Run the command listed for that certificate to recompute the result. Use a checkout with LF line endings for the SHA-256 checks.
+
+### Deficit 24
+
+* [Small marked components](U24-small-marked/STATEMENT.md) covers a single core of deficit one or a single core of deficit two with excess at least four. Two enumerators agree on the core catalogue. All four surviving path masks fail after at most three forced ordinary rings. Run `python certificates/U24-small-marked/verify.py` from the repository root.
+
+### Numbered certificates
 
 The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-cycle-fill.md). It is not machine-checked. Exact-cover certificates name it when they rely on it.
 
