@@ -8,6 +8,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 
 * [Paired deficit-two cores](U24-paired-marked/STATEMENT.md) leaves 50 distinct masks after matching the two exteriors. Each misses at least 14 classes even with the union of all eligible rings. Run `python certificates/U24-paired-marked/verify.py` from the repository root.
 
+* [When cuts remove every special seam](U24-discarded-seams/STATEMENT.md) checks 71 central pieces and both exterior orientations. The two possible path masks each miss 17 classes after ordinary-ring union. Run `python -B certificates/U24-discarded-seams/verify.py` from the repository root.
+
 ### Numbered certificates
 
 The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-cycle-fill.md). It is not machine-checked. Exact-cover certificates name it when they rely on it.
