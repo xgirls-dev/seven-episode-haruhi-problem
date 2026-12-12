@@ -882,5 +882,6 @@ The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-
 | [C874](C874-unmarked-thirteen-join-first-0-loss-1-second-through-fifth-flat/STATEMENT.md) | No ordinary-ring completion | Unmarked 13 joins, first 0/loss 1, second through fifth flat | Full bank, reversal, exact remaining-budget search and independent ring coverage | `sha256sum -c SHA256SUMS && bash verify.sh` | ~22 s |
 | [C875](C875-unmarked-thirteen-join-first-flat-second-8-plus/STATEMENT.md) | No ordinary-ring completion | Unmarked 13 joins, first flat, second deficit ≥8 | Full bank, reversal, exact remaining-budget search and independent ring coverage | `sha256sum -c SHA256SUMS && bash verify.sh` | ~68 s |
 | [C876](C876-unmarked-thirteen-join-first-flat-second-6-7/STATEMENT.md) | No ordinary-ring completion | Unmarked 13 joins, first flat, second deficits 6–7 | Full bank, reversal, exact remaining-budget search and independent ring coverage | `sha256sum -c SHA256SUMS && bash verify.sh` | ~92 s |
+| [C877](C877-unmarked-thirteen-join-first-flat-second-5/STATEMENT.md) | No ordinary-ring completion | Unmarked 13 joins, first flat, second deficit 5 | Full bank, reversal, exact remaining-budget search and independent ring coverage | `sha256sum -c SHA256SUMS && bash verify.sh` | ~152 s |
 
 Runtimes are from one run on this machine, one core, and are not part of the claim.
