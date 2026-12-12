@@ -6,6 +6,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 
 * [Low-excess blocks at arbitrary deficit](corridor-blocks/STATEMENT.md) gives the inequality $U+5R-4305\ge2(U\bmod 2)$ and reconstructs 375,080 spellings through excess nine. [Counts by deficit and excess](corridor-blocks/counts.tsv). Run `python -B certificates/corridor-blocks/verify.py` from the repository root.
 
+* [Excess through five](corridor-excess-five/STATEMENT.md) raises the necessary corridor deficits to 36 at 5,901 plays, 31 at 5,902 and 26 at 5,903. Two enumeration orders agree on 812,601 directed paths and all 467 control profiles. Run `python -B certificates/corridor-excess-five/verify.py` from the repository root.
+
 ### Deficit 24
 
 * [Zero rotors, all 0–16 join counts](U24-all-joins/STATEMENT.md) covers the full unmarked loss-nine family in one enumeration. The 115 canonical masks at 13 joins and four at 14 joins all fail ring union. No paths reach 15 or 16 joins. Run `python -B certificates/U24-all-joins/verify.py` from the repository root.
