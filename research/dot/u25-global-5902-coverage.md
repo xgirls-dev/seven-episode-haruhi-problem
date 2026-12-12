@@ -14,7 +14,7 @@ The score identity gives \(4314-5R=5+T-6J_{\rm long}-U-6S\). Substitution yields
 \[
  U+C+q+7S+6T_3+12T_4+18T_5+24T_6=6R-5028\le102.
 \]
-The [unrestricted-deficit block census](../../certificates/corridor-blocks/STATEMENT.md) gives \(U+5R-4305\ge2(U\bmod 2)\). The [assembly check through excess five](../../certificates/corridor-excess-five/STATEMENT.md) strengthens this to **\(36\le U\le102\)** for \(R\le855\). At most 11 corridors have length at least three. These are necessary resource bounds.
+The [unrestricted-deficit block census](../../certificates/corridor-blocks/STATEMENT.md) gives \(U+5R-4305\ge2(U\bmod 2)\). The [assembly check through excess nine](../../certificates/corridor-5901-u40/STATEMENT.md) strengthens this to **\(40\le U\le102\)** for \(R\le855\). At most ten corridors have length at least three. With ten they are all length three, \(S=0\) and \(C+q\le2\). These are necessary resource bounds.
 
 ## Independent complete model: Halfar defect 17
 

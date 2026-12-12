@@ -10,6 +10,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 
 * [Exceptional cycles and excess rank](corridor-rank-nine/STATEMENT.md) excludes both sources of extra cost at excess six through nine for 5,901–5,904 plays. Of 1,565,273,850 cycle pairs admitted by the budget, twelve cover all classes. Even adding every eligible ring leaves all twelve disconnected. Run `python -B certificates/corridor-rank-nine/verify.py`.
 
+* [At least 40 deficit units at 5,901 plays](corridor-5901-u40/STATEMENT.md) combines the preceding checks with the remaining path enumerations. No budget-admissible path survives at deficits 36 through 39. Run `python -B certificates/corridor-5901-u40/verify.py`.
+
 ### Deficit 24
 
 * [Zero rotors, all 0–16 join counts](U24-all-joins/STATEMENT.md) covers the full unmarked loss-nine family in one enumeration. The 115 canonical masks at 13 joins and four at 14 joins all fail ring union. No paths reach 15 or 16 joins. Run `python -B certificates/U24-all-joins/verify.py` from the repository root.
