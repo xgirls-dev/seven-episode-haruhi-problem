@@ -8,6 +8,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 
 * [Excess through five](corridor-excess-five/STATEMENT.md) raises the necessary corridor deficits to 36 at 5,901 plays, 31 at 5,902 and 26 at 5,903. Two enumeration orders agree on 812,601 directed paths and all 467 control profiles. Run `python -B certificates/corridor-excess-five/verify.py` from the repository root.
 
+* [Exceptional cycles and excess rank](corridor-rank-nine/STATEMENT.md) excludes both sources of extra cost at excess six through nine for 5,901–5,904 plays. Of 1,565,273,850 cycle pairs admitted by the budget, twelve cover all classes. Even adding every eligible ring leaves all twelve disconnected. Run `python -B certificates/corridor-rank-nine/verify.py`.
+
 ### Deficit 24
 
 * [Zero rotors, all 0–16 join counts](U24-all-joins/STATEMENT.md) covers the full unmarked loss-nine family in one enumeration. The 115 canonical masks at 13 joins and four at 14 joins all fail ring union. No paths reach 15 or 16 joins. Run `python -B certificates/U24-all-joins/verify.py` from the repository root.
