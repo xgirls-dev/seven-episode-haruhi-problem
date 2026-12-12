@@ -6,6 +6,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 
 * [Small marked components](U24-small-marked/STATEMENT.md) covers a single core of deficit one or a single core of deficit two with excess at least four. Two enumerators agree on the core catalogue. All four surviving path masks fail after at most three forced ordinary rings. Run `python certificates/U24-small-marked/verify.py` from the repository root.
 
+* [Paired deficit-two cores](U24-paired-marked/STATEMENT.md) leaves 50 distinct masks after matching the two exteriors. Each misses at least 14 classes even with the union of all eligible rings. Run `python certificates/U24-paired-marked/verify.py` from the repository root.
+
 ### Numbered certificates
 
 The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-cycle-fill.md). It is not machine-checked. Exact-cover certificates name it when they rely on it.
