@@ -2943,6 +2943,10 @@ Only the zero-rotor case remains in the unmarked
 family. The marked deficit-24 cases and the minimum
 length remain open.
 
+### Deficit 24: all zero-rotor join counts excluded
+
+The [complete replay](../../certificates/U24-all-joins/STATEMENT.md) now covers the full class-disjoint unmarked loss-nine branch. It checks 23,148,654 directed paths, reducing to 3,663,951 distinct masks after endpoint orientation. The 2,367 masks with ordinary-ring support all fail uncapped exact completion. No path has more than 14 joins. The historical partial scans below provide controls for the new enumeration.
+
 ### Deficit 24: initial slices of the zero-rotor branch
 
 The remaining unmarked branch has $K=0$, path loss
