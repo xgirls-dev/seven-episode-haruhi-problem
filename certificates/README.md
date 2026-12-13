@@ -16,6 +16,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 
 * [At least 41 deficit units at 5,901 plays](C973-corridor-5901-u41/STATEMENT.md) closes the full excess-ten case at 5,901 plays. It excludes longer joins, exceptional cycles, extra rank, and the remaining T3-only paths.
 
+* [At least 42 deficit units at 5,901 plays](C974-corridor-5901-u42/STATEMENT.md) closes excess eleven. Only two budget paths survive the disjoint census, and neither can cover all required classes.
+
 ### Deficit 24
 
 * [Zero rotors, all 0–16 join counts](U24-all-joins/STATEMENT.md) covers the full unmarked loss-nine family in one enumeration. The 115 canonical masks at 13 joins and four at 14 joins all fail ring union. No paths reach 15 or 16 joins. Run `python -B certificates/U24-all-joins/verify.py` from the repository root.
