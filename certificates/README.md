@@ -17,6 +17,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [At least 41 deficit units at 5,901 plays](C973-corridor-5901-u41/STATEMENT.md) closes the full excess-ten case at 5,901 plays. It excludes longer joins, exceptional cycles, extra rank, and the remaining T3-only paths.
 
 * [At least 42 deficit units at 5,901 plays](C974-corridor-5901-u42/STATEMENT.md) closes excess eleven. Only two budget paths survive the disjoint census, and neither can cover all required classes.
+* [No open path with one T4 and eight T3 joins at 5,901 plays](C975-one-t4-5901/STATEMENT.md) checks all 34,350 starting cases with no surviving path. The overall length interval is unchanged.
 
 ### Deficit 24
 
