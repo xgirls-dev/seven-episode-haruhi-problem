@@ -14,6 +14,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 
 * [At least 35 deficit units at 5,902 plays](C972-corridor-5902-u35/STATEMENT.md) finishes the excess-six through nine open-path search for 5,902 plays. All 1,350 budget-admissible paths fail coverage.
 
+* [At least 41 deficit units at 5,901 plays](C973-corridor-5901-u41/STATEMENT.md) closes the full excess-ten case at 5,901 plays. It excludes longer joins, exceptional cycles, extra rank, and the remaining T3-only paths.
+
 ### Deficit 24
 
 * [Zero rotors, all 0–16 join counts](U24-all-joins/STATEMENT.md) covers the full unmarked loss-nine family in one enumeration. The 115 canonical masks at 13 joins and four at 14 joins all fail ring union. No paths reach 15 or 16 joins. Run `python -B certificates/U24-all-joins/verify.py` from the repository root.
@@ -1003,5 +1005,7 @@ The six-cycle fill argument is written in [lemmas/six-cycle-fill.md](lemmas/six-
 | [C971](C971-u24-zero-tight-thirteen-joins-second-one-third-fourth-flat-fifth-three-four/STATEMENT.md) | No ordinary-ring completion | First, third and fourth flat; second deficit 1 with any loss; fifth deficit 3–4 | Full bank, reversal, exact remaining-budget search and independent ring coverage | `sha256sum -c SHA256SUMS && bash verify.sh` | ~28 s |
 
 | [C972](C972-corridor-5902-u35/STATEMENT.md) | A shortest solution of at most 5,902 plays needs corridor deficit at least 35 | Complete low-excess R=856 path census plus earlier reductions | Computer-assisted path and ring coverage exclusion | `python -B certificates/C972-corridor-5902-u35/verify.py` from root | Tens of minutes |
+
+| [C973](C973-corridor-5901-u41/STATEMENT.md) | A shortest solution of at most 5,901 plays needs corridor deficit at least 41 | Complete excess-ten partition at 5,901 plays, plus earlier lower bound | Computer-assisted corridor and incidence exclusion | `python -B certificates/C973-corridor-5901-u41/verify.py` from root | Tens of minutes |
 
 Runtimes are from one run on this machine, one core, and are not part of the claim.
