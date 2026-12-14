@@ -1,0 +1,9 @@
+# No deficit-42 nine-T3 open path with five seams at 5,901
+
+**Scope.** This excludes a single open path with ten class-disjoint corridor blocks linked by nine length-three joins (T3), total corridor deficit 42, exactly five internal q-seams, and no repeated rotation classes other than the prescribed q endpoint merges. It does not rule out 5,901 plays. The unrestricted interval remains **5,901–5,905**.
+
+In this case [C974's capacity identity](../C974-corridor-5901-u42/STATEMENT.md) leaves one unit for an exterior ordinary ring: $102-42-9\cdot6-5=1$. The open path has block totals $(D,E,Q)=(42,12,5)$ and would cover $30\cdot10+11\cdot42-6\cdot12+5\cdot5=715$ rotation classes. The remaining ring would have to cover all five missing classes and meet the path in just one class. In fact, the search finds no path with the required resources even before testing the ring.
+
+The checker uses the normalized O/A/B/q spellings and the excess-prefix bound of [C978](../C978-nine-t3-5901-q6/STATEMENT.md). A Boolean table of exact resource sums for nine other blocks reduces the complete bank to 193 profiles and 17,936 spellings. This condition applies at every block position. The forward scan relabels the first block to start at 0123456; it tries every admissible T3 bridge and every spelling whose resources can be completed arithmetically. For each partial path, the accumulated class mask rejects any unintended intersection. A cache holds the same resource-feasible next-block lists, independent of labels and geometry. Every start in the filtered bank was checked, with no complete path.
+
+Run `bash certificates/C979-nine-t3-5901-q5/verify.sh` with GNU-compatible C++20 and Python 3. It rebuilds the bank, checks its digest, replays the full search and checks the visited-node counts. The positive controls find 87 seam-free paths and reproduce a four-path seam-bearing trace multiset with direct Python permutation operations.
