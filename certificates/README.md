@@ -20,6 +20,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [No open path with one T4 and eight T3 joins at 5,901 plays](C975-one-t4-5901/STATEMENT.md) checks all 34,350 starting cases with no surviving path. The overall length interval is unchanged.
 * [No single open path with ten T3 joins at 5,901 plays](C976-ten-t3-5901/STATEMENT.md) exhausts all 3,012,752 starting cases in that family. Other 5,901-play cases remain open.
 * [Deficit-42 nine-T3 open paths with six ordinary rings](C977-nine-t3-5901-u42/STATEMENT.md) exhausts this seam-free case at 5,901 plays. Other nine-join cases remain open.
+* [Deficit-42 nine-T3 open paths with six seams](C978-nine-t3-5901-q6/STATEMENT.md) exhausts the six-seam, no-ring counterpart to C977 at 5,901 plays. Other seam counts and topologies remain open.
 
 ### Deficit 24
 
