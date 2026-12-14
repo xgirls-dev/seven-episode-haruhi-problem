@@ -1,0 +1,11 @@
+# No deficit-42 nine-T3 open path with four seams at 5,901
+
+**Scope.** This excludes a single open path of ten class-disjoint corridor blocks linked by nine length-three joins, at corridor deficit 42 with exactly four internal q-seams and no repeated rotation classes except the prescribed seam endpoint merges. It does not exclude 5,901 plays. The unrestricted interval remains **5,901–5,905**.
+
+The [capacity identity](../C974-corridor-5901-u42/STATEMENT.md) leaves $102-42-9\cdot6-4=2$ units for two exterior ordinary rings. The path would have $(D,E,Q)=(42,12,4)$ and $30\cdot10+11\cdot42-6\cdot12+5\cdot4=710$ classes. The search finds no path with these resources before testing any ring completion.
+
+The exhaustive search follows [C978](../C978-nine-t3-5901-q6/STATEMENT.md) and [C979](../C979-nine-t3-5901-q5/STATEMENT.md). Normalized spellings are filtered by exact resource sums for the other nine blocks, leaving **329 profiles and 130,568 starts**. Forward extensions try every admissible T3 bridge and every resource-feasible spelling, rejecting intersections with classes already visited. The accelerated search re-expresses the used-class mask in the next block's label order; disjointness with a stored normalized mask is the same condition in those coordinates. An ordinary replay of a small shard and the accelerated replay gave identical counts at all depths.
+
+The ledger covers all starts in 19 half-open intervals. Two slow starts were subdivided by first bridge. At start 121748, relabeling the prefix mask into each bridge's next-block label order identifies the exact pairs 0~1, 2~5, 3~6 and 4~7. Each pair has identical normalized next state and used classes, with identical remaining resources. Hence one representative covers both suffix searches. The two larger representative searches were further partitioned by the next spelling's bank index modulo 16. The ledger audits every partition and counts the shared root only once.
+
+Run `bash certificates/C980-nine-t3-5901-q4/verify.sh` for a full serial replay (GNU-compatible C++20, Python 3, CPU intensive). Add `--audit` for ledger coverage, `--smoke` for bank reconstruction, a bulk interval, and two representative shards, or `--row N` for a single ledger row. The original search completed in bounded pieces; a fresh full serial replay was not run for packaging.
