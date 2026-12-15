@@ -23,6 +23,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Deficit-42 nine-T3 open paths with six seams](C978-nine-t3-5901-q6/STATEMENT.md) exhausts the six-seam, no-ring counterpart to C977 at 5,901 plays. Other seam counts and topologies remain open.
 * [Deficit-42 nine-T3 open paths with five seams](C979-nine-t3-5901-q5/STATEMENT.md) finds no budget path even before testing the one exterior ring. Other seam counts and topologies remain open.
 * [Deficit-42 nine-T3 open paths with four seams](C980-nine-t3-5901-q4/STATEMENT.md) exhausts 130,568 starts at 5,901 plays, with no path before testing the exterior rings.
+* [Deficit-42 nine-T3 open paths with three seams](C981-nine-t3-5901-q3/STATEMENT.md) exhausts 575,597 starts at 5,901 plays, with no path before testing the exterior rings.
 
 ### Deficit 24
 
