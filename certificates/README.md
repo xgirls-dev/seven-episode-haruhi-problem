@@ -35,6 +35,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Eight joins at weight nine require deficit at least 46](C990-5901-weight-nine-eight-joins-u45/STATEMENT.md) exhausts all 3,379 normalized starts at deficit 45 for seven T3 and one T4 at 5,901.
 * [Small long-join counts at weights seven and eight](C991-5901-weight-seven-eight-join-counts/STATEMENT.md) excludes at most three joins at weight seven and at most four at weight eight, plus additional deficit cases.
 * [Two deficit-50 join budgets excluded](C992-5901-two-deficit-50-join-budgets/STATEMENT.md) proves deficit at least 52 for four joins at weight seven and five at weight eight.
+* [Two deficit-52 join budgets excluded](C993-5901-two-deficit-52-join-budgets/STATEMENT.md) proves deficit at least 53 for four joins at weight seven and five at weight eight, including the short-seam cycle branch.
 
 ### Deficit 24
 
