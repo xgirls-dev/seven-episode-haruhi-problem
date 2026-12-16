@@ -1,0 +1,19 @@
+engine	mode	U	result
+endpoint	two-t4	42	run 42 2 6 8 5 2 0 visits 10 65 182 226 8 0 0 0 survivors 0
+endpoint	one-t5	42	run 42 2 6 8 6 0 1 visits 10 1446 528 82 0 0 0 0 survivors 0
+endpoint	two-t4	43	run 43 3 5 8 5 2 0 visits 0 0 0 0 0 0 0 0 survivors 0
+direct	two-t4	43	run 43 3 5 8 5 2 0 visits 0 0 0 0 0 0 0 0 survivors 0
+endpoint	one-t5	43	run 43 3 5 8 6 0 1 visits 0 0 0 0 0 0 0 0 survivors 0
+direct	one-t5	43	run 43 3 5 8 6 0 1 visits 0 0 0 0 0 0 0 0 survivors 0
+endpoint	two-t4	44	run 44 4 4 8 5 2 0 visits 100 5735 72286 130208 55930 2631 0 0 survivors 0
+direct	two-t4	44	run 44 4 4 8 5 2 0 visits 100 3412 26427 46852 21673 1232 0 0 survivors 0
+endpoint	one-t5	44	run 44 4 4 8 6 0 1 visits 100 74114 175640 164476 54344 1165 0 0 survivors 0
+direct	one-t5	44	run 44 4 4 8 6 0 1 visits 100 47524 109800 105866 37142 719 0 0 survivors 0
+endpoint	two-t4	45	run 45 5 3 8 5 2 0 visits 178 8414 68032 68277 23721 278 0 0 survivors 0
+direct	two-t4	45	run 45 5 3 8 5 2 0 visits 178 5172 24966 24975 9138 106 0 0 survivors 0
+endpoint	one-t5	45	run 45 5 3 8 6 0 1 visits 178 99800 148913 67652 10816 68 0 0 survivors 0
+direct	one-t5	45	run 45 5 3 8 6 0 1 visits 178 63144 93705 43489 7054 36 0 0 survivors 0
+endpoint	two-t4	46	run 46 6 2 8 5 2 0 visits 1254 77208 1568499 4868436 3837978 173252 8 0 survivors 0
+direct	two-t4	46	run 46 6 2 8 5 2 0 visits 1254 44938 545153 1658534 1413949 64914 0 0 survivors 0
+endpoint	one-t5	46	run 46 6 2 8 6 0 1 visits 1254 820904 3286064 5339716 3235057 124858 8 0 survivors 0
+direct	one-t5	46	run 46 6 2 8 6 0 1 visits 1254 503806 1876280 3172120 2069223 81616 4 0 survivors 0
