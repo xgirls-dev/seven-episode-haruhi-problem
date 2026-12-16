@@ -40,6 +40,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Six joins at weight eight require deficit at least 48](C995-5901-weight-eight-six-joins-u44-u47/STATEMENT.md) exhausts deficit 44 through 47, including the only compatible nonordinary cycle.
 * [Six joins at weight eight require deficit at least 50](C996-5901-weight-eight-six-joins-u48-u49/STATEMENT.md) exhausts deficit 48 and 49 in both long-join multisets.
 * [Six joins at weight eight require deficit at least 51](C997-5901-weight-eight-six-joins-u50/STATEMENT.md) exhausts all 1,156 normalized starts at deficit 50 in both join multisets.
+* [Six joins at weight eight require deficit at least 52](C998-5901-weight-eight-six-joins-u51/STATEMENT.md) exhausts all 2,093 normalized starts at deficit 51 in both long-join multisets.
 
 ### Deficit 24
 
