@@ -28,6 +28,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Deficit-42 nine-T3 open paths with one seam](C983-nine-t3-5901-q1/STATEMENT.md) exhausts 7,303 starts after reversal normalization at 5,901 plays, with no path before testing the exterior rings.
 * [At most nine units of long-join weight at 5,901 plays](C984-5901-long-join-weight/STATEMENT.md) rules out the last weight-ten patterns and two more weight-nine path families.
 * [Deficit at least 47 for seven long joins at weight nine](C985-5901-seven-long-joins/STATEMENT.md) excludes deficits 43 through 46 at 5,901 for both seven-join patterns.
+* [No seven-long-join path at weight nine](C986-5901-weight-nine-seven-joins/STATEMENT.md) closes the final deficits 47 and 48 for both seven-join patterns at 5,901.
 
 ### Deficit 24
 

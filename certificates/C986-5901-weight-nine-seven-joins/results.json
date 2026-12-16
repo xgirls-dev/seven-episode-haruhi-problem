@@ -1,0 +1,58 @@
+{
+  "47-two-t4": [
+    {
+      "lo": 0,
+      "hi": 187,
+      "result": "run 47 7 1 8 5 2 0 visits 187 82517 1204718 3401728 2116512 62049 0 0 survivors 0",
+      "root_log_sha256": "e3bc7747f03bc24c9f9833d1ec4a322d6c772603b268d55477522dda7139b55b"
+    }
+  ],
+  "47-one-t5": [
+    {
+      "lo": 0,
+      "hi": 187,
+      "result": "run 47 7 1 8 6 0 1 visits 187 827845 3778650 6071356 2839893 63515 4 0 survivors 0",
+      "root_log_sha256": "63910c849e151174c3e1690c6131582d9c436395ac7882f40e5f7e3d681e1d09"
+    }
+  ],
+  "48-two-t4": [
+    {
+      "lo": 0,
+      "hi": 297,
+      "result": "run 48 8 0 8 5 2 0 visits 297 191254 3089681 10810366 10725927 654386 30 0 survivors 0",
+      "root_log_sha256": "5392014b5faed925409bb1dd1ee149fd9c0eab511f365c6b0a5c94efaee7a5ae"
+    },
+    {
+      "lo": 297,
+      "hi": 301,
+      "result": "run 48 8 0 8 5 2 0 visits 4 13581 365621 1669357 2292267 218793 44 0 survivors 0",
+      "root_log_sha256": "5bde9ee09053e9003ef0da77d98616d82f408473c59a285d57fb6d9a1bb2fa87"
+    },
+    {
+      "lo": 301,
+      "hi": 309,
+      "result": "run 48 8 0 8 5 2 0 visits 8 48591 1670145 8714290 10895325 594120 6 0 survivors 0",
+      "root_log_sha256": "783523d4aca33d11b022654cc2e96a67b0af6de3dcc63ed6f87dfb503a4e20bd"
+    }
+  ],
+  "48-one-t5": [
+    {
+      "lo": 0,
+      "hi": 297,
+      "result": "run 48 8 0 8 6 0 1 visits 297 1726295 9359820 19059975 13966767 799314 73 0 survivors 0",
+      "root_log_sha256": "560ae7d9b1d508d425cd70e4e28415b196214f3df90459fbf4b9ba66b69a0a97"
+    },
+    {
+      "lo": 297,
+      "hi": 301,
+      "result": "run 48 8 0 8 6 0 1 visits 4 143264 1127223 2979084 2897944 246256 116 0 survivors 0",
+      "root_log_sha256": "12480c47a1c4982f168bc841d708cd78c93dd634778175e02d20bbad856969a8"
+    },
+    {
+      "lo": 301,
+      "hi": 309,
+      "result": "run 48 8 0 8 6 0 1 visits 8 455254 4678570 14748378 13916191 682992 35 0 survivors 0",
+      "root_log_sha256": "c636aa81237d7eab461204aaab0fa000f440dbac9221b9096ce5739cff5268d5"
+    }
+  ]
+}
