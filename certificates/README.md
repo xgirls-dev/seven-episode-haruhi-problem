@@ -25,6 +25,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Deficit-42 nine-T3 open paths with four seams](C980-nine-t3-5901-q4/STATEMENT.md) exhausts 130,568 starts at 5,901 plays, with no path before testing the exterior rings.
 * [Deficit-42 nine-T3 open paths with three seams](C981-nine-t3-5901-q3/STATEMENT.md) exhausts 575,597 starts at 5,901 plays, with no path before testing the exterior rings.
 * [Deficit-42 nine-T3 open paths with two seams](C982-nine-t3-5901-q2/STATEMENT.md) exhausts 7,513 starts after reversal normalization at 5,901 plays, with no path before testing the exterior rings.
+* [Deficit-42 nine-T3 open paths with one seam](C983-nine-t3-5901-q1/STATEMENT.md) exhausts 7,303 starts after reversal normalization at 5,901 plays, with no path before testing the exterior rings.
 
 ### Deficit 24
 
