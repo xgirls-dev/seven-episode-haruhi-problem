@@ -36,6 +36,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Small long-join counts at weights seven and eight](C991-5901-weight-seven-eight-join-counts/STATEMENT.md) excludes at most three joins at weight seven and at most four at weight eight, plus additional deficit cases.
 * [Two deficit-50 join budgets excluded](C992-5901-two-deficit-50-join-budgets/STATEMENT.md) proves deficit at least 52 for four joins at weight seven and five at weight eight.
 * [Two deficit-52 join budgets excluded](C993-5901-two-deficit-52-join-budgets/STATEMENT.md) proves deficit at least 53 for four joins at weight seven and five at weight eight, including the short-seam cycle branch.
+* [Weight eight requires at least six long joins](C994-5901-close-weight-eight-five-joins/STATEMENT.md) closes its remaining five-join deficits and raises weight seven with four joins to deficit at least 56.
 
 ### Deficit 24
 
