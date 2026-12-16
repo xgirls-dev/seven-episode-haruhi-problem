@@ -32,6 +32,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Weight nine requires deficit at least 43 at 5,901](C987-5901-weight-nine-eight-joins/STATEMENT.md) closes the deficit-42 row by exhausting 360 normalized starts with seven T3 joins and one T4.
 * [Eight joins at weight nine require deficit at least 44](C988-5901-weight-nine-eight-joins-u43/STATEMENT.md) exhausts all 851 normalized starts at deficit 43 for seven T3 and one T4 at 5,901.
 * [Eight joins at weight nine require deficit at least 45](C989-5901-weight-nine-eight-joins-u44/STATEMENT.md) exhausts all 1,325 normalized starts at deficit 44 for seven T3 and one T4 at 5,901.
+* [Eight joins at weight nine require deficit at least 46](C990-5901-weight-nine-eight-joins-u45/STATEMENT.md) exhausts all 3,379 normalized starts at deficit 45 for seven T3 and one T4 at 5,901.
 
 ### Deficit 24
 
