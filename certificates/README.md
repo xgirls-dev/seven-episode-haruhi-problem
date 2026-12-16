@@ -39,6 +39,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Weight eight requires at least six long joins](C994-5901-close-weight-eight-five-joins/STATEMENT.md) closes its remaining five-join deficits and raises weight seven with four joins to deficit at least 56.
 * [Six joins at weight eight require deficit at least 48](C995-5901-weight-eight-six-joins-u44-u47/STATEMENT.md) exhausts deficit 44 through 47, including the only compatible nonordinary cycle.
 * [Six joins at weight eight require deficit at least 50](C996-5901-weight-eight-six-joins-u48-u49/STATEMENT.md) exhausts deficit 48 and 49 in both long-join multisets.
+* [Six joins at weight eight require deficit at least 51](C997-5901-weight-eight-six-joins-u50/STATEMENT.md) exhausts all 1,156 normalized starts at deficit 50 in both join multisets.
 
 ### Deficit 24
 
