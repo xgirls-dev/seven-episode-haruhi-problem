@@ -6,6 +6,10 @@ Find the shortest word over seven symbols that contains all 5,040 permutations a
 
 Jakub Halfar's notes through 25 November 2026 separate the lower bounds by how they were checked. 5,899 is proved in Lean. 5,900 is proved on paper, with two independent programs for each statement; the Lean write-up of that argument still uses `native_decide`. 5,901 is a finished computation, not a Lean theorem: 7 of its 30 statements are in Lean, and most statements were run in one program. 5,902 is open. Justin Lebar's Lean proof gives 5,898. [Record announcement](https://groups.google.com/g/superpermutators/c/D5sKkV2jBuc) · [Almanac page for n = 7](https://superpermutations.com/n/7) · [Halfar's notes](https://github.com/jhalfar/superpermutations/blob/main/attempts/n7.md) · [5,901 write-up](https://github.com/jhalfar/superpermutations/blob/main/proofs/n7_5901/PROOF_5901.md)
 
+## Current search
+
+[Deficit 53 checkpoint and open starts](continuation/weight-eight-six-joins-u53.md). This is a partial search, not an exclusion of 5,901 plays.
+
 ## Verified work
 
 | Result | Scope | Evidence |
