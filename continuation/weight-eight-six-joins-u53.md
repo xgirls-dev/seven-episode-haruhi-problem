@@ -7,11 +7,11 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,844 | 41 |
-| Five T3, one T5 | 5,830 | 55 |
-| Total | 11,674 | 96 |
+| Five T3, one T5 | 5,831 | 54 |
+| Total | 11,675 | 95 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
-The latest pass closed one-T5 start 1429 by checking the last three second-spelling intervals without a witness. The other split one-T5 starts, 1655 and 1671, each still have two first joins to check.
+The latest pass closed one-T5 start 1655 with 210 audited second-spelling intervals covering first joins 3:2 and 3:3, without a witness. The split one-T5 start 1671 still has two first joins to check.
 
-Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 19:07 UTC and the one-T5 audit at 19:37 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
+Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 19:07 UTC and the one-T5 audit at 19:47 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
