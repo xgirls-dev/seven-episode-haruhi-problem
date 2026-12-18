@@ -12,6 +12,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
-The latest pass checked 333 more disjoint second-word intervals for first bridges 4:12, 4:13, and 4:14 at two-T4 start 5732. First bridge 4:12 narrowed to three 10,000-index gaps; 4:13 and 4:14 each have three million-index intervals unchecked. Across both U53 patterns, 51 normalized starts remain open.
+The 18:06 UTC pass checked 333 more disjoint second-word intervals for first bridges 4:12, 4:13, and 4:14 at two-T4 start 5732. First bridge 4:12 narrowed to three 10,000-index gaps; 4:13 and 4:14 each have three million-index intervals unchecked. Across both U53 patterns, 51 normalized starts remain open.
+
+At 18:36 UTC, a replay using the C999 runner with a second-block index filter checked `[17320000,17320100)` for first bridge 4:12 at start 5732. The slice completed with zero second-block visits and zero terminal paths. The filter restricts only the second block, in both candidate loops; a nonempty control split reproduced the unsplit visit counts. The rest of the 4:12 gaps and the start counts are unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
