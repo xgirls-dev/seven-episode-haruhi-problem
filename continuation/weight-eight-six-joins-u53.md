@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,835 | 50 |
-| Total | 11,719 | 51 |
+| Five T3, one T5 | 5,836 | 49 |
+| Total | 11,720 | 50 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -101,5 +101,7 @@ The 21:16 UTC pass completed all 21 slices for each of first bridges 3:5 and 3:7
 The 21:26 UTC pass completed 3:3 at one-T5 start 1915. Seven exact slices cover `[14000000,20334270)`; combined with the existing prefix, the full first-bridge visits were `1, 71103, 25594836, 61092528, 3581297, 814, 0`, with no terminal paths. All eight T3 first bridges at start 1915 are now ruled out. The T5-first cases and consolidated start totals are not closed by this check.
 
 The 21:36 UTC pass checked T5-first bridges at one-T5 start 1915 with the unmodified C999 runner. The complete bridge ranges and aggregate visits (counting the root once per range) are `[0,32)`: `1, 1346636, 8387115, 9558274, 382766, 58, 0`; `[32,128)`: `1, 3327329, 21751692, 25689774, 1048568, 100, 0`; and `[128,269)`: `1, 4379805, 27353250, 30895783, 1187054, 92, 0`. The ordered target IDs were independently reconstructed from `5A5A5A5` and checked against the matching start/done rows. All 269 completed bridges had zero terminal paths. The interrupted bridge 5:269 (target 1845) is not credited. Replay with `FIRST_LOG=1 FIRST_TYPE=5 FIRST_LO=<lo> FIRST_HI=<hi> ./exact bank13-q1.tsv 53 one-t5-bad 1915 1916`. The remaining range is `[269,296)`; the consolidated start totals and unrestricted range are unchanged.
+
+The 21:46 UTC pass completed the remaining T5-first range `[269,296)` at start 1915, with visits `1, 699264, 4564162, 5370644, 211298, 30, 0`. All start/done rows matched the independently reconstructed target order. The combined T5-first vector across all 296 bridges, counting the root once, is `1, 9753034, 62056219, 71514475, 2829686, 280, 0`. Together with the eight audited T3-first bridges above, this excludes **one-T5 start 1915**. It does not exclude the whole one-T5 family or change the unrestricted bounds.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
