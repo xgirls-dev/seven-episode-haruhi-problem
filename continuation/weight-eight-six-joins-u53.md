@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,856 | 29 |
-| Total | 11,740 | 30 |
+| Five T3, one T5 | 5,857 | 28 |
+| Total | 11,741 | 29 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -146,5 +146,9 @@ Start | Bank offset | Exact visit vector
 4033 | 16146231 | `1, 528095, 5152139, 9598554, 1205870, 649, 0`
 
 The remaining roots were interrupted and are not credited. The published one-T5 frontier now lists 29 starts; the unrestricted length interval is unchanged.
+
+The 22:36 UTC pass excluded one-T5 start 5731 (offset 19138634). The uninterrupted T3-first prefix `[0,6)` gave visits `1, 53067, 18276342, 40536240, 2517570, 899, 0`; the direct remainder `[6,8)` gave `1, 1635, 555357, 739837, 23055, 0, 0`. All T5-first indices `[0,296)` gave `1, 3171328, 18438771, 20395368, 848097, 211, 0`. Each ordered bridge target was independently checked; no terminal path appeared in any completed range.
+
+At start 3388 (offset 14726199), all T5-first bridges finished with `1, 1488531, 7412560, 9438203, 684336, 450, 0` and the T3-first prefix `[0,3)` finished with `1, 19207, 4603314, 11931472, 1047936, 726, 0`. These have independently matched target ordering and zero terminal paths. The interrupted T3 bridge 3:3 is not credited, so `[3,8)` remains. The published one-T5 frontier has 28 starts; no overall length bound changed.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
