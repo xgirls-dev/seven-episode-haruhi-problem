@@ -84,4 +84,6 @@ The 20:06 UTC pass split 4:38 (target 1734) into 21 disjoint second-block interv
 
 The 20:16 UTC pass completed all 21 second-block intervals for 4:40 (target 1736), with visits `1, 36493, 1508650, 3004948, 174229, 63, 0`. This excludes 4:40 and its relabeled mate 4:42, finishing the T4 first bridges at start 5732. In the same pass, 3:0 (target 864) completed `[0,11000000)` with visits `1, 103268, 4242840, 29203585, 3006367, 1471, 0`; the interrupted subsequent interval was not credited. Remaining representatives are T3 `0` on `[11000000,20334270)` and T3 `2` over the full bank. The 51 open-start count is unchanged.
 
+The 20:26 UTC pass completed eight additional exact slices for 3:0, covering `[11000000,19000000)` with visits `1, 134300, 5641966, 46911984, 7517283, 8652, 0`. The uninterrupted coverage for 3:0 is now `[0,19000000)`; nothing from the interrupted next slice was credited. The two outstanding representatives at 5732 are 3:0 on `[19000000,20334270)` and 3:2 over the full bank. The 51 open-start count is unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
