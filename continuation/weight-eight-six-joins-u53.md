@@ -18,4 +18,51 @@ At 18:36 UTC, a replay using the C999 runner with a second-block index filter ch
 
 The 19:06 UTC pass ran a complete replay of first bridge 4:13 at start 5732 with the same unmodified C999 runner and pinned bank. It had visits `1, 215314, 8350012, 20107457, 1641370, 1129, 0` and zero survivors. This is a separate traversal from 4:12, not symmetry credit. It leaves 26 unchecked first bridges at start 5732 and 51 open normalized starts overall.
 
+### Paired first bridges at start 5732
+
+The 19:16 UTC pass directly replayed first bridge 4:14 (target 1706) with the unmodified C999 runner. Visits were `1, 175400, 6837605, 16078995, 1203194, 782, 0`, with no survivors. The sibling 4:16 (target 1708) is excluded by the following relabeling, not an additional traversal.
+
+The swap of zero-based symbols 5 and 6 leaves the 30 occupied rotation classes of root spelling `5A5A5A5A5` invariant. Two independently legal first bridges whose targets differ by this swap have bijective continuations: relabel all states after the first join. This preserves overlap and bad-window tests, resources and spelling ranks, and the disjointness check against the fixed root mask. We do not relabel the starting spelling or require the root endpoint to be fixed. To reproduce the mask and bridge-pair check:
+
+```python
+from itertools import permutations
+P = list(permutations(range(7)))
+def rotclass(s):
+    i = s.index(0)
+    return s[i:] + s[:i]
+def swap(s):
+    return tuple(11-c if c in (5, 6) else c for c in s)
+end = tuple(range(7))
+used = {rotclass(end)}
+for op in "5A5A5A5A5":
+    if op == "A":
+        end = end[2:6] + (end[1], end[0], end[6])
+        used.add(rotclass(end))
+    else:
+        for _ in range(int(op)):
+            end = end[1:6] + (end[0], end[6])
+            used.add(rotclass(end))
+assert end == (5, 4, 0, 1, 2, 3, 6)
+assert len(used) == 30 and {rotclass(swap(s)) for s in used} == used
+def targets(j):
+    ans = []
+    for t in P:
+        if t[:6-j] != end[j:6]:
+            continue
+        w = end[:6] + t[6-j:6]
+        if all(len(set(w[i:i+6])) < 6 for i in range(1, j)):
+            ans.append(t)
+    return ans
+for j, count in [(3, 8), (4, 44)]:
+    t = targets(j)
+    assert len(t) == count
+    mates = [t.index(swap(s)) for s in t]
+    assert all(mates[k] != k and mates[mates[k]] == k for k in range(count))
+    print(j, [(k, h) for k, h in enumerate(mates) if k < h])
+    if j == 4:
+        print([(k, P.index(t[k])) for k in (12, 13, 14, 16)])
+```
+
+With 4:14/4:16 excluded, 24 first bridges at start 5732 remain, in 12 pairs: T3 `0/1, 2/4`; T4 `15/17, 18/19, 20/22, 21/23, 24/30, 25/31, 26/32, 27/33, 38/39, 40/42`. The 51 open normalized starts and the unrestricted bound are unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
