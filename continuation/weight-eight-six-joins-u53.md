@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,861 | 24 |
-| Total | 11,745 | 25 |
+| Five T3, one T5 | 5,865 | 20 |
+| Total | 11,749 | 21 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -160,5 +160,16 @@ Start | Bank offset | Exact visit vector
 5048 | 17171814 | `1, 1322442, 6367485, 10364065, 1608801, 2765, 0`
 
 The verified prefix at 2972 (offset 13499995) covers T3 indices `[0,3)`, visits `1, 32665, 5738662, 18356590, 4389022, 11086, 0`. At 3081 (offset 13591978), all T3 bridges and T5 indices `[0,164)` finished, visits `1, 1770691, 10378684, 15999830, 1441854, 1026, 0`. All these completed bridge pairs had zero terminal paths; the next interrupted bridges are uncredited. The published one-T5 frontier now lists 24 starts. No general length bound changed.
+
+The 22:56 UTC pass excluded four more one-T5 starts. At 2972, T3 indices `[3,8)` gave `1, 5868, 1648997, 5647408, 1399637, 4128, 0` and all T5-first indices gave `1, 1515203, 6453382, 8653282, 1170681, 1770, 0`. At 3081, the T5-first remainder `[164,296)` gave `1, 1395762, 6357207, 7556109, 601845, 466, 0`. Combined with the preceding exact prefixes, both roots had full coverage and no terminal paths.
+
+Two further whole-root traversals with the same pinned runner yielded:
+
+Start | Bank offset | Exact visit vector
+---: | ---: | :---
+5206 | 17325495 | `1, 1119477, 11046847, 19603835, 1753407, 1818, 0`
+5439 | 17911816 | `1, 1684511, 16829195, 25691290, 1393836, 595, 0`
+
+All completed ranges were matched to independently decoded bridge targets. For 5439, the external timeout returned 124 **after** all 304 bridge-done rows, matching root-done row, and final run summary had been written; the audit required all of them and confirmed zero terminals. No interrupted subtree is credited. The published one-T5 frontier has 20 starts. The unrestricted bounds are unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
