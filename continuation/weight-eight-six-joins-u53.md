@@ -94,4 +94,6 @@ The 20:46 UTC pass replayed two first bridges at one-T5 start 1915 (bank offset 
 
 The 20:56 UTC pass completed 3:0 and 3:1 at one-T5 start 1915 (targets 0 and 1), with no second-block visits. At 3:2 (target 6), twelve exact intervals verified `[0,12000000)`, with visits `1, 33981, 11535005, 21440944, 934278, 94, 0`. The interrupted next interval was not credited. No change to the consolidated start totals.
 
+The 21:06 UTC pass finished 3:2 at one-T5 start 1915. Seven exact slices covered `[12000000,19000000)`, and fourteen further exact slices covered `[19000000,20334270)`. Joined with the prior exact prefix, full-bank visits were `1, 75823, 27714900, 68240689, 4453071, 1240, 0`, with no terminal paths. This excludes 3:2; the consolidated start totals are unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
