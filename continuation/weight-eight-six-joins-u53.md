@@ -80,4 +80,6 @@ The 19:46 UTC pass completed a batched replay of T4 bridges 24–27, with zero s
 
 The relabeling excludes 4:30–4:33 as well. Four representative traversals remain at 5732: T3 `0, 2` and T4 `38, 40`. The 51 open-start count is unchanged.
 
+The 20:06 UTC pass split 4:38 (target 1734) into 21 disjoint second-block intervals covering `[0,20334270)`, using the same two-loop filter and one bank load. The split control again gave 15 + 3 = 18 second-block visits. Every interval logged completion without a terminal path. Summing the verified visits, counting the common root once, gives `1, 241653, 11199088, 31496366, 3094777, 1966, 0`. This excludes 4:38 and its relabeled mate 4:39. The remaining representatives at 5732 are T3 `0, 2` and T4 `40`; the 51 open-start count is unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
