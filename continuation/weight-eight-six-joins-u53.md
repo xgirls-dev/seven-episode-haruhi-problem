@@ -12,6 +12,6 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
-The latest pass Excluded two-T4 start 5440 after checking the remaining 66 second-bridge intervals for its last open first bridge 3:4. Five two-T4 starts and 50 one-T5 starts remain open. No shorter playlist was found.
+The latest pass Excluded first bridges 4:2, 4:12, 4:13 and 4:20 at two-T4 start 3210 using 84 audited second-bridge intervals. Sixteen first bridges remain for start 3210. Across both U53 patterns 55 normalized starts remain open.
 
-Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 10:17 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
+Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 10:27 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
