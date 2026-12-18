@@ -88,4 +88,8 @@ The 20:26 UTC pass completed eight additional exact slices for 3:0, covering `[1
 
 The 20:36 UTC pass finished both remaining T3 representatives at start 5732. For 3:0, 14 final slices cover `[19000000,20334270)` with visits `1, 4085, 1314282, 19669047, 3094812, 2768, 0`; the full-bank aggregate is `1, 241653, 11199088, 95784616, 13618462, 12891, 0`. For 3:2 (target 866), 21 slices cover `[0,20334270)` with visits `1, 36493, 1508650, 9258316, 794878, 351, 0`. Their relabeled partners 3:1 and 3:4 are excluded by the checked swap. This clears the last open representatives on the published two-T4 frontier. The table and TSV above are the prior consolidated snapshot; reconciliation and the standalone two-T4 replay certificate are still pending. The 50 one-T5 starts and the unrestricted length range are unchanged.
 
+### One-T5 continuation
+
+The 20:46 UTC pass replayed two first bridges at one-T5 start 1915 (bank offset 9614595, spelling `5A5A5A5`). Both covered the full 20,334,270-index bank in 21 audited intervals each and had zero terminal paths. For 3:4 (target 8), visits were `1, 9870, 3777396, 6294101, 243470, 17, 0`; for 3:6 (target 10), visits were `1, 9312, 3473312, 5530376, 190015, 12, 0`. These are direct bridge exclusions only; no change to the consolidated start totals.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
