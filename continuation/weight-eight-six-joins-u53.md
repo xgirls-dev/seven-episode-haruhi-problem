@@ -69,4 +69,15 @@ The 19:26 UTC pass directly replayed 4:15 (target 1707; visits `1, 53768, 212206
 
 The 19:36 UTC pass directly replayed 4:20 (target 1712; visits `1, 107503, 4390574, 9399231, 591816, 155, 0`) and 4:21 (target 1713; visits `1, 52270, 2236777, 4482460, 248864, 92, 0`) in one run, with zero survivors. The checked relabeling excludes 4:22 and 4:23. Eight representative traversals remain at 5732: T3 `0, 2` and T4 `24, 25, 26, 27, 38, 40`. The 51 open-start count is unchanged.
 
+The 19:46 UTC pass completed a batched replay of T4 bridges 24–27, with zero survivors. The per-bridge visit vectors (counting the common root once per row) were:
+
+| First bridge | Target | Visits |
+| --- | ---: | --- |
+| 4:24 | 1716 | `1, 99144, 4127747, 9071095, 561535, 186, 0` |
+| 4:25 | 1717 | `1, 48454, 1994080, 4171919, 213289, 77, 0` |
+| 4:26 | 1718 | `1, 190052, 7366556, 17424981, 1427680, 911, 0` |
+| 4:27 | 1719 | `1, 58286, 2216324, 4187481, 184093, 63, 0` |
+
+The relabeling excludes 4:30–4:33 as well. Four representative traversals remain at 5732: T3 `0, 2` and T4 `38, 40`. The 51 open-start count is unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
