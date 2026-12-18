@@ -67,4 +67,6 @@ With 4:14/4:16 excluded, 24 first bridges at start 5732 remain, in 12 pairs: T3 
 
 The 19:26 UTC pass directly replayed 4:15 (target 1707; visits `1, 53768, 2122069, 4278164, 251882, 117, 0`) and 4:18 (target 1710; visits `1, 125401, 5664216, 13340216, 831044, 246, 0`) with zero survivors. The checked relabeling excludes their partners 4:17 and 4:19. Ten representative traversals remain at 5732: T3 `0, 2` and T4 `20, 21, 24, 25, 26, 27, 38, 40`. The 51 open-start count is unchanged.
 
+The 19:36 UTC pass directly replayed 4:20 (target 1712; visits `1, 107503, 4390574, 9399231, 591816, 155, 0`) and 4:21 (target 1713; visits `1, 52270, 2236777, 4482460, 248864, 92, 0`) in one run, with zero survivors. The checked relabeling excludes 4:22 and 4:23. Eight representative traversals remain at 5732: T3 `0, 2` and T4 `24, 25, 26, 27, 38, 40`. The 51 open-start count is unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
