@@ -12,6 +12,7 @@ p.add_argument("hi",type=int)
 p.add_argument("census",type=Path)
 p.add_argument("trace",type=Path)
 p.add_argument("stdout",type=Path)
+p.add_argument("--selection",type=Path,help="the same sorted ROOT_ONLY input used by the runner")
 a=p.parse_args()
 pins={53:"6db62f3f8cd4c7a17aea51710ed5e3497b8aaaa8a68db0c985959d26807d6836",
       54:"7682b06a619e14f10629ce66f954660089e39a8d879a0a1b2b4fb2e2c7bf9189"}
@@ -27,10 +28,22 @@ require(not any(line.startswith("path ") for line in out),"terminal path found")
 require(0<=a.lo<a.hi<=len(roots),"invalid root range")
 old=[0]*7
 done=[]; skipped=[]
-require(len(trace)<=2*(a.hi-a.lo),"too many root events")
-for i,(start,finish) in enumerate(zip(trace[::2],trace[1::2]),a.lo):
+selected=set(range(a.lo,a.hi))
+if a.selection:
+    chosen=list(map(int,a.selection.read_text().split()))
+    require(chosen and chosen==sorted(set(chosen)) and set(chosen)<=selected,"invalid ROOT_ONLY selectors")
+    selected=set(chosen)
+pos=0
+for i in range(a.lo,a.hi):
+    if pos==len(trace): break
     bank=roots[i].split()[2]
+    start=trace[pos]; pos+=1
+    if i not in selected:
+        require(start==f"root-omitted {i} {bank}",f"wrong omitted root {i}")
+        continue
     require(start==f"root-start {i} {bank}",f"wrong start {i}")
+    if pos==len(trace): break
+    finish=trace[pos]; pos+=1
     fields=finish.split()
     require(fields[1:4]==[str(i),bank,"0"],f"wrong finish, or survivor at {i}")
     if fields[0]=="root-skip":
@@ -43,14 +56,12 @@ for i,(start,finish) in enumerate(zip(trace[::2],trace[1::2]),a.lo):
     require(v[0]==1 and v[-1]==0 and min(v)>=0,f"invalid counters at {i}")
     old=cumulative
     done.append("\t".join(map(str,(a.pattern,i,bank,*v))))
-if len(trace)%2:
-    i=a.lo+len(trace)//2
-    require(i<a.hi and trace[-1]==f"root-start {i} {roots[i].split()[2]}","invalid interrupted root")
-if len(trace)==2*(a.hi-a.lo):
+require(pos==len(trace),"extra root events")
+if len(done)+len(skipped)==len(selected) and i==a.hi-1:
     joins={"one-t5":"5 0 1","two-t4":"4 2 0"}[a.pattern]
     line=f"run {a.u} {a.u-40} {54-a.u} 7 {joins} visits "+" ".join(map(str,old))+" survivors 0"
     require(out[-1]==line,"wrong final summary")
 else:
     require(not any(line.startswith("run ") for line in out),"premature summary")
-print(f"{a.pattern} completed {len(done)}; skipped {len(skipped)}: {skipped}; examined [{a.lo},{a.lo+len(trace)//2})",file=sys.stderr)
+print(f"{a.pattern} completed {len(done)}; skipped {len(skipped)}: {skipped}; processed {len(done)+len(skipped)} selected roots",file=sys.stderr)
 if done:print("\n".join(done))
