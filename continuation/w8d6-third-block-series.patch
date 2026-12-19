@@ -1,0 +1,58 @@
+--- w8d6-budget-low-memory-third.cpp
++++ w8d6-budget-low-memory-third-series.cpp
+@@ -421,6 +421,8 @@
+     }else require(!getenv("FIRST_LO")&&!getenv("FIRST_HI"),"missing FIRST_TYPE");
+     const char* sl=getenv("SECOND_LO"),*sh=getenv("SECOND_HI");
+     const char* series=getenv("SECOND_SERIES");
++    const char* thirdSeries=getenv("THIRD_SERIES");
++    require(!thirdSeries || (!series&&sl&&sh),"third series needs one fixed second block");
+     reportSecond=getenv("REPORT_SECOND")!=nullptr;
+     require(!series || (!sl && !sh),"use single second slice or series, not both");
+     if(sl || sh || reportSecond || series) {
+@@ -433,11 +435,15 @@
+         require(0<=secondLo&&secondLo<secondHi,"invalid second split");
+     }
+     const char* tl=getenv("THIRD_LO"),*th=getenv("THIRD_HI");
+-    if(tl||th){
+-        require(tl&&th&&sl&&sh&&secondHi==secondLo+1
++    if(tl||th||thirdSeries){
++        require(sl&&sh&&secondHi==secondLo+1&&firstType&&firstB==firstA+1
+                 && U==54&&(mode=="two-t4"||mode=="one-t5"),"third controls require a U54 second singleton");
+-        thirdLo=stoi(tl);thirdHi=stoi(th);
+-        require(0<=thirdLo&&thirdLo<thirdHi,"invalid third split");
++        if(thirdSeries)require(!tl&&!th,"use single third slice or a third series");
++        else {
++            require(tl&&th,"third split needs both endpoints");
++            thirdLo=stoi(tl);thirdHi=stoi(th);
++            require(0<=thirdLo&&thirdLo<thirdHi,"invalid third split");
++        }
+     }
+     transitions();bank(argv[1]);
+     if(tl)require(thirdHi<=int(blocks.size()),"third split outside filtered bank");
+@@ -451,9 +457,9 @@
+     else if(mode=="one-t5")run(U,E,Q,7,5,0,1);
+     else require(false,"bad mode");
+     };
+-    if(!series){execute();return 0;}
++    if(!series&&!thirdSeries){execute();return 0;}
+     require(U==54&&(mode=="two-t4"||mode=="one-t5"),"series only replays U54 target patterns");
+-    ifstream intervals(series);
++    ifstream intervals(thirdSeries?thirdSeries:series);
+     require(bool(intervals),"second series missing");
+     vector<pair<int,int>> slices;
+     string line;
+@@ -468,8 +474,12 @@
+     }
+     require(intervals.eof()&&!slices.empty(),"empty second series");
+     for(auto [a,b]:slices){
+-        secondLo=a; secondHi=b;
+-        auto mark=[&](ostream& o,const char* kind){o<<"second-slice-"<<kind<<" "<<a<<" "<<b<<endl;};
++        if(thirdSeries){thirdLo=a; thirdHi=b;}
++        else {secondLo=a; secondHi=b;}
++        auto mark=[&](ostream& o,const char* kind){
++            if(thirdSeries)o<<"third-slice-"<<kind<<" "<<secondLo<<" "<<a<<" "<<b<<endl;
++            else o<<"second-slice-"<<kind<<" "<<a<<" "<<b<<endl;
++        };
+         mark(cout,"start"); mark(cerr,"start");
+         execute();
+         mark(cout,"done"); mark(cerr,"done");
