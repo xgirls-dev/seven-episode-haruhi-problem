@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,881 | 4 |
-| Total | 11,765 | 5 |
+| Five T3, one T5 | 5,884 | 1 |
+| Total | 11,768 | 2 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -241,5 +241,15 @@ Start | Bank offset | Exact visit vector
 4805 | 17047019 | `1, 491782, 4924805, 9696588, 1240587, 1214, 0`
 
 The published one-T5 frontier now has four starts. This is not a new unrestricted length bound.
+
+The 02:46 UTC pass excluded three more one-T5 starts, all on the regenerated checksum-matched bank. Each unmodified replay independently matched all 304 ordered targets, finished the root, and returned zero terminal paths.
+
+Start | Bank offset | Exact visit vector
+---: | ---: | :---
+4889 | 17121791 | `1, 358059, 3012489, 6037522, 1113035, 1543, 0`
+5029 | 17164602 | `1, 298723, 2127574, 4209841, 900139, 1744, 0`
+5042 | 17170907 | `1, 405913, 3170589, 6813454, 1469104, 1745, 0`
+
+At one-T5 start 5732, T5-first indices `[0,58)` directly completed with visits `1, 6096260, 42086805, 61136375, 3948615, 2018, 0` and independently matched targets. The independently checked swap of zero-based symbols 5 and 6 preserves the occupied root classes, pairs the legal T5 targets, and extends this coverage to 60 distinct first bridges. Bridge 5:58 was interrupted and is not credited directly. All T3-first cases at this one-T5 start are still open. The published one-T5 frontier now contains only start 5732; the two-T4 ledger reconciliation and overall length bounds are unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
