@@ -47,3 +47,5 @@ The first exact split replays at this root all finished without a terminal. Each
 | two-T4 and one-T5 | 3:7 | 871 | `1, 0, 0, 0, 0, 0, 0` | 3:6 |
 
 For example, `FIRST_LOG=1 FIRST_TYPE=3 FIRST_LO=3 FIRST_HI=4 ./exact-low-memory bank14-q0.tsv 54 two-t4-bad 6400 6401` replays the first row. The remaining representatives are still open, so neither 6400 entry is removed from the root frontier.
+
+The [second-block split patch](w8d6-second-block-split.patch), applied after the bank-memory patch, restricts the bank index of the second block, without altering subsequent candidate choices. It requires a single root and a single first bridge. On the two-T4 control at 6400, bridge 3:3, the split at bank index 38,217 captured 47 accepted second blocks on each side and reproduced the entire original exact visit vector. On two-T4 bridge 3:0 (target 864), the exact slice `SECOND_LO=0 SECOND_HI=4000000` gave visits `1, 9493, 487125, 2871224, 148588, 7, 0`. Its checked relabeling also covers this bank-index slice for 3:1. The next attempted interval `[4000000,8000000)` timed out and is not credited. The root remains open.
