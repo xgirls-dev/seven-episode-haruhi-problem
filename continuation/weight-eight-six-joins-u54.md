@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,683 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,687 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,369 | 142 | 142 |
-| Five T3, one T5 | `[0,6511)` | 6,314 | 197 | 197 |
+| Five T3, one T5 | `[0,6511)` | 6,318 | 193 | 193 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added four two-T4 exclusions and no one-T5 exclusions. The [339-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 0 two-T4 and 4 one-T5 exclusions. The [335-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -83,3 +83,7 @@ For the hard second singleton 19697574, the next exact third-index replays cover
 The last third-index gaps closed in 28 exact slices across `[9600000,11000000)` with visits `1, 1, 123278, 3821528, 946962, 3562, 0`, and 22 across `[14900000,16000000)` with `1, 1, 64248, 1829698, 710108, 4696, 0`. The [coverage ledger](weight-eight-six-joins-u54-6400-two-t4-bridge-3-0.tsv) partitions the complete third-index domain for second block 19697574, and then the complete second-index domain using that verified singleton. Both contiguous partitions were checked for gaps, overlaps and terminal counts. The singleton vector is `1, 1, 1579728, 35335008, 8336776, 29640, 0`, counting the common root and second block once. The full bridge-3:0 vector is `1, 339315, 18709927, 206308063, 38128916, 115685, 0`, counting the common root once. The verified swap of 5 and 6 preserves the fixed occupied classes and all subsequent choices, so bridge 3:1 has the same exclusion.
 
 A separate exact full sweep of two-T4 bridge 4:2 (target 1682) gave visits `1, 41814, 2033242, 4869820, 293404, 67, 0`; its checked mate is 4:4. Full sweeps of 3:2 and 4:0 hit the process cap; neither counts. Six of the 26 two-T4 bridge representatives at root 6400 are now excluded. The root remains open in both patterns, and the unrestricted range is unchanged.
+
+At the same two-T4 root, the full second-index sweep of 4:3 (target 1683) finished with visits `1, 27, 185, 20, 0, 0, 0`, excluding both it and its checked swap mate 4:5. This brings the count to seven of 26 excluded bridge representatives.
+
+For 3:2 (target 866, mate 3:4), exact second slices now cover `[0,2800000)` with aggregate visits `1, 32447, 1366840, 9658470, 863206, 238, 0`. For 4:0 (target 1680, mate 4:1), exact slices covered `[0,12950000)` with `1, 144362, 7034892, 19200992, 1505962, 2067, 0` and `[12950000,18200000)` with `1, 104873, 5157263, 16960336, 2094805, 5223, 0`. The aggregates count the root once per range. Both bridges remain open beyond those intervals; the final interrupted slices count for neither.
