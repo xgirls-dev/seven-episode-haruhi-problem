@@ -30,3 +30,20 @@ Both broad sweeps have now attempted all roots. The final two one-T5 shards excl
 ## Replay memory option
 
 The [optional bank-memory patch](w8d6-bank-memory.patch) checks duplicates by borrowing strings already owned by the bank, then frees the duplicate table before building the ranks and masks. It does not change bank rows, ordering or traversal rules. The patched engine matched the exact two-T4 trace and the previously recorded one-T5 per-root vectors on `[0,16)` in both patterns. No new U54 exclusion is credited from those controls. Apply it to a local copy of the original C999 source if the unmodified engine is killed while loading the bank.
+
+## Splitting the capped start at ordinal 6400
+
+The spelling is `5A5A5A5A5` (bank offset 19697574). Independently rebuilding its occupied classes confirms the zero-based 5↔6 swap preserves the mask. It pairs the legal first-bridge targets at each weight, reducing the 8 T3, 44 T4, and 296 T5 targets to 4, 22, and 148 representatives respectively. For a given pair, relabel the suffix after the first bridge: overlap constraints, resource counts, and class disjointness against the fixed root mask are preserved. The argument applies to the same swap used in the [deficit-53 checkpoint](weight-eight-six-joins-u53.md), but exclusions must be replayed separately at deficit 54.
+
+The first exact split replays at this root all finished without a terminal. Each row shows independent target verification and visits by depth for one bridge. The final two rows apply separately to both join patterns.
+
+| Pattern | Bridge | Target | Visits | Mate |
+| --- | --- | ---: | --- | --- |
+| two-T4 | 3:3 | 867 | `1, 94, 2328, 959, 1, 0, 0` | 3:5 |
+| two-T4 | 4:36 and 4:37 | 1728 and 1729 | `1, 0, 0, 0, 0, 0, 0` each | One another |
+| two-T4 | 4:41 | 1737 | `1, 94, 2328, 335, 1, 0, 0` | 4:43 |
+| one-T5 | 3:3 | 867 | `1, 94, 22953, 4330, 3, 0, 0` | 3:5 |
+| two-T4 and one-T5 | 3:6 | 870 | `1, 0, 0, 0, 0, 0, 0` | 3:7 |
+| two-T4 and one-T5 | 3:7 | 871 | `1, 0, 0, 0, 0, 0, 0` | 3:6 |
+
+For example, `FIRST_LOG=1 FIRST_TYPE=3 FIRST_LO=3 FIRST_HI=4 ./exact-low-memory bank14-q0.tsv 54 two-t4-bad 6400 6401` replays the first row. The remaining representatives are still open, so neither 6400 entry is removed from the root frontier.
