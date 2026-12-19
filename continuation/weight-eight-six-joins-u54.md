@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 4,857 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 7,020 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,2891)` | 2,780 | 111 | 3,731 |
-| Five T3, one T5 | `[0,2187)` | 2,077 | 110 | 4,434 |
+| Four T3, two T4 | `[0,4357)` | 4,210 | 147 | 2,301 |
+| Five T3, one T5 | `[0,2961)` | 2,810 | 151 | 3,701 |
 
-After a clean restart, the regenerated bank and ordered census matched both pinned checksums. Across the two bounded passes, the replay added 974 exact two-T4 roots and 823 exact one-T5 roots without terminal paths. The next ordinal beyond each recorded prefix is 2891 or 2187 respectively. Earlier capped roots are the ordinals missing from the ledger within each examined prefix. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+The next four shards added 1,430 exact two-T4 roots and 733 exact one-T5 roots, all with zero terminal paths. The next ordinal beyond each recorded prefix is 4357 or 2961 respectively. Earlier capped roots are the ordinals missing from the ledger within each examined prefix. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
