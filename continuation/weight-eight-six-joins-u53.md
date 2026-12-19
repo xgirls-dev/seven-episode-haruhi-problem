@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,874 | 11 |
-| Total | 11,758 | 12 |
+| Five T3, one T5 | 5,875 | 10 |
+| Total | 11,759 | 11 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -225,5 +225,7 @@ The 02:06 UTC pass extended exact second-block coverage for 5440 bridge 3:2 (tar
 The 02:16 UTC pass finished bridge 3:2 (target 4092) at start 5440. Its final slices `[16000000,17000000)`, `[17000000,18000000)`, `[18000000,19000000)`, and `[19000000,20334270)` gave visits `1, 5629, 1183398, 3346302, 447040, 400, 0`; `1, 12570, 5209766, 23480140, 4269116, 9120, 0`; `1, 8642, 1647953, 2384310, 77784, 2, 0`; `1, 3040, 3938653, 19479422, 2477008, 2918, 0`. The full-bank aggregate is `1, 186051, 47796959, 138048582, 14932397, 17016, 0`, counting the root once.
 
 On bridge 3:3 (target 4093), slices `[0,5000000)`, `[5000000,10000000)`, and `[10000000,14000000)` gave visits `1, 9279, 2056652, 3172376, 48265, 0, 0`; `1, 17786, 5915708, 12393562, 418189, 29, 0`; `1, 30913, 6313351, 15340201, 915764, 423, 0` respectively. Independent targets matched all completed traces and no terminal paths occurred. Bridge 3:3 is the last open bridge at this start, with coverage through 14 million indices. Published start counts and unrestricted length bounds are unchanged.
+
+The 02:26 UTC pass completed bridge 3:3 (target 4093) at start 5440. Its final slices `[14000000,17000000)`, `[17000000,18000000)`, `[18000000,19000000)`, `[19000000,20334270)` gave `1, 20140, 3332607, 6122455, 202649, 66, 0`; `1, 9162, 2849126, 7295903, 465330, 620, 0`; `1, 4342, 770079, 876913, 9148, 0, 0`; `1, 1906, 3703348, 18899344, 2433587, 2915, 0` respectively. Independent checks matched targets and completion rows with zero terminal paths. Full-bank visits total `1, 93528, 24940871, 64100754, 4492932, 4053, 0`. This excludes start 5440 together with its previously verified first bridges. The published one-T5 frontier has ten starts. The overall interval is unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
