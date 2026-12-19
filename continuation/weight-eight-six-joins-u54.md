@@ -443,3 +443,5 @@ A selected nine-second-per-key retry at two-T4 root 1047 excluded 11 more weight
 A 17-second-per-key retry at two-T4 root 1047 excluded seven more weight-4 joins; the [first-bridge ledger](weight-eight-six-joins-u54-1047-two-t4-first-coverage.tsv) is now 42 of 52 exact. The five capped weight-4 keys and five untried-in-this-pass weight-3 keys remain open: `3:2`, `3:3`, `3:4`, `3:5`, `3:6`, `4:2`, `4:3`, `4:8`, `4:10`, `4:20`. The root frontier and unrestricted length range did not change.
 
 The remaining five weight-4 joins at two-T4 root 1047 replayed exactly under a 34-second per-key cap. Weight-3 keys 5 and 6 also replayed exactly under a 32-second cap. The [first-bridge ledger](weight-eight-six-joins-u54-1047-two-t4-first-coverage.tsv) is now 49 of 52 exact; only weight-3 keys 2, 3, and 4 remain. No whole-root exclusion or unrestricted length improvement follows.
+
+Two-T4 root 1047: audited weight-3 keys [2](weight-eight-six-joins-u54-1047-two-t4-3-2-second.tsv) (207 exact slices, full coverage). Completed partitions add 1 first-join exclusions. The first-bridge ledger is now 50 of 52 exact. The global U54 frontier and overall length range are unchanged.
