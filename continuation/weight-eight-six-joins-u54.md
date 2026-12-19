@@ -26,3 +26,7 @@ The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) reco
 | Five T3, one T5 | `[0,938)` | 878 | 60 | 5,633 |
 
 On the second pass, 578 additional two-T4 and 392 additional one-T5 roots finished with no terminal paths. The next ordinal to examine beyond the recorded prefixes is 1305 or 938 respectively. Earlier capped roots are the ordinals missing from the ledger within each examined prefix. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. These counts do not change the unrestricted range of 5,901–5,905.
+
+## Replay memory option
+
+The [optional bank-memory patch](w8d6-bank-memory.patch) checks duplicates by borrowing strings already owned by the bank, then frees the duplicate table before building the ranks and masks. It does not change bank rows, ordering or traversal rules. The patched engine matched the exact two-T4 trace and the previously recorded one-T5 per-root vectors on `[0,16)` in both patterns. No new U54 exclusion is credited from those controls. Apply it to a local copy of the original C999 source if the unmodified engine is killed while loading the bank.
