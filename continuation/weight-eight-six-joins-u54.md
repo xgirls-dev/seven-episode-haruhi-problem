@@ -1,0 +1,17 @@
+# Deficit 54 reconnaissance: 5,901 plays, weight eight, six long joins
+
+This is a census only. It neither assumes nor extends a standalone deficit-53 certificate.
+
+The same capacity equation gives `C + q + 7S = 0` at deficit 54. Thus there are no ordinary cycles, exceptional cycles, or q seams in this branch. The search has seven class-disjoint open-path blocks, excess 14, and either four T3/two T4 or five T3/one T5 joins.
+
+To build a filtered bank and count normalized starts from the repository root:
+
+```sh
+c++ -O3 -std=c++20 -I research/dot continuation/corridor-blocks-filtered.cpp -o corridor-blocks-filtered
+./corridor-blocks-filtered 14 bank14-q0.tsv 0 54
+python3 continuation/audit-weight-eight-six-joins-roots.py 54 bank14-q0.tsv > u54-census.txt
+```
+
+The generator prunes when the seam count or deficit exceeds the allowed maximum, or a non-seam repeat occurs. Each quantity is nondecreasing from a block prefix to its descendants, so this is equivalent to filtering the original bank while keeping row order. As a control, `./corridor-blocks-filtered 13 bank13-q1.tsv 1 53` regenerated the established U53 bank byte for byte (SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`).
+
+The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde1969117f195b3be1eeeb66a6f73ed8dbdf03e`. The streaming census reports **1,619,569** resource-admissible starts before reversal and **6,511** normalized starts for each join multiset. Its ordered transcript SHA-256 is `d273bb184cd9f536afcb7d375626c83ea96fad51acb1dea6b51a80c41386e2ae`. No traverse or exclusion is claimed. Next check: compare each ordered start with the C999 engine, then run exact slices in both patterns.
