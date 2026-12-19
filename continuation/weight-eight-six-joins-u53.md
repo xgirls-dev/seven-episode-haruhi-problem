@@ -206,4 +206,6 @@ At bridge 3:3 (target 1587), exact slices `[0,5000000)`, `[5000000,10000000)`, `
 
 The 01:16 UTC pass finished bridge 3:3 (target 1587) at start 5207. Its final second-block slices `[17000000,18000000)`, `[18000000,19000000)`, and `[19000000,20334270)` gave `1, 6107, 1529444, 3886147, 269873, 711, 0`; `1, 3089, 501287, 628226, 15042, 0, 0`; `1, 1963, 3054028, 16270985, 3164017, 6387, 0` respectively, with positions and targets checked and zero terminal paths. The full-bank aggregate is `1, 41754, 11422772, 35006016, 4426501, 7517, 0`. This closes the last unchecked bridge at 5207 and excludes that one-T5 start. The published one-T5 frontier has 13 starts. Unrestricted length bounds are unchanged.
 
+The 01:16 UTC pass also replayed all 296 T5-first bridges at one-T5 start 1824 (offset 9079674), independently matching every target. Visits were `1, 6516309, 37294417, 43775977, 2086455, 400, 0`, with zero terminal paths. T3-first coverage at 1824 has not been reconciled, so it remains listed.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
