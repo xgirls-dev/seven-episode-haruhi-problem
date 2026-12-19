@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,871 | 14 |
-| Total | 11,755 | 15 |
+| Five T3, one T5 | 5,872 | 13 |
+| Total | 11,756 | 14 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -203,5 +203,7 @@ The 00:56 UTC pass extended the exact second-block prefix for 5207 bridge 3:2 (t
 The 01:06 UTC pass finished bridge 3:2 (target 1586) at start 5207. Its last slices were `[16000000,17000000)`, `[17000000,18000000)`, `[18000000,19000000)`, `[19000000,20334270)` with visits `1, 4426, 859122, 2618304, 420515, 671, 0`; `1, 10719, 3928229, 19317918, 5091896, 16970, 0`; `1, 7435, 1232036, 1916156, 109135, 25, 0`; `1, 2658, 3135626, 16590367, 3219844, 6392, 0` respectively. Their independently audited targets matched and no terminal paths appeared. The full-bank aggregate is `1, 110139, 26542223, 85842679, 13885436, 28234, 0`.
 
 At bridge 3:3 (target 1587), exact slices `[0,5000000)`, `[5000000,10000000)`, `[10000000,14000000)`, `[14000000,17000000)` gave visits `1, 1268, 420420, 650516, 8022, 0, 0`; `1, 2183, 1656180, 4085716, 240301, 62, 0`; `1, 14906, 2470452, 6246630, 564792, 253, 0`; `1, 12238, 1790961, 3237796, 164454, 104, 0`, with independently matched targets and zero terminal paths. The interrupted `[17000000,20334270)` slice is not credited. This is the only remaining first bridge at 5207. Published start counts and unrestricted bounds are unchanged.
+
+The 01:16 UTC pass finished bridge 3:3 (target 1587) at start 5207. Its final second-block slices `[17000000,18000000)`, `[18000000,19000000)`, and `[19000000,20334270)` gave `1, 6107, 1529444, 3886147, 269873, 711, 0`; `1, 3089, 501287, 628226, 15042, 0, 0`; `1, 1963, 3054028, 16270985, 3164017, 6387, 0` respectively, with positions and targets checked and zero terminal paths. The full-bank aggregate is `1, 41754, 11422772, 35006016, 4426501, 7517, 0`. This closes the last unchecked bridge at 5207 and excludes that one-T5 start. The published one-T5 frontier has 13 starts. Unrestricted length bounds are unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
