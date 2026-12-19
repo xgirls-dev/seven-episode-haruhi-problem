@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,872 | 13 |
-| Total | 11,756 | 14 |
+| Five T3, one T5 | 5,873 | 12 |
+| Total | 11,757 | 13 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -207,5 +207,7 @@ At bridge 3:3 (target 1587), exact slices `[0,5000000)`, `[5000000,10000000)`, `
 The 01:16 UTC pass finished bridge 3:3 (target 1587) at start 5207. Its final second-block slices `[17000000,18000000)`, `[18000000,19000000)`, and `[19000000,20334270)` gave `1, 6107, 1529444, 3886147, 269873, 711, 0`; `1, 3089, 501287, 628226, 15042, 0, 0`; `1, 1963, 3054028, 16270985, 3164017, 6387, 0` respectively, with positions and targets checked and zero terminal paths. The full-bank aggregate is `1, 41754, 11422772, 35006016, 4426501, 7517, 0`. This closes the last unchecked bridge at 5207 and excludes that one-T5 start. The published one-T5 frontier has 13 starts. Unrestricted length bounds are unchanged.
 
 The 01:16 UTC pass also replayed all 296 T5-first bridges at one-T5 start 1824 (offset 9079674), independently matching every target. Visits were `1, 6516309, 37294417, 43775977, 2086455, 400, 0`, with zero terminal paths. T3-first coverage at 1824 has not been reconciled, so it remains listed.
+
+The 01:26 UTC pass completed all eight T3-first bridges at one-T5 start 1824 (offset 9079674) with visits `1, 130528, 34161294, 78284967, 5181858, 1951, 0`. The independent audit matched all ordered targets and the root completion. The regenerated bank matched the pinned checksum. This completes start 1824 together with the previously verified T5-first checks. The published frontier has 12 one-T5 starts. The unrestricted length bounds are unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
