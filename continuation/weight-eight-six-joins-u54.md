@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,676 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,679 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,365 | 146 | 146 |
-| Five T3, one T5 | `[0,6511)` | 6,311 | 200 | 200 |
+| Five T3, one T5 | `[0,6511)` | 6,314 | 197 | 197 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 7 two-T4 and 7 one-T5 exclusions. The [346-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 0 two-T4 and 3 one-T5 exclusions. The [343-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -73,3 +73,7 @@ The second-index replay of two-T4 root 6400 bridge 3:0 closed `[19697575,1969800
 The [third-block split patch](w8d6-third-block-split.patch), applied after the second-block series patch, restricts the third bank index with half-open `THIRD_LO` and `THIRD_HI` for an exact second singleton. Both DFS candidate loops apply the same index filter only at the third block. For the neighboring exact second singleton 19697573, the disjoint third ranges `[0,10000000)` and `[10000000,20671735)` gave `1, 1, 90164, 986592, 51562, 6, 0` and `1, 1, 58317, 1217966, 110011, 18, 0`. Counting the common root and second block once reproduces the original full vector. This control does not close the final second singleton.
 
 On the final second singleton 19697574, the first exact third-index slices covered `[0,100000)` with visits `1, 1, 2640, 10550, 206, 0, 0`, and `[20000000,20671735)` with `1, 1, 20490, 268252, 11246, 2, 0`. Both finished with no terminal, and the checked relabeling transfers the result to 3:1. The remaining third-index interval is `[100000,20000000)`; the singleton and root remain open.
+
+The [third-block series patch](w8d6-third-block-series.patch) reuses the initialized bank for a sorted sequence of disjoint third-index intervals at one fixed second block. The [third-slice audit](audit-u54-6400-third-slices.py) checks the ordered census, independent bridge target and swap, fixed second index, both interval markers, and agreement of the zero-terminal replay summaries. At second index 19697573 it reproduced both earlier control vectors exactly, omitted a truncated interval, and rejected a mismatched second index.
+
+For the hard second singleton 19697574, the next exact third-index replays covered `[100000,6000000)` (59 slices, visits `1, 1, 372240, 6142422, 715478, 356, 0`), `[6000000,9600000)` (36, `1, 1, 407966, 7026298, 1141052, 2702, 0`), `[11000000,14900000)` (39, `1, 1, 332442, 6276084, 1281306, 1998, 0`), and `[16000000,20000000)` (40, `1, 1, 256424, 9960176, 3530418, 16324, 0`). Each vector counts the common root and second block once. This leaves `[9600000,11000000)` and `[14900000,16000000)` for first bridges 3:0 and 3:1. Neither the singleton nor the root is credited as closed.
