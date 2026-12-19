@@ -491,3 +491,5 @@ Two-T4 root 2314: audited weight-4 keys [6](weight-eight-six-joins-u54-2314-two-
 Two-T4 root 2314: audited weight-4 keys [8](weight-eight-six-joins-u54-2314-two-t4-4-8-second.tsv) (207 exact slices, full coverage) and [10](weight-eight-six-joins-u54-2314-two-t4-4-10-second.tsv) (207 exact slices, full coverage). Completed partitions add 2 first-join exclusions. The first-bridge ledger is now 45 of 52 exact. The global U54 frontier and overall length range are unchanged.
 
 Two-T4 root 2314: audited weight-4 keys [12](weight-eight-six-joins-u54-2314-two-t4-4-12-second.tsv) (207 exact slices, full coverage) and [14](weight-eight-six-joins-u54-2314-two-t4-4-14-second.tsv) (207 exact slices, full coverage). Completed partitions add 2 first-join exclusions. The first-bridge ledger is now 47 of 52 exact. The global U54 frontier and overall length range are unchanged.
+
+Two-T4 root 2314: audited weight-4 keys [15](weight-eight-six-joins-u54-2314-two-t4-4-15-second.tsv) (207 exact slices, full coverage). Completed partitions add 1 first-join exclusions. The first-bridge ledger is now 48 of 52 exact. The global U54 frontier and overall length range are unchanged.
