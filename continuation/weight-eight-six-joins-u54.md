@@ -308,3 +308,23 @@ Exact second-index replays for one-T5 root 6400, bridge pair 3:0/1 (root counted
 The [third-index ledger for second index 15999863](weight-eight-six-joins-u54-6400-one-t5-third-15999863-coverage.tsv) covers all 173 slices (visits `1, 1, 11471, 85572, 12608, 2, 0`). The singleton is credited and the entire second-index gap `[15975000,16100000)` is closed. At second index 15037425, the [third-index replay](weight-eight-six-joins-u54-6400-one-t5-third-15037425-coverage.tsv) covered `[0,19680000)` in 184 slices (visits `1, 1, 2344879, 16807804, 3252093, 9306, 0`). The remaining third-index tail is open, so this singleton is not credited.
 
 The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) contains 1,678 rows covering 20,423,160 bank positions (representative visits `1, 334474, 127682650, 460801803, 57287377, 150989, 0`). The remaining gaps are `[9966000,10200000)`, `[15037425,15037426)`, `[15285426,15300000)`. The [combined coverage checker](audit-u54-6400-one-t5-coverage.py) independently rebuilds all first-bridge targets and verifies that each credited singleton matches a complete third partition. It refuses to emit a whole-root row while any gap remains. No whole root or unrestricted length is excluded here.
+
+Three exact third-index partitions are now fully credited at root 6400, one-T5 pair 3:0/1 (each vector counts the common first two blocks once):
+
+- [Second index 15037425](weight-eight-six-joins-u54-6400-one-t5-third-15037425-coverage.tsv): 284 disjoint slices, visits `1, 1, 2432384, 18462454, 3693910, 10492, 0`.
+- [Second index 9967586](weight-eight-six-joins-u54-6400-one-t5-third-9967586-coverage.tsv): 173 disjoint slices, visits `1, 1, 202082, 1506936, 265113, 1182, 0`.
+- [Second index 15291919](weight-eight-six-joins-u54-6400-one-t5-third-15291919-coverage.tsv): 173 disjoint slices, visits `1, 1, 1187636, 7714538, 915094, 2348, 0`.
+
+Additional exact second-index replays (common root counted once):
+
+| Interval | Slices | Visits |
+| --- | ---: | --- |
+| `[9966000,9967586)` | 40 | `1, 83, 54703, 121223, 5142, 0, 0` |
+| `[9967587,9982587)` | 3 | `1, 448, 69057, 111896, 6931, 0, 0` |
+| `[10060000,10184000)` | 31 | `1, 2021, 574795, 960585, 13254, 0, 0` |
+| `[10184000,10187600)` | 30 | `1, 43, 24138, 46258, 1087, 0, 0` |
+| `[15285426,15291826)` | 32 | `1, 92, 37440, 68891, 686, 0, 0` |
+| `[15291826,15291919)` | 12 | `1, 2, 160827, 1501383, 105254, 16, 0` |
+| `[15291920,15300000)` | 51 | `1, 75, 13952, 3102, 8, 0, 0` |
+
+The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) now contains 1,880 exact rows, covering 20,581,922 bank positions with representative visits `1, 337241, 132439664, 491299069, 62293856, 165027, 0`. Remaining gaps: `[9982587,10060000)`, `[10187600,10200000)`. This credits partial subtrees only; no whole start or unrestricted length is excluded by this update.
