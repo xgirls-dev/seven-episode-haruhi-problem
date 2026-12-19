@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,701 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,705 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,377 | 134 | 134 |
-| Five T3, one T5 | `[0,6511)` | 6,324 | 187 | 187 |
+| Four T3, two T4 | `[0,6511)` | 6,379 | 132 | 132 |
+| Five T3, one T5 | `[0,6511)` | 6,326 | 185 | 185 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 1 two-T4 and 1 one-T5 exclusions. The [321-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 2 two-T4 and 2 one-T5 exclusions. The [317-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -103,3 +103,10 @@ A full sweep of 4:9 (target 1693, mate 4:11) also finished, with visits `1, 29, 
 At two-T4 root 6400, second-index slices covered `[0,10500000)` for bridge 4:6 (target 1686, mate 4:7) with aggregate visits `1, 148707, 6912755, 18536071, 1534248, 2018, 0`, and `[0,14250000)` for 4:12 (target 1704, mate 4:13) with `1, 178742, 7483385, 18662456, 1231318, 1126, 0`. The vectors count the root once. Their suffixes are still open and the full-bank attempts for 4:20 and 4:21 were interrupted without credit.
 
 For the separate one-T5 pattern, the independently enumerated T5 bridge 5:252 (target 2520) and its mate 5:253 enter a rotation class already occupied by the first block. No disjoint second block can start in that class. The exact full-bank replay confirmed visits `1, 0, 0, 0, 0, 0, 0`. Neither root is closed.
+
+Two more T4-first representatives at two-T4 root 6400 are excluded:
+
+- 4:6 (target 1686, mate 4:7): 57 exact second slices closed `[10500000,20671735)` with aggregate visits `1, 38164, 3835166, 16613600, 1860393, 3248, 0`. Together with `[0,10500000)` the full vector is `1, 186871, 10747921, 35149671, 3394641, 5266, 0`.
+- 4:12 (target 1704, mate 4:13): 30 exact slices covered `[14250000,19650000)` (`1, 113180, 5470519, 18967817, 2602252, 8899, 0`); 41 finer slices closed `[19650000,20671735)` (`1, 7960, 1311117, 5960466, 718029, 1838, 0`). Combined with the preceding prefix, the full vector is `1, 299882, 14265021, 43590739, 4551599, 11863, 0`.
+
+The full vectors count the root once and cover the complete second-index bank. The checked swap excludes the two mates. Thirteen of 26 representatives are now excluded. Full attempts for 4:24 and 4:25 were interrupted and do not count. Both root entries and the unrestricted range remain open.
