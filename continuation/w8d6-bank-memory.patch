@@ -1,0 +1,26 @@
+--- w8d6-budget.cpp
++++ w8d6-budget-low-memory.cpp
+@@ -1,5 +1,7 @@
+ #include "u24-geometry.hpp"
+ #include <climits>
++#include <unordered_set>
++#include <string_view>
+ using namespace u24;
+ struct Block { int d,e,q; string spelling; };
+ struct Variant { Mask classes; int end; };
+@@ -140,8 +142,13 @@
+         blocks.push_back({d,e,q,str});
+     }
+     require(in.eof()&&!blocks.empty(),"incomplete bank");
+-    set<string> spellings;
+-    for (const auto& b : blocks) require(spellings.insert(b.spelling).second,"duplicate block");
++    {
++        // The bank does not move during this check. Borrow the existing strings
++        // and release the table before allocating ranks and template masks.
++        unordered_set<string_view> spellings;
++        spellings.reserve(blocks.size());
++        for (const auto& b : blocks) require(spellings.insert(b.spelling).second,"duplicate block");
++    }
+     cout<<"bank "<<blocks.size()<<"\n";
+     map<array<int,3>,int> profileCounts;
+     for(const auto& b:blocks)++profileCounts[{b.d,b.e,b.q}];
