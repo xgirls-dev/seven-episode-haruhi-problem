@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,745 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,747 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,393 | 118 | 118 |
+| Four T3, two T4 | `[0,6511)` | 6,395 | 116 | 116 |
 | Five T3, one T5 | `[0,6511)` | 6,352 | 159 | 159 |
 
-Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [277-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [275-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -193,3 +193,7 @@ For the last T3 pair, 3:0/1, 18 exact second-index slices covered `[6150000,7500
 A 15-second pass over ten previously capped T5 representatives ruled out eight. The [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now records 103 of 152 exact representatives. The other two and all capped whole-root attempts remain uncredited.
 
 At the final T3 pair 3:0/1, six exact second-index slices covered `[13500000,14100000)` with visits `1, 14092, 5303405, 17294808, 1371577, 689, 0`. Four finer slices covered `[19675000,19695000)` with `1, 276, 84847, 164861, 5004, 0, 0`. The remaining second-index gaps are now `[7500000,13500000)`, `[14100000,17000000)`, `[18630000,19200000)` and `[19695000,19800000)`. No open start was excluded by this pass.
+
+A 15-second retry excluded nine of ten previously capped T5 representatives. The [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now covers 112 of 152 exact representatives.
+
+For 3:0/1, exact second-index slices covered `[19695000,19697550)` (51, with visits `1, 54, 31998, 40598, 368, 0, 0`), `[19697550,19697574)` (24 singleton slices, `1, 1, 1320235, 3745135, 187540, 52, 0`), and `[19697575,19800000)` (38, `1, 101, 38517, 28975, 379, 0, 0`). The two right-hand groups combine without overlap and count the root once. The singleton at 19,697,574 hit the cap, so only that singleton remains in the final gap. Earlier gaps `[7500000,13500000)`, `[14100000,17000000)` and `[18630000,19200000)` still need replay. Neither this bridge pair nor the one-T5 root is yet closed.
