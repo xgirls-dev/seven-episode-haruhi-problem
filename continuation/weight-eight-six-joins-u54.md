@@ -293,3 +293,18 @@ Other exact second-index replays (root counted once):
 | `[16100000,16300000)` | 34 | `1, 3266, 899036, 1718797, 45108, 0, 0` |
 
 The [updated second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) has 1,460 disjoint rows covering 19,859,959 bank positions. Covered representative visits are `1, 319719, 122676508, 444093324, 55396617, 147958, 0` with the root counted once. Remaining gaps: `[9500000,9650000)`, `[9930000,10200000)`, `[15033224,15300000)`, `[15975000,16100000)`. The representative and its mate are not yet excluded in full. No new whole-root retry was counted and no unrestricted length bound changed.
+
+Exact second-index replays for one-T5 root 6400, bridge pair 3:0/1 (root counted once):
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[9500000,9650000)` | 19 | `1, 5358, 1156811, 2860053, 214431, 29, 0` |
+| `[9930000,9966000)` | 20 | `1, 1790, 1063439, 4694958, 881326, 2726, 0` |
+| `[15033224,15037425)` | 43 | `1, 60, 310036, 1531020, 110933, 8, 0` |
+| `[15037426,15285426)` | 31 | `1, 5170, 1309262, 2598798, 81091, 2, 0` |
+| `[15975000,15999863)` | 63 | `1, 977, 193900, 485397, 65965, 20, 0` |
+| `[15999864,16100000)` | 41 | `1, 1399, 961223, 4452681, 524406, 244, 0` |
+
+The [third-index ledger for second index 15999863](weight-eight-six-joins-u54-6400-one-t5-third-15999863-coverage.tsv) covers all 173 slices (visits `1, 1, 11471, 85572, 12608, 2, 0`). The singleton is credited and the entire second-index gap `[15975000,16100000)` is closed. At second index 15037425, the [third-index replay](weight-eight-six-joins-u54-6400-one-t5-third-15037425-coverage.tsv) covered `[0,19680000)` in 184 slices (visits `1, 1, 2344879, 16807804, 3252093, 9306, 0`). The remaining third-index tail is open, so this singleton is not credited.
+
+The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) contains 1,678 rows covering 20,423,160 bank positions (representative visits `1, 334474, 127682650, 460801803, 57287377, 150989, 0`). The remaining gaps are `[9966000,10200000)`, `[15037425,15037426)`, `[15285426,15300000)`. The [combined coverage checker](audit-u54-6400-one-t5-coverage.py) independently rebuilds all first-bridge targets and verifies that each credited singleton matches a complete third partition. It refuses to emit a whole-root row while any gap remains. No whole root or unrestricted length is excluded here.
