@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,873 | 12 |
-| Total | 11,757 | 13 |
+| Five T3, one T5 | 5,874 | 11 |
+| Total | 11,758 | 12 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -211,5 +211,9 @@ The 01:16 UTC pass also replayed all 296 T5-first bridges at one-T5 start 1824 (
 The 01:26 UTC pass completed all eight T3-first bridges at one-T5 start 1824 (offset 9079674) with visits `1, 130528, 34161294, 78284967, 5181858, 1951, 0`. The independent audit matched all ordered targets and the root completion. The regenerated bank matched the pinned checksum. This completes start 1824 together with the previously verified T5-first checks. The published frontier has 12 one-T5 starts. The unrestricted length bounds are unchanged.
 
 The 01:26 UTC pass also replayed all 296 T5-first bridges at one-T5 start 3210 (offset 14119596). Independent target-order audit matched every pair, with visits `1, 4596501, 25773246, 29707093, 1488876, 297, 0` and zero terminal paths. This does not yet close the root: its T3-first coverage remains to be checked.
+
+The 01:36 UTC pass completed all eight T3-first bridges at one-T5 start 3210 (offset 14119596) with visits `1, 87222, 27451077, 60712105, 3860712, 1323, 0`. The independent audit matched all ordered targets and the root completion. Together with the already audited T5 coverage, this excludes start 3210.
+
+At one-T5 start 5440 (offset 17912047), T5-first indices `[0,114)` completed with visits `1, 5937913, 36468519, 52267338, 3695206, 3333, 0` and independently matched targets. Bridge 5:114 (target 370) interrupted and is not credited. The published frontier has 11 one-T5 starts. Unrestricted length bounds are unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
