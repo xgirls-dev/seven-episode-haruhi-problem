@@ -1,0 +1,52 @@
+--- w8d6-budget-low-memory-second.cpp
++++ w8d6-budget-low-memory-second-series.cpp
+@@ -418,8 +418,10 @@
+         require(0<=firstA && firstA<firstB && firstB<=cap,"bad bridge range");
+     }else require(!getenv("FIRST_LO")&&!getenv("FIRST_HI"),"missing FIRST_TYPE");
+     const char* sl=getenv("SECOND_LO"),*sh=getenv("SECOND_HI");
++    const char* series=getenv("SECOND_SERIES");
+     reportSecond=getenv("REPORT_SECOND")!=nullptr;
+-    if(sl || sh || reportSecond) {
++    require(!series || (!sl && !sh),"use single second slice or series, not both");
++    if(sl || sh || reportSecond || series) {
+         require(firstType&&firstB==firstA+1&&!rootSeconds&&argc==6&&hi==lo+1,
+                 "second controls require a single exact first bridge");
+     }
+@@ -430,11 +432,36 @@
+     }
+     transitions();bank(argv[1]);
+     if(sl || sh)require(secondHi<=int(blocks.size()),"split lies outside the filtered bank");
+-    if(census)return 0;
++    if(census){require(!series,"census has no second slices");return 0;}
++    auto execute=[&](){
+     if(mode=="marked-control") run(2,3,1,1,0,0,0);
+     else if(mode=="control") for(int j=3;j<=5;++j)run(0,0,0,2,j==3,j==4,j==5);
+     else if(mode=="one-t4") {require(Bn==9,"one T4 mode needs D8=1");run(U,E,Q,9,7,1,0);}
+     else if(mode=="two-t4")run(U,E,Q,7,4,2,0);
+     else if(mode=="one-t5")run(U,E,Q,7,5,0,1);
+     else require(false,"bad mode");
++    };
++    if(!series){execute();return 0;}
++    require(U==54&&(mode=="two-t4"||mode=="one-t5"),"series only replays U54 target patterns");
++    ifstream intervals(series);
++    require(bool(intervals),"second series missing");
++    vector<pair<int,int>> slices;
++    string line;
++    int prior=0;
++    while(getline(intervals,line)){
++        istringstream row(line);
++        int a,b; string extra;
++        require(bool(row>>a>>b)&&!(row>>extra),"bad second-series interval record");
++        require(prior<=a&&a<b&&b<=int(blocks.size()),"overlapping or out-of-bank second series");
++        slices.push_back({a,b});
++        prior=b;
++    }
++    require(intervals.eof()&&!slices.empty(),"empty second series");
++    for(auto [a,b]:slices){
++        secondLo=a; secondHi=b;
++        auto mark=[&](ostream& o,const char* kind){o<<"second-slice-"<<kind<<" "<<a<<" "<<b<<endl;};
++        mark(cout,"start"); mark(cerr,"start");
++        execute();
++        mark(cout,"done"); mark(cerr,"done");
++    }
+ }
