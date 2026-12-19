@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,751 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,753 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,396 | 115 | 115 |
+| Four T3, two T4 | `[0,6511)` | 6,398 | 113 | 113 |
 | Five T3, one T5 | `[0,6511)` | 6,355 | 156 | 156 |
 
-Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [271-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [269-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -217,3 +217,14 @@ For T3:0/1, the following second-index ranges finished exactly: `[10500000,11085
 The final three T5 representatives (keys 0, 6 and 78) completed exactly at the longer budget and are in the [one-T5 ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv). An independent reconstruction of the first-bridge targets and checked swap pairs verifies coverage of all 296 T5 keys and six of eight T3 keys. Only 3:0/1 remains.
 
 For that pair, the audited second-index replays added `[8050000,8258000)` with visits `1, 5423, 2841893, 11214542, 1188364, 2773, 0`; `[11085000,11850000)` with `1, 16979, 5060216, 13495686, 779100, 119, 0`; `[16500000,16800000)` with `1, 8306, 2506035, 6632182, 500891, 327, 0`; and `[18646000,18650000)` with `1, 60, 8059, 5401, 9, 0, 0`. Each aggregate counts the root once. Remaining gaps: `[8258000,10500000)`, `[11850000,13500000)`, `[14520000,16500000)`, `[16800000,17000000)`, and `[18650000,19000000)`. Neither the last pair nor the root is closed.
+
+The last one-T5 bridge pair, 3:0/1, gained four disjoint exact second-index groups:
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[10300000,10500000)` | 8 | `1, 1860, 524685, 743238, 13682, 0, 0` |
+| `[13000000,13500000)` | 20 | `1, 8067, 2866055, 10148271, 797018, 756, 0` |
+| `[16800000,17000000)` | 40 | `1, 4218, 1497935, 4789431, 373778, 343, 0` |
+| `[18800000,18975000)` | 35 | `1, 4253, 1339010, 3045834, 122648, 1, 0` |
+
+Remaining gaps: `[8258000,10300000)`, `[11850000,13000000)`, `[14520000,16500000)`, `[18650000,18800000)`, and `[18975000,19000000)`. A finer attempt at the last gap did not finish its first 1,000-index slice and is not credited. The checked swap transfers each exact result to the mate. Neither the whole start nor an unrestricted length is ruled out by these splits.
