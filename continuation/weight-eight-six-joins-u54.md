@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,753 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,754 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,398 | 113 | 113 |
-| Five T3, one T5 | `[0,6511)` | 6,355 | 156 | 156 |
+| Five T3, one T5 | `[0,6511)` | 6,356 | 155 | 155 |
 
-Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [269-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 0 two-T4 and 1 one-T5 exclusions. The [268-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -228,3 +228,18 @@ The last one-T5 bridge pair, 3:0/1, gained four disjoint exact second-index grou
 | `[18800000,18975000)` | 35 | `1, 4253, 1339010, 3045834, 122648, 1, 0` |
 
 Remaining gaps: `[8258000,10300000)`, `[11850000,13000000)`, `[14520000,16500000)`, `[18650000,18800000)`, and `[18975000,19000000)`. A finer attempt at the last gap did not finish its first 1,000-index slice and is not credited. The checked swap transfers each exact result to the mate. Neither the whole start nor an unrestricted length is ruled out by these splits.
+
+The last one-T5 bridge pair at root 6400, 3:0/1, gained six exact second-index groups. Each visit vector counts the root once.
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[8258000,8898000)` | 16 | `1, 10644, 3523379, 9073451, 433179, 118, 0` |
+| `[11850000,12290000)` | 11 | `1, 6375, 3011291, 11233467, 1075664, 570, 0` |
+| `[14520000,14840000)` | 8 | `1, 13995, 2950385, 9437018, 1242350, 1147, 0` |
+| `[18975000,18975320)` | 16 | `1, 6, 14130, 60383, 2622, 0, 0` |
+| `[18976000,18980000)` | 40 | `1, 28, 4538, 337, 0, 0, 0` |
+| `[18980000,19000000)` | 40 | `1, 259, 36349, 34788, 164, 0, 0` |
+
+The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) consolidates 593 disjoint, audited intervals for this pair. One is the exact singleton 19697574; its [third-index ledger](weight-eight-six-joins-u54-6400-one-t5-third-coverage.tsv) covers the entire third-index bank in 313 slices. The second-index union covers 16,749,055 of 20,671,735 bank positions (not the number of admissible second blocks). Counting the common root once, the covered representative visits are `1, 238196, 91114967, 319066487, 36643472, 78966, 0`.
+
+Remaining second-index gaps: `[8898000,10300000)`, `[12290000,13000000)`, `[14840000,16500000)`, `[18650000,18800000)` and `[18975320,18976000)`. The unfinished slice `[18975320,18975340)` reached second index 18975325; it is not counted. These ledgers record checked subtrees, not a whole-root or unrestricted length exclusion.
