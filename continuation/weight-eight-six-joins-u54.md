@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,747 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,750 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,395 | 116 | 116 |
-| Five T3, one T5 | `[0,6511)` | 6,352 | 159 | 159 |
+| Four T3, two T4 | `[0,6511)` | 6,396 | 115 | 115 |
+| Five T3, one T5 | `[0,6511)` | 6,354 | 157 | 157 |
 
-Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [275-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [272-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -205,3 +205,7 @@ For 3:0/1 at the remaining second singleton 19697574, the checked third-index gr
 All ten representatives in the latest 15-second T5 batch completed with no terminal. The [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now contains 132 of 152 representatives. Nineteen T5 pairs and the last T3 pair remain open.
 
 For the hard second singleton 19697574 at 3:0/1, three exact third-index groups closed `[8000000,12000000)` (40 slices, visits `1, 1, 1606932, 15324894, 2498020, 7406, 0`), `[15000000,18000000)` (38, `1, 1, 1857368, 13219354, 2232214, 5336, 0`), and `[19600000,19900000)` (38, `1, 1, 81718, 5439850, 1809554, 7948, 0`). The vectors count both fixed blocks once. With the earlier ranges, only `[12000000,15000000)` remains on the third-index partition for this singleton. Separate second-index gaps still remain, and the whole-root retries were capped.
+
+Nine of ten T5 retries finished exactly at the 15-second budget; the [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now records 141 of 152 exact representatives. Ten T5 representatives and T3:0 remain open.
+
+For 3:0/1, the hard second singleton 19697574 is now fully excluded. The final third-index gap `[12000000,15000000)` finished in 75 exact slices with `1, 1, 1701472, 12614070, 2556832, 6604, 0`. The checked groups form a gap-free third-index partition and give `1, 1, 9047766, 74280316, 14079376, 44854, 0` counting the common first two blocks once. This completes the singleton, not the whole bridge. Exact second-index slices also advanced coverage over `[7500000,8050000)` (11 slices, `1, 16072, 4520902, 12420722, 1016014, 914, 0`) and `[18630000,18646000)` (two, `1, 703, 735817, 5369517, 1293769, 5761, 0`). The remaining second-index gaps are `[8050000,13500000)`, `[14100000,17000000)` and `[18646000,19200000)`.
