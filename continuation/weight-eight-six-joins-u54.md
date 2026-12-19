@@ -1,6 +1,6 @@
 # Deficit 54 reconnaissance: 5,901 plays, weight eight, six long joins
 
-This is a census only. It neither assumes nor extends a standalone deficit-53 certificate.
+This is a census and partial exact-replay checkpoint. It neither assumes nor extends a standalone deficit-53 certificate.
 
 The same capacity equation gives `C + q + 7S = 0` at deficit 54. Thus there are no ordinary cycles, exceptional cycles, or q seams in this branch. The search has seven class-disjoint open-path blocks, excess 14, and either four T3/two T4 or five T3/one T5 joins.
 
@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,646 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,654 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,353 | 158 | 158 |
-| Five T3, one T5 | `[0,6511)` | 6,293 | 218 | 218 |
+| Four T3, two T4 | `[0,6511)` | 6,355 | 156 | 156 |
+| Five T3, one T5 | `[0,6511)` | 6,299 | 212 | 212 |
 
-Both broad sweeps have now attempted all roots. The latest ten-second selected retries added seven two-T4 and two one-T5 exclusions. The [376-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest ten-second selected retries added two two-T4 and six one-T5 exclusions. The [368-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -63,3 +63,5 @@ The remaining 25,000-index early gap `[9975000,10000000)` closed in five exact s
 The next native series finished `[15300000,18600000)` in 33 exact slices (aggregate visits `1, 78361, 3218103, 30283020, 5417032, 11914, 0`) and `[20000000,20671735)` in seven (aggregate `1, 1297, 71488, 340216, 11754, 2, 0`). Two subsequent 25,000-index slices closed `[18600000,18650000)` (aggregate `1, 2293, 194997, 2762526, 853251, 4345, 0`). The aggregate vectors count the root once per range. The checked swap covers the same indices at bridge 3:1. The remaining gap for this pair is `[18650000,20000000)`; the interrupted slice beginning at 18,650,000 is uncredited. Native series controls matched both earlier exact slice records before use.
 
 At two-T4 root 6400, first bridge 3:0, 65 further exact slices covered `[18650000,18975000)` with aggregate visits `1, 7394, 742179, 12005180, 3836478, 22191, 0`. Ten slices covered `[19750000,20000000)` with aggregate `1, 932, 33518, 96585, 1653, 0`. The verified swap applies both intervals to bridge 3:1. The exact union for this pair is now `[0,18975000) ∪ [19750000,20671735)`; the interrupted slice beginning at 18,975,000 is uncredited. The pair remains open on `[18975000,19750000)`.
+
+The next audited series closed `[18975000,19100000)` in 125 exact slices with aggregate visits `1, 1305, 584599, 11128647, 2768264, 10892, 0`, and `[19375000,19695000)` in 64 exact slices with `1, 4547, 190401, 1061702, 43339, 2, 0`. These are for two-T4 root 6400, first bridge 3:0, and also apply to its checked swap mate 3:1. This leaves two gaps for that pair: `[19100000,19375000)` and `[19695000,19750000)`. The unfinished slice starting at 19,695,000 is not counted.
