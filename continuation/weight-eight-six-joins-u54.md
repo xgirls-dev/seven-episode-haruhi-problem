@@ -433,3 +433,7 @@ All 52 first joins are now exact in the [root 208 ledger](weight-eight-six-joins
 #### Two-T4 root 1046 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-1046-two-t4-first-coverage.tsv) covers all 52 keys. Every replay completed within its five-second per-key cap. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed their identities and the normalized root vector `1, 89848, 3514627, 5965186, 126664, 0, 0` with the common root counted once. This closes only the two-T4 case here; neither the one-T5 case nor any unrestricted playlist length is excluded by this replay.
+
+#### Two-T4 root 1047 first-join split
+
+The [first-bridge ledger](weight-eight-six-joins-u54-1047-two-t4-first-coverage.tsv) records 24 exact zero-terminal replays at root 1047 (bank offset 6210006). The remaining 28 joins have no exclusion credit: 23 hit the five-second per-key cap, and five were incomplete when the overall cap was reached. The uncredited keys are `3:2`, `3:3`, `3:4`, `3:5`, `3:6`, `4:2`, `4:3`, `4:8`, `4:9`, `4:10`, `4:11`, `4:16`, `4:20`, `4:21`, `4:22`, `4:24`, `4:26`, `4:27`, `4:28`, `4:30`, `4:32`, `4:34`, `4:38`, `4:39`, `4:40`, `4:41`, `4:42`, `4:43`. The root frontier and the unrestricted length range did not change.
