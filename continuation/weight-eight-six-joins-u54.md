@@ -453,3 +453,7 @@ Two-T4 root 1047: audited weight-3 keys [4](weight-eight-six-joins-u54-1047-two-
 #### Two-T4 root 1047 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-1047-two-t4-first-coverage.tsv) has all 52 exact joins. The [direct checker](audit-u54-direct-root-coverage.py) reconciled the final gap-free second partition with its first-bridge row and counted the common root once. Normalized visits: `1, 785000, 37162341, 108659635, 6522870, 3972, 0`. There is no terminal. This removes the two-T4 case at root 1047; one-T5 at the same root remains open. The unrestricted length range is unchanged.
+
+#### Two-T4 root 2313 first-join split
+
+The [first-bridge ledger](weight-eight-six-joins-u54-2313-two-t4-first-coverage.tsv) records 40 exact zero-terminal replays at normalized root 2313 (bank offset 10527271). The [series auditor](audit-u54-first-series.py) verified the completed rows. The five-second per-key cap left `3:0`, `3:1`, `3:2`, `3:3`, `4:2`, `4:3`, `4:18`, `4:19`, `4:20`, `4:24`, `4:38`, `4:40` open. These partial exclusions do not change the root frontier or unrestricted length range.
