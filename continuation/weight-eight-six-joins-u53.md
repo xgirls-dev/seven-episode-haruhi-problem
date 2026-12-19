@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,876 | 9 |
-| Total | 11,760 | 10 |
+| Five T3, one T5 | 5,881 | 4 |
+| Total | 11,765 | 5 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -229,5 +229,17 @@ On bridge 3:3 (target 4093), slices `[0,5000000)`, `[5000000,10000000)`, and `[1
 The 02:26 UTC pass completed bridge 3:3 (target 4093) at start 5440. Its final slices `[14000000,17000000)`, `[17000000,18000000)`, `[18000000,19000000)`, `[19000000,20334270)` gave `1, 20140, 3332607, 6122455, 202649, 66, 0`; `1, 9162, 2849126, 7295903, 465330, 620, 0`; `1, 4342, 770079, 876913, 9148, 0, 0`; `1, 1906, 3703348, 18899344, 2433587, 2915, 0` respectively. Independent checks matched targets and completion rows with zero terminal paths. Full-bank visits total `1, 93528, 24940871, 64100754, 4492932, 4053, 0`. This excludes start 5440 together with its previously verified first bridges. The published one-T5 frontier has ten starts. The overall interval is unchanged.
 
 The 02:26 UTC pass also finished all first bridges at one-T5 start 2654 (offset 13099113). T3-first visits were `1, 34660, 4887784, 11498209, 1440123, 507, 0`; T5-first visits were `1, 857907, 3664932, 4785587, 576653, 579, 0`. Both traversals matched every independently reconstructed target and ended with zero terminal paths. The published frontier now has nine one-T5 starts, with no change to the unrestricted interval.
+
+The 02:36 UTC pass excluded five more one-T5 starts. Each unmodified C999 replay used the regenerated, checksum-matched bank. An independent audit matched all 304 ordered bridge pairs per start, with zero terminal paths, and required the corresponding full root-completion row.
+
+Start | Bank offset | Exact visit vector
+---: | ---: | :---
+2955 | 13476625 | `1, 463047, 3955653, 7084380, 1083819, 996, 0`
+4002 | 16114525 | `1, 542212, 4751288, 9812314, 1558383, 1713, 0`
+4231 | 16241308 | `1, 321722, 2969010, 6065135, 1207314, 1269, 0`
+4239 | 16248884 | `1, 417403, 3283922, 6552002, 1090628, 985, 0`
+4805 | 17047019 | `1, 491782, 4924805, 9696588, 1240587, 1214, 0`
+
+The published one-T5 frontier now has four starts. This is not a new unrestricted length bound.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
