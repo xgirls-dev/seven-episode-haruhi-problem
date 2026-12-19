@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,759 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,766 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,401 | 110 | 110 |
-| Five T3, one T5 | `[0,6511)` | 6,358 | 153 | 153 |
+| Four T3, two T4 | `[0,6511)` | 6,405 | 106 | 106 |
+| Five T3, one T5 | `[0,6511)` | 6,361 | 150 | 150 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 3 two-T4 and 1 one-T5 exclusions. The [263-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 4 two-T4 and 3 one-T5 exclusions. The [256-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -358,3 +358,5 @@ The last second index, 10055944, now has a [complete third-index partition](weig
 The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) is now gap-free: 2,351 disjoint rows cover all 20,671,735 bank positions. The remaining representative 3:0 has exact visits `1, 339315, 136558506, 515207672, 65701459, 176289, 0`; the checked swap gives its mate 3:1. The [coverage checker](audit-u54-6400-one-t5-coverage.py), run against the ledgers read back from main, validated coverage of all 304 first-bridge keys and each nested partition. The whole-root vector is `1, 42501464, 666135692, 1772667712, 188630360, 457102, 0` with the root counted only once. The normalized start at bank offset 19697574 is now ruled out in **both** U54 patterns (the two-T4 case was already closed). The unrestricted range remains 5,901–5,905 plays.
 
 Two selected U54 batches were replayed from a clean rebuild of the pinned bank and ordered census. Completed with no terminal: two-t4 start 2724 (bank offset 12411086); two-t4 start 2848 (bank offset 12927317); two-t4 start 3784 (bank offset 14894319); one-t5 start 3771 (bank offset 14890195). The [replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records only matched, zero-terminal completions. Roots that hit the per-start budget or the overall cap remain in the frontier. This does not settle an unrestricted playlist length.
+
+Two selected U54 batches were replayed against the pinned bank and ordered census. Completed with no terminal: two-t4 start 4117 (bank offset 15882689); two-t4 start 4121 (bank offset 15888450); two-t4 start 4124 (bank offset 15899505); one-t5 start 3890 (bank offset 15211240); one-t5 start 4121 (bank offset 15888450); two-t4 start 4782 (bank offset 17456687); one-t5 start 4390 (bank offset 16654769). The [replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records only matched, zero-terminal completions. Roots that hit the per-start budget or the overall cap remain in the frontier. This does not settle an unrestricted playlist length.
