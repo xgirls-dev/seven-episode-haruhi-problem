@@ -272,4 +272,16 @@ For the standalone replay preparation, the regenerated 20,334,270-row bank passe
 
 The 04:16 UTC pass checked a memory-bounded version of the independent root audit. It counts resource profiles in one pass and emits normalized starts in bank order in a second, without keeping all 20,334,270 filtered rows in memory. The [streaming audit](audit-weight-eight-six-joins-roots.py) produced a transcript byte-for-byte identical to the original Python enumeration (SHA-256 `f1cd1aeb4a4d6ee40dffb76dce90d6cffbf6d26260c9060997adfb2ae68bb645`). A draft standalone replay also passed both C995 controls, the full census comparison, and a complete replay of normalized start 0 (bank offset 36775) in both join patterns. The one-T5 and two-T4 visit vectors were `1, 25601, 49489, 14278, 8, 0, 0` and `1, 2499, 10830, 6615, 80, 0, 0`, respectively. This tests the replay, not the entire scope.
 
+The 04:26 UTC pass published the [standalone continuation replay](replay-weight-eight-six-joins-u53.py). A clean test without a supplied bank regenerated 32,766,921 raw rows, checked the filtered bank and both C995 controls, matched the independent ordered census, and replayed roots `[1,3)` without survivors in either pattern. Run `python3 continuation/replay-weight-eight-six-joins-u53.py --slice 1 3` from the repository root to repeat the test. Omit the slice for complete traversal, or use `--pattern` to select one join multiset. The clean test itself is not a full traversal.
+
+The same pass replayed three first bridges directly in the two-T4 pattern at root 5732. All targets matched an independent permutation enumeration. Visitation vectors below count the root once per row and otherwise give the increments for that bridge.
+
+| First bridge | Target | Visits | Mate under the checked 5↔6 swap |
+| --- | ---: | --- | --- |
+| 4:0 | 1680 | `1, 211602, 9548965, 26250814, 2464823, 1347, 0` | 4:1 |
+| 4:2 | 1682 | `1, 25054, 982766, 1882128, 103112, 32, 0` | 4:4 |
+| 4:3 | 1683 | `1, 0, 0, 0, 0, 0, 0` | 4:5 |
+
+The earlier search excluded 4:0 in [the earlier checkpoint](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/3989ddb2c781eeabf73c19226ab830b2ab3568a7); this is a fresh whole-bridge confirmation. The direct 4:1 attempt timed out and is not credited separately. This adds replay evidence while leaving the historical two-T4 ledger reconciliation and unrestricted interval unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
