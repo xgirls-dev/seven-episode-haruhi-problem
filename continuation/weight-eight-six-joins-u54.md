@@ -465,3 +465,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-2313-two-t4-first-coverage.
 #### Two-T4 root 2314 first-join split
 
 The [first-bridge ledger](weight-eight-six-joins-u54-2314-two-t4-first-coverage.tsv) records six exact zero-terminal replays at normalized root 2314 (bank offset 10527272): `3:0`, `3:1`, `3:5`, `3:7`, `4:16`, `4:17`. Twenty-four keys hit the five-second per-key cap and 22 were incomplete when the overall cap stopped the run. The other 46 keys and the whole root remain open. The unrestricted length range did not change.
+
+A targeted eight-second replay of weight-4 keys 22–43 at two-T4 root 2314 excluded 14 more joins. The [first-bridge ledger](weight-eight-six-joins-u54-2314-two-t4-first-coverage.tsv) is now 20 of 52 exact. Uncredited keys: `3:2`, `3:3`, `3:4`, `3:6`, `4:0`, `4:1`, `4:2`, `4:3`, `4:4`, `4:5`, `4:6`, `4:7`, `4:8`, `4:9`, `4:10`, `4:11`, `4:12`, `4:13`, `4:14`, `4:15`, `4:18`, `4:19`, `4:20`, `4:21`, `4:24`, `4:25`, `4:26`, `4:28`, `4:32`, `4:33`, `4:38`, `4:39`. The whole root remains open; the U54 frontier and unrestricted length range are unchanged.
