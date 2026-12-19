@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,699 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,701 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,376 | 135 | 135 |
-| Five T3, one T5 | `[0,6511)` | 6,323 | 188 | 188 |
+| Four T3, two T4 | `[0,6511)` | 6,377 | 134 | 134 |
+| Five T3, one T5 | `[0,6511)` | 6,324 | 187 | 187 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 4 two-T4 and 2 one-T5 exclusions. The [323-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 1 two-T4 and 1 one-T5 exclusions. The [321-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -99,3 +99,7 @@ The final two second-index groups at 3:2 covered `[6040000,11000000)` (62 exact 
 The independent bridge enumeration partitions all eight T3 choices into the four pairs 3:0/1, 3:2/4, 3:3/5, and 3:6/7, all now excluded for this root and join multiset. Doubling the suffix visits for each orbit and counting the fixed root only once gives `1, 802142, 43634060, 462127514, 81191732, 233654, 0`, with no terminal. Only T4-first choices remain for this root in the two-T4 pattern.
 
 A full sweep of 4:9 (target 1693, mate 4:11) also finished, with visits `1, 29, 241, 34, 0, 0, 0`. This brings the count to eleven of 26 representatives, leaving 15 T4-first representatives open. The attempted full sweeps at 4:12, 4:14, 4:15 and 4:18 were interrupted and are not credited. Neither the root nor the unrestricted length range is closed.
+
+At two-T4 root 6400, second-index slices covered `[0,10500000)` for bridge 4:6 (target 1686, mate 4:7) with aggregate visits `1, 148707, 6912755, 18536071, 1534248, 2018, 0`, and `[0,14250000)` for 4:12 (target 1704, mate 4:13) with `1, 178742, 7483385, 18662456, 1231318, 1126, 0`. The vectors count the root once. Their suffixes are still open and the full-bank attempts for 4:20 and 4:21 were interrupted without credit.
+
+For the separate one-T5 pattern, the independently enumerated T5 bridge 5:252 (target 2520) and its mate 5:253 enter a rotation class already occupied by the first block. No disjoint second block can start in that class. The exact full-bank replay confirmed visits `1, 0, 0, 0, 0, 0, 0`. Neither root is closed.
