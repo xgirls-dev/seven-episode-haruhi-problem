@@ -1,0 +1,72 @@
+--- w8d6-budget-low-memory-third-series.cpp
++++ w8d6-budget-low-memory-first-series.cpp
+@@ -19,7 +19,7 @@
+ bool orient=true, census=false;
+ int lo=0,hi=-1;
+ int firstType=0,firstA=0,firstB=INT_MAX;
+-bool firstLog=false;
++bool firstLog=false, firstSeriesCapped=false;
+ int secondLo=0,secondHi=INT_MAX,thirdLo=0,thirdHi=INT_MAX;
+ bool reportSecond=false;
+ 
+@@ -380,6 +380,7 @@
+         try {
+             dfs(ids[code(v.end)],v.normal,n-1,D-b.d,E-b.e,Q-b.q,left);
+         }catch(const RootBudget&){
++            firstSeriesCapped=true;
+             cerr<<"root-skip "<<p<<" "<<i<<" "<<survivors-priorSurvivors<<" "<<budgetTick<<"\n";
+             survivors=priorSurvivors;
+             copy(begin(saved),end(saved),visits);
+@@ -445,6 +446,17 @@
+             require(0<=thirdLo&&thirdLo<thirdHi,"invalid third split");
+         }
+     }
++    const char* fs=getenv("FIRST_SERIES");
++    const char* fb=getenv("FIRST_SERIES_SECONDS");
++    require(bool(fs)==bool(fb),"first series needs a per-bridge budget");
++    if(fs){
++        require(U==54 && intermediate_bad && (mode=="two-t4" || mode=="one-t5")
++                && argc==6 && hi==lo+1 && !firstType && !firstLog && !rootSeconds
++                && !series && !thirdSeries && !sl && !sh && !tl && !th && !reportSecond
++                && !getenv("ROOT_ONLY"),"first series requires one unfiltered U54 bad-mode root");
++        rootSeconds=stoi(fb);
++        require(rootSeconds>=1,"invalid first-series budget");
++    }
+     transitions();bank(argv[1]);
+     if(tl)require(thirdHi<=int(blocks.size()),"third split outside filtered bank");
+     if(sl || sh)require(secondHi<=int(blocks.size()),"split lies outside the filtered bank");
+@@ -457,6 +469,34 @@
+     else if(mode=="one-t5")run(U,E,Q,7,5,0,1);
+     else require(false,"bad mode");
+     };
++    if(fs){
++        ifstream spec(fs);
++        require(bool(spec),"first series missing");
++        vector<pair<int,int>> items;
++        set<pair<int,int>> seen;
++        string line;
++        while(getline(spec,line)){
++            istringstream row(line);
++            int j,k;string extra;
++            require(bool(row>>j>>k)&&!(row>>extra),"bad first-series record");
++            require((j==3 || j==(mode=="two-t4"?4:5))&&k>=0&&k<int(edges[j][0].size())
++                && seen.insert({j,k}).second,"invalid or repeated bridge key");
++            items.push_back({j,k});
++        }
++        require(spec.eof()&&!items.empty(),"empty first series");
++        firstLog=true;
++        for(auto [j,k]:items){
++            firstType=j;firstA=k;firstB=k+1;firstSeriesCapped=false;
++            auto stamp=[&](ostream& o,const char* state){
++                o<<"first-series-"<<state<<" "<<j<<" "<<k<<endl;
++            };
++            stamp(cout,"start");stamp(cerr,"start");
++            execute();
++            const char* outcome=firstSeriesCapped?"capped":"done";
++            stamp(cout,outcome);stamp(cerr,outcome);
++        }
++        return 0;
++    }
+     if(!series&&!thirdSeries){execute();return 0;}
+     require(U==54&&(mode=="two-t4"||mode=="one-t5"),"series only replays U54 target patterns");
+     ifstream intervals(thirdSeries?thirdSeries:series);
