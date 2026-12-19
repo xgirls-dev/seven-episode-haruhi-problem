@@ -447,3 +447,5 @@ The remaining five weight-4 joins at two-T4 root 1047 replayed exactly under a 3
 Two-T4 root 1047: audited weight-3 keys [2](weight-eight-six-joins-u54-1047-two-t4-3-2-second.tsv) (207 exact slices, full coverage). Completed partitions add 1 first-join exclusions. The first-bridge ledger is now 50 of 52 exact. The global U54 frontier and overall length range are unchanged.
 
 Two-T4 root 1047: audited weight-3 keys [3](weight-eight-six-joins-u54-1047-two-t4-3-3-second.tsv) (207 exact slices, full coverage). Completed partitions add 1 first-join exclusions. The first-bridge ledger is now 51 of 52 exact. The global U54 frontier and overall length range are unchanged.
+
+Two-T4 root 1047: audited weight-3 keys [4](weight-eight-six-joins-u54-1047-two-t4-3-4-second.tsv) (207 exact slices, full coverage). Completed partitions add 1 first-join exclusions. The first-bridge ledger is now 52 of 52 exact. The global U54 frontier and overall length range are unchanged.
