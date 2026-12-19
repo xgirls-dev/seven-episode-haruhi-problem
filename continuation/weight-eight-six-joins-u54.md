@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,782 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,783 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,411 | 100 | 100 |
-| Five T3, one T5 | `[0,6511)` | 6,371 | 140 | 140 |
+| Five T3, one T5 | `[0,6511)` | 6,372 | 139 | 139 |
 
-Both broad sweeps have now attempted all roots. The latest work audited first-bridge subcases without adding whole-root exclusions. The [240-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest work completed the one-T5 exclusion at normalized root 6399. The [239-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -383,3 +383,9 @@ Root 6399 one-T5 weight-3 keys 2 and 4 are now exactly excluded by gap-free seco
 | [3:4](weight-eight-six-joins-u54-6399-one-t5-3-4-second.tsv) | `[0,20671735)` | 207 | `1, 6110, 2471055, 4587503, 174909, 12, 0` |
 
 Each vector counts the common root once. Unfinished slices supply no exclusion. Neither the whole root nor an unrestricted length is ruled out.
+
+#### One-T5 root 6399 closed
+
+The final two first joins have complete, gap-free second partitions. [Weight-3 key 0](weight-eight-six-joins-u54-6399-one-t5-3-0-second.tsv) finishes in 379 slices, visits `1, 37778, 15123937, 44270688, 3105542, 788, 0`; [weight-3 key 1](weight-eight-six-joins-u54-6399-one-t5-3-1-second.tsv) finishes in 398, visits `1, 37787, 15129901, 44295786, 3107974, 788, 0`. Both cover all 20,671,735 bank positions with no terminal. The seam between overlapping replay ranges for key 1 was checked separately at `[18550000,18560000)`; overlapping slices were not double-counted.
+
+All 304 first keys in the [root 6399 ledger](weight-eight-six-joins-u54-6399-first-coverage.tsv) are now exact for one-T5. The [direct root checker](audit-u54-direct-root-coverage.py) reconstructed their identities, independently credited the two full second partitions, and summed the normalized root vector `1, 5128379, 72867614, 148189322, 8747326, 1838, 0` with the common root counted once. Two-T4 at this start is still open. The unrestricted range remains 5,901–5,905 plays.
