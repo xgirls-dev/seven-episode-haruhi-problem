@@ -286,4 +286,18 @@ The earlier search excluded 4:0 in [the earlier checkpoint](https://github.com/x
 
 Four additional direct checks at this same two-T4 root also finished with independently matched target IDs. T3 3:3 (target 867) gave `1, 42, 1213, 1310, 2, 0, 0`, excluding its swap mate 3:5. The T3 pair 3:6 and 3:7 (targets 870 and 871) each gave `1, 0, 0, 0, 0, 0, 0` directly. T4 4:9 (target 1693) gave the same root-only vector, excluding its swap mate 4:11. All runs had zero terminals. In combination with the previously recorded exact split replays for 3:0 and 3:2 and their mates, every T3 first bridge at this two-T4 root now has a linked replay record in this checkpoint. The consolidated root totals remain unchanged pending the historical ledger audit.
 
+The 04:36 UTC pass directly checked five more T4 first bridges at two-T4 root 5732. Each target ID matched the independent permutation enumeration and each completed without a terminal.
+
+| First bridge | Target | Visits | Mate under the checked 5↔6 swap |
+| --- | ---: | --- | --- |
+| 4:8 | 1692 | `1, 24253, 863507, 1556263, 96482, 36, 0` | 4:10 |
+| 4:28 | 1720 | `1, 13937, 454550, 641801, 17455, 2, 0` | 4:34 |
+| 4:29 | 1721 | `1, 13328, 425000, 558684, 12899, 2, 0` | 4:35 |
+| 4:36 | 1728 | `1, 0, 0, 0, 0, 0, 0` | 4:37 |
+| 4:41 | 1737 | `1, 42, 1213, 583, 2, 0, 0` | 4:43 |
+
+The short repeat of 4:6 was interrupted and is not counted. It and its mate 4:7 are the one remaining T4 pair without a fresh complete record linked in this checkpoint. Earlier results for [4:6](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/65c212c578590394b09a60499ba8712fb88b0376) and [4:7](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/49bfb5961695194ac1fb495ffd90b4d9541e99b3) are reported summaries of exact split sweeps.
+
+The three published frontier snapshots [initial](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/2294dcf35d119064f845762d3e050b0490502a7c), [one two-T4 remaining](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/6816768dc6fddeccb3e20d7e64cedfe884f354c0), and [one-T5 cleared](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/d9788794e92c749d2c3158a1848bb8a9c2706ac7) lie on the same ancestry chain. Their sets are nested (two-T4/one-T5 counts: 41/57, 1/50, 1/0). Every row’s bank offset and spelling matched the independent ordered census. This checks the published ledger lineage, not the traversals underlying the initial snapshot.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
