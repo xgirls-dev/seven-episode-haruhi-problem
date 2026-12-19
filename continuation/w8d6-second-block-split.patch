@@ -1,0 +1,63 @@
+--- w8d6-budget-low-memory.cpp
++++ w8d6-budget-low-memory-second.cpp
+@@ -20,6 +20,8 @@
+ int lo=0,hi=-1;
+ int firstType=0,firstA=0,firstB=INT_MAX;
+ bool firstLog=false;
++int secondLo=0,secondHi=INT_MAX;
++bool reportSecond=false;
+ 
+ bool intermediate_bad=false;
+ vector<int> ordinal;
+@@ -280,6 +282,7 @@
+                 // usually aborts in a few bits when only a few candidates fit.
+                 if(opts.size()<=size_t(n<=3?48:16)) {
+                     for(int i:opts){
++                        if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates.at(ordinal[i]);
+                         bool hit=false;
+@@ -288,6 +291,7 @@
+                         Mask next=mask;for(int c:sh.classes)add(next,invClass[t][c]);
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
++                        if(reportSecond && n==Bn-1)cerr<<"second-index "<<i<<"\n";
+                         trace.push_back({j,t,i});
+                         dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                         trace.pop_back();
+@@ -310,6 +314,7 @@
+                     if(!disjoint(normalized,common[g]))continue;
+                     for(int k=g*Batch;k<min(int(opts.size()),(g+1)*Batch);++k){
+                         const int i=opts[k];
++                        if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates[ordinal[i]];
+                         if(!disjoint(normalized,sh.normal))continue;
+@@ -317,6 +322,7 @@
+                         for(int c:sh.classes)add(next,invClass[t][c]);
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
++                        if(reportSecond && n==Bn-1)cerr<<"second-index "<<i<<"\n";
+                         trace.push_back({j,t,i});
+                         dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                         trace.pop_back();
+@@ -411,7 +417,19 @@
+         int cap=intermediate_bad?(firstType==3?8:firstType==4?44:296):(firstType==3?24:firstType==4?120:720);
+         require(0<=firstA && firstA<firstB && firstB<=cap,"bad bridge range");
+     }else require(!getenv("FIRST_LO")&&!getenv("FIRST_HI"),"missing FIRST_TYPE");
++    const char* sl=getenv("SECOND_LO"),*sh=getenv("SECOND_HI");
++    reportSecond=getenv("REPORT_SECOND")!=nullptr;
++    if(sl || sh || reportSecond) {
++        require(firstType&&firstB==firstA+1&&!rootSeconds&&argc==6&&hi==lo+1,
++                "second controls require a single exact first bridge");
++    }
++    if(sl || sh) {
++        require(sl&&sh,"second split needs both endpoints");
++        secondLo=stoi(sl); secondHi=stoi(sh);
++        require(0<=secondLo&&secondLo<secondHi,"invalid second split");
++    }
+     transitions();bank(argv[1]);
++    if(sl || sh)require(secondHi<=int(blocks.size()),"split lies outside the filtered bank");
+     if(census)return 0;
+     if(mode=="marked-control") run(2,3,1,1,0,0,0);
+     else if(mode=="control") for(int j=3;j<=5;++j)run(0,0,0,2,j==3,j==4,j==5);
