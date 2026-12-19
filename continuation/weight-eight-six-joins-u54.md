@@ -475,3 +475,5 @@ A selected 18-second-per-key replay at two-T4 root 2314 added four weight-4 excl
 Two-T4 root 2314: audited weight-4 keys [18](weight-eight-six-joins-u54-2314-two-t4-4-18-second.tsv) (207 exact slices, full coverage). Completed partitions add 1 first-join exclusions. The first-bridge ledger is now 30 of 52 exact. The global U54 frontier and overall length range are unchanged.
 
 Two-T4 root 2314: audited weight-4 keys [20](weight-eight-six-joins-u54-2314-two-t4-4-20-second.tsv) (207 exact slices, full coverage). Completed partitions add 1 first-join exclusions. The first-bridge ledger is now 31 of 52 exact. The global U54 frontier and overall length range are unchanged.
+
+Two-T4 root 2314: audited weight-4 keys [24](weight-eight-six-joins-u54-2314-two-t4-4-24-second.tsv) (207 exact slices, full coverage) and [25](weight-eight-six-joins-u54-2314-two-t4-4-25-second.tsv) (207 exact slices, full coverage). Completed partitions add 2 first-join exclusions. The first-bridge ledger is now 33 of 52 exact. The global U54 frontier and overall length range are unchanged.
