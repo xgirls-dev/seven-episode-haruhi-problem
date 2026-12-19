@@ -247,3 +247,15 @@ Remaining second-index gaps: `[8898000,10300000)`, `[12290000,13000000)`, `[1484
 The narrow gap `[18975320,18976000)` at one-T5 root 6400, bridge pair 3:0/1, is fully accounted for. Exact second-index replays completed `[18975320,18975325)` (five slices, visits `1, 1, 446996, 2458764, 184113, 49, 0`) and `[18975326,18976000)` (337 slices, `1, 1, 3241, 7645, 101, 0, 0`). The intervening singleton 18975325 needed an independent third-index replay. Its [197 exact slices](weight-eight-six-joins-u54-6400-one-t5-third-18975325-coverage.tsv) partition the complete filtered bank `[0,20671735)`; their aggregate, counting the common first two blocks once, is `1, 1, 4392743, 30191030, 5071653, 16730, 0`. The [third-slice auditor](audit-u54-6400-third-slices.py) checks the specified second index against the trace, not just the selected interval.
 
 Exact second-index checks also advanced `[8898000,9298000)` (ten slices, `1, 12960, 3218648, 8406263, 641436, 379, 0`). The [updated second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) gives 946 disjoint rows spanning 17,149,735 bank positions. With the root counted once, the representative visits across credited positions are `1, 251159, 99176595, 360130189, 42540775, 96124, 0`. The remaining gaps are `[9298000,10300000)`, `[12290000,13000000)`, `[14840000,16500000)`, and `[18650000,18800000)`. The attempt starting at 18650000 did not finish its first slice. The bridge mate follows by the checked swap; neither this whole root nor any unrestricted length is ruled out by the partial partition.
+
+Exact second-index replay advanced the last one-T5 bridge pair at root 6400, 3:0/1. Each visit vector counts the root once.
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[9298000,9378000)` | 4 | `1, 3125, 1626470, 6518948, 889106, 1893, 0` |
+| `[12290000,12890000)` | 24 | `1, 11845, 3416328, 7593355, 533133, 272, 0` |
+| `[14840000,14880000)` | 1 | `1, 2519, 423967, 1435604, 219158, 380, 0` |
+| `[18653893,18660000)` | 34 | `1, 120, 22736, 19664, 279, 0, 0` |
+| `[18660000,18800000)` | 40 | `1, 2999, 826676, 1820289, 38736, 3, 0` |
+
+The [updated second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) records 1,049 disjoint rows covering 18,015,842 bank positions, with aggregate visits `1, 271767, 105492772, 377518049, 44221187, 98672, 0`. Remaining gaps: `[9378000,10300000)`, `[12890000,13000000)`, `[14880000,16500000)`, `[18650000,18653893)`. A [separate third-index replay](weight-eight-six-joins-u54-6400-one-t5-third-18653892-coverage.tsv) fixed second index 18653892 and finished 172 disjoint exact slices covering `[0,19640000)`, with visits `1, 1, 2884156, 20128710, 4662398, 22688, 0` counting the first two blocks once. The tail at third index 19640000 and above is still open, so the singleton has not been credited in the second-index ledger. No whole start or unrestricted playlist length is excluded by these splits.
