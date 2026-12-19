@@ -4,11 +4,11 @@ This is an **in-progress search record**, not a certificate or a new lower bound
 
 Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six long joins of total weight eight, excess 13, a combined ordinary-cycle and repeated-run budget of one, and no exceptional cycles. The start census was generated independently in Python and C++; both enumerations agreed on 5,885 normalized starts per join pattern.
 
-| Long-join pattern | Fully checked, no witness | Open |
+| Long-join pattern | Recorded exclusions | Open in published frontier |
 | --- | ---: | ---: |
-| Four T3, two T4 | 5,884 | 1 |
+| Four T3, two T4 | 5,885 | 0 |
 | Five T3, one T5 | 5,885 | 0 |
-| Total | 11,769 | 1 |
+| Total | 11,770 | 0 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -299,5 +299,7 @@ The 04:36 UTC pass directly checked five more T4 first bridges at two-T4 root 57
 The short repeat of 4:6 was interrupted and is not counted. It and its mate 4:7 are the one remaining T4 pair without a fresh complete record linked in this checkpoint. Earlier results for [4:6](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/65c212c578590394b09a60499ba8712fb88b0376) and [4:7](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/49bfb5961695194ac1fb495ffd90b4d9541e99b3) are reported summaries of exact split sweeps.
 
 The three published frontier snapshots [initial](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/2294dcf35d119064f845762d3e050b0490502a7c), [one two-T4 remaining](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/6816768dc6fddeccb3e20d7e64cedfe884f354c0), and [one-T5 cleared](https://github.com/xgirls-dev/seven-episode-haruhi-problem/commit/d9788794e92c749d2c3158a1848bb8a9c2706ac7) lie on the same ancestry chain. Their sets are nested (two-T4/one-T5 counts: 41/57, 1/50, 1/0). Every row’s bank offset and spelling matched the independent ordered census. This checks the published ledger lineage, not the traversals underlying the initial snapshot.
+
+The longer exact 04:36 replay of the last missing representative, T4 4:6 (target 1686), completed with visits `1, 123686, 5955062, 15475659, 1144717, 446, 0`. Its target matched independently and it produced no terminal paths. The verified swap supplies 4:7. The [26-pair ledger](weight-eight-six-joins-u53-5732-two-t4.tsv) records the join weight, representative key, mate key and seven visit counts (no header). Its SHA-256 is `55285591e48f7f13adee69beb1fd24051763d79bb38de7385f075b53acf5686b`. An independent permutation enumeration checked that the pairs cover every legal T3 and T4 first bridge exactly once. Summing each pair's traversal counts, with the common root counted once, gives `1, 4187656, 177907424, 576906974, 57353210, 41788, 0` as an orbit-weighted tally, not a single unsplit traversal. This reconciles two-T4 root 5732 and clears the published U53 frontier in both patterns. It does not recover the exact per-root logs behind the pre-checkpoint baseline, certify all roots independently, or remove 5,901 from the unrestricted range.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
