@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,710 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,716 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,381 | 130 | 130 |
-| Five T3, one T5 | `[0,6511)` | 6,329 | 182 | 182 |
+| Four T3, two T4 | `[0,6511)` | 6,383 | 128 | 128 |
+| Five T3, one T5 | `[0,6511)` | 6,333 | 178 | 178 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 2 two-T4 and 3 one-T5 exclusions. The [312-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 2 two-T4 and 4 one-T5 exclusions. The [306-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -114,3 +114,14 @@ The full vectors count the root once and cover the complete second-index bank. T
 At two-T4 root 6400, bridge 4:14 (target 1706, mate 4:16) completed both second-index groups: `[0,17760000)` in 74 exact slices (`1, 200064, 8595740, 21435935, 1430077, 1793, 0`), and `[17760000,20671735)` in 42 (`1, 46111, 3217976, 13624570, 1844789, 5611, 0`). The auditor found matching completion records for every interval in the final series. Together the groups partition the full bank; counting the root once gives `1, 246175, 11813716, 35060505, 3274866, 7404, 0`. The checked swap excludes its mate.
 
 Bridge 4:15 (target 1707, mate 4:17) finished all 87 second-index slices over the full bank, with `1, 68849, 3545124, 9178826, 700518, 1617, 0`. Fifteen of 26 bridge representatives are now excluded in this pattern. Single full sweeps for 4:26 and 4:27 were interrupted and not credited. The root and the overall length range remain open.
+
+Four more first-bridge pairs at two-T4 root 6400 are excluded:
+
+| Representative | Target | Swap mate | Exact visits |
+| --- | ---: | --- | --- |
+| 4:18 | 1710 | 4:19 | `1, 189750, 10485190, 31246348, 2512316, 3448, 0` |
+| 4:20 | 1712 | 4:22 | `1, 168542, 8288262, 22399042, 1770495, 2516, 0` |
+| 4:28 | 1720 | 4:34 | `1, 19693, 842436, 1558386, 50277, 2, 0` |
+| 4:29 | 1721 | 4:35 | `1, 18703, 772454, 1331415, 36133, 2, 0` |
+
+For 4:18, 60 audited slices covered `[0,13200000)` (`1, 178271, 8562821, 22384749, 1623172, 1678, 0`) and 50 covered `[13200000,20671735)` (`1, 11479, 1922369, 8861599, 889144, 1770, 0`); the full vector counts the shared root once. Bridge 4:20 used 94 exact slices covering the full bank. The 4:28 and 4:29 runs each covered the full bank directly. Nineteen of 26 representatives are now excluded; the seven remaining T4 keys are 21, 24, 25, 26, 27, 38 and 40. Neither root is closed.
