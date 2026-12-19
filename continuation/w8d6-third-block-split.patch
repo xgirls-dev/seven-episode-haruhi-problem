@@ -1,0 +1,43 @@
+--- w8d6-budget-low-memory-second-series.cpp
++++ w8d6-budget-low-memory-third.cpp
+@@ -20,7 +20,7 @@
+ int lo=0,hi=-1;
+ int firstType=0,firstA=0,firstB=INT_MAX;
+ bool firstLog=false;
+-int secondLo=0,secondHi=INT_MAX;
++int secondLo=0,secondHi=INT_MAX,thirdLo=0,thirdHi=INT_MAX;
+ bool reportSecond=false;
+ 
+ bool intermediate_bad=false;
+@@ -283,6 +283,7 @@
+                 if(opts.size()<=size_t(n<=3?48:16)) {
+                     for(int i:opts){
+                         if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
++                        if(n==Bn-2 && (i<thirdLo || i>=thirdHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates.at(ordinal[i]);
+                         bool hit=false;
+@@ -315,6 +316,7 @@
+                     for(int k=g*Batch;k<min(int(opts.size()),(g+1)*Batch);++k){
+                         const int i=opts[k];
+                         if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
++                        if(n==Bn-2 && (i<thirdLo || i>=thirdHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates[ordinal[i]];
+                         if(!disjoint(normalized,sh.normal))continue;
+@@ -430,7 +432,15 @@
+         secondLo=stoi(sl); secondHi=stoi(sh);
+         require(0<=secondLo&&secondLo<secondHi,"invalid second split");
+     }
++    const char* tl=getenv("THIRD_LO"),*th=getenv("THIRD_HI");
++    if(tl||th){
++        require(tl&&th&&sl&&sh&&secondHi==secondLo+1
++                && U==54&&(mode=="two-t4"||mode=="one-t5"),"third controls require a U54 second singleton");
++        thirdLo=stoi(tl);thirdHi=stoi(th);
++        require(0<=thirdLo&&thirdLo<thirdHi,"invalid third split");
++    }
+     transitions();bank(argv[1]);
++    if(tl)require(thirdHi<=int(blocks.size()),"third split outside filtered bank");
+     if(sl || sh)require(secondHi<=int(blocks.size()),"split lies outside the filtered bank");
+     if(census){require(!series,"census has no second slices");return 0;}
+     auto execute=[&](){
