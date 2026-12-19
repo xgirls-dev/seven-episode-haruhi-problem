@@ -421,3 +421,7 @@ The [first-bridge ledger](weight-eight-six-joins-u54-6399-first-coverage.tsv) co
 #### Two-T4 root 112 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-112-first-coverage.tsv) covers all 52 first keys. Fifty-one finished under the initial five-second per-key cap; the remaining weight-3 key 2 replayed exactly under a 35-second cap. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed all target identities and returned normalized root visits `1, 76874, 3112509, 5612450, 127334, 0, 0`, counting the common root once. This removes root 112 in the two-T4 pattern only; the one-T5 case at the same root remains open. The unrestricted length range is unchanged.
+
+#### Two-T4 root 208 first-join split
+
+The [first-bridge ledger](weight-eight-six-joins-u54-208-two-t4-first-coverage.tsv) records 41 exact zero-terminal replays at normalized root 208 (bank offset 1590569). With a five-second cap per key, the other 11 timed out and remain open: `3:2`, `3:3`, `4:2`, `4:3`, `4:12`, `4:13`, `4:20`, `4:26`, `4:27`, `4:32`, `4:38`. The [series auditor](audit-u54-first-series.py) validated scope and counters. The root itself remains open; the U54 frontier still has 237 starts and the unrestricted length range is unchanged.
