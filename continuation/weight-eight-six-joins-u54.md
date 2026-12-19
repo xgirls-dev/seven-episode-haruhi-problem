@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,725 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,733 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,383 | 128 | 128 |
-| Five T3, one T5 | `[0,6511)` | 6,342 | 169 | 169 |
+| Four T3, two T4 | `[0,6511)` | 6,388 | 123 | 123 |
+| Five T3, one T5 | `[0,6511)` | 6,345 | 166 | 166 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 0 two-T4 and 4 one-T5 exclusions. The [297-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [289-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -149,3 +149,9 @@ At two-T4 root 6400, bridge 4:40 (target 1736, mate 4:42) completed all 109 seco
 | `[19610000,19690000)` | 4 | `1, 1169, 49682, 85047, 2344, 0, 0` |
 
 The common root is counted once per group. Only `[19690000,20671735)` remains for this pair; the interrupted slice at 19,690,000 is uncredited. Twenty-five of 26 representatives are excluded, but both root entries remain open.
+
+## Two-T4 root 6400 closed
+
+The final two second-index groups for bridge 4:38 were `[19690000,19710000)` (80 exact slices, visits `1, 75, 1735870, 11271524, 1900753, 5060, 0`) and `[19710000,20671735)` (39 exact slices, `1, 2330, 108208, 156822, 3092, 0, 0`). Combined with the three preceding groups, they partition the full second-index bank. The full vector is `1, 339315, 18709927, 66107783, 8439112, 20799, 0`, with the root counted once, and the checked swap excludes 4:39.
+
+The [orbit ledger](weight-eight-six-joins-u54-6400-two-t4-orbits.tsv) records the exact vectors for all 26 representatives. The [independent coverage checker](audit-u54-6400-two-t4-orbits.py) reconstructs the occupied mask, all 52 admissible first bridges, and the swap orbits from the pinned census and permutation geometry. It rejects missing or duplicated keys or an incorrect mate. Doubling each suffix's visits and counting the fixed root once gives `1, 5977628, 310380048, 1271924058, 161063934, 404570, 0`, with no terminal. This is one completed normalized start, ordinal 6400 and bank row 19697574, in the two-T4 join pattern only. The separate one-T5 start at that ordinal remains open. The result does not rule out any unrestricted length.
