@@ -1,4 +1,5 @@
 bridge_weight	representative	target	mate	depth1	depth2	depth3	depth4	depth5	depth6	depth7
+3	2	866	4	1	61662	24965924	68102722	4394908	1651	0
 3	3	867	5	1	94	22953	4330	3	0	0
 3	6	870	7	1	0	0	0	0	0	0
 5	2	2162	4	1	26792	243523	421825	25693	0	0
