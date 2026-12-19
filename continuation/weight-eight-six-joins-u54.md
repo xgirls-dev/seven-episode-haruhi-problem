@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,721 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,725 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,383 | 128 | 128 |
-| Five T3, one T5 | `[0,6511)` | 6,338 | 173 | 173 |
+| Five T3, one T5 | `[0,6511)` | 6,342 | 169 | 169 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 0 two-T4 and 4 one-T5 exclusions. The [301-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 0 two-T4 and 4 one-T5 exclusions. The [297-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -139,3 +139,13 @@ At the two-T4 root 6400, three more T4-first representatives are excluded:
 | 4:27 | 1719 | 4:33 | `1, 66984, 3474859, 8782681, 542750, 1002, 0` |
 
 The 4:25 and 4:27 runs each finished 115 exact second-index slices. Bridge 4:26 finished 84 slices over `[0,15120000)` with visits `1, 181018, 7766342, 19330779, 1368019, 1617, 0` and 56 slices over `[15120000,20671735)` with `1, 82093, 4945264, 18885046, 2526385, 7495, 0`; the full bank vector counts the root once. The checked relabeling transfers each result to its mate. Twenty-four of 26 representatives are excluded, leaving just 4:38 and 4:40 in this root and join pattern. The unrestricted range is unchanged.
+
+At two-T4 root 6400, bridge 4:40 (target 1736, mate 4:42) completed all 109 second-index slices across the bank with visits `1, 61662, 3104775, 7875878, 528585, 167, 0`, ruling out both keys. The last pair, 4:38 (target 1734) and its mate 4:39, now has three audited groups:
+
+| Second-index interval | Exact slices | Visits |
+| --- | ---: | --- |
+| `[0,15010000)` | 79 | `1, 233905, 11273378, 32608512, 3151521, 5224, 0` |
+| `[15010000,19610000)` | 46 | `1, 101836, 5542789, 21985878, 3381402, 10515, 0` |
+| `[19610000,19690000)` | 4 | `1, 1169, 49682, 85047, 2344, 0, 0` |
+
+The common root is counted once per group. Only `[19690000,20671735)` remains for this pair; the interrupted slice at 19,690,000 is uncredited. Twenty-five of 26 representatives are excluded, but both root entries remain open.
