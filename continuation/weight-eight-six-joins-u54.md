@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,734 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,737 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,388 | 123 | 123 |
-| Five T3, one T5 | `[0,6511)` | 6,346 | 165 | 165 |
+| Four T3, two T4 | `[0,6511)` | 6,390 | 121 | 121 |
+| Five T3, one T5 | `[0,6511)` | 6,347 | 164 | 164 |
 
-Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [288-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [285-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -161,3 +161,7 @@ The [orbit ledger](weight-eight-six-joins-u54-6400-two-t4-orbits.tsv) records th
 The [first-bridge series patch](w8d6-first-bridge-series.patch), applied after the third-index series patch, reuses the loaded bank across selected first bridges. `FIRST_SERIES` supplies one weight/key pair per line, and `FIRST_SERIES_SECONDS` limits each bridge. Each replay starts with the same root and full second-index bank. A capped replay is discarded before the next bridge. The [auditor](audit-u54-6400-first-series.py) independently reconstructs the target and swap mate, checks both marker streams and exact visit summaries, and rejects terminal paths. It reproduced the published controls for 3:3, 3:6 and 5:252, excluded the budget-capped control for 3:0, omitted a deliberately truncated replay and rejected a wrong target.
 
 A six-second batch closed 10 new T5 representatives and capped nine selections, including T3:2. A second, three-second batch closed 10 more T5 representatives and capped 22. The [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now lists 23 of 152 representatives: two T3 and 21 T5, each covering its checked mate. The two unclosed T3 representatives are 3:0 and 3:2. No capped or partial bridge is credited. The one-T5 root and unrestricted range remain open.
+
+The next budgeted one-T5 series tested 35 fresh T5 first-bridge representatives. It completed 17 with no terminal and left 18 capped. The [one-T5 ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now accounts for 40 of 152 representatives, including the two previously closed T3 pairs.
+
+The remaining T3 choices were split by second-block index. At root 6400, 3:0 (target 864, mate 3:1) completed 26 slices covering `[0,5200000)`, with aggregate visits `1, 21346, 8574651, 19659387, 963188, 492, 0`. Bridge 3:2 (target 866, mate 3:4) completed 13 slices covering `[0,2600000)`, with `1, 26189, 8863013, 21687783, 1087545, 206, 0`. Both vectors count the common root once, and the checked swap applies to the corresponding mate. No interrupted slices count. Neither T3 pair nor the one-T5 root is closed.
