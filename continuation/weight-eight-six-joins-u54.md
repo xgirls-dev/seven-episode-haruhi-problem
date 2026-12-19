@@ -259,3 +259,18 @@ Exact second-index replay advanced the last one-T5 bridge pair at root 6400, 3:0
 | `[18660000,18800000)` | 40 | `1, 2999, 826676, 1820289, 38736, 3, 0` |
 
 The [updated second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) records 1,049 disjoint rows covering 18,015,842 bank positions, with aggregate visits `1, 271767, 105492772, 377518049, 44221187, 98672, 0`. Remaining gaps: `[9378000,10300000)`, `[12890000,13000000)`, `[14880000,16500000)`, `[18650000,18653893)`. A [separate third-index replay](weight-eight-six-joins-u54-6400-one-t5-third-18653892-coverage.tsv) fixed second index 18653892 and finished 172 disjoint exact slices covering `[0,19640000)`, with visits `1, 1, 2884156, 20128710, 4662398, 22688, 0` counting the first two blocks once. The tail at third index 19640000 and above is still open, so the singleton has not been credited in the second-index ledger. No whole start or unrestricted playlist length is excluded by these splits.
+
+At root 6400, one-T5 bridge pair 3:0/1, the final third-index tail `[19640000,20671735)` for second index 18653892 finished in 104 exact slices. The [complete partition](weight-eight-six-joins-u54-6400-one-t5-third-18653892-coverage.tsv) has 276 disjoint slices, with visits `1, 1, 3015706, 22884318, 5913601, 33549, 0` counting the common first two blocks once. The singleton is now credited as a third-partition row in the second-index ledger.
+
+Additional exact second-index groups (root counted once):
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[10200000,10300000)` | 4 | `1, 489, 102224, 90621, 305, 0, 0` |
+| `[12890000,13000000)` | 37 | `1, 1667, 1143911, 3879341, 266777, 163, 0` |
+| `[14880000,14918000)` | 19 | `1, 2217, 946380, 3799013, 867838, 3404, 0` |
+| `[15700000,15975000)` | 11 | `1, 9357, 2149746, 6491611, 594068, 280, 0` |
+| `[16300000,16500000)` | 20 | `1, 3721, 806904, 1643254, 60111, 0, 0` |
+| `[18650000,18653892)` | 49 | `1, 21, 469446, 2435205, 294412, 102, 0` |
+
+With the singleton and the contiguous lower slice, the late gap `[18650000,18800000)` is closed. The central gap `[12890000,13000000)` is also closed. The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) now records 1,190 disjoint rows covering 18,742,735 bank positions; aggregate representative visits are `1, 289240, 114127089, 418741412, 52218299, 136170, 0`. The only remaining gaps are `[9378000,10200000)`, `[14918000,15700000)`, `[15975000,16300000)`. The representative and its checked mate remain open until those gaps are exactly settled. The unrestricted length range is unchanged.
