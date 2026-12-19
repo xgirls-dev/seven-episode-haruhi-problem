@@ -328,3 +328,25 @@ Additional exact second-index replays (common root counted once):
 | `[15291920,15300000)` | 51 | `1, 75, 13952, 3102, 8, 0, 0` |
 
 The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) now contains 1,880 exact rows, covering 20,581,922 bank positions with representative visits `1, 337241, 132439664, 491299069, 62293856, 165027, 0`. Remaining gaps: `[9982587,10060000)`, `[10187600,10200000)`. This credits partial subtrees only; no whole start or unrestricted length is excluded by this update.
+
+Exact second-index replays for one-T5 root 6400, bridge pair 3:0/1 (root counted once):
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[9982587,9985380)` | 112 | `1, 112, 166813, 821382, 112729, 72, 0` |
+| `[9985381,10025000)` | 80 | `1, 833, 195693, 262769, 7658, 0, 0` |
+| `[10025000,10055800)` | 88 | `1, 915, 141238, 193930, 5698, 0, 0` |
+| `[10187600,10187687)` | 18 | `1, 2, 177256, 801869, 32754, 2, 0` |
+| `[10187688,10200000)` | 50 | `1, 132, 32974, 40410, 787, 0, 0` |
+
+The hard second index 10187687 is closed by a [complete third-index partition](weight-eight-six-joins-u54-6400-one-t5-third-10187687-coverage.tsv) of 173 exact slices, visits `1, 1, 1300416, 8797285, 1008638, 2192, 0`. It closes the gap that ended at 10200000. Second index 9985380 has a [third-index replay](weight-eight-six-joins-u54-6400-one-t5-third-9985380-coverage.tsv) of 173 exact slices covering `[0,20671735)`, visits `1, 1, 646864, 4477840, 1025489, 4701, 0`. It is fully credited.
+
+Additional second-index checks:
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[10055800,10055935)` | 9 | `1, 3, 883, 1118, 3, 0, 0` |
+| `[10055945,10060000)` | 102 | `1, 71, 14808, 22093, 88, 0, 0` |
+| `[10055935,10055944)` | 9 | `1, 3, 159172, 858995, 70724, 3, 0` |
+
+The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) now records 2,350 disjoint rows covering 20,671,734 bank positions, with representative visits `1, 339314, 135275781, 507576760, 64558424, 171997, 0`. The remaining gaps are `[10055944,10055945)`. The last pair remains open until all of them are audited. The unrestricted length range is unchanged.
