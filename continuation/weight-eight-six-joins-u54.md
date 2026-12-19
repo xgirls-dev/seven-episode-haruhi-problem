@@ -14,4 +14,15 @@ python3 continuation/audit-weight-eight-six-joins-roots.py 54 bank14-q0.tsv > u5
 
 The generator prunes when the seam count or deficit exceeds the allowed maximum, or a non-seam repeat occurs. Each quantity is nondecreasing from a block prefix to its descendants, so this is equivalent to filtering the original bank while keeping row order. As a control, `./corridor-blocks-filtered 13 bank13-q1.tsv 1 53` regenerated the established U53 bank byte for byte (SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`).
 
-The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde1969117f195b3be1eeeb66a6f73ed8dbdf03e`. The streaming census reports **1,619,569** resource-admissible starts before reversal and **6,511** normalized starts for each join multiset. Its ordered transcript SHA-256 is `d273bb184cd9f536afcb7d375626c83ea96fad51acb1dea6b51a80c41386e2ae`. The unmodified C999 engine in `54 census-bad` mode independently reported the same 6,511 ordered starts and summary, compared byte for byte after moving its summary line after the start rows. The full C++ transcript SHA-256 is `7682b06a619e14f10629ce66f954660089e39a8d879a0a1b2b4fb2e2c7bf9189`. No traversal or exclusion is claimed yet. Next check: run exact slices in both patterns.
+The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde1969117f195b3be1eeeb66a6f73ed8dbdf03e`. The streaming census reports **1,619,569** resource-admissible starts before reversal and **6,511** normalized starts for each join multiset. Its ordered transcript SHA-256 is `d273bb184cd9f536afcb7d375626c83ea96fad51acb1dea6b51a80c41386e2ae`. The unmodified C999 engine in `54 census-bad` mode independently reported the same 6,511 ordered starts and summary, compared byte for byte after moving its summary line after the start rows. The full C++ transcript SHA-256 is `7682b06a619e14f10629ce66f954660089e39a8d879a0a1b2b4fb2e2c7bf9189`.
+
+## Exact replay checkpoint
+
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 1,154 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+
+| Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
+| --- | --- | ---: | ---: | ---: |
+| Four T3, two T4 | `[0,701)` | 668 | 33 | 5,843 |
+| Five T3, one T5 | `[0,518)` | 486 | 32 | 6,025 |
+
+The first interrupted ordinals are 701 and 518 respectively. The earlier capped roots are the ordinals missing from the ledger within each examined prefix. These counts do not change the unrestricted range of 5,901–5,905.
