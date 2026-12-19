@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,884 | 1 |
-| Total | 11,768 | 2 |
+| Five T3, one T5 | 5,885 | 0 |
+| Total | 11,769 | 1 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -265,5 +265,7 @@ The 03:36 UTC pass completed slices `[8000000,9000000)`, `[14000000,15000000)`, 
 The 03:46 UTC pass finished second-block slices `[13000000,13500000)`, `[13500000,14000000)`, and `[18000000,19000000)` at one-T5 start 5732, bridge 3:0 (target 864). Exact visits respectively were `1, 17714, 4367616, 13383302, 1946240, 2197, 0`; `1, 10854, 4456604, 15762362, 1747924, 1054, 0`; `1, 10531, 2753069, 3856750, 73397, 0, 0` with independently matched target and zero terminal paths. Cumulative coverage is `[0,17000000)` and `[18000000,19000000)`. The uncredited gaps remain `[17000000,18000000)` and `[19000000,20334270)`; no interrupted slice is counted. Overall length bounds are unchanged.
 
 The 03:56 UTC pass completed second-block ranges `[17000000,17500000)`, `[17500000,18000000)`, `[19000000,19139041)`, `[19139042,19500000)`, and `[19500000,20334270)` at one-T5 start 5732, bridge 3:0 (target 864). Their visits were `1, 10728, 5880118, 26532980, 4587840, 6988, 0`; `1, 8999, 6161806, 23155691, 2273164, 1597, 0`; `1, 2267, 1415848, 2952287, 116972, 20, 0`; `1, 779, 233794, 321289, 6316, 0, 0`; `1, 1038, 403124, 465172, 3101, 0, 0` respectively. Independent target checks matched and no terminal paths occurred. Together with prior ranges, only the single second-block index `19139041` remains. The full `[19000000,19500000)` run was interrupted and is not credited. The overall length bounds are unchanged.
+
+The 04:06 UTC pass completed the last second-block index `[19139041,19139042)` at start 5732, one-T5 bridge 3:0 (target 864), with visits `1, 1, 6262028, 40953040, 5400816, 3692, 0`. The target audit matched and the sole second block led to zero terminal paths. Combined with the previously checked complementary ranges, 3:0 and its verified swap mate 3:1 are excluded. This closes the published one-T5 U53 frontier: all 5,885 normalized starts have recorded exclusions for this branch. A standalone replay certificate and reconciliation of the separate two-T4 ledger are not asserted here. This is not a new unrestricted length bound.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
