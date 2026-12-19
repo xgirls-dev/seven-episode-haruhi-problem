@@ -7,8 +7,8 @@ Scope: a 5,901-play candidate with a class-disjoint seven-block open path, six l
 | Long-join pattern | Fully checked, no witness | Open |
 | --- | ---: | ---: |
 | Four T3, two T4 | 5,884 | 1 |
-| Five T3, one T5 | 5,870 | 15 |
-| Total | 11,754 | 16 |
+| Five T3, one T5 | 5,871 | 14 |
+| Total | 11,755 | 15 |
 
 [Open starts by census ordinal](weight-eight-six-joins-u53-frontier.tsv) records which starts are still outstanding and identifies their first-block spellings. A start is credited only when its entire traversal finishes, or all its first joins are covered. For a first join split further by the spelling of its next block, the audited intervals must cover the entire bank. A timeout or partial traversal does not count toward the exclusion.
 
@@ -189,5 +189,7 @@ The 23:46 UTC pass excluded one-T5 start 3120 by completing its final T3-first b
 Further exact prefixes from the 23:46 UTC pass: at 4475 (offset 16516387) T3-first `[0,3)` completed with visits `1, 44566, 11009269, 28865691, 2998934, 2094, 0`; at 5125 (offset 17215816) T3-first `[0,4)` completed with visits `1, 56147, 8349253, 23296588, 4183531, 5956, 0`. Neither had a terminal path. The independently generated bridge order matched both traces; nothing from either next interrupted bridge is credited. The published frontier count is unchanged.
 
 The 23:56 UTC pass excluded both one-T5 starts 4475 and 5125. At 4475, all T5-first bridges gave visits `1, 2491572, 12417176, 14878832, 1108770, 604, 0` and the T3-first remainder `[3,8)` gave `1, 23315, 5722107, 12557997, 858912, 399, 0`. At 5125, all T5-first bridges gave `1, 1667723, 7015536, 9391035, 1277593, 1988, 0` and the T3-first remainder `[4,8)` gave `1, 7376, 1444677, 3411093, 474188, 568, 0`. Every new completion matched the independently reconstructed bridge order; no terminal paths appeared. With the preceding exact prefixes, both roots have full coverage. The published one-T5 frontier now has 15 starts. The unrestricted length range is unchanged.
+
+The 00:06 UTC pass excluded one-T5 start 5201 (offset 17312552): all T3-first bridges gave visits `1, 61384, 12599009, 34203428, 5550119, 8925, 0`; all T5-first bridges gave `1, 1733504, 7949845, 10666071, 1361967, 2679, 0`. Both matched independently reconstructed targets and completed with zero terminal paths. At 5207 (offset 17325594), T5-first indices `[0,83)` were independently audited with visits `1, 2583877, 14702847, 22509305, 2522476, 4426, 0`. Bridge 5:83 (target 2303) interrupted, so it is not credited. The published one-T5 frontier has 14 starts. The unrestricted length range is unchanged.
 
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
