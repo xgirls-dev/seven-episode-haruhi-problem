@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,733 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,734 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,388 | 123 | 123 |
-| Five T3, one T5 | `[0,6511)` | 6,345 | 166 | 166 |
+| Five T3, one T5 | `[0,6511)` | 6,346 | 165 | 165 |
 
-Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [289-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [288-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -155,3 +155,9 @@ The common root is counted once per group. Only `[19690000,20671735)` remains fo
 The final two second-index groups for bridge 4:38 were `[19690000,19710000)` (80 exact slices, visits `1, 75, 1735870, 11271524, 1900753, 5060, 0`) and `[19710000,20671735)` (39 exact slices, `1, 2330, 108208, 156822, 3092, 0, 0`). Combined with the three preceding groups, they partition the full second-index bank. The full vector is `1, 339315, 18709927, 66107783, 8439112, 20799, 0`, with the root counted once, and the checked swap excludes 4:39.
 
 The [orbit ledger](weight-eight-six-joins-u54-6400-two-t4-orbits.tsv) records the exact vectors for all 26 representatives. The [independent coverage checker](audit-u54-6400-two-t4-orbits.py) reconstructs the occupied mask, all 52 admissible first bridges, and the swap orbits from the pinned census and permutation geometry. It rejects missing or duplicated keys or an incorrect mate. Doubling each suffix's visits and counting the fixed root once gives `1, 5977628, 310380048, 1271924058, 161063934, 404570, 0`, with no terminal. This is one completed normalized start, ordinal 6400 and bank row 19697574, in the two-T4 join pattern only. The separate one-T5 start at that ordinal remains open. The result does not rule out any unrestricted length.
+
+## One-T5 first-bridge replay at root 6400
+
+The [first-bridge series patch](w8d6-first-bridge-series.patch), applied after the third-index series patch, reuses the loaded bank across selected first bridges. `FIRST_SERIES` supplies one weight/key pair per line, and `FIRST_SERIES_SECONDS` limits each bridge. Each replay starts with the same root and full second-index bank. A capped replay is discarded before the next bridge. The [auditor](audit-u54-6400-first-series.py) independently reconstructs the target and swap mate, checks both marker streams and exact visit summaries, and rejects terminal paths. It reproduced the published controls for 3:3, 3:6 and 5:252, excluded the budget-capped control for 3:0, omitted a deliberately truncated replay and rejected a wrong target.
+
+A six-second batch closed 10 new T5 representatives and capped nine selections, including T3:2. A second, three-second batch closed 10 more T5 representatives and capped 22. The [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now lists 23 of 152 representatives: two T3 and 21 T5, each covering its checked mate. The two unclosed T3 representatives are 3:0 and 3:2. No capped or partial bridge is credited. The one-T5 root and unrestricted range remain open.
