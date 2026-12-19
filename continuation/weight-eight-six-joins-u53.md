@@ -216,4 +216,6 @@ The 01:36 UTC pass completed all eight T3-first bridges at one-T5 start 3210 (of
 
 At one-T5 start 5440 (offset 17912047), T5-first indices `[0,114)` completed with visits `1, 5937913, 36468519, 52267338, 3695206, 3333, 0` and independently matched targets. Bridge 5:114 (target 370) interrupted and is not credited. The published frontier has 11 one-T5 starts. Unrestricted length bounds are unchanged.
 
+The 01:46 UTC pass completed T5-first indices `[114,296)` at start 5440 with visits `1, 10218366, 59788026, 77808119, 4898457, 3557, 0`. Together with the prior prefix, this covers all T5-first bridges. T3-first `[0,2)` completed without any second-block visit. Both traces matched independently reconstructed targets and showed no terminal paths. T3-first bridge 3:2 (target 4092) was interrupted; T3-first `[2,8)` remains open. Published start counts and unrestricted bounds are unchanged.
+
 Bank used for this checkpoint: 20,334,270 eligible words; SHA-256 `136d5e8bf0bb32a91e5dd2fab0470c3d39581bb344120eb0ab4eccb5298d7b16`. Frontier snapshot from the two-T4 audit at 18:07 UTC and the one-T5 audit at 00:07 UTC. No shorter word was found in the completed searches. The unrestricted range remains **5,901–5,905**.
