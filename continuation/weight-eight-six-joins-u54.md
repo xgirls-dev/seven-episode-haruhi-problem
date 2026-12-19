@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,716 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,717 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,383 | 128 | 128 |
-| Five T3, one T5 | `[0,6511)` | 6,333 | 178 | 178 |
+| Five T3, one T5 | `[0,6511)` | 6,334 | 177 | 177 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries added 2 two-T4 and 4 one-T5 exclusions. The [306-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest selected retries added 0 two-T4 and 1 one-T5 exclusions. The [305-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -125,3 +125,7 @@ Four more first-bridge pairs at two-T4 root 6400 are excluded:
 | 4:29 | 1721 | 4:35 | `1, 18703, 772454, 1331415, 36133, 2, 0` |
 
 For 4:18, 60 audited slices covered `[0,13200000)` (`1, 178271, 8562821, 22384749, 1623172, 1678, 0`) and 50 covered `[13200000,20671735)` (`1, 11479, 1922369, 8861599, 889144, 1770, 0`); the full vector counts the shared root once. Bridge 4:20 used 94 exact slices covering the full bank. The 4:28 and 4:29 runs each covered the full bank directly. Nineteen of 26 representatives are now excluded; the seven remaining T4 keys are 21, 24, 25, 26, 27, 38 and 40. Neither root is closed.
+
+At two-T4 root 6400, 4:21 (target 1713, swap mate 4:23) closed in 104 exact second-index slices with full vector `1, 66420, 3686899, 9509803, 695971, 1496, 0`. Bridge 4:24 (target 1716, mate 4:30) closed in two groups: `[0,19600000)` in 98 slices with visits `1, 156282, 7098034, 17809821, 1261931, 1398, 0`, and `[19600000,20671735)` in 36 with `1, 844, 706439, 3784083, 424811, 1190, 0`. Together these groups partition the bank and give `1, 157126, 7804473, 21593904, 1686742, 2588, 0`, counting the common root once.
+
+Twenty-one of 26 representatives are excluded. The five remaining T4 keys are 25, 26, 27, 38 and 40; the last two full-bank attempts hit the process cap and were not credited. Both roots and the unrestricted range remain open.
