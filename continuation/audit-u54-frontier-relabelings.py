@@ -69,3 +69,23 @@ for r in csv.DictReader(ns.frontier.open(),delimiter='\t'):
 
 print("frontier-counts",checked["two-t4"],checked["one-t5"],sep="\t")
 for pat in ("one-t5","two-t4"): pass_scan(6400,pat,"5A5A5A5A5",0,0,0)
+
+# A pure relabeling between different roots must carry the full ending
+# permutation to the other ending permutation. Relabeling each ending
+# to identity is a canonical choice; compare masks and the search profile.
+canonical = {}
+for line in census[5:]:
+    tag, root, offset, d, e, q, rank, spell = line.split()
+    if tag != "root" or int(q) != 0:
+        raise ValueError("unexpected census root")
+    end, mask = rec(spell)
+    inverse = {symbol: i for i, symbol in enumerate(end)}
+    normalized = frozenset(cls(tuple(inverse[x] for x in w)) for w in mask)
+    if len(normalized) != len(mask) or len(mask) != 30 + 11*int(d) - 6*int(e):
+        raise ValueError("invalid census geometry")
+    canonical.setdefault((d, e, q, rank, normalized), []).append(int(root))
+duplicates = [v for v in canonical.values() if len(v) > 1]
+print("canonical-census-profiles", sum(map(len, canonical.values())), len(canonical),
+      len(duplicates), sep="\t")
+for group in duplicates:
+    print("canonical-profile-duplicates", *group, sep="\t")
