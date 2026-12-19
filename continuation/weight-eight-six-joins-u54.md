@@ -25,7 +25,7 @@ The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) reco
 | Four T3, two T4 | `[0,6511)` | 6,398 | 113 | 113 |
 | Five T3, one T5 | `[0,6511)` | 6,356 | 155 | 155 |
 
-Both broad sweeps have now attempted all roots. The latest selected retries timed out before adding any exact root exclusions. The [268-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest work audited partial starts without adding whole-root exclusions. The [268-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -274,3 +274,22 @@ Additional exact second-index groups (root counted once):
 | `[18650000,18653892)` | 49 | `1, 21, 469446, 2435205, 294412, 102, 0` |
 
 With the singleton and the contiguous lower slice, the late gap `[18650000,18800000)` is closed. The central gap `[12890000,13000000)` is also closed. The [second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) now records 1,190 disjoint rows covering 18,742,735 bank positions; aggregate representative visits are `1, 289240, 114127089, 418741412, 52218299, 136170, 0`. The only remaining gaps are `[9378000,10200000)`, `[14918000,15700000)`, `[15975000,16300000)`. The representative and its checked mate remain open until those gaps are exactly settled. The unrestricted length range is unchanged.
+
+At root 6400, one-T5 bridge pair 3:0/1, second index 14918223 was isolated between exact second-index slices. Its [173 audited third-index slices](weight-eight-six-joins-u54-6400-one-t5-third-14918223-coverage.tsv) partition all `[0,20671735)` bank positions. Counting the common first two blocks once, exact visits are `1, 1, 498671, 3622510, 1124051, 9061, 0`. The cap at that second index is resolved and the singleton is now credited in the second-index ledger.
+
+The separate singleton 9389318 is also exact: its [complete third-index replay](weight-eight-six-joins-u54-6400-one-t5-third-9389318-coverage.tsv) covers the bank in 173 disjoint slices, vector `1, 1, 362653, 2384254, 300541, 465, 0`. It is credited separately, counting the common first two blocks once.
+
+Other exact second-index replays (root counted once):
+
+| Interval | Finished slices | Aggregate visits |
+| --- | ---: | --- |
+| `[9378000,9389318)` | 91 | `1, 233, 95701, 373535, 15799, 0, 0` |
+| `[9389319,9500000)` | 32 | `1, 3667, 757577, 1674594, 126447, 34, 0` |
+| `[9650000,9750000)` | 20 | `1, 2784, 655544, 1453700, 94137, 39, 0` |
+| `[9750000,9930000)` | 18 | `1, 8272, 1662835, 4739478, 633515, 849, 0` |
+| `[14918000,14918223)` | 23 | `1, 12, 86787, 546550, 107199, 132, 0` |
+| `[14918224,15033224)` | 23 | `1, 3915, 1334958, 4090109, 452047, 1085, 0` |
+| `[15300000,15700000)` | 27 | `1, 8328, 2195657, 4748385, 279474, 123, 0` |
+| `[16100000,16300000)` | 34 | `1, 3266, 899036, 1718797, 45108, 0, 0` |
+
+The [updated second-index ledger](weight-eight-six-joins-u54-6400-one-t5-second-coverage.tsv) has 1,460 disjoint rows covering 19,859,959 bank positions. Covered representative visits are `1, 319719, 122676508, 444093324, 55396617, 147958, 0` with the root counted once. Remaining gaps: `[9500000,9650000)`, `[9930000,10200000)`, `[15033224,15300000)`, `[15975000,16100000)`. The representative and its mate are not yet excluded in full. No new whole-root retry was counted and no unrestricted length bound changed.
