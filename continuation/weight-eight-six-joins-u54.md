@@ -372,3 +372,14 @@ The [relabeling census](audit-u54-frontier-relabelings.py) tested every pure sym
 Capped whole-start retries did not produce another exact root. Splitting root 6399 (bank offset 19697573) by its first long join did produce reproducible exclusions without relying on any relabeling. The [first-bridge ledger](weight-eight-six-joins-u54-6399-first-coverage.tsv) records 12 of 52 checked exact keys for two-T4 (4 weight-3 and 8 weight-4), and 72 of 304 for one-T5 (3 weight-3 and 69 weight-5). The [generic series auditor](audit-u54-first-series.py) verifies the pinned census, actual root and first-bridge target, consistent markers, and zero terminal count. It gave no credit to capped or unfinished keys and rejected deliberately mismatched root and target controls. Neither whole start is closed. The unrestricted length range is unchanged.
 
 At root 6399 (bank offset 19697573), every one of the 296 weight-5 first joins is now exactly excluded in the one-T5 pattern. A 15-second retry also excluded weight-3 key 6. Only four first-bridge keys remain in that pattern: weight-3 keys 0, 1, 2, and 4. The separate two-T4 replay excluded 16 additional weight-4 keys, taking its exact total to 28 of 52. The [first-bridge ledger](weight-eight-six-joins-u54-6399-first-coverage.tsv) contains 300 of 304 one-T5 keys and 28 of 52 two-T4 keys; neither whole root is credited. The four capped one-T5 keys can now be split by second-block index. No unrestricted playlist length is ruled out by this update.
+
+Root 6399 one-T5 weight-3 keys 2 and 4 are now exactly excluded by gap-free second-index partitions. The [direct root checker](audit-u54-direct-root-coverage.py) independently checked every target and allowed only complete, nonoverlapping second-index series to supply a first-bridge result. This brings the [first-bridge ledger](weight-eight-six-joins-u54-6399-first-coverage.tsv) to 302 of 304 one-T5 keys. The two surviving first-bridge checks are keys 0 and 1; each has a partial exact second-index ledger below.
+
+| First bridge | Audited prefix | Exact slices | Aggregate visits |
+| --- | --- | ---: | --- |
+| [3:0](weight-eight-six-joins-u54-6399-one-t5-3-0-second.tsv) | `[0,18950000)` | 235 | `1, 36587, 12904858, 33261660, 2160136, 601, 0` |
+| [3:1](weight-eight-six-joins-u54-6399-one-t5-3-1-second.tsv) | `[0,18550000)` | 221 | `1, 35483, 11863319, 28376381, 1512333, 294, 0` |
+| [3:2](weight-eight-six-joins-u54-6399-one-t5-3-2-second.tsv) | `[0,20671735)` | 207 | `1, 6098, 2471879, 4583775, 174614, 12, 0` |
+| [3:4](weight-eight-six-joins-u54-6399-one-t5-3-4-second.tsv) | `[0,20671735)` | 207 | `1, 6110, 2471055, 4587503, 174909, 12, 0` |
+
+Each vector counts the common root once. Unfinished slices supply no exclusion. Neither the whole root nor an unrestricted length is ruled out.
