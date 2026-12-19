@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,750 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,751 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
 | Four T3, two T4 | `[0,6511)` | 6,396 | 115 | 115 |
-| Five T3, one T5 | `[0,6511)` | 6,354 | 157 | 157 |
+| Five T3, one T5 | `[0,6511)` | 6,355 | 156 | 156 |
 
-Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [272-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest runs added 5 two-T4 exclusions (one composed from audited bridge splits) and 3 one-T5 exclusions. The [271-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -209,3 +209,7 @@ For the hard second singleton 19697574 at 3:0/1, three exact third-index groups 
 Nine of ten T5 retries finished exactly at the 15-second budget; the [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now records 141 of 152 exact representatives. Ten T5 representatives and T3:0 remain open.
 
 For 3:0/1, the hard second singleton 19697574 is now fully excluded. The final third-index gap `[12000000,15000000)` finished in 75 exact slices with `1, 1, 1701472, 12614070, 2556832, 6604, 0`. The checked groups form a gap-free third-index partition and give `1, 1, 9047766, 74280316, 14079376, 44854, 0` counting the common first two blocks once. This completes the singleton, not the whole bridge. Exact second-index slices also advanced coverage over `[7500000,8050000)` (11 slices, `1, 16072, 4520902, 12420722, 1016014, 914, 0`) and `[18630000,18646000)` (two, `1, 703, 735817, 5369517, 1293769, 5761, 0`). The remaining second-index gaps are `[8050000,13500000)`, `[14100000,17000000)` and `[18646000,19200000)`.
+
+All seven representatives in the latest 20-second T5 retry finished with no terminal. The [one-T5 orbit ledger](weight-eight-six-joins-u54-6400-one-t5-orbits.tsv) now contains 148 of 152 exact representatives. Only T5 keys 0, 6 and 78, and T3 key 0, remain; each represents a checked swap pair.
+
+For T3:0/1, the following second-index ranges finished exactly: `[10500000,11085000)` (nine slices, visits `1, 8381, 6607910, 18629931, 1139573, 1160, 0`), `[14100000,14520000)` (six, `1, 17447, 4241486, 14087026, 2099840, 2683, 0`), and `[19000000,19200000)` (40, `1, 1905, 459039, 575856, 4359, 0, 0`). Each vector counts the common root once. The remaining second-index gaps are `[8050000,10500000)`, `[11085000,13500000)`, `[14520000,17000000)` and `[18646000,19000000)`. No unrestricted length changes.
