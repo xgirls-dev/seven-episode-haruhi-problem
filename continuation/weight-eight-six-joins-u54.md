@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,793 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,794 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,421 | 90 | 90 |
+| Four T3, two T4 | `[0,6511)` | 6,422 | 89 | 89 |
 | Five T3, one T5 | `[0,6511)` | 6,372 | 139 | 139 |
 
-Both broad sweeps have now attempted all roots. The latest work completed the one-T5 exclusion at normalized root 6399. The [229-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest work completed the one-T5 exclusion at normalized root 6399. The [228-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -527,3 +527,7 @@ Two-T4 root 519: the 18-second restricted first series added 10 audited exclusio
 Two-T4 root 519: the 39-second restricted first series closed all six remaining weight-four keys. The [first-bridge ledger](weight-eight-six-joins-u54-519-two-t4-first-coverage.tsv) is now 50 of 52 exact. Weight-three keys `3:2` and `3:3` timed out and still need exact partitions. The global frontier and length range are unchanged.
 
 Two-T4 root 519: audited weight-3 keys [2](weight-eight-six-joins-u54-519-two-t4-3-2-second.tsv) (207 exact slices, full coverage) and [3](weight-eight-six-joins-u54-519-two-t4-3-3-second.tsv) (207 exact slices, full coverage). Completed partitions add 2 first-join exclusions. The first-bridge ledger is now 52 of 52 exact. The global U54 frontier and overall length range are unchanged.
+
+#### Two-T4 root 519 closed
+
+The [first-bridge ledger](weight-eight-six-joins-u54-519-two-t4-first-coverage.tsv) covers all 52 keys. The final two weight-three keys each have complete exact second-index partitions. The [direct checker](audit-u54-direct-root-coverage.py) verified their sums against the first-bridge ledger and reconstructed the normalized root vector `1, 683731, 31553532, 96942647, 7080513, 1976, 0`, counting the common root once. This excludes 519 only in the two-T4 pattern; the one-T5 case and unrestricted length range remain open.
