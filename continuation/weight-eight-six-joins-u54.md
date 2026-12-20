@@ -711,3 +711,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-1470-two-t4-first-coverage.
 Two-T4 root 2260: The seven-second initial pass audited 42 joins; ten capped joins remain open. The [first-bridge ledger](weight-eight-six-joins-u54-2260-two-t4-first-coverage.tsv) records the exact rows. `3:0`, `3:2`, `3:3`, `4:2`, `4:6`, `4:8`, `4:14`, `4:26`, `4:27`, `4:32` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 2260: The targeted 23-second-per-key pass verified five more weight-four joins. The other two tested joins capped and were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2260-two-t4-first-coverage.tsv) covers 47 of 52 keys. `3:0`, `3:2`, `3:3`, `4:8`, `4:26` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 2260: The targeted 58-second-per-key pass verified four more joins, leaving one capped join open. The [first-bridge ledger](weight-eight-six-joins-u54-2260-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:2` remain open. The global frontier and length range are unchanged.
