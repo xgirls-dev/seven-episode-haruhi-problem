@@ -953,3 +953,5 @@ Two-T4 root 5229: bounded seven-second per-key pass The [first-bridge ledger](we
 The [first-bridge ledger](weight-eight-six-joins-u54-5229-two-t4-first-coverage.tsv) covers all 52 keys. bounded 60-second per-key follow-up The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 45267, 1219871, 4616700, 1016621, 1002, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
 
 Two-T4 root 5230: bounded seven-second per-key pass The [first-bridge ledger](weight-eight-six-joins-u54-5230-two-t4-first-coverage.tsv) covers 47 of 52 keys. `3:0`, `4:6`, `4:22`, `4:26`, `4:28` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 5230: bounded 30-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-5230-two-t4-first-coverage.tsv) covers 51 of 52 keys. `4:6` remain open. The global frontier and length range are unchanged.
