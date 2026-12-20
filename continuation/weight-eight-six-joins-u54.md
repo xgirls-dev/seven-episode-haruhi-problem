@@ -887,3 +887,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-3793-two-t4-first-coverage.
 Two-T4 root 3808: bounded first-bridge audit (7 seconds per key) The [first-bridge ledger](weight-eight-six-joins-u54-3808-two-t4-first-coverage.tsv) covers 44 of 52 keys. `3:0`, `3:2`, `3:3`, `4:2`, `4:6`, `4:8`, `4:26`, `4:32` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 3808: bounded rerun of missing first bridges (27 seconds per key) The [first-bridge ledger](weight-eight-six-joins-u54-3808-two-t4-first-coverage.tsv) covers 49 of 52 keys. `3:2`, `3:3`, `4:26` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 3808: bounded rerun of missing first bridges (65 seconds per key) The [first-bridge ledger](weight-eight-six-joins-u54-3808-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:2` remain open. The global frontier and length range are unchanged.
