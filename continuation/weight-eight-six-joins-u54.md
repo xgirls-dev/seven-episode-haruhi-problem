@@ -877,3 +877,5 @@ Two-T4 root 3790: bounded first-bridge audit (7 seconds per key) The [first-brid
 #### Two-T4 root 3790 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-3790-two-t4-first-coverage.tsv) covers all 52 keys. bounded rerun of final first bridge 3:2 (45 seconds) The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 68053, 1862869, 8900659, 2030183, 4308, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
+
+Two-T4 root 3793: bounded first-bridge audit (7 seconds per key) The [first-bridge ledger](weight-eight-six-joins-u54-3793-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:2` remain open. The global frontier and length range are unchanged.
