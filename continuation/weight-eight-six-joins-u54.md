@@ -973,3 +973,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-5283-two-t4-first-coverage.
 Two-T4 root 5284: bounded seven-second per-key pass The [first-bridge ledger](weight-eight-six-joins-u54-5284-two-t4-first-coverage.tsv) covers 43 of 52 keys. `3:2`, `3:3`, `3:4`, `4:8`, `4:9`, `4:12`, `4:13`, `4:26`, `4:27` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 5284: bounded 20-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-5284-two-t4-first-coverage.tsv) covers 49 of 52 keys. `3:2`, `3:3`, `4:26` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 5284: bounded 60-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-5284-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:2` remain open. The global frontier and length range are unchanged.
