@@ -1017,3 +1017,5 @@ Two-T4 root 6132: bounded seven-second per-key pass The [first-bridge ledger](we
 #### Two-T4 root 6132 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-6132-two-t4-first-coverage.tsv) covers all 52 keys. independently audited all 207 second-index slices for first bridge 3:2 The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 36561, 1014602, 5201333, 1974519, 6562, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
+
+Two-T4 root 6136: bounded seven-second per-key pass The [first-bridge ledger](weight-eight-six-joins-u54-6136-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:2` remain open. The global frontier and length range are unchanged.
