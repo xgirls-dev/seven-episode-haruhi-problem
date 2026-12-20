@@ -821,3 +821,5 @@ Two-T4 root 3907: independently audited all 207 second-index slices for first br
 Two-T4 root 3907: independently audited all 207 second-index slices for first bridge 4:12 The [first-bridge ledger](weight-eight-six-joins-u54-3907-two-t4-first-coverage.tsv) covers 48 of 52 keys. `4:20`, `4:26`, `4:28`, `4:32` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 3907: independently audited all 207 second-index slices for first bridge 4:20 The [first-bridge ledger](weight-eight-six-joins-u54-3907-two-t4-first-coverage.tsv) covers 49 of 52 keys. `4:26`, `4:28`, `4:32` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 3907: independently audited all 207 second-index slices for first bridge 4:26 The [first-bridge ledger](weight-eight-six-joins-u54-3907-two-t4-first-coverage.tsv) covers 50 of 52 keys. `4:28`, `4:32` remain open. The global frontier and length range are unchanged.
