@@ -801,3 +801,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-3496-two-t4-first-coverage.
 #### Two-T4 root 2188 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-2188-two-t4-first-coverage.tsv) covers all 52 keys. All 52 first joins completed in the seven-second-per-key replay and passed the exact coverage audit. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 74766, 2029014, 5882675, 1473178, 5215, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
+
+Two-T4 root 3907: bounded first-bridge audit (7 seconds per key) The [first-bridge ledger](weight-eight-six-joins-u54-3907-two-t4-first-coverage.tsv) covers 31 of 52 keys. `3:2`, `3:3`, `3:4`, `3:6`, `4:2`, `4:3`, `4:8`, `4:9`, `4:12`, `4:13`, `4:20`, `4:21`, `4:22`, `4:24`, `4:26`, `4:27`, `4:28`, `4:30`, `4:32`, `4:34`, `4:38` remain open. The global frontier and length range are unchanged.
