@@ -759,3 +759,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-2216-two-t4-first-coverage.
 Two-T4 root 2233: The first pass audited 44 exact joins in the seven-second-per-key replay; eight capped joins remain open. The [first-bridge ledger](weight-eight-six-joins-u54-2233-two-t4-first-coverage.tsv) covers 44 of 52 keys. `3:2`, `3:4`, `3:5`, `4:10`, `4:14`, `4:20`, `4:32`, `4:34` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 2233: The targeted 30-second-per-key replay verified all five outstanding weight-four joins. Three weight-three joins remain. The [first-bridge ledger](weight-eight-six-joins-u54-2233-two-t4-first-coverage.tsv) covers 49 of 52 keys. `3:2`, `3:4`, `3:5` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 2233: The 85-second-per-key pass verified two further joins. One capped join remains open. The [first-bridge ledger](weight-eight-six-joins-u54-2233-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:4` remain open. The global frontier and length range are unchanged.
