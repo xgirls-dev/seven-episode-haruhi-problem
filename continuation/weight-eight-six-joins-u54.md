@@ -985,3 +985,5 @@ Two-T4 root 5319: bounded seven-second per-key pass The [first-bridge ledger](we
 Two-T4 root 5319: bounded 14-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-5319-two-t4-first-coverage.tsv) covers 44 of 52 keys. `3:2`, `3:3`, `3:4`, `4:2`, `4:6`, `4:14`, `4:26`, `4:32` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 5319: bounded 30-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-5319-two-t4-first-coverage.tsv) covers 50 of 52 keys. `3:2`, `3:3` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 5319: bounded 60-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-5319-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:2` remain open. The global frontier and length range are unchanged.
