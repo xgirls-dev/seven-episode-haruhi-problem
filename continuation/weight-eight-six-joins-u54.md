@@ -649,3 +649,5 @@ Two-T4 root 2281: The 20-second-per-key replay of the eleven pending weight-four
 Two-T4 root 2281: The 40-second-per-key replay verified three additional weight-four exclusions. The three capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2281-two-t4-first-coverage.tsv) covers 45 of 52 keys. `3:2`, `3:3`, `3:4`, `3:6`, `4:12`, `4:32`, `4:34` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 2281: The three remaining weight-four joins completed exactly within 80 seconds per key. Only the weight-three joins below remain. The [first-bridge ledger](weight-eight-six-joins-u54-2281-two-t4-first-coverage.tsv) covers 48 of 52 keys. `3:2`, `3:3`, `3:4`, `3:6` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 2281: The 70-second-per-key pass verified two additional weight-three exclusions. The two capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2281-two-t4-first-coverage.tsv) covers 50 of 52 keys. `3:2`, `3:3` remain open. The global frontier and length range are unchanged.
