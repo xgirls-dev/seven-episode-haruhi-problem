@@ -551,3 +551,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-511-two-t4-first-coverage.t
 #### Two-T4 root 795 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-795-two-t4-first-coverage.tsv) covers all 52 keys. The first series completed 51 keys under a seven-second per-key cap. A targeted 70-second pass completed the remaining weight-three key (3:4). The series auditor verified all bridge targets and terminal counts. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed their identities and the normalized root vector `1, 168270, 6604914, 16147584, 925366, 545, 0` with the common root counted once. This closes only the two-T4 case here; neither the one-T5 case nor any unrestricted playlist length is excluded by this replay.
+
+Two-T4 root 1037: the [first-bridge ledger](weight-eight-six-joins-u54-1037-two-t4-first-coverage.tsv) records 41 of 52 audited exact exclusions. The remaining keys reached the seven-second cap: `3:2`, `3:3`, `4:2`, `4:6`, `4:7`, `4:22`, `4:26`, `4:28`, `4:29`, `4:34`, `4:43`. Timeouts do not count as exclusions. The global frontier and length range are unchanged.
