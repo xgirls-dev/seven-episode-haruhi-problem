@@ -809,3 +809,5 @@ Two-T4 root 3907: bounded rerun of missing first bridges (14 seconds per key) Th
 Two-T4 root 3907: bounded rerun of missing first bridges (20 seconds per key) The [first-bridge ledger](weight-eight-six-joins-u54-3907-two-t4-first-coverage.tsv) covers 42 of 52 keys. `3:2`, `3:3`, `3:4`, `4:2`, `4:8`, `4:12`, `4:20`, `4:26`, `4:28`, `4:32` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 3907: bounded rerun of missing first bridges (28 seconds per key) The [first-bridge ledger](weight-eight-six-joins-u54-3907-two-t4-first-coverage.tsv) covers 43 of 52 keys. `3:2`, `3:3`, `3:4`, `4:2`, `4:12`, `4:20`, `4:26`, `4:28`, `4:32` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 3907: independently audited all 207 second-index slices for first bridge 3:2 The [first-bridge ledger](weight-eight-six-joins-u54-3907-two-t4-first-coverage.tsv) covers 44 of 52 keys. `3:3`, `3:4`, `4:2`, `4:12`, `4:20`, `4:26`, `4:28`, `4:32` remain open. The global frontier and length range are unchanged.
