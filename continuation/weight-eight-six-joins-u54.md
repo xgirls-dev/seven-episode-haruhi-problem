@@ -18,14 +18,14 @@ The U54 bank has **20,671,735** rows, SHA-256 `4147ce84d38ff9e0745a7399bde196911
 
 ## Exact replay checkpoint
 
-The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,800 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
+The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) records 12,801 completed searches, with no terminal path. The C999 engine ran in `54 <pattern>-bad` mode initially with two-second per-root budgets. The independent ordered census fixes root offsets, and only matched exact start/done pairs with zero terminals are credited. A per-root timeout or an unfinished root at the end of a run leaves that root open.
 
 | Pattern | Prefix examined | Exact exclusions | Capped within prefix | Open overall |
 | --- | --- | ---: | ---: | ---: |
-| Four T3, two T4 | `[0,6511)` | 6,428 | 83 | 83 |
+| Four T3, two T4 | `[0,6511)` | 6,429 | 82 | 82 |
 | Five T3, one T5 | `[0,6511)` | 6,372 | 139 | 139 |
 
-Both broad sweeps have now attempted all roots. The latest work completed the one-T5 exclusion at normalized root 6399. The [222-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The latest work completed the one-T5 exclusion at normalized root 6399. The [221-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
@@ -557,3 +557,7 @@ Two-T4 root 1037: the [first-bridge ledger](weight-eight-six-joins-u54-1037-two-
 #### Two-T4 root 1037 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-1037-two-t4-first-coverage.tsv) covers all 52 keys. The 24-second targeted series completed nine keys; a 90-second targeted series completed the two remaining weight-three keys. Both series passed the marker and terminal-count audit. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 466772, 20217726, 66198083, 5296261, 5605, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
+
+#### Two-T4 root 1200 closed
+
+The [first-bridge ledger](weight-eight-six-joins-u54-1200-two-t4-first-coverage.tsv) covers all 52 keys. All 52 keys finished under the seven-second per-key cap. The series auditor verified every bridge target and terminal count. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 77579, 2435069, 4944403, 189253, 14, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
