@@ -771,3 +771,5 @@ Two-T4 root 3391: The seven-second pass audited 51 exact joins. The capped join 
 #### Two-T4 root 3391 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-3391-two-t4-first-coverage.tsv) covers all 52 keys. The first pass verified 51 joins; the final join `3:2` completed exactly in the targeted 90-second pass. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 206991, 6809546, 23310216, 2822725, 4855, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
+
+Two-T4 root 1454: The seven-second pass audited 51 exact joins. The capped join remains open. The [first-bridge ledger](weight-eight-six-joins-u54-1454-two-t4-first-coverage.tsv) covers 51 of 52 keys. `3:2` remain open. The global frontier and length range are unchanged.
