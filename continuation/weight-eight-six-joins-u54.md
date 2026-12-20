@@ -707,3 +707,5 @@ Two-T4 root 1470: The targeted 48-second-per-key replay audited four further joi
 #### Two-T4 root 1470 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-1470-two-t4-first-coverage.tsv) covers all 52 keys. The initial passes verified 51 joins. The final join completed exactly in the targeted 110-second pass, and the combined rows passed the root audit. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 277533, 10687017, 42444828, 4352079, 7326, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
+
+Two-T4 root 2260: The seven-second initial pass audited 42 joins; ten capped joins remain open. The [first-bridge ledger](weight-eight-six-joins-u54-2260-two-t4-first-coverage.tsv) records the exact rows. `3:0`, `3:2`, `3:3`, `4:2`, `4:6`, `4:8`, `4:14`, `4:26`, `4:27`, `4:32` remain open. The global frontier and length range are unchanged.
