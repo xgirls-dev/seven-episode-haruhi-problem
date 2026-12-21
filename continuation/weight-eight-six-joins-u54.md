@@ -1319,3 +1319,5 @@ One-T5 root 1037: A bounded two-second sweep verified 232 exclusions; aggregate 
 One-T5 root 1037: The untested weight-five suffix completed under a three-second per-key cap. The [first-bridge ledger](weight-eight-six-joins-u54-1037-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 1037: A bounded 55-second follow-up verified two additional keys. The [first-bridge ledger](weight-eight-six-joins-u54-1037-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 1037: All 207 [second-offset slices](weight-eight-six-joins-u54-1037-one-t5-3-2-second-coverage.tsv) passed audit for key 3:2. The [first-bridge ledger](weight-eight-six-joins-u54-1037-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
