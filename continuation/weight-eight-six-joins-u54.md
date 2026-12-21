@@ -1315,3 +1315,5 @@ One-T5 root 1033: A bounded 42-second follow-up verified two additional keys. Th
 The [first-bridge ledger](weight-eight-six-joins-u54-1033-one-t5-first-coverage.tsv) covers all 304 keys. The final key 3:2 completed under a 125-second cap. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 2007661, 21725124, 42017253, 3593197, 6918, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
 
 One-T5 root 1037: A bounded two-second sweep verified 232 exclusions; aggregate timeout left a suffix untested. The [first-bridge ledger](weight-eight-six-joins-u54-1037-one-t5-first-coverage.tsv) covers 232 of 304 keys. 72 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 1037: The untested weight-five suffix completed under a three-second per-key cap. The [first-bridge ledger](weight-eight-six-joins-u54-1037-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
