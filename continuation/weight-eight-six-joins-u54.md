@@ -1209,3 +1209,5 @@ One-T5 root 511: A bounded 40-second follow-up verified two additional keys. The
 #### One-T5 root 511 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-511-one-t5-first-coverage.tsv) covers all 304 keys. The remaining two keys completed under a 115-second cap. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 2967381, 35441695, 68007732, 4077756, 1260, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 518: A two-second cap per key yielded 302 audited exclusions. The [first-bridge ledger](weight-eight-six-joins-u54-518-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
