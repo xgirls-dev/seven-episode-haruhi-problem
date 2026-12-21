@@ -1219,3 +1219,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-518-one-t5-first-coverage.t
 One-T5 root 519: A two-second per-key sweep verified 300 exclusions. The [first-bridge ledger](weight-eight-six-joins-u54-519-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 519: A bounded 41-second follow-up verified two more keys. The [first-bridge ledger](weight-eight-six-joins-u54-519-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 519: All 207 [second-offset slices](weight-eight-six-joins-u54-519-one-t5-3-2-second-coverage.tsv) passed audit for key 3:2. The [first-bridge ledger](weight-eight-six-joins-u54-519-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
