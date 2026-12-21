@@ -1065,3 +1065,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-6201-two-t4-first-coverage.
 Two-T4 root 6202: bounded seven-second per-key pass The [first-bridge ledger](weight-eight-six-joins-u54-6202-two-t4-first-coverage.tsv) covers 33 of 52 keys. `3:0`, `3:2`, `3:3`, `3:5`, `4:0`, `4:2`, `4:3`, `4:6`, `4:8`, `4:9`, `4:12`, `4:13`, `4:14`, `4:15`, `4:18`, `4:20`, `4:21`, `4:24`, `4:38` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 6202: bounded 13-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-6202-two-t4-first-coverage.tsv) covers 39 of 52 keys. `3:0`, `3:2`, `3:3`, `4:2`, `4:3`, `4:8`, `4:9`, `4:12`, `4:13`, `4:14`, `4:15`, `4:20`, `4:24` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 6202: bounded 23-second per-key follow-up The [first-bridge ledger](weight-eight-six-joins-u54-6202-two-t4-first-coverage.tsv) covers 44 of 52 keys. `3:0`, `3:2`, `3:3`, `4:2`, `4:8`, `4:12`, `4:14`, `4:20` remain open. The global frontier and length range are unchanged.
