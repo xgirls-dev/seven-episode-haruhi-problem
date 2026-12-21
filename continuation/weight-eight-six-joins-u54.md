@@ -1077,3 +1077,5 @@ Two-T4 root 6202: independently audited all 207 second-index slices for first br
 Two-T4 root 6202: independently audited all 207 second-index slices for first bridge 4:2 The [first-bridge ledger](weight-eight-six-joins-u54-6202-two-t4-first-coverage.tsv) covers 48 of 52 keys. `4:8`, `4:12`, `4:14`, `4:20` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 6202: independently audited all 207 second-index slices for first bridge 4:8 The [first-bridge ledger](weight-eight-six-joins-u54-6202-two-t4-first-coverage.tsv) covers 49 of 52 keys. `4:12`, `4:14`, `4:20` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 6202: independently audited all 207 second-index slices for first bridge 4:12 The [first-bridge ledger](weight-eight-six-joins-u54-6202-two-t4-first-coverage.tsv) covers 50 of 52 keys. `4:14`, `4:20` remain open. The global frontier and length range are unchanged.
