@@ -1803,3 +1803,5 @@ One-T5 root 3907: All 207 [second-offset slices](weight-eight-six-joins-u54-3907
 One-T5 root 3907: All 207 [second-offset slices](weight-eight-six-joins-u54-3907-one-t5-3-3-second-coverage.tsv) passed audit for key 3:3. The [first-bridge ledger](weight-eight-six-joins-u54-3907-one-t5-first-coverage.tsv) covers 301 of 304 keys. 3 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 3907: All 207 [second-offset slices](weight-eight-six-joins-u54-3907-one-t5-3-4-second-coverage.tsv) passed audit for key 3:4. The [first-bridge ledger](weight-eight-six-joins-u54-3907-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 3907: All 207 [second-offset slices](weight-eight-six-joins-u54-3907-one-t5-3-5-second-coverage.tsv) passed audit for key 3:5. The [first-bridge ledger](weight-eight-six-joins-u54-3907-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
