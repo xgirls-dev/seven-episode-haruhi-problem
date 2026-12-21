@@ -1539,3 +1539,5 @@ One-T5 root 2314: The capped-duration weight-five pass verified 18 more keys. In
 One-T5 root 2314: The seven-second-per-key weight-five pass verified 134 more keys. Incomplete keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2314-one-t5-first-coverage.tsv) covers 196 of 304 keys. 108 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 2314: A second seven-second-per-key weight-five pass verified 74 more keys. Incomplete keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2314-one-t5-first-coverage.tsv) covers 270 of 304 keys. 34 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 2314: The seven-second-per-key retry verified all 30 remaining weight-five keys. The [first-bridge ledger](weight-eight-six-joins-u54-2314-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
