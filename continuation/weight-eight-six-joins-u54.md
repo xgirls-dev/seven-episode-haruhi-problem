@@ -1513,3 +1513,5 @@ One-T5 root 2281: The first pass verified 101 keys. Thirty-five capped and 168 i
 One-T5 root 2281: The three-second-per-key weight-five pass verified 136 more keys. Capped and incomplete keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2281-one-t5-first-coverage.tsv) covers 237 of 304 keys. 67 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 2281: The seven-second-per-key retry verified 58 more weight-five keys; five were incomplete and were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2281-one-t5-first-coverage.tsv) covers 295 of 304 keys. 9 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 2281: The eight-second retry verified all five remaining weight-five keys. The [first-bridge ledger](weight-eight-six-joins-u54-2281-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
