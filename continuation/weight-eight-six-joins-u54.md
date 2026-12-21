@@ -1341,3 +1341,5 @@ One-T5 root 1047: A bounded 35-second follow-up verified three additional weight
 One-T5 root 1047: A 75-second-per-key replay completed key 3:5; capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-1047-one-t5-first-coverage.tsv) covers 301 of 304 keys. 3 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 1047: All 207 [second-offset slices](weight-eight-six-joins-u54-1047-one-t5-3-2-second-coverage.tsv) passed audit for key 3:2. The [first-bridge ledger](weight-eight-six-joins-u54-1047-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 1047: All 207 [second-offset slices](weight-eight-six-joins-u54-1047-one-t5-3-3-second-coverage.tsv) passed audit for key 3:3. The [first-bridge ledger](weight-eight-six-joins-u54-1047-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
