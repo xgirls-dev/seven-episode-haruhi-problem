@@ -1231,3 +1231,5 @@ One-T5 root 529: A two-second per-key sweep verified 300 exclusions. The [first-
 #### One-T5 root 529 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-529-one-t5-first-coverage.tsv) covers all 304 keys. The four remaining keys completed under a 40-second cap. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 760963, 10803978, 13539830, 289783, 1, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 583: A two-second cap per key yielded 302 audited exclusions. The [first-bridge ledger](weight-eight-six-joins-u54-583-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
