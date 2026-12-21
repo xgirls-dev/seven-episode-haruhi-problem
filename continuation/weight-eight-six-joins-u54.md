@@ -1495,3 +1495,5 @@ One-T5 root 2260: The first pass verified 270 keys. Sixteen capped and eighteen 
 One-T5 root 2260: The eight-second-per-key retry verified all 30 remaining weight-five keys. The [first-bridge ledger](weight-eight-six-joins-u54-2260-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 2260: The 40-second-per-key replay verified 3:0 and 3:5. Keys 3:2 and 3:3 remained capped. The [first-bridge ledger](weight-eight-six-joins-u54-2260-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 2260: The 90-second retry verified key 3:3. Key 3:2 was capped and was not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2260-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
