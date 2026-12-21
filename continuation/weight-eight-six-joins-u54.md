@@ -1617,3 +1617,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-2856-one-t5-first-coverage.
 One-T5 root 2891: The two-second-per-key first pass verified 298 keys; capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2891-one-t5-first-coverage.tsv) covers 298 of 304 keys. 6 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 2891: A 60-second-per-key retry verified 3:1, 3:3, 3:5 and 3:6. Keys 3:0 and 3:2 remained capped. The [first-bridge ledger](weight-eight-six-joins-u54-2891-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 2891: All 207 [second-offset slices](weight-eight-six-joins-u54-2891-one-t5-3-0-second-coverage.tsv) passed audit for key 3:0. The [first-bridge ledger](weight-eight-six-joins-u54-2891-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
