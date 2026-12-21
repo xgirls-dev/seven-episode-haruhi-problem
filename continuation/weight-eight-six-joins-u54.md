@@ -1401,3 +1401,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-1470-one-t5-first-coverage.
 One-T5 root 1477: The two-second-per-key first pass verified 300 keys; four capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-1477-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 1477: The 40-second retry verified keys 3:0 and 3:5. The [first-bridge ledger](weight-eight-six-joins-u54-1477-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 1477: The 90-second retry verified key 3:3. Key 3:2 was capped and was not counted. The [first-bridge ledger](weight-eight-six-joins-u54-1477-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
