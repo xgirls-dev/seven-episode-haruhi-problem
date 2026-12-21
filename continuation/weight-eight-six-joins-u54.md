@@ -1793,3 +1793,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-3906-one-t5-first-coverage.
 One-T5 root 3907: 2-second/key bounded first pass The [first-bridge ledger](weight-eight-six-joins-u54-3907-one-t5-first-coverage.tsv) covers 162 of 304 keys. 142 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 3907: 2-second/key high-index continuation The [first-bridge ledger](weight-eight-six-joins-u54-3907-one-t5-first-coverage.tsv) covers 224 of 304 keys. 80 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 3907: 7-second/key targeted weight-five exact replay The [first-bridge ledger](weight-eight-six-joins-u54-3907-one-t5-first-coverage.tsv) covers 272 of 304 keys. 32 remain open. The global frontier and length range are unchanged.
