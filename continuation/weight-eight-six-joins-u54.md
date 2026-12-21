@@ -1123,3 +1123,5 @@ Two-T4 root 6279: All 207 [second-offset slices](weight-eight-six-joins-u54-6279
 Two-T4 root 6279: All 207 [second-offset slices](weight-eight-six-joins-u54-6279-two-t4-4-32-second-coverage.tsv) passed audit for key 4:32. The [first-bridge ledger](weight-eight-six-joins-u54-6279-two-t4-first-coverage.tsv) covers 49 of 52 keys. `4:33`, `4:34`, `4:35` remain open. The global frontier and length range are unchanged.
 
 Two-T4 root 6279: All 207 [second-offset slices](weight-eight-six-joins-u54-6279-two-t4-4-33-second-coverage.tsv) passed audit for key 4:33. The [first-bridge ledger](weight-eight-six-joins-u54-6279-two-t4-first-coverage.tsv) covers 50 of 52 keys. `4:34`, `4:35` remain open. The global frontier and length range are unchanged.
+
+Two-T4 root 6279: All 207 [second-offset slices](weight-eight-six-joins-u54-6279-two-t4-4-34-second-coverage.tsv) passed audit for key 4:34. The [first-bridge ledger](weight-eight-six-joins-u54-6279-two-t4-first-coverage.tsv) covers 51 of 52 keys. `4:35` remain open. The global frontier and length range are unchanged.
