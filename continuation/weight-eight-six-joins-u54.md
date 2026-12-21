@@ -1767,3 +1767,5 @@ One-T5 root 3867: 2-second/key exact high-index continuation The [first-bridge l
 One-T5 root 3867: 7-second/key targeted weight-five exact retry The [first-bridge ledger](weight-eight-six-joins-u54-3867-one-t5-first-coverage.tsv) covers 138 of 304 keys. 166 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 3867: 7-second/key second targeted weight-five exact retry The [first-bridge ledger](weight-eight-six-joins-u54-3867-one-t5-first-coverage.tsv) covers 181 of 304 keys. 123 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 3867: 7-second/key third targeted weight-five exact retry The [first-bridge ledger](weight-eight-six-joins-u54-3867-one-t5-first-coverage.tsv) covers 229 of 304 keys. 75 remain open. The global frontier and length range are unchanged.
