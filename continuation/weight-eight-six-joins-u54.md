@@ -1483,3 +1483,5 @@ One-T5 root 2233: An 85-second-per-key replay verified 3:2, 3:5 and 3:7; key 3:4
 #### One-T5 root 2233 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-2233-one-t5-first-coverage.tsv) covers all 304 keys. All 207 [second-offset slices](weight-eight-six-joins-u54-2233-one-t5-3-4-second-coverage.tsv) passed audit for key 3:4. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 2818276, 31923032, 82817815, 14996585, 65174, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 2259: The two-second-per-key first pass verified 303 keys; one capped key was not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2259-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
