@@ -1825,3 +1825,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-4126-one-t5-first-coverage.
 One-T5 root 4176: bounded first-child coverage The [first-bridge ledger](weight-eight-six-joins-u54-4176-one-t5-first-coverage.tsv) covers 299 of 304 keys. 5 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 4176: bounded first-child coverage and targeted retries The [first-bridge ledger](weight-eight-six-joins-u54-4176-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 4176: All 207 [second-offset slices](weight-eight-six-joins-u54-4176-one-t5-3-2-second-coverage.tsv) passed audit for key 3:2. The [first-bridge ledger](weight-eight-six-joins-u54-4176-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
