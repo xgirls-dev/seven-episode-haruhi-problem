@@ -1093,3 +1093,5 @@ Two-T4 root 6278: bounded 32-second per-key follow-up The [first-bridge ledger](
 #### Two-T4 root 6278 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-6278-two-t4-first-coverage.tsv) covers all 52 keys. The final key 3:0 had all 207 [second-offset slices](weight-eight-six-joins-u54-6278-two-t4-3-0-second-coverage.tsv) audited. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 400364, 15456220, 44142054, 3233104, 1146, 0`, counting the common root once. This excludes only the two-T4 case at this root, not its one-T5 case or any unrestricted length.
+
+Two-T4 root 6279: A bounded seven-second pass per key gave 33 exact exclusions with no terminal path. The [first-bridge ledger](weight-eight-six-joins-u54-6279-two-t4-first-coverage.tsv) covers 33 of 52 keys. `3:2`, `3:3`, `3:4`, `3:6`, `4:4`, `4:8`, `4:9`, `4:10`, `4:12`, `4:13`, `4:14`, `4:22`, `4:26`, `4:27`, `4:28`, `4:32`, `4:33`, `4:34`, `4:35` remain open. The global frontier and length range are unchanged.
