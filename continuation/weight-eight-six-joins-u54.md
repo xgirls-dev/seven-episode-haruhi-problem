@@ -1269,3 +1269,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-686-one-t5-first-coverage.t
 #### One-T5 root 688 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-688-one-t5-first-coverage.tsv) covers all 304 keys. All keys completed under a two-second per-key cap. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 359133, 2925143, 3096990, 61083, 1, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 706: A two-second per-key sweep verified 301 exclusions. The [first-bridge ledger](weight-eight-six-joins-u54-706-one-t5-first-coverage.tsv) covers 301 of 304 keys. 3 remain open. The global frontier and length range are unchanged.
