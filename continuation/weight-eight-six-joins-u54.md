@@ -1431,3 +1431,5 @@ One-T5 root 1862: The two-second-per-key first pass verified 303 keys; one cappe
 #### One-T5 root 1862 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-1862-one-t5-first-coverage.tsv) covers all 304 keys. The 65-second replay verified the last key, 3:2. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 541820, 3031009, 4861946, 664507, 1500, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 1871: The two-second-per-key first pass verified 302 keys; two capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-1871-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
