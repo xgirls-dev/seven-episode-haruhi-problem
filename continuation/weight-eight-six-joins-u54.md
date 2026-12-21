@@ -1337,3 +1337,5 @@ One-T5 root 1047: A two-second per-key pass verified 154 exclusions; seven cappe
 One-T5 root 1047: A three-second cap per key verified the full weight-five suffix. The [first-bridge ledger](weight-eight-six-joins-u54-1047-one-t5-first-coverage.tsv) covers 297 of 304 keys. 7 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 1047: A bounded 35-second follow-up verified three additional weight-three keys. The [first-bridge ledger](weight-eight-six-joins-u54-1047-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 1047: A 75-second-per-key replay completed key 3:5; capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-1047-one-t5-first-coverage.tsv) covers 301 of 304 keys. 3 remain open. The global frontier and length range are unchanged.
