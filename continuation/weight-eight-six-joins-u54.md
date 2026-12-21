@@ -1477,3 +1477,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-2216-one-t5-first-coverage.
 One-T5 root 2233: The two-second-per-key first pass verified 291 keys; thirteen capped keys were not counted. The [first-bridge ledger](weight-eight-six-joins-u54-2233-one-t5-first-coverage.tsv) covers 291 of 304 keys. 13 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 2233: The seven-second-per-key retry verified all nine remaining weight-five keys. The [first-bridge ledger](weight-eight-six-joins-u54-2233-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 2233: An 85-second-per-key replay verified 3:2, 3:5 and 3:7; key 3:4 remained capped. The [first-bridge ledger](weight-eight-six-joins-u54-2233-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
