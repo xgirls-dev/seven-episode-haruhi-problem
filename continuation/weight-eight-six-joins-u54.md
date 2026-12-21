@@ -1721,3 +1721,5 @@ One-T5 root 3790: 70-second/key retry, retaining only completed exact rows The [
 #### One-T5 root 3790 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-3790-one-t5-first-coverage.tsv) covers all 304 keys. 95-second/key exact retry The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 605991, 6715245, 15439245, 2718020, 8405, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 3793: 2-second/key exact first pass The [first-bridge ledger](weight-eight-six-joins-u54-3793-one-t5-first-coverage.tsv) covers 301 of 304 keys. 3 remain open. The global frontier and length range are unchanged.
