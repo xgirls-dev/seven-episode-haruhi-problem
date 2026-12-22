@@ -2073,3 +2073,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-6201-one-t5-first-coverage.
 One-T5 root 6202: direct capped first pass The [first-bridge ledger](weight-eight-six-joins-u54-6202-one-t5-first-coverage.tsv) covers 90 of 304 keys. 214 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 6202: bounded first pass on higher weight-five keys The [first-bridge ledger](weight-eight-six-joins-u54-6202-one-t5-first-coverage.tsv) covers 213 of 304 keys. 91 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 6202: bounded retry of 48 weight-five keys at 11 seconds/key The [first-bridge ledger](weight-eight-six-joins-u54-6202-one-t5-first-coverage.tsv) covers 260 of 304 keys. 44 remain open. The global frontier and length range are unchanged.
