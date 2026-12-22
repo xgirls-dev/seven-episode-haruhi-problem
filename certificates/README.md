@@ -42,6 +42,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Six joins at weight eight require deficit at least 51](C997-5901-weight-eight-six-joins-u50/STATEMENT.md) exhausts all 1,156 normalized starts at deficit 50 in both join multisets.
 * [Six joins at weight eight require deficit at least 52](C998-5901-weight-eight-six-joins-u51/STATEMENT.md) exhausts all 2,093 normalized starts at deficit 51 in both long-join multisets.
 * [Six joins at weight eight require deficit at least 53](C999-5901-weight-eight-six-joins-u52/STATEMENT.md) exhausts all 4,055 normalized starts at deficit 52 in both long-join multisets.
+* [Deficit 54 at weight eight and six long joins is excluded](C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) covers 13,022 normalized starts in both patterns. Run `python3 -B certificates/C1000-5901-weight-eight-six-joins-u54/verify.py --smoke` for the complete ledger audit or omit `--smoke` for full replay. The unrestricted length interval is unchanged.
 
 ### Deficit 24
 
