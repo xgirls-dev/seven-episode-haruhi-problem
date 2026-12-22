@@ -2007,3 +2007,5 @@ One-T5 root 5941: bounded first-child coverage The [first-bridge ledger](weight-
 #### One-T5 root 5941 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-5941-one-t5-first-coverage.tsv) covers all 304 keys. 304 exact first-child keys including three targeted retries The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 470690, 5291736, 13003890, 2787085, 13183, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 6129: bounded first-child coverage The [first-bridge ledger](weight-eight-six-joins-u54-6129-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
