@@ -2143,3 +2143,5 @@ One-T5 root 6279: replay of final five capped weight-five keys The [first-bridge
 One-T5 root 6279: All 207 [second-offset slices](weight-eight-six-joins-u54-6279-one-t5-3-6-second-coverage.tsv) passed audit for key 3:6. The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 301 of 304 keys. 3 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 6279: All 207 [second-offset slices](weight-eight-six-joins-u54-6279-one-t5-3-4-second-coverage.tsv) passed audit for key 3:4. The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 6279: All 207 [second-offset slices](weight-eight-six-joins-u54-6279-one-t5-3-2-second-coverage.tsv) passed audit for key 3:2. The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
