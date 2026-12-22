@@ -2095,3 +2095,5 @@ One-T5 root 6278: direct capped first pass The [first-bridge ledger](weight-eigh
 One-T5 root 6278: direct capped pass of untouched high weight-five keys The [first-bridge ledger](weight-eight-six-joins-u54-6278-one-t5-first-coverage.tsv) covers 257 of 304 keys. 47 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 6278: targeted weight-five retry at 12 seconds/key The [first-bridge ledger](weight-eight-six-joins-u54-6278-one-t5-first-coverage.tsv) covers 298 of 304 keys. 6 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 6278: bounded retry of six weight-three keys The [first-bridge ledger](weight-eight-six-joins-u54-6278-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
