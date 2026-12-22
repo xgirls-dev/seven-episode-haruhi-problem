@@ -1,4 +1,5 @@
 pattern	root	bank_offset	bridge_weight	bridge_index	target	depth1	depth2	depth3	depth4	depth5	depth6	depth7
+one-t5	6354	19408852	3	0	30	1	2926	815346	1444285	48516	7	0
 one-t5	6354	19408852	3	1	31	1	390	159525	239091	2381	0	0
 one-t5	6354	19408852	3	2	32	1	982	255347	257700	2768	0	0
 one-t5	6354	19408852	3	3	33	1	0	0	0	0	0	0
