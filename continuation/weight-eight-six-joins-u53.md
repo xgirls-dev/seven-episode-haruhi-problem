@@ -367,3 +367,5 @@ Fresh replay 2026 UTC, Dec. 22: two-t4 [3388,5207), 20 selected at 20 seconds pe
 Fresh replay 2036 UTC, Dec. 22: two-t4 [4609,5814), 16 selected at 20 seconds per root, 11 processed, 3 exact, 8 capped and uncredited; 5 unprocessed; next ordinal 5440. The exact-only ledger now contains 5833 two-T4 and 5773 one-T5 roots (11606 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 2046 UTC, Dec. 22: two-t4 [5440,5814), 5 selected at 20 seconds per root, all 5 processed, 2 exact, 3 capped and uncredited; second retry sweep complete for two-T4. The exact-only ledger now contains 5835 two-T4 and 5773 one-T5 roots (11608 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
+
+Fresh replay 2056 UTC, Dec. 22: one-t5 [120,1011), 20 selected at 20 seconds per root, 12 processed, 6 exact, 6 capped and uncredited; 8 unprocessed; next ordinal 717. The exact-only ledger now contains 5835 two-T4 and 5779 one-T5 roots (11614 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
