@@ -2155,3 +2155,5 @@ One-T5 root 6354: first-key direct 2-second cap The [first-bridge ledger](weight
 #### One-T5 root 6354 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-6354-one-t5-first-coverage.tsv) covers all 304 keys. All 207 [second-offset slices](weight-eight-six-joins-u54-6354-one-t5-3-0-second-coverage.tsv) passed audit for key 3:0. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 1009322, 6871349, 7408277, 194774, 33, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 6505: first-key direct 2-second cap The [first-bridge ledger](weight-eight-six-joins-u54-6505-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
