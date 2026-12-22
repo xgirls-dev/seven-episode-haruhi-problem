@@ -1955,3 +1955,5 @@ The [first-bridge ledger](weight-eight-six-joins-u54-5318-one-t5-first-coverage.
 One-T5 root 5319: bounded first-child coverage The [first-bridge ledger](weight-eight-six-joins-u54-5319-one-t5-first-coverage.tsv) covers 241 of 304 keys. 63 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 5319: bounded first-child coverage and thirty-six exact targeted retries The [first-bridge ledger](weight-eight-six-joins-u54-5319-one-t5-first-coverage.tsv) covers 277 of 304 keys. 27 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 5319: completed all weight-five checks The [first-bridge ledger](weight-eight-six-joins-u54-5319-one-t5-first-coverage.tsv) covers 299 of 304 keys. 5 remain open. The global frontier and length range are unchanged.
