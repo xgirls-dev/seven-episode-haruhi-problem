@@ -1,6 +1,6 @@
 # Deficit 54 completed replay: 5,901 plays, weight eight, six long joins
 
-This is the completed, scoped exact-replay checkpoint as of 22 December 2026. Both join patterns are exhausted, with all 13,022 normalized roots reconciled against the ordered census and no terminal paths. A standalone reproduction certificate is still in preparation; this does not exclude 5,901 plays without the branch hypotheses.
+This is the completed, scoped exact-replay checkpoint as of 22 December 2026. Both join patterns are exhausted, with all 13,022 normalized roots reconciled against the ordered census and no terminal paths. The [standalone reproduction certificate C1000](../certificates/C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) is available; this does not exclude 5,901 plays without the branch hypotheses.
 
 The same capacity equation gives `C + q + 7S = 0` at deficit 54. Thus there are no ordinary cycles, exceptional cycles, or q seams in this branch. The search has seven class-disjoint open-path blocks, excess 14, and either four T3/two T4 or five T3/one T5 joins.
 
