@@ -317,3 +317,5 @@ Fresh replay 1616 UTC, Dec. 22: two-t4 [1700,2700), 974 exact completes; 26 caps
 Fresh replay 1626 UTC, Dec. 22: two-t4 [2700,3700), 978 exact completes; 22 caps excluded. The exact-only ledger now contains 3607 two-T4 and 120 one-T5 roots (3727 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 1636 UTC, Dec. 22: two-t4 [3700,4700), 978 exact completes; 22 caps excluded. The exact-only ledger now contains 4585 two-T4 and 120 one-T5 roots (4705 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
+
+Fresh replay 1646 UTC, Dec. 22: two-t4 [4700,5885), 1151 exact completes; 34 caps excluded. The exact-only ledger now contains 5736 two-T4 and 120 one-T5 roots (5856 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
