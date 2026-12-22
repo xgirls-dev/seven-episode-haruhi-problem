@@ -2121,3 +2121,5 @@ One-T5 root 6279: bounded higher weight-five batch at 18 seconds/key The [first-
 One-T5 root 6279: bounded next high weight-five batch The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 118 of 304 keys. 186 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 6279: bounded higher weight-five batch at 20 seconds/key The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 143 of 304 keys. 161 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 6279: bounded higher weight-five batch at 20 seconds/key The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 171 of 304 keys. 133 remain open. The global frontier and length range are unchanged.
