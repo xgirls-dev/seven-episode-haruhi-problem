@@ -1967,3 +1967,5 @@ One-T5 root 5319: All 207 [second-offset slices](weight-eight-six-joins-u54-5319
 #### One-T5 root 5319 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-5319-one-t5-first-coverage.tsv) covers all 304 keys. All 207 [second-offset slices](weight-eight-six-joins-u54-5319-one-t5-3-4-second-coverage.tsv) passed audit for key 3:4. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 3431532, 49103813, 120724800, 13479071, 35541, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 5476: bounded first-child coverage The [first-bridge ledger](weight-eight-six-joins-u54-5476-one-t5-first-coverage.tsv) covers 303 of 304 keys. 1 remain open. The global frontier and length range are unchanged.
