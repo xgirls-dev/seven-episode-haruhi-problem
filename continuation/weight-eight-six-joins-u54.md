@@ -2037,3 +2037,5 @@ One-T5 root 6138: direct capped first pass The [first-bridge ledger](weight-eigh
 #### One-T5 root 6138 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-6138-one-t5-first-coverage.tsv) covers all 304 keys. direct replay of six capped keys The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 1587485, 10307713, 21524873, 3957302, 12895, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 6155: direct capped first pass The [first-bridge ledger](weight-eight-six-joins-u54-6155-one-t5-first-coverage.tsv) covers 302 of 304 keys. 2 remain open. The global frontier and length range are unchanged.
