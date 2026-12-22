@@ -1,6 +1,6 @@
-# Deficit 54 reconnaissance: 5,901 plays, weight eight, six long joins
+# Deficit 54 completed replay: 5,901 plays, weight eight, six long joins
 
-This is a census and partial exact-replay checkpoint. It neither assumes nor extends a standalone deficit-53 certificate.
+This is the completed, scoped exact-replay checkpoint as of 22 December 2026. Both join patterns are exhausted, with all 13,022 normalized roots reconciled against the ordered census and no terminal paths. A standalone reproduction certificate is still in preparation; this does not exclude 5,901 plays without the branch hypotheses.
 
 The same capacity equation gives `C + q + 7S = 0` at deficit 54. Thus there are no ordinary cycles, exceptional cycles, or q seams in this branch. The search has seven class-disjoint open-path blocks, excess 14, and either four T3/two T4 or five T3/one T5 joins.
 
@@ -25,13 +25,17 @@ The [per-root replay ledger](weight-eight-six-joins-u54-replayed-roots.tsv) reco
 | Four T3, two T4 | `[0,6511)` | 6,511 | 0 | 0 |
 | Five T3, one T5 | `[0,6511)` | 6,511 | 0 | 0 |
 
-Both broad sweeps have now attempted all roots. The latest work completed the one-T5 exclusion at normalized root 6399. The [0-case frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the ordered census. Every remaining case needs an exact retry or a complete set of audited splits; no capped root has been credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
+Both broad sweeps have now attempted all roots. The final exclusion was one-T5 root 6508. The [empty frontier](weight-eight-six-joins-u54-frontier.tsv) is exactly the complement of the replay ledger in the independent ordered census. The complete ledger audit checked each normalized root and offset exactly once per pattern, with no capped root credited. The [shard trace audit](audit-weight-eight-six-joins-shard.py) validates the pinned census, matched start/done records, and zero survivors before granting credit; capped or interrupted roots are omitted. For a selected retry pass the same sorted `ROOT_ONLY` list to the audit with `--selection`. These counts do not change the unrestricted range of 5,901–5,905.
 
 ## Replay memory option
 
 The [optional bank-memory patch](w8d6-bank-memory.patch) checks duplicates by borrowing strings already owned by the bank, then frees the duplicate table before building the ranks and masks. It does not change bank rows, ordering or traversal rules. The patched engine matched the exact two-T4 trace and the previously recorded one-T5 per-root vectors on `[0,16)` in both patterns. No new U54 exclusion is credited from those controls. Apply it to a local copy of the original C999 source if the unmodified engine is killed while loading the bank.
 
-## Splitting the capped start at ordinal 6400
+## Historical replay log
+
+The entries below preserve the chronological partial results, including interim open counts. The current frontier and exact exclusion counts are the completed table above.
+
+### Splitting the capped start at ordinal 6400
 
 The spelling is `5A5A5A5A5` (bank offset 19697574). Independently rebuilding its occupied classes confirms the zero-based 5↔6 swap preserves the mask. It pairs the legal first-bridge targets at each weight, reducing the 8 T3, 44 T4, and 296 T5 targets to 4, 22, and 148 representatives respectively. For a given pair, relabel the suffix after the first bridge: overlap constraints, resource counts, and class disjointness against the fixed root mask are preserved. The argument applies to the same swap used in the [deficit-53 checkpoint](weight-eight-six-joins-u53.md), but exclusions must be replayed separately at deficit 54.
 
