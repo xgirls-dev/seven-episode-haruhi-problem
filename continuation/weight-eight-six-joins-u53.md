@@ -313,3 +313,5 @@ The earlier frontier is a historical checkpoint, not the complement of this new 
 Fresh replay 1606 UTC, Dec. 22: two-t4 [700,1700), 973 exact completes; 27 capped roots excluded from this ledger. The exact-only ledger now contains 1655 two-T4 and 120 one-T5 roots (1775 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 1616 UTC, Dec. 22: two-t4 [1700,2700), 974 exact completes; 26 caps excluded. The exact-only ledger now contains 2629 two-T4 and 120 one-T5 roots (2749 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
+
+Fresh replay 1626 UTC, Dec. 22: two-t4 [2700,3700), 978 exact completes; 22 caps excluded. The exact-only ledger now contains 3607 two-T4 and 120 one-T5 roots (3727 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
