@@ -2133,3 +2133,5 @@ One-T5 root 6279: bounded final higher weight-five batch The [first-bridge ledge
 One-T5 root 6279: bounded replay of capped weight-five gaps at 30 seconds/key The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 244 of 304 keys. 60 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 6279: bounded next weight-five gaps at 30 seconds/key The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 261 of 304 keys. 43 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 6279: bounded replay of higher capped weight-five keys The [first-bridge ledger](weight-eight-six-joins-u54-6279-one-t5-first-coverage.tsv) covers 280 of 304 keys. 24 remain open. The global frontier and length range are unchanged.
