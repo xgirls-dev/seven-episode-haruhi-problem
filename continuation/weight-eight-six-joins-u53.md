@@ -371,3 +371,5 @@ Fresh replay 2046 UTC, Dec. 22: two-t4 [5440,5814), 5 selected at 20 seconds per
 Fresh replay 2056 UTC, Dec. 22: one-t5 [120,1011), 20 selected at 20 seconds per root, 12 processed, 6 exact, 6 capped and uncredited; 8 unprocessed; next ordinal 717. The exact-only ledger now contains 5835 two-T4 and 5779 one-T5 roots (11614 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 2106 UTC, Dec. 22: one-t5 [717,1754), 20 selected at 20 seconds per root, 11 processed, 4 exact, 7 capped and uncredited; 9 unprocessed; next ordinal 1177. The exact-only ledger now contains 5835 two-T4 and 5783 one-T5 roots (11618 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
+
+Fresh replay 2116 UTC, Dec. 22: one-t5 [1177,2342), 20 selected at 20 seconds per root, 12 processed, 4 exact, 8 capped and uncredited; 8 unprocessed; next ordinal 1915. The exact-only ledger now contains 5835 two-T4 and 5787 one-T5 roots (11622 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
