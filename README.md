@@ -13,7 +13,7 @@ The six-long-join, weight-eight branch at 5,901 plays has two completed replay c
 - [Deficit 53](continuation/weight-eight-six-joins-u53.md): the checkpoint reports 11,770 of 11,770 normalized starts excluded and the published frontier is empty, but the fresh per-root replay ledger covers only part of the historical baseline.
 - [Deficit 54](continuation/weight-eight-six-joins-u54.md): 13,022 of 13,022 normalized starts excluded. The complete per-root ledger matches the independent ordered census, with zero terminal paths and an empty frontier.
 
-These are scoped computer-assisted replay results, not new unrestricted lower bounds. Standalone certificates are being prepared; the minimum remains between 5,901 and 5,905 plays.
+These are scoped computer-assisted replay results, not new unrestricted lower bounds. [C1000](certificates/C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) packages the tested U54 verifier; U53 independent baseline replay remains incomplete. The minimum remains between 5,901 and 5,905 plays.
 
 ## Verified work
 
