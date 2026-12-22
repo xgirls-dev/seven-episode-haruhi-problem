@@ -2061,3 +2061,5 @@ One-T5 root 6198: direct retry of four capped weight-three keys The [first-bridg
 #### One-T5 root 6198 closed
 
 The [first-bridge ledger](weight-eight-six-joins-u54-6198-one-t5-first-coverage.tsv) covers all 304 keys. All 207 [second-offset slices](weight-eight-six-joins-u54-6198-one-t5-3-2-second-coverage.tsv) passed audit for key 3:2. The [direct checker](audit-u54-direct-root-coverage.py) reconstructed the normalized root vector `1, 2375810, 33874926, 92885379, 17175540, 70746, 0`, counting the common root once. This excludes only the one-T5 case at this root, not any unrestricted length.
+
+One-T5 root 6201: direct capped first pass The [first-bridge ledger](weight-eight-six-joins-u54-6201-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
