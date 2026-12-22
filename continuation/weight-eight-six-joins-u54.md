@@ -2079,3 +2079,5 @@ One-T5 root 6202: bounded retry of 48 weight-five keys at 11 seconds/key The [fi
 One-T5 root 6202: bounded retry of next 22 weight-five keys at 14 seconds/key The [first-bridge ledger](weight-eight-six-joins-u54-6202-one-t5-first-coverage.tsv) covers 282 of 304 keys. 22 remain open. The global frontier and length range are unchanged.
 
 One-T5 root 6202: bounded replay of final 18 weight-five keys The [first-bridge ledger](weight-eight-six-joins-u54-6202-one-t5-first-coverage.tsv) covers 300 of 304 keys. 4 remain open. The global frontier and length range are unchanged.
+
+One-T5 root 6202: All 207 [second-offset slices](weight-eight-six-joins-u54-6202-one-t5-3-0-second-coverage.tsv) passed audit for key 3:0. The [first-bridge ledger](weight-eight-six-joins-u54-6202-one-t5-first-coverage.tsv) covers 301 of 304 keys. 3 remain open. The global frontier and length range are unchanged.
