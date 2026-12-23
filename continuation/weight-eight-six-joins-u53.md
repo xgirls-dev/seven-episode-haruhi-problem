@@ -641,3 +641,5 @@ Fresh replay 1456 UTC, Dec. 23: one-t5 [340,341), All 304 first-bridge keys audi
 - 15:03 UTC, Dec. 23: one-T5 root 359 (offset 2528669): 263/304 exact first-bridge keys at 3s cap, four capped and 37 incomplete. [First coverage](weight-eight-six-joins-u53-359-one-t5-first-coverage.tsv). Next complete weight-five tail 259 through 295, then retry the capped weight-three keys. Full ledger 11748/11770, unrestricted range unchanged.
 
 - 15:13 UTC, Dec. 23: one-T5 root 359: 37 weight-five tail keys completed at 3s cap; two further weight-three keys completed at 38s cap. Coverage now 302/304 with zero terminals; missing 3:2, 3:3. Full ledger 11748/11770, unrestricted range unchanged.
+
+- 15:23 UTC, Dec. 23: root 359's two outstanding weight-three keys did not complete at 75s caps. Deeper partition of key 3:2 (target 12) finished all 41 second-offset intervals, vector (1, 23452, 8102803, 18876096, 1225971, 449, 0), zero terminals. Exact first coverage 303/304; final 3:3 remains. Full ledger 11748/11770; unrestricted bound unchanged.
