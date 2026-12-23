@@ -757,3 +757,5 @@ Fresh replay 2116 UTC, Dec. 23: one-t5 [5207,5208), All 304 exact first keys aud
 Fresh replay 2126 UTC, Dec. 23: one-T5 root 5440, 43/304 exact first keys, 28 capped and 233 incomplete. No full root increment. Ledger 11,767/11,770; unrestricted bounds unchanged.
 
 Fresh replay 2136 UTC, Dec. 23: one-T5 root 5440, 134/304 exact first keys after two bounded series; remaining weight-five keys include 72 unattempted from 224 onward, plus earlier retries and four weight-three keys. Ledger remains 11,767/11,770; unrestricted bounds unchanged.
+
+Fresh replay 2146 UTC, Dec. 23: one-T5 root 5440, 226/304 exact first keys; all attempted, remaining 74 weight-five retries and four weight-three keys. Ledger 11,767/11,770; unrestricted bounds unchanged.
