@@ -639,3 +639,5 @@ Fresh replay 1436 UTC, Dec. 23: two-t4 [5732,5733), All 52 first-bridge keys cov
 Fresh replay 1456 UTC, Dec. 23: one-t5 [340,341), All 304 first-bridge keys audited; final 3:2 completed at 165s cap, terminal zero and full partition aggregated. The exact-only ledger now contains 5885 two-T4 and 5863 one-T5 roots (11748 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 - 15:03 UTC, Dec. 23: one-T5 root 359 (offset 2528669): 263/304 exact first-bridge keys at 3s cap, four capped and 37 incomplete. [First coverage](weight-eight-six-joins-u53-359-one-t5-first-coverage.tsv). Next complete weight-five tail 259 through 295, then retry the capped weight-three keys. Full ledger 11748/11770, unrestricted range unchanged.
+
+- 15:13 UTC, Dec. 23: one-T5 root 359: 37 weight-five tail keys completed at 3s cap; two further weight-three keys completed at 38s cap. Coverage now 302/304 with zero terminals; missing 3:2, 3:3. Full ledger 11748/11770, unrestricted range unchanged.
