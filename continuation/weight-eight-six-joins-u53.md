@@ -775,3 +775,5 @@ Fresh replay 2246 UTC, Dec. 23: one-T5 root 5440, 303/304 exact first keys. Key 
 Fresh replay 2246 UTC, Dec. 23: one-t5 [5440,5441), All 304 exact first keys audited, including complete 41-interval second-offset replays for 3:2, 3:3, and 3:4; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5883 one-T5 roots (11768 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 2306 UTC, Dec. 23: one-T5 root 5731, 301/304 exact first keys; all 296 weight-five keys. Key 3:0 exact [0,12000000), 24/41 intervals; keys 3:1 and 3:2 remain. Ledger 11,768/11,770; unrestricted bounds unchanged.
+
+Fresh replay 2306 UTC, Dec. 23: one-t5 [5731,5732), All 304 exact first keys audited, including complete 41-interval second-offset replays for 3:0, 3:1, and 3:2; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5884 one-T5 roots (11769 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
