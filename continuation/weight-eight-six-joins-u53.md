@@ -781,3 +781,5 @@ Fresh replay 2306 UTC, Dec. 23: one-t5 [5731,5732), All 304 exact first keys aud
 Fresh replay 2326 UTC, Dec. 23: one-T5 root 5732, 48 exact representatives of 152 pairs (96 of 304 keys by checked relabeling). Remaining 104 orbits. Planned independent mate controls were interrupted before census output, so no control credited yet. Ledger 11,769/11,770; unrestricted bounds unchanged.
 
 Fresh replay 2336 UTC, Dec. 23: one-T5 root 5732, 109 actual exact keys covering 105/152 pairs (four independent mate controls agree). Remaining 45 weight-five representatives and two weight-three. Ledger 11,769/11,770; unrestricted bounds unchanged.
+
+Fresh replay 2345 UTC, Dec. 23: one-T5 root 5732, 137 actual exact keys covering 133/152 pairs, including four checked mates. Remaining 17 weight-five and two weight-three representatives. Ledger 11,769/11,770; unrestricted bounds unchanged.
