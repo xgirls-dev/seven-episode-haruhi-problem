@@ -543,3 +543,5 @@ Fresh replay 0846 UTC, Dec. 23: root 5440, two-T4, two further first-bridge keys
 Fresh replay 0851 UTC, Dec. 23: root 5440, two-T4, one further first-bridge key exactly audited at 165s/key, total 50/52; remaining 3:2, 3:3 incomplete. No full-root credit yet. Ledger 11,744/11,770 and unrestricted bounds unchanged.
 
 Fresh replay 0902 UTC, Dec. 23: root 5440, two-T4, key 3:3 did not finish at the whole-key budget. Using the previously verified `audit-u53-second-series.py`, 34 of 41 contiguous second-offset slices covering [0,17000000) are exact with terminal zero; see `continuation/weight-eight-six-joins-u53-5440-two-t4-3-3-second-coverage.tsv`. Seven slices covering [17000000,20334270) remain. Key 3:2 also unresolved. No full-key/root credit; ledger 11,744/11,770; unrestricted bounds unchanged.
+
+Fresh replay 0906 UTC, Dec. 23: root 5440, two-T4, key 3:3, four additional second-offset slices exact; 38 of 41 cover [0,19000000), terminal zero. Three slices covering [19000000,20334270) remain. No full-key/root credit; ledger 11,744/11,770; unrestricted bounds unchanged.
