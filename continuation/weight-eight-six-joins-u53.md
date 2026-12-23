@@ -677,3 +677,5 @@ Fresh replay 1646 UTC, Dec. 23: one-t5 [1753,1754), All 304 exact first keys aud
 Dec. 23, 16:56 UTC: One-T5 root 1824 (bank offset 9079674) has [78 of 304 exact first-key exclusions](weight-eight-six-joins-u53-1824-one-t5-first-coverage.tsv), four weight-three and 74 weight-five keys. Eight capped keys (3:2, 3:3, 3:4, 3:6, 5:2, 5:38, 5:66, 5:68) and 218 uncompleted weight-five keys (78 through 295) remain. No full root credited. Fresh ledger 11,755/11,770.
 
 Dec. 23, 17:04 UTC: One-T5 root 1824 (bank offset 9079674) now has [302 of 304 exact first-key exclusions](weight-eight-six-joins-u53-1824-one-t5-first-coverage.tsv); all 296 weight-five keys are audited and 3:4,3:6 exact. Outstanding 3:2 and 3:3. Fresh ledger remains 11,755/11,770; no full root credited.
+
+Dec. 23, 17:14 UTC: root 1824 key 3:2 is closed by a complete 41-interval second-offset partition (29 + 9 + 3 exact slices) of [0,20334270). [Slice ledger](weight-eight-six-joins-u53-1824-one-t5-3-2-second-coverage.tsv); first-key coverage is 303/304, only 3:3 remains. No full root credited.
