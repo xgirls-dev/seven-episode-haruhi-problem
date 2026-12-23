@@ -647,3 +647,5 @@ Fresh replay 1456 UTC, Dec. 23: one-t5 [340,341), All 304 first-bridge keys audi
 Fresh replay 1526 UTC, Dec. 23: one-t5 [359,360), All 304 first keys audited; final 3:3 completed all 41 second-offset intervals, aggregate terminal zero.. The exact-only ledger now contains 5885 two-T4 and 5864 one-T5 roots (11749 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Dec. 23, 15:42 UTC: one-T5 root 734 (bank offset 5172823) has 302 of 304 exact first-key exclusions; all 296 weight-five and six of eight weight-three keys are closed. Keys 3:2 and 3:3 still require exact retries or second-offset partitioning. No new full root credited; historical replay remains 11,749/11,770. See [coverage](weight-eight-six-joins-u53-734-one-t5-first-coverage.tsv).
+
+Dec. 23, 15:44 UTC: root 734 key 3:2 is closed by an exhaustive 41-interval second-offset partition of [0,20334270). [Slice ledger](weight-eight-six-joins-u53-734-one-t5-3-2-second-coverage.tsv); the first-key ledger now covers 303 of 304 keys. Only 3:3 remains, with no new full root credited.
