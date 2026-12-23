@@ -687,3 +687,5 @@ Dec. 23, 17:25 UTC: One-T5 root 1915 (bank offset 9614595) has [80 of 304 exact 
 Dec. 23, 17:35 UTC: One-T5 root 1915 (bank offset 9614595) now has [279 of 304 exact first-key exclusions](weight-eight-six-joins-u53-1915-one-t5-first-coverage.tsv). Every key has been attempted and 10 capped weight-five retries passed. Outstanding keys 3:2, 3:3, 3:4, 3:6, 5:206, 5:230, 5:231, 5:236, 5:237, 5:242, 5:243, 5:248, 5:250, 5:252, 5:254, 5:255, 5:258, 5:260, 5:262, 5:266, 5:274, 5:282, 5:284, 5:290, 5:292. Fresh ledger remains 11,756/11,770; no full root credited.
 
 Dec. 23, 17:44 UTC: root 1915 has all 296 weight-five and six weight-three keys exact (302/304). Key 3:2 has [24/41 exact second-offset slices](weight-eight-six-joins-u53-1915-one-t5-3-2-second-coverage.tsv), [0,12000000) closed; remaining [12000000,20334270). Key 3:3 still open. No full root credited.
+
+Dec. 23, 17:46 UTC: root1915 key 3:2 now has exact second-offset coverage [0,13000000), 26/41 intervals. Next retry starts at 13000000; first-key total unchanged (302/304).
