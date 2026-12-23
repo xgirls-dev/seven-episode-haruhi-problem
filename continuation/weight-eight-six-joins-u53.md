@@ -517,3 +517,5 @@ Fresh replay 0742 UTC, Dec. 23: root 5207, two-T4, four further first-bridge key
 Fresh replay 0746 UTC, Dec. 23: root 5207, two-T4, two further first-bridge keys exactly audited at 145s/key, total 50/52; remaining 3:2, 3:3 incomplete. No full-root credit yet. Ledger 11,743/11,770 and unrestricted bounds unchanged.
 
 Fresh replay 0751 UTC, Dec. 23: root 5207, two-T4, one further first-bridge key exactly audited at 145s/key, total 51/52; remaining 3:2 incomplete. No full-root credit yet. Ledger 11,743/11,770 and unrestricted bounds unchanged.
+
+Fresh replay 0802 UTC, Dec. 23: root 5207, two-T4, key 3:2 did not finish at the whole-key budget. The new `audit-u53-second-series.py` was adapted to U53's pinned census and verified on root 0, key 3:2: two disjoint slices aggregated to the direct vector (1,154,1031,1124,24,0,0). At root 5207, 34 of 41 contiguous second-offset slices covering [0,17000000) are exact with terminal zero; see `continuation/weight-eight-six-joins-u53-5207-two-t4-3-2-second-coverage.tsv`. Seven slices covering [17000000,20334270) remain. No full-key/root credit; ledger 11,743/11,770; unrestricted bounds unchanged.
