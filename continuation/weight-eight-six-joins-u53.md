@@ -693,3 +693,5 @@ Dec. 23, 17:46 UTC: root1915 key 3:2 now has exact second-offset coverage [0,130
 Dec. 23, 17:55 UTC: root 1915 key 3:2 is closed by a complete 41-interval second-offset partition of [0,20334270), exact slices accumulated over bounded passes. [Slice ledger](weight-eight-six-joins-u53-1915-one-t5-3-2-second-coverage.tsv); first-key coverage is 303/304, only 3:3 remains. No full root credited.
 
 Fresh replay 1756 UTC, Dec. 23: one-t5 [1915,1916), All 304 exact first keys audited, including two complete multi-pass 41-interval second-offset replays for 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5872 one-T5 roots (11757 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
+
+Fresh replay 1806 UTC, Dec. 23: one-t5 [2116,2117), All 304 exact first keys audited, including two complete 41-interval second-offset replays for 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5873 one-T5 roots (11758 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
