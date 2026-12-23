@@ -465,3 +465,5 @@ Fresh replay 0520 UTC, Dec. 23: two-t4 [1753,1754), All 52 first-bridge keys aud
 Fresh replay 0526 UTC, Dec. 23: two-T4 root 1824 split by first bridge: 43 of 52 keys exactly audited at 8s/key; missing 3:2, 3:3, 3:4, 4:8, 4:12, 4:26, 4:32, 4:33, 4:34. See `continuation/weight-eight-six-joins-u53-1824-two-t4-first-coverage.tsv`. No full-root credit yet; ledger unchanged at 11,737 of 11,770. Unrestricted bounds unchanged.
 
 Fresh replay 0530 UTC, Dec. 23: root 1824, two-T4, 4 more first-bridge keys exactly audited at 55s/key, total 47/52. Remaining 3:2, 4:26, 4:32, 4:33, 4:34. One key capped, four incomplete; no full-root credit yet. Ledger 11,737/11,770 and unrestricted bounds unchanged.
+
+Fresh replay 0536 UTC, Dec. 23: root 1824, two-T4, four further first-bridge keys exactly audited at 75s/key, total 51/52; 3:2 capped. No full-root credit yet. Ledger 11,737/11,770 and unrestricted bounds unchanged.
