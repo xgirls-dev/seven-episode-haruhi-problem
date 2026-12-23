@@ -743,3 +743,5 @@ Fresh replay 2016 UTC, Dec. 23: one-t5 [5201,5202), All 304 exact first keys aud
 Fresh replay 2026 UTC, Dec. 23: one-T5 root 5207, 74/304 exact first keys, 24 capped and 206 incomplete. No full root increment. Ledger 11,766/11,770; unrestricted bounds unchanged.
 
 Fresh replay 2036 UTC, Dec. 23: one-T5 root 5207, 262/304 exact first keys; 38 weight-five retries and four weight-three keys remain. No full root increment. Ledger 11,766/11,770; unrestricted bounds unchanged.
+
+Fresh replay 2046 UTC, Dec. 23: one-T5 root 5207, 301/304 exact first keys including all 296 weight-five keys. Key 3:0 exact second-offset coverage [0,4500000), 9/41 intervals; 3:2 and 3:3 also remain. Ledger 11,766/11,770; unrestricted bounds unchanged.
