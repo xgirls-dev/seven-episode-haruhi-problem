@@ -675,3 +675,5 @@ Dec. 23, 16:45 UTC: One-T5 root 1753 (bank offset 8850035) has [300 of 304 exact
 Fresh replay 1646 UTC, Dec. 23: one-t5 [1753,1754), All 304 exact first keys audited, with exhaustive 41-interval second-offset replays for 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5870 one-T5 roots (11755 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Dec. 23, 16:56 UTC: One-T5 root 1824 (bank offset 9079674) has [78 of 304 exact first-key exclusions](weight-eight-six-joins-u53-1824-one-t5-first-coverage.tsv), four weight-three and 74 weight-five keys. Eight capped keys (3:2, 3:3, 3:4, 3:6, 5:2, 5:38, 5:66, 5:68) and 218 uncompleted weight-five keys (78 through 295) remain. No full root credited. Fresh ledger 11,755/11,770.
+
+Dec. 23, 17:04 UTC: One-T5 root 1824 (bank offset 9079674) now has [302 of 304 exact first-key exclusions](weight-eight-six-joins-u53-1824-one-t5-first-coverage.tsv); all 296 weight-five keys are audited and 3:4,3:6 exact. Outstanding 3:2 and 3:3. Fresh ledger remains 11,755/11,770; no full root credited.
