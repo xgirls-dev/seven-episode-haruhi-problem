@@ -565,3 +565,5 @@ Fresh replay 1016 UTC, Dec. 23: two-t4 [5731,5732), All 52 first-bridge keys aud
 - 10:32 UTC, Dec. 23: two-T4 root 5732 (bank offset 19139041) first-bridge replay completed 8/52 keys, each with zero terminals; 22 capped and 22 incomplete. [Exact partial coverage](weight-eight-six-joins-u53-5732-two-t4-first-coverage.tsv). Full root count remains 11746/11770. Next try the 22 unattempted/incomplete keys, then retry remaining capped keys. No unrestricted bound change.
 
 - 10:42 UTC, Dec. 23: root 5732 exact first-bridge coverage extended to 16/52. Eight of the 22 uncompleted weight-four tail keys finished at 6s cap; 14 capped. All 52 keys have now been attempted; 36 capped keys remain. Every completed key has zero terminals; no root credit yet. Full ledger 11746/11770; unrestricted bound unchanged.
+
+- 10:52 UTC, Dec. 23: root 5732 exact first-bridge coverage extended to 20/52. Four of ten weight-four keys retried at 15s cap finished, six capped. Completed 4:2, 4:4, 4:8, 4:10. Every completed key has zero terminals; no root credit yet. Next weight-four keys 12–21; full ledger 11746/11770; unrestricted bound unchanged.
