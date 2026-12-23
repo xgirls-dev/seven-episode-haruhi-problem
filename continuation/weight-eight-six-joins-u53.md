@@ -689,3 +689,5 @@ Dec. 23, 17:35 UTC: One-T5 root 1915 (bank offset 9614595) now has [279 of 304 e
 Dec. 23, 17:44 UTC: root 1915 has all 296 weight-five and six weight-three keys exact (302/304). Key 3:2 has [24/41 exact second-offset slices](weight-eight-six-joins-u53-1915-one-t5-3-2-second-coverage.tsv), [0,12000000) closed; remaining [12000000,20334270). Key 3:3 still open. No full root credited.
 
 Dec. 23, 17:46 UTC: root1915 key 3:2 now has exact second-offset coverage [0,13000000), 26/41 intervals. Next retry starts at 13000000; first-key total unchanged (302/304).
+
+Dec. 23, 17:55 UTC: root 1915 key 3:2 is closed by a complete 41-interval second-offset partition of [0,20334270), exact slices accumulated over bounded passes. [Slice ledger](weight-eight-six-joins-u53-1915-one-t5-3-2-second-coverage.tsv); first-key coverage is 303/304, only 3:3 remains. No full root credited.
