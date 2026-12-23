@@ -769,3 +769,5 @@ Fresh replay 2216 UTC, Dec. 23: one-T5 root 5440, 302/304 exact first keys; 3:4 
 Fresh replay 2226 UTC, Dec. 23: one-T5 root 5440, 302/304 exact first keys. Key 3:2 exact [0,14000000), 28/41 intervals; short final retry capped and not credited. Key 3:3 remains. Ledger 11,767/11,770; unrestricted bounds unchanged.
 
 Fresh replay 2236 UTC, Dec. 23: one-T5 root 5440, 302/304 exact first keys. Key 3:2 exact [0,19000000), 38/41 intervals; 3:3 remains. Ledger 11,767/11,770; unrestricted bounds unchanged.
+
+Fresh replay 2246 UTC, Dec. 23: one-T5 root 5440, 303/304 exact first keys. Key 3:2 completed all 41 intervals; final key 3:3 exact [0,13000000), 26/41 intervals. Short retry capped, no additional credit. Ledger 11,767/11,770; unrestricted bounds unchanged.
