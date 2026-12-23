@@ -419,3 +419,5 @@ Fresh replay 0106 UTC, Dec. 23: one-t5 [120,320), First one-T5 direct retry at 9
 Fresh replay 0116 UTC, Dec. 23: one-t5 [319,452), Two of four roots processed at 95s/root and 245s overall: exact 319, capped 340; 359 and 451 unprocessed. Next one-T5 ordinal 359. The exact-only ledger now contains 5872 two-T4 and 5828 one-T5 roots (11700 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 0126 UTC, Dec. 23: one-t5 [359,718), Three of four selected starts processed at 95s/root and 245s overall: exact 451,694; capped 359; 717 interrupted and uncredited. Next one-T5 ordinal 717. The exact-only ledger now contains 5872 two-T4 and 5830 one-T5 roots (11702 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
+
+Fresh replay 0136 UTC, Dec. 23: one-t5 [717,847), Two of four roots processed at 95s/root and 245s overall: exact 717; capped 734; 749 and 846 unprocessed. Next one-T5 ordinal 749. The exact-only ledger now contains 5872 two-T4 and 5831 one-T5 roots (11703 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
