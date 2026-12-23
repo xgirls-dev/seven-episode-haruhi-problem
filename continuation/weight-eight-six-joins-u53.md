@@ -495,3 +495,5 @@ Fresh replay 0641 UTC, Dec. 23: root 3210, two-T4, eight further first-bridge ke
 Fresh replay 0646 UTC, Dec. 23: two-t4 [3210,3211), All 52 first-bridge keys audited, final 3:2 completed at 165s cap; terminal zero and full partition aggregated. The exact-only ledger now contains 5879 two-T4 and 5862 one-T5 roots (11741 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 0650 UTC, Dec. 23: two-T4 root 4475 split by first bridge: 47 of 52 keys exactly audited at 8s/key; five capped. Missing 3:2, 3:3, 4:2, 4:6, 4:26. See `continuation/weight-eight-six-joins-u53-4475-two-t4-first-coverage.tsv`. No full-root credit yet; ledger unchanged at 11,741 of 11,770. Unrestricted bounds unchanged.
+
+Fresh replay 0656 UTC, Dec. 23: two-t4 [4475,4476), All 52 first-bridge keys audited, final five completed at 55s cap; terminal zero and full partition aggregated. The exact-only ledger now contains 5880 two-T4 and 5862 one-T5 roots (11742 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
