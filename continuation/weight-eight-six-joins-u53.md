@@ -569,3 +569,5 @@ Fresh replay 1016 UTC, Dec. 23: two-t4 [5731,5732), All 52 first-bridge keys aud
 - 10:52 UTC, Dec. 23: root 5732 exact first-bridge coverage extended to 20/52. Four of ten weight-four keys retried at 15s cap finished, six capped. Completed 4:2, 4:4, 4:8, 4:10. Every completed key has zero terminals; no root credit yet. Next weight-four keys 12–21; full ledger 11746/11770; unrestricted bound unchanged.
 
 - 11:14 UTC, Dec. 23: root 5732 keys 4:0,1,6,7 did not finish whole-key retry at 40s cap. Partitioning key 4:0 (target 1680) by second-bank offset yielded 34 exact slices out of 41, covering [0, 17000000), zero terminals. [Partial replay](weight-eight-six-joins-u53-5732-two-t4-4-0-second-coverage.tsv). Resume at 17000000. First-key coverage remains 20/52, full ledger 11746/11770, unrestricted range unchanged.
+
+- 11:23 UTC, Dec. 23: root 5732 key 4:0 (target 1680) finished all 41 second-bank slices; aggregate depth vector (1, 211602, 9548965, 26250814, 2464823, 1347, 0), terminal zero. First-bridge coverage now 21/52. Full ledger 11746/11770; unrestricted bound unchanged. Next deep replay of 4:1.
