@@ -409,3 +409,5 @@ Fresh replay 0006 UTC, Dec. 22: two-t4 [3388,4003), Dec. 23, 00:06 UTC: all four
 Fresh replay 0016 UTC, Dec. 23: two-t4 [4033,4415), All four roots completed exactly at 95s direct cap (4033,4239,4244,4414); no caps. Next two-T4 ordinal 4415. The exact-only ledger now contains 5866 two-T4 and 5826 one-T5 roots (11692 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 0026 UTC, Dec. 23: two-t4 [4475,5043), All four roots processed at 95s direct cap; exact 4805,4889,5042, capped 4475 (uncredited). Next two-T4 ordinal 5043. The exact-only ledger now contains 5869 two-T4 and 5826 one-T5 roots (11695 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
+
+Fresh replay 0036 UTC, Dec. 23: two-t4 [5125,5208), Three of four selected roots processed at 95s per root and 245s overall. Exact rechecks 5125,5206; 5201 capped; 5207 interrupted and uncredited. Next two-T4 ordinal 5207. The exact-only ledger now contains 5871 two-T4 and 5826 one-T5 roots (11697 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
