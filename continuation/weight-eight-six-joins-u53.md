@@ -717,3 +717,5 @@ Fresh replay 1906 UTC, Dec. 23: one-t5 [3120,3121), All 304 exact first keys aud
 Dec. 23, 19:14 UTC: One-T5 root 3210 (bank offset 14119596) has [187 of 304 exact first-key exclusions](weight-eight-six-joins-u53-3210-one-t5-first-coverage.tsv). Capped keys 3:2, 3:3, 3:4, 3:6, 5:34; uncompleted weight-five 184 through 295. No full root credited. Fresh ledger 11,761/11,770.
 
 Dec. 23, 19:16 UTC: root 3210 now has 299/304 exact first keys; all first keys attempted. Outstanding 3:2, 3:3, 3:4, 3:6, 5:34. Fresh ledger 11,761/11,770.
+
+Dec. 23, 19:25 UTC: root3210 has 303/304 exact first keys; retries closed 5:34,3:4,3:6. Key 3:2 closed by all 41 [second-offset slices](weight-eight-six-joins-u53-3210-one-t5-3-2-second-coverage.tsv). Only 3:3 remains. No full root credited.
