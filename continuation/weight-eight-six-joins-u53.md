@@ -553,3 +553,5 @@ Fresh replay 0911 UTC, Dec. 23: root 5440, two-T4, all 41 contiguous second-offs
 - 09:32 UTC, Dec. 23: root 5440 final key 3:2 exact second-offset coverage extended by nine intervals to [0, 13000000), 26/41. Rebuilt the exact bank and census with matching SHA-256 before the run. All new intervals have zero depth-seven terminals. Resume at 13000000. Full root ledger stays 11744/11770; unrestricted bound unchanged.
 
 - 09:42 UTC, Dec. 23: root 5440 final key 3:2 exact second-offset coverage extended by nine intervals to [0, 17500000), 35/41. Rebuilt the exact bank and census with matching SHA-256 before the run. All new intervals have zero depth-seven terminals. Resume at 17500000. Full root ledger stays 11744/11770; unrestricted bound unchanged.
+
+Fresh replay 0946 UTC, Dec. 23: two-t4 [5440,5441), All 52 first-bridge keys audited, final 3:2 completed by exact partition of all 41 second-offset slices; terminal zero and full partition aggregated. The exact-only ledger now contains 5883 two-T4 and 5862 one-T5 roots (11745 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
