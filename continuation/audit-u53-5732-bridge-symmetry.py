@@ -32,7 +32,8 @@ def bridges(p, j):
     require(len(set(out))==len(out), "duplicate bridge")
     return sorted(out)
 
-census, ledger = sys.argv[1:]
+census, ledger = sys.argv[1:3]
+outpath = sys.argv[3] if len(sys.argv) == 4 else None
 root = [l.split() for l in open(census) if l.startswith("root 5732 ")]
 require(root == [["root","5732","19139041","0","0","0","1","5A5A5A5A5"]], "wrong root")
 p=P[0]
@@ -88,3 +89,20 @@ for j,i,k in pairs:
         needed.append((j,i))
     print(j,i,k,I[T[j][i]],I[T[j][k]],"replay" if a is None and b is None else "covered",sep="\t")
 print("remaining representative keys:", " ".join(f"{j}:{k}" for j,k in needed))
+
+if outpath:
+    require(not needed, "cannot produce full coverage while representatives remain")
+    header=["pattern","root","bank_offset","bridge_weight","bridge_index","target"]+[f"depth{i}" for i in range(1,8)]+["evidence","representative_weight","representative_index"]
+    output=[]
+    for j,i,k in pairs:
+        for key,mate in ((i,k),(k,i)):
+            actual=(j,key) in rows
+            rep=key if actual else mate
+            v=rows[j,rep]
+            output.append((j,key,["two-t4",5732,19139041,j,key,I[T[j][key]],*v,"exact" if actual else "symmetry",j,rep]))
+    require(len(output)==52 and len({(j,k) for j,k,_ in output})==52,"incomplete symmetry coverage")
+    with open(outpath,"w") as f:
+        w=csv.writer(f,delimiter="\t",lineterminator="\n")
+        w.writerow(header)
+        for _,_,row in sorted(output): w.writerow(row)
+    print("full coverage:",len(rows),"actual,",52-len(rows),"by symmetry")
