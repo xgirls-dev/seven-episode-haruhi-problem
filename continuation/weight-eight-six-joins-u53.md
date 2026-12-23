@@ -509,3 +509,5 @@ Fresh replay 0716 UTC, Dec. 23: two-T4 root 5207 split by first bridge: 15 of 52
 Fresh replay 0721 UTC, Dec. 23: root 5207, two-T4, completed initial 8s/key sweep; 23 additional keys exactly audited, total 38/52. Remaining 3:0, 3:2, 3:3, 4:2, 4:3, 4:8, 4:9, 4:12, 4:13, 4:14, 4:15, 4:20, 4:21, 4:24. All remaining keys capped. No full-root credit yet; ledger unchanged at 11,743 of 11,770. Unrestricted bounds unchanged.
 
 Fresh replay 0726 UTC, Dec. 23: root 5207, two-T4, three further first-bridge keys exactly audited at 55s/key, total 41/52; remaining 3:0, 3:2, 3:3, 4:2, 4:12, 4:13, 4:14, 4:15, 4:20, 4:21, 4:24 (one capped, ten incomplete). No full-root credit yet. Ledger 11,743/11,770 and unrestricted bounds unchanged.
+
+Fresh replay 0736 UTC, Dec. 23: root 5207, two-T4, three further first-bridge keys exactly audited at 55s/key, total 44/52; remaining 3:0, 3:2, 3:3, 4:2, 4:14, 4:20, 4:21, 4:24 (one capped, seven incomplete). No full-root credit yet. Ledger 11,743/11,770 and unrestricted bounds unchanged.
