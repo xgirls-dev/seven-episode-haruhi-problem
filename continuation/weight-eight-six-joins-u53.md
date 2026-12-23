@@ -711,3 +711,5 @@ Dec. 23, 18:56 UTC: root 3120 has 302/304 exact first-key exclusions (all 296 we
 Dec. 23, 19:02 UTC: root 3120 key 3:2 is closed by a complete 41-interval second-offset partition of [0,20334270), exact slices accumulated over bounded passes. [Slice ledger](weight-eight-six-joins-u53-3120-one-t5-3-2-second-coverage.tsv); first-key coverage is 303/304, only 3:3 remains. No full root credited.
 
 Dec. 23, 19:06 UTC: final key 3:3 has [26 of 41 exact second-offset slices](weight-eight-six-joins-u53-3120-one-t5-3-3-second-coverage.tsv), [0,13000000) checked. Remaining [13000000,20334270). No full root credited.
+
+Fresh replay 1906 UTC, Dec. 23: one-t5 [3120,3121), All 304 exact first keys audited, including complete multi-pass 41-interval second-offset replays for 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5876 one-T5 roots (11761 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
