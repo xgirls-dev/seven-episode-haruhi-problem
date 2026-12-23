@@ -623,3 +623,5 @@ The fixed root spelling is `5A5A5A5A5` and its occupied mask contains 30 rotatio
 - 14:04 UTC, Dec. 23: root 5732 representative 3:0 exact second-offset coverage extended by another three intervals to [0, 17000000), 34/41. All new intervals have zero terminals. Resume at 17000000. Full root ledger stays 11746/11770; unrestricted bound unchanged.
 
 - 14:13 UTC, Dec. 23: root 5732 representative 3:0 exact second-offset coverage extended by one interval to [0, 17500000), 35/41. The exact bank and census checksums matched. No terminals; next interval was not completed within this run. Resume at 17500000, using narrower subdivisions if needed. Full root ledger stays 11746/11770; unrestricted bound unchanged.
+
+- 14:22 UTC, Dec. 23: root 5732 representative 3:0 completed hard interval [17500000, 18000000) in five audited 100000-offset subintervals, vector (1, 8999, 689830, 7431412, 1124540, 1257, 0), terminal zero. [Subinterval coverage](weight-eight-six-joins-u53-5732-two-t4-3-0-second-17500000-subcoverage.tsv) aggregated once into the ordinary ledger. Coverage now 36/41; resume at 18000000. Full ledger 11746/11770; unrestricted bound unchanged.
