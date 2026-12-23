@@ -723,3 +723,5 @@ Dec. 23, 19:25 UTC: root3210 has 303/304 exact first keys; retries closed 5:34,3
 Fresh replay 1926 UTC, Dec. 23: one-t5 [3210,3211), All 304 exact first keys audited, including complete 41-interval second-offset replays for 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5877 one-T5 roots (11762 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Fresh replay 1935 UTC, Dec. 23: one-T5 root 4414, 300/304 exact first keys including all 296 weight-five keys; remaining 3:2, 3:3, 3:4, 3:6. No full root credited yet. Ledger remains 11,762/11,770 (8 outstanding); unrestricted bounds unchanged.
+
+Fresh replay 1936 UTC, Dec. 23: one-t5 [4414,4415), All 304 exact first keys audited, including complete 41-interval second-offset replays for 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5878 one-T5 roots (11763 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
