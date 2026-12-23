@@ -659,3 +659,5 @@ Dec. 23, 16:03 UTC: root 749 keys 3:4 and 3:5 closed by exact retries, and key 3
 Fresh replay 1606 UTC, Dec. 23: one-t5 [749,750), All 304 exact first keys audited, with two exhaustive 41-interval second-offset replays for keys 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5866 one-T5 roots (11751 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
 
 Dec. 23, 16:14 UTC: One-T5 root 1070 (bank offset 7058240) has [302 of 304 exact first-key exclusions](weight-eight-six-joins-u53-1070-one-t5-first-coverage.tsv). Outstanding keys 3:2, 3:3; no full root credited. Fresh ledger 11,751/11,770.
+
+Fresh replay 1616 UTC, Dec. 23: one-t5 [1070,1071), All 304 exact first keys audited, with exhaustive 41-interval second-offset replays for 3:2 and 3:3; zero terminals. The exact-only ledger now contains 5885 two-T4 and 5867 one-T5 roots (11752 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
