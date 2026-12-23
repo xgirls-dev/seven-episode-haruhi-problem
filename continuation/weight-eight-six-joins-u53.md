@@ -765,3 +765,5 @@ Fresh replay 2156 UTC, Dec. 23: one-T5 root 5440, 286/304 exact first keys. Rema
 Fresh replay 2206 UTC, Dec. 23: one-T5 root 5440, 301/304 exact first keys, all 296 weight-five. Key 3:4 exact [0,2000000), 4/41 intervals; 3:2 and 3:3 remain. Ledger 11,767/11,770; unrestricted bounds unchanged.
 
 Fresh replay 2216 UTC, Dec. 23: one-T5 root 5440, 302/304 exact first keys; 3:4 completed 41 intervals. Key 3:2 exact [0,8500000), 17/41 intervals; 3:3 remains. Ledger 11,767/11,770; unrestricted bounds unchanged.
+
+Fresh replay 2226 UTC, Dec. 23: one-T5 root 5440, 302/304 exact first keys. Key 3:2 exact [0,14000000), 28/41 intervals; short final retry capped and not credited. Key 3:3 remains. Ledger 11,767/11,770; unrestricted bounds unchanged.
