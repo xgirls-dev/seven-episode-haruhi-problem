@@ -475,3 +475,5 @@ Fresh replay 0546 UTC, Dec. 23: two-T4 root 1915 split by first bridge: 21 of 52
 Fresh replay 0551 UTC, Dec. 23: root 1915, two-T4, completed initial 8s/key sweep; 14 additional keys exactly audited, total 35/52. Remaining 3:2, 3:3, 3:4, 4:0, 4:1, 4:6, 4:7, 4:8, 4:10, 4:12, 4:18, 4:24, 4:25, 4:32, 4:33, 4:38, 4:39. All remaining keys capped. No full-root credit yet. Ledger 11,738/11,770 and unrestricted bounds unchanged.
 
 Fresh replay 0556 UTC, Dec. 23: root 1915, two-T4, nine further first-bridge keys exactly audited at 55s/key, total 44/52; remaining 3:2, 3:3, 3:4, 4:25, 4:32, 4:33, 4:38, 4:39 incomplete. No full-root credit yet. Ledger 11,738/11,770 and unrestricted bounds unchanged.
+
+Fresh replay 0602 UTC, Dec. 23: root 1915, two-T4, five further first-bridge keys exactly audited at 55s/key, total 49/52; remaining 3:2, 3:3, 3:4 (one capped, two incomplete). No full-root credit yet. Ledger 11,738/11,770 and unrestricted bounds unchanged.
