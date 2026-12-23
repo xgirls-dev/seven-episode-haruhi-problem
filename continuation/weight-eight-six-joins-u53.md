@@ -707,3 +707,5 @@ Fresh replay 1836 UTC, Dec. 23: one-t5 [2972,2973), All 304 exact first keys aud
 Dec. 23, 18:45 UTC: One-T5 root 3120 (bank offset 13714954) has [84 of 304 exact first-key exclusions](weight-eight-six-joins-u53-3120-one-t5-first-coverage.tsv). Capped keys 3:2, 3:3, 3:4, 3:6; uncompleted weight-five 80 through 295. No full root credited. Fresh ledger 11,760/11,770.
 
 Dec. 23, 18:56 UTC: root 3120 has 302/304 exact first-key exclusions (all 296 weight-five keys and 3:4,3:6 retries confirmed). Remaining 3:2,3:3. Key 3:2 has [17 exact second-offset slices](weight-eight-six-joins-u53-3120-one-t5-3-2-second-coverage.tsv), [0,8500000) checked. Fresh ledger stays 11,760/11,770.
+
+Dec. 23, 19:02 UTC: root 3120 key 3:2 is closed by a complete 41-interval second-offset partition of [0,20334270), exact slices accumulated over bounded passes. [Slice ledger](weight-eight-six-joins-u53-3120-one-t5-3-2-second-coverage.tsv); first-key coverage is 303/304, only 3:3 remains. No full root credited.
