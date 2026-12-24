@@ -356,3 +356,7 @@ Two new exact intervals extend the suffix segment to [2777941,2920000), with zer
 ### 2026-12-24 17:12 UTC — suffix through 3.15M except one singleton
 
 Eight new exact intervals extend the suffix to [2777941,3150000) except isolated [2921368,2921369), with zero terminal completions. The next interval [3150000,3200000) interrupted after second index 3193864. Next partition around 3193864 to verify the rest of the bank separately; neither it nor the isolated 2777940 and 2921368 have been excluded. T3 2 remains, root and overall bounds unchanged.
+
+### 2026-12-24 17:20 UTC — T3 0 second-bank sweep complete except three singletons
+
+All 14 requested exact slices completed, each with zero terminal completions. The suffix now covers [2777941,3389801) except isolated indices 2921368 and 3193864. Combined with the exact prefix [0,2777940), only the three singleton indices 2777940, 2921368 and 3193864 remain uncovered for T3 0. These require independent third-bridge partitions; no conclusion for them follows from their appearing in earlier root checks. T3 2 remains entirely open. Root ledger and overall bounds unchanged.
