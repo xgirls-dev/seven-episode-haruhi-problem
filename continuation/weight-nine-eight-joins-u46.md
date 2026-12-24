@@ -214,3 +214,7 @@ Key 3:2 completed all 66 remaining 5,000-entry intervals. Combined with the exis
 ### 2026-12-24 11:24 UTC — checkpoint all remaining roots
 
 Clean rebuild confirmed the pinned hashes. The reverse-order first-bridge pass for roots 4048, 4475, 4476 produced 24, 42, and 8 exact keys respectively. The rest capped or were interrupted; no root is credited. Together with root 3761's 51 keys, all four remaining roots now have durable partial coverage. Prioritize 4475's ten unchecked keys, then 4048 and 4476; resume 3761's final hard interval separately. Complete ledger unchanged at 4,669.
+
+### 2026-12-24 11:35 UTC — two partial roots advanced
+
+A clean rebuild again matched both hashes. Root 4475 now has 50/52 first keys checked (eight additional exact keys); 3:0 and 3:1 remain capped after 65-second direct retries. Root 4048 has 31/52 keys checked (seven additional exact keys). The next pass will partition 4475's two expensive keys and continue the cheaper missing 4048/4476 keys. Complete ledger unchanged at 4,669.
