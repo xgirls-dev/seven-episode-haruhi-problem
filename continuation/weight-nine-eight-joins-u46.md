@@ -298,3 +298,7 @@ An 85-second budget completed T4 24 and 26, zero terminal completions. Their twi
 ### 2026-12-24 14:52 UTC — five representative keys left
 
 A 95-second budget completed T4 6 with zero terminal completions; its twin 7 follows by relabeling. Direct coverage 29/52; expanded coverage 42/52 (21/26 pairs). Remaining representatives T3 0,2; T4 0,12,38. T4 0 capped, T4 12 interrupted. The root ledger remains 4,672/4,673; unrestricted range unchanged.
+
+### 2026-12-24 15:02 UTC — four representative keys left
+
+T4 12 completed exactly within a 120-second budget; relabeling covers T4 13. Direct coverage 30/52, expanded 44/52 (22/26 pairs), with zero terminals. T4 38 capped after 59,858,944 budget ticks and did not receive credit. Remaining representatives T3 0,2; T4 0,38. These are now suitable for second-bank interval partitioning. Root ledger 4,672/4,673, unrestricted range unchanged.
