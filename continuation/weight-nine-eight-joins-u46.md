@@ -210,3 +210,7 @@ The remaining two keys of root 3761 are still incomplete. Key 3:2 gained 58 exac
 ### 2026-12-24 11:15 UTC — one first-bridge key remains for root 3761
 
 Key 3:2 completed all 66 remaining 5,000-entry intervals. Combined with the existing prefix, all 143 exact intervals cover [0,3389801); independent aggregate audit passes. Key 3:3 capped at the first [3192000,3194000) interval despite a 180-second budget; no new exact rows credited there. Root 3761 now has 51/52 first keys. Isolate the expensive second-bank index with narrower intervals and/or later independent suffix intervals. Root ledger remains 4,669 of 4,673, no overall bound change.
+
+### 2026-12-24 11:24 UTC — checkpoint all remaining roots
+
+Clean rebuild confirmed the pinned hashes. The reverse-order first-bridge pass for roots 4048, 4475, 4476 produced 24, 42, and 8 exact keys respectively. The rest capped or were interrupted; no root is credited. Together with root 3761's 51 keys, all four remaining roots now have durable partial coverage. Prioritize 4475's ten unchecked keys, then 4048 and 4476; resume 3761's final hard interval separately. Complete ledger unchanged at 4,669.
