@@ -262,3 +262,7 @@ For key 3:3 at root 4048, second index 3193864 now has 51/52 third keys exact; o
 ### 2026-12-24 13:25 UTC — hard nested singleton closed for key 3:3
 
 All 52 fourth-bridge keys completed, giving the last third-bridge vector; all 52 third keys aggregate to the exact singleton second-bank vector and the prefix/suffix combine without a gap. The independent direct-root ledger audit confirms 51/52 first keys, with 3:2 the only missing key. For that remaining key, the entire second-bank prefix and suffix also finish except singleton 3193864; 50 of its 52 third keys are exact, only T3 indices 2 and 3 remain. All completed checks have zero terminal completions. Complete root ledger remains 4,670.
+
+### 2026-12-24 13:35 UTC — root 4048 excluded
+
+Both remaining third keys at second index 3193864 completed all 52 fourth keys. The nested aggregate is exact, the full three second-bank partitions are gap-free, and the independent full root audit gives zero terminal completions. **4,671 of 4,673** normalized roots excluded. Root 3761's remaining key 3:3 now also has exact prefix and suffix except singleton 3193864, of which 51/52 third keys are exact (T3 index 2 remains). Remaining roots 3761 and 4476. Unrestricted range unchanged.
