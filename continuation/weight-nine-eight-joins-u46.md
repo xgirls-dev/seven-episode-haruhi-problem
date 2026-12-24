@@ -388,3 +388,7 @@ The direct retry of third T3 key 1 at second index 3193864 interrupted without a
 ### 2026-12-24 18:32 UTC — fourth-bridge split reduced to one key
 
 Fifteen additional exact fourth-bridge partitions at second index 3193864, third T3 key 1, completed (T4 0–7, T3 1–7). All terminal counts zero, with the same shared first three counts. The combined ledger has 51 of 52 fourth keys; only fourth T3 key 0 was interrupted. Retry that key alone. Third T3 key 0 remains separately unresolved. Root ledger and overall bounds unchanged.
+
+### 2026-12-24 18:43 UTC — third key 1 completed
+
+The final fourth T3 key 0 finished with zero terminals. All 52 distinct fourth keys at third T3 key 1 now have exact exclusions, with common first three counts and aggregated visit vector `1 1 150958 5830729 28583208 51559958 10771537 22215 0`. The verified third row is included in the third-series ledger: 51 of 52 third keys at second index 3193864 are now excluded. A separate 180-second direct attempt at third T3 key 0 interrupted without an exact summary; split it by fourth bridge next. No claim of exclusion of that final key. Root and overall bounds unchanged.
