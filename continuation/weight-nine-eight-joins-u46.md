@@ -396,3 +396,7 @@ The final fourth T3 key 0 finished with zero terminals. All 52 distinct fourth k
 ### 2026-12-24 18:52 UTC — final third key reduced to three fourth keys
 
 For second index 3193864, third T3 key 0, 49 of 52 fourth-bridge partitions completed exactly: all 44 T4 keys and T3 keys 3–7. All terminal counts zero, with shared first three visit counts 1, 1, 150958. The time limit interrupted fourth T3 key 2; keys 1 and 0 remain untested. These are the only remaining fourth partitions within first T3 key 0. T3 2 remains independently unresolved; root and overall bounds unchanged.
+
+### 2026-12-24 19:02 UTC — first T3 key 0 completely excluded
+
+The last three fourth partitions completed exactly. All 52 fourth keys of third T3 key 0 are checked, and all 52 third keys of second index 3193864 are checked. The second-bank prefix and suffix jointly form 134 gap-free intervals covering [0,3389801), each with zero terminal completions. The resulting first-bridge visit vector is `1 504144 24886329 135895254 336790848 424684682 75912427 136547 0`. The independent normalized-mask equivalence auditor expands 33 exact direct or partition-derived rows to 50 of 52 first keys. The sole remaining pair is T3 keys 2 and 4 (targets 866 and 868). Start T3 key 2 second-bank sweep next. Root 4476 and overall range are not yet closed.
