@@ -190,3 +190,7 @@ Regenerated the bank and census from pinned sources after the scratch environmen
 ### 2026-12-24 10:24 UTC — three additional complete roots
 
 3690 and 3757 each finish the capped 3:2 first-bridge key through 46 exact second-bank intervals. Independent direct-root auditing validates every interval and the aggregate key and root vectors. 3760 finishes 50/52 at eight seconds per first key, then both 3:2 and 3:3 at 45 seconds; the independent full audit also returns zero terminal completions. **4,668 of 4,673** normalized roots excluded. Remaining: 3761, 4047, 4048, 4475, 4476. Unrestricted range unchanged.
+
+### 2026-12-24 10:35 UTC — bounded partial replay
+
+Clean rebuild again matches the pinned bank and census hashes. Root 3761 completed 13 keys with nine capped and 30 unattempted within the initial wall-time limit; the ordered retry hit a cap before completing any additional key. Root 4047 completed 50 keys initially, then one of its two remaining keys on retry, leaving 3:0 capped. All 64 exact first-bridge slices are retained. Next use a cost-aware schedule for 3761 (weight-four keys first) and second-bank partitioning for 4047's last key. Neither root has been credited. 4,668 of 4,673 excluded, unchanged unrestricted range.
