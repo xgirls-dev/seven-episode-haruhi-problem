@@ -376,3 +376,7 @@ The last third T3 key 0 completed independently, with zero terminal completions.
 ### 2026-12-24 18:02 UTC — final T3 0 singleton partially partitioned
 
 For second index 3193864, 36 exact third-bridge keys (T4 8 through 43) completed with zero terminal completions. The time limit interrupted T4 key 7. The remaining third keys are T4 0 through 7 and T3 0 through 7. No credit for the interrupted key. T3 2 remains; root ledger and overall range unchanged.
+
+### 2026-12-24 18:12 UTC — final singleton reduced to two third keys
+
+Fourteen more exact third-bridge checks completed at second index 3193864: T4 keys 0–7 and T3 keys 2–7. All have zero terminal completions. Combined with the earlier ledger, 50 of 52 third keys are now excluded; only T3 keys 1 (interrupted) and 0 (not run) remain. Root ledger and overall bounds unchanged.
