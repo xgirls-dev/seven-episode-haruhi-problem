@@ -174,3 +174,7 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 ### 2026-12-24 09:45 UTC — three additional roots excluded
 
 The exact retry for root 2725's last first-bridge key (3:3) finished with zero depth-nine completions. Roots 2897 and 2962 each passed 50 of 52 keys under the 10-second per-key budget; exact retries at 65 seconds finished both remaining keys (3:2 and 3:3). For every root all 52 keys were then checked by the independent direct-root auditor against the pinned census. The complete first-bridge tables and aggregated root rows are committed. **4,662 of 4,673** normalized starts now excluded. Remaining: 3325, 3382, 3537, 3690, 3757, 3760, 3761, 4047, 4048, 4475, 4476. No change to the unrestricted 5,901–5,905 range.
+
+### 2026-12-24 09:55 UTC — exact partial coverage
+
+Root 3325 has 51/52 first-bridge keys audited, with only 3:2 capped at 65 seconds. Root 3382 has 50/52 audited, with 3:2 capped and 3:4 incomplete. All verified slices have zero terminal completions; partials are preserved separately and neither root is credited yet. Resume 3325 with second-bank partitioning, then retry 3382's 3:4 and partition 3:2. Complete root ledger unchanged at 4,662.
