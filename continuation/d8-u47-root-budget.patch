@@ -1,0 +1,60 @@
+--- d8-hybrid.cpp
++++ budget-u47.cpp
+@@ -1,5 +1,6 @@
+ #include "u24-geometry.hpp"
+ #include <climits>
++#include <chrono>
+ using namespace u24;
+ struct Block { int d,e,q; string spelling; };
+ struct Variant { Mask classes; int end; };
+@@ -18,6 +19,10 @@
+ int lo=0,hi=-1;
+ int firstType=0,firstA=0,firstB=INT_MAX;
+ bool firstLog=false;
++int rootSeconds=0;
++uint64_t budgetTick=0;
++chrono::steady_clock::time_point deadline;
++struct RootBudget {};
+ 
+ bool intermediate_bad=false;
+ vector<int> ordinal;
+@@ -227,6 +232,7 @@
+ }
+ 
+ void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,6> left) {
++    if(rootSeconds && ((++budgetTick & 4095)==0) && chrono::steady_clock::now()>=deadline)throw RootBudget{};
+     ++visits[n];
+     if(n==0){
+         require(d==0&&e==0&&left[3]+left[4]+left[5]==0,"incomplete terminal resources");
+@@ -320,7 +326,19 @@
+         minRank=target&&orient?rankOf[i]:0;
+         trace.push_back({0,0,i});
+         if(target)cerr<<"root-start "<<p<<" "<<i<<"\n";
+-        dfs(ids[code(v.end)],v.normal,n-1,D-b.d,E-b.e,Q-b.q,left);
++        uint64_t saved[10];copy(begin(visits),end(visits),saved);
++        const uint64_t priorSurvivors=survivors;
++        budgetTick=0;
++        if(rootSeconds)deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);
++        try {
++            dfs(ids[code(v.end)],v.normal,n-1,D-b.d,E-b.e,Q-b.q,left);
++        } catch(const RootBudget&) {
++            cerr<<"root-skip "<<p<<" "<<i<<" "<<survivors-priorSurvivors<<" "<<budgetTick<<endl;
++            survivors=priorSurvivors;
++            copy(begin(saved),end(saved),visits);
++            trace.clear();
++            continue;
++        }
+         if(target) {
+             cerr<<"root-done "<<p<<" "<<i<<" "<<survivors;
+             for(int k=n-1;k>=0;--k)cerr<<" "<<visits[k];
+@@ -350,6 +368,10 @@
+         int cap=intermediate_bad?(firstType==3?8:firstType==4?44:296):(firstType==3?24:firstType==4?120:720);
+         require(0<=firstA && firstA<firstB && firstB<=cap,"bad bridge range");
+     }else require(!getenv("FIRST_LO")&&!getenv("FIRST_HI"),"missing FIRST_TYPE");
++    if(const char* e=getenv("ROOT_SECONDS")){
++        rootSeconds=stoi(e);
++        require(rootSeconds>=1 && !firstLog && !firstType && U==47 && Bn==9 && mode=="one-t4" && intermediate_bad,"invalid budget mode");
++    }
+     transitions();bank(argv[1]);
+     if(census)return 0;
+     if(mode=="marked-control") run(2,3,1,1,0,0,0);
