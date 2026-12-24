@@ -360,3 +360,7 @@ Eight new exact intervals extend the suffix to [2777941,3150000) except isolated
 ### 2026-12-24 17:20 UTC — T3 0 second-bank sweep complete except three singletons
 
 All 14 requested exact slices completed, each with zero terminal completions. The suffix now covers [2777941,3389801) except isolated indices 2921368 and 3193864. Combined with the exact prefix [0,2777940), only the three singleton indices 2777940, 2921368 and 3193864 remain uncovered for T3 0. These require independent third-bridge partitions; no conclusion for them follows from their appearing in earlier root checks. T3 2 remains entirely open. Root ledger and overall bounds unchanged.
+
+### 2026-12-24 17:32 UTC — singleton 2777940 excluded
+
+All 52 third-bridge partitions (eight T3 and 44 T4) of root 4476, first T3 key 0, second index 2777940 completed with zero terminal completions. Third-series audit confirmed exact prefix and summaries, bank and census hashes matched. The summed second row has visits `1 1 554719 5497382 18297419 28798309 7520930 26911 0`. The contiguous prefix is now [0,2777941); its third-partition ledger is retained. Only isolated second indices 2921368 and 3193864 remain for T3 0, plus the other representative T3 2. Root ledger and overall bounds unchanged.
