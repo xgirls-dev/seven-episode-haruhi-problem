@@ -392,3 +392,7 @@ Fifteen additional exact fourth-bridge partitions at second index 3193864, third
 ### 2026-12-24 18:43 UTC — third key 1 completed
 
 The final fourth T3 key 0 finished with zero terminals. All 52 distinct fourth keys at third T3 key 1 now have exact exclusions, with common first three counts and aggregated visit vector `1 1 150958 5830729 28583208 51559958 10771537 22215 0`. The verified third row is included in the third-series ledger: 51 of 52 third keys at second index 3193864 are now excluded. A separate 180-second direct attempt at third T3 key 0 interrupted without an exact summary; split it by fourth bridge next. No claim of exclusion of that final key. Root and overall bounds unchanged.
+
+### 2026-12-24 18:52 UTC — final third key reduced to three fourth keys
+
+For second index 3193864, third T3 key 0, 49 of 52 fourth-bridge partitions completed exactly: all 44 T4 keys and T3 keys 3–7. All terminal counts zero, with shared first three visit counts 1, 1, 150958. The time limit interrupted fourth T3 key 2; keys 1 and 0 remain untested. These are the only remaining fourth partitions within first T3 key 0. T3 2 remains independently unresolved; root and overall bounds unchanged.
