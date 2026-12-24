@@ -92,3 +92,9 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 06:13 UTC, Dec. 24: root 962 (offset 1040283) completed 50/52 keys at ten seconds each. [Partial first ledger](weight-nine-eight-joins-u46-962-first-coverage.tsv); two retries remain (3:2 and 3:3). No root or overall bound change.
 
 06:15 UTC, Dec. 24: both root 962 remaining first keys (3:2 and 3:3) completed exactly at 65 seconds per key. Independent root auditor checked all 52, vector (1, 509043, 5149801, 16875237, 29587717, 27527534, 3220505, 1111, 0). Root ledger 4,642/4,673, 31 remaining; next root 1173. No global bound change.
+
+06:18 UTC, Dec. 24: root 1173 completed 51/52 keys at ten seconds and 3:2 at 65 seconds. [Full first ledger](weight-nine-eight-joins-u46-1173-first-coverage.tsv) independently audited to (1, 167544, 1751384, 5113097, 7563769, 6716194, 1344407, 1001, 0). Root ledger 4,643/4,673.
+
+06:21 UTC, Dec. 24: root 1187 completed 50/52 keys at ten seconds and 3:2, 3:3 at 65 seconds each. [Full first ledger](weight-nine-eight-joins-u46-1187-first-coverage.tsv) independently audited to (1, 319610, 2663516, 7982958, 13161283, 12066107, 1843411, 2207, 0). Root ledger 4,644/4,673, 29 remain.
+
+06:24 UTC, Dec. 24: root 1350 (offset 1287041) completed 50/52 keys at ten seconds; 3:5 completed at 65 seconds, 3:4 capped. [Partial first ledger](weight-nine-eight-joins-u46-1350-first-coverage.tsv) has 51/52. Split 3:4 by second-bank index. No root or overall bound change.
