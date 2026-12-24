@@ -43,6 +43,7 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Six joins at weight eight require deficit at least 52](C998-5901-weight-eight-six-joins-u51/STATEMENT.md) exhausts all 2,093 normalized starts at deficit 51 in both long-join multisets.
 * [Six joins at weight eight require deficit at least 53](C999-5901-weight-eight-six-joins-u52/STATEMENT.md) exhausts all 4,055 normalized starts at deficit 52 in both long-join multisets.
 * [Deficit 54 at weight eight and six long joins is excluded](C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) covers 13,022 normalized starts in both patterns. Run `python3 -B certificates/C1000-5901-weight-eight-six-joins-u54/verify.py --smoke` for the complete ledger audit or omit `--smoke` for full replay. The unrestricted length interval is unchanged.
+* [Weight eight requires at least seven long joins at 5,901 plays](C1001-5901-weight-eight-six-joins-u53/STATEMENT.md). Deficit 53 is excluded in all 11,770 normalized starts; together with C999 and C1000 this closes the six-join family. The packaged verifier regenerates the bank, reconciles both censuses, checks the full ledger and offers uncapped exact slices. The unrestricted interval remains 5,901–5,905.
 
 ### Deficit 24
 
