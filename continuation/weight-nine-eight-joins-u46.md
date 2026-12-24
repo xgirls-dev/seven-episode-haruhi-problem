@@ -182,3 +182,7 @@ Root 3325 has 51/52 first-bridge keys audited, with only 3:2 capped at 65 second
 ### 2026-12-24 10:04 UTC — partition audits close two more roots
 
 Roots 3325 and 3382 each complete the remaining first-bridge key 3:2 via all 46 exact second-bank intervals, covering [0,3389801) without gaps. The remaining 3382 key 3:4 also finishes directly. The complete first/second tables pass independent direct-root auditing with zero depth-nine completions. Root 3537 now has 51/52 directly verified first keys; 3:2 is capped at eight seconds and remains open. **4,664 of 4,673** normalized roots excluded; nine remain: 3537, 3690, 3757, 3760, 3761, 4047, 4048, 4475, 4476. Unrestricted range unchanged.
+
+### 2026-12-24 10:15 UTC — clean rebuild and one more root excluded
+
+Regenerated the bank and census from pinned sources after the scratch environment reset; both hashes match. Root 3537's 3:2 direct retry finished, and the independent full first-bridge audit has zero terminal completions. Roots 3690 and 3757 each have 51 of 52 keys exact after the 8-second pass and 60-second retries. Only 3:2 is capped in each; use second-bank partitioning next. **4,665 of 4,673** normalized roots excluded; remaining 3690, 3757, 3760, 3761, 4047, 4048, 4475, 4476. Unrestricted range unchanged.
