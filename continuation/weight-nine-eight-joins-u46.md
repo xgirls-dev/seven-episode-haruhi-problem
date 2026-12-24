@@ -368,3 +368,7 @@ All 52 third-bridge partitions (eight T3 and 44 T4) of root 4476, first T3 key 0
 ### 2026-12-24 17:42 UTC — singleton 2921368 third-bridge split
 
 The exact audit accepts 51 of 52 third keys for second index 2921368 under root 4476, T3 0; all 44 T4 and seven T3 keys (1 through 7) completed with zero terminal completions. The time limit interrupted T3 key 0. Retry it alone or partition by fourth bridge; no credit for the interrupted key. Second index 3193864 remains and T3 2 is untouched. Root ledger and overall range unchanged.
+
+### 2026-12-24 17:52 UTC — singleton 2921368 excluded
+
+The last third T3 key 0 completed independently, with zero terminal completions. All 52 distinct third keys are now checked for second index 2921368; their combined visit vector is `1 1 740969 7897698 26217357 38312102 7031752 10256 0`. The second-bank suffix now covers [2777941,3389801) except index 3193864. Together with the prefix this leaves exactly one isolated second index for T3 0. T3 2 remains; root ledger and overall range unchanged.
