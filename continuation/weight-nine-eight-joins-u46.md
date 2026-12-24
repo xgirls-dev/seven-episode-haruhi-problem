@@ -286,3 +286,7 @@ T4 keys 2, 8 and 15 passed exact 30-second-budget replay, zero terminal completi
 ### 2026-12-24 14:22 UTC — two T3 pairs excluded
 
 T3 keys 3 and 6 completed exactly, both with zero terminal completions, and their twins 5 and 7 follow by the normalized-mask checker. Direct coverage now 23/52, expanded coverage 30/52 (15 of 26 pairs). Eleven representatives remain: T3 0,2; T4 0,6,12,14,18,20,24,26,38. T3 0 and 2, T4 0 and 6 capped at 45 seconds; T4 12 interrupted. No credit for capped or interrupted keys. Root ledger remains 4,672/4,673, overall range unchanged.
+
+### 2026-12-24 14:32 UTC — three longer T4 replays complete
+
+A 60-second per-key budget completed T4 14,18,20, all with zero terminal completions. The corresponding paired keys 16,19,22 follow by the verified relabeling equivalence. Direct coverage 26/52, expanded coverage 36/52 (18 of 26 pairs). Eight remaining representatives: T3 0,2; T4 0,6,12,24,26,38. T4 12 capped and T4 24 interrupted. Root ledger remains 4,672/4,673, overall range unchanged.
