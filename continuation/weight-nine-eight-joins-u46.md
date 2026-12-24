@@ -178,3 +178,7 @@ The exact retry for root 2725's last first-bridge key (3:3) finished with zero d
 ### 2026-12-24 09:55 UTC — exact partial coverage
 
 Root 3325 has 51/52 first-bridge keys audited, with only 3:2 capped at 65 seconds. Root 3382 has 50/52 audited, with 3:2 capped and 3:4 incomplete. All verified slices have zero terminal completions; partials are preserved separately and neither root is credited yet. Resume 3325 with second-bank partitioning, then retry 3382's 3:4 and partition 3:2. Complete root ledger unchanged at 4,662.
+
+### 2026-12-24 10:04 UTC — partition audits close two more roots
+
+Roots 3325 and 3382 each complete the remaining first-bridge key 3:2 via all 46 exact second-bank intervals, covering [0,3389801) without gaps. The remaining 3382 key 3:4 also finishes directly. The complete first/second tables pass independent direct-root auditing with zero depth-nine completions. Root 3537 now has 51/52 directly verified first keys; 3:2 is capped at eight seconds and remains open. **4,664 of 4,673** normalized roots excluded; nine remain: 3537, 3690, 3757, 3760, 3761, 4047, 4048, 4475, 4476. Unrestricted range unchanged.
