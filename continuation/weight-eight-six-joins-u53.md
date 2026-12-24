@@ -815,3 +815,5 @@ All 41 third-bank intervals for second index 19139041 are now exact, spanning [0
 ### 01:43 UTC, Dec. 24: bridge 3:0 fully excluded
 
 The seven remaining 50,000-row slices and both trailing full slices finished exactly, completing 41/41 second ranges. The aggregate first-bridge vector for 3:0 (target 864) is (1, 241653, 86419998, 257220249, 24664344, 18549, 0). The [full second coverage](weight-eight-six-joins-u53-5732-one-t5-3-0-second-coverage.tsv) and [first coverage](weight-eight-six-joins-u53-5732-one-t5-first-coverage.tsv) now reflect this result. One representative (3:2, target 866) remains, so no final root or bound change yet.
+
+Fresh replay 0146 UTC, Dec. 24: one-t5 [5732,5733), 156 actual keys with exact replay and 148 verified symmetry copies; independently audited full 304-key coverage, final normalized start excluded. The exact-only ledger now contains 5885 two-T4 and 5885 one-T5 roots (11770 of 11,770). The historical frontier remains empty; the unrestricted bounds are unchanged.
