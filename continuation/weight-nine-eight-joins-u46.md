@@ -218,3 +218,7 @@ Clean rebuild confirmed the pinned hashes. The reverse-order first-bridge pass f
 ### 2026-12-24 11:35 UTC — two partial roots advanced
 
 A clean rebuild again matched both hashes. Root 4475 now has 50/52 first keys checked (eight additional exact keys); 3:0 and 3:1 remain capped after 65-second direct retries. Root 4048 has 31/52 keys checked (seven additional exact keys). The next pass will partition 4475's two expensive keys and continue the cheaper missing 4048/4476 keys. Complete ledger unchanged at 4,669.
+
+### 2026-12-24 11:45 UTC — root 4475 excluded
+
+Both remaining keys (3:0 and 3:1) finished all 46 exact second-bank intervals, and independent full-root auditing returned zero terminal completions. Root 4048 added four keys, now 35/52. **4,670 of 4,673** normalized roots excluded; remaining 3761, 4048, 4476. Unrestricted range unchanged.
