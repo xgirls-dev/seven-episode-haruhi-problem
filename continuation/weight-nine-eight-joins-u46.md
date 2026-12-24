@@ -282,3 +282,7 @@ Two new direct exact keys (T4 25 and 21) bring the direct first ledger to 18/52,
 ### 2026-12-24 14:12 UTC — three more relabeling pairs excluded
 
 T4 keys 2, 8 and 15 passed exact 30-second-budget replay, zero terminal completions. The corresponding paired keys 4, 10, 17 follow from the verified normalized-mask equivalence. Direct first-key coverage is 21/52; 13 pairs (26/52 keys) covered by replay plus equivalence. Remaining representatives T3 0,2,3,6 and T4 0,6,12,14,18,20,24,26,38. Five directly capped keys (0,6,12,14,18) received no exclusion credit; interrupted T4 20 likewise uncredited. Root ledger 4,672/4,673, unrestricted range unchanged.
+
+### 2026-12-24 14:22 UTC — two T3 pairs excluded
+
+T3 keys 3 and 6 completed exactly, both with zero terminal completions, and their twins 5 and 7 follow by the normalized-mask checker. Direct coverage now 23/52, expanded coverage 30/52 (15 of 26 pairs). Eleven representatives remain: T3 0,2; T4 0,6,12,14,18,20,24,26,38. T3 0 and 2, T4 0 and 6 capped at 45 seconds; T4 12 interrupted. No credit for capped or interrupted keys. Root ledger remains 4,672/4,673, overall range unchanged.
