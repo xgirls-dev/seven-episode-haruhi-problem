@@ -270,3 +270,7 @@ Both remaining third keys at second index 3193864 completed all 52 fourth keys. 
 ### Root 3761 complete (2026-12-24, 13:40 UTC)
 
 The last third key (T3 index 2) within first bridge 3:3, second bank index 3193864 was exhausted via all 52 fourth keys. The fourth-series auditor returned 52 rows with zero depth-9 completions; summing only the disjoint depth-4 through depth-9 counts reproduced the final third row. The complete third, second-bank (including the previously audited suffix), and first-key partitions were then independently checked by the direct-root aggregator. Root 3761: `3761 2777940 1 1623402 20746593 78434215 150695516 168138732 37903100 115642 0`. The main replay ledger now contains **4,672/4,673** exact exclusions; only root 4476 remains. This is not a new unrestricted lower bound.
+
+### 2026-12-24 13:52 UTC — final root first-key progress
+
+A 30-second per-key budget on root 4476 completed the additional T4 keys 31, 33 and 27, with zero terminal completions. Five keys capped (4 38; 4 39; 4 30; 4 32; 4 26), and no capped or interrupted key was credited. Exact first coverage 16/52; root ledger still 4,672/4,673. Remaining keys need direct retries or bank-index subdivisions; no new unrestricted bound.
