@@ -795,3 +795,5 @@ Fresh replay 0026 UTC, Dec. 24: one-T5 root 5732, 150/152 representative orbits 
 Fresh replay 0036 UTC, Dec. 24: one-T5 root 5732, 150/152 representative orbits exact. Key 3:0 still has 34/41 intervals through 17000000; next 500,000 interval capped, subdivided into 50,000 intervals, 6/10 exact through 17300000. Key 3:2 remains. Ledger 11,769/11,770; unrestricted bounds unchanged.
 
 Fresh replay 0046 UTC, Dec. 24: one-T5 root 5732, 150/152 representative orbits exact. Key 3:0 completed all ten 50k subintervals of [17000000,17500000), and two further 500k intervals; 37/41 complete through 18500000. Final short retry capped, no credit. Key 3:2 remains. Ledger 11,769/11,770; unrestricted bounds unchanged.
+
+Fresh replay 0056 UTC, Dec. 24: one-T5 root 5732, 150/152 representative orbits exact. Key 3:0 has 38/41 intervals through 19000000; next interval capped then split, 2/10 subintervals exact through19100000. Key 3:2 remains. Ledger 11,769/11,770; unrestricted bounds unchanged.
