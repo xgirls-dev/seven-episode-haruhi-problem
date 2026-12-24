@@ -126,3 +126,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 07:45 UTC, Dec. 24: root 1658 bridge 3:2 gained nine exact second slices, now 31/34, covering [0,3100000). The next interval capped again at 170 seconds. Split the remaining [3100000,3389801) into 20,000-row subintervals, which the independent auditor permits as long as they form a contiguous partition. First ledger 48/52 unchanged. No global bound change.
 
 07:54 UTC, Dec. 24: root 1658 bridge 3:2 completed the 15 narrower intervals, now all 46 exact contiguous second slices. Aggregate (1, 156959, 7656601, 39870935, 93732813, 107503467, 15500857, 17398, 0). Both 3:6 and 3:4 then completed exactly in the 65-second first-key retry. First ledger 51/52, only 3:3 remains. Root count still 4,648/4,673.
+
+08:06 UTC, Dec. 24: root 1658 final bridge 3:3 target 7 has 35/46 exact second-bank slices, covering [0,3180000). The remaining eleven 20,000-row intervals must be replayed. First ledger 51/52 unchanged; no root or bound change.
