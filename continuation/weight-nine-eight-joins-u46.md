@@ -132,3 +132,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 08:11 UTC, Dec. 24: root 1658 final bridge 3:3 completed the last eleven narrower second slices. Independent root audit checked all 52 first keys and both complete 46-interval partitions. Vector (1, 2723040, 33598784, 130890003, 268593709, 281990416, 38111333, 41797, 0). Root ledger 4,649/4,673, 24 remain.
 
 08:14 UTC, Dec. 24: root 1804 (offset 1633266) completed 50/52 keys at ten seconds, then 3:2 finished at 55 seconds, 3:3 interrupted. [Partial first ledger](weight-nine-eight-joins-u46-1804-first-coverage.tsv) 51/52; next retry 3:3 at 65 seconds or split. No overall bound change.
+
+08:16 UTC, Dec. 24: root 1804 final key 3:3 completed exactly in 60-second retry. Independent audit row (1, 311794, 3631383, 12111977, 20465694, 20266933, 3714240, 1560, 0). Root ledger 4,650/4,673, 23 remain. Next root 1837. No global bound change.
