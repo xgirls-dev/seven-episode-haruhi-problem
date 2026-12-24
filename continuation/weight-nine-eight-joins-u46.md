@@ -302,3 +302,7 @@ A 95-second budget completed T4 6 with zero terminal completions; its twin 7 fol
 ### 2026-12-24 15:02 UTC — four representative keys left
 
 T4 12 completed exactly within a 120-second budget; relabeling covers T4 13. Direct coverage 30/52, expanded 44/52 (22/26 pairs), with zero terminals. T4 38 capped after 59,858,944 budget ticks and did not receive credit. Remaining representatives T3 0,2; T4 0,38. These are now suitable for second-bank interval partitioning. Root ledger 4,672/4,673, unrestricted range unchanged.
+
+### 2026-12-24 15:11 UTC — T4 38 exact by partition
+
+All 34 second-bank intervals cover [0,3389801) without gaps, with zero terminal completions. The first-key aggregate is `4476 3193864 4 38 1734 1 504144 4154704 12889968 22577157 23555543 4506778 11607 0`; the corresponding T4 39 follows by exact relabeling. Direct/partition-derived coverage 31/52, expanded 46/52 (23/26 pairs). Remaining representatives T3 0,2; T4 0. Root count 4,672/4,673, unrestricted range unchanged.
