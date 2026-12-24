@@ -1,0 +1,22 @@
+# Weight nine, eight long joins, U=47 (5,901 plays)
+
+Following [C1002](../certificates/C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md), U47 and U48 remain in this family. Capacity C+q+7S=48−U=1 forces S=0 and q≤1. The nine class-disjoint blocks have excess 12 and exact deficit 47; joins are seven T3 and one T4. These are necessary open-path constraints, not an unrestricted 5,901-play proof.
+
+## Census
+
+Regenerated cap-twelve bank: 11,031,549 rows, SHA-256 `50a10e019452ca442aba45967c9273d3f69462828bd0fedbff87ce5b6bae17c5`. The filtered bank has 7,309,927 rows. The resource/reversal census has 3,473,251 admissible starts before reversal and 9,444 normalized starts. C990 exact code and C987 independent Python auditor agree on every normalized start and order, with pinned C++ census SHA-256 `f8086d283d44e72589b82057c973b296b5809d52a9f074701326e9f2c3ce72e1`.
+
+```sh
+g++ -O3 -std=c++20 -Iresearch/dot research/dot/corridor-blocks.cpp -o banks
+g++ -O3 -std=c++20 -Iresearch/dot certificates/C990-5901-weight-nine-eight-joins-u45/d8-hybrid.cpp -o exact
+./banks 12 bank12.tsv
+D8=1 ./exact bank12.tsv 47 census-bad >census47.txt
+python3 certificates/C987-5901-weight-nine-eight-joins/audit-roots.py 47 bank12.tsv >independent47.txt
+diff <(tail -n+6 census47.txt) <(head -n-1 independent47.txt)
+D8=1 ./exact bank12.tsv 47 one-t4-bad 0 143 >run.out 2>run.err
+python3 continuation/audit-weight-nine-eight-joins-u47-budget.py 0 143 census47.txt run.out run.err
+```
+
+## Exact progress
+
+2026-12-24 19:34 UTC: fresh census matches both implementations. First direct exact attempt capped at 145 seconds; all starts [0,143) completed with zero terminal paths, and root 143 (bank offset 224932) was interrupted. [Exact replay ledger](weight-nine-eight-joins-u47-replayed-roots.tsv) contains only completed roots. Resume at ordinal 143, possibly use the time-budget patch with U47 explicitly permitted and audited skip handling. Overall range unchanged.
