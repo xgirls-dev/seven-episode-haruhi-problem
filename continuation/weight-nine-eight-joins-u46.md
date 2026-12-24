@@ -234,3 +234,7 @@ Clean rebuild matched hashes. Exact retries completed 3:6, 4:12 and 4:32, leavin
 ### 2026-12-24 12:14 UTC — root 4048 at 50/52
 
 Key 3:4 completed all 68 second-bank intervals; independent aggregate audit passes. Key 3:2 added 32 exact 20,000-entry intervals, giving contiguous coverage [0,1640000). Only 3:2 and 3:3 remain for this root. All completed intervals have zero terminal completions. Complete ledger unchanged at 4,670.
+
+### 2026-12-24 12:25 UTC — extend both remaining 4048 partitions
+
+Key 3:2 added 56 exact 20,000-entry intervals; contiguous coverage [0,2760000). Key 3:3 completed 38 exact 50,000-entry intervals, covering [0,1900000). All completed intervals have zero terminal completions; both keys remain uncredited until their suffixes are complete. Root 4048 still has 50/52 exact keys and the root ledger remains 4,670.
