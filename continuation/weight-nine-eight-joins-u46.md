@@ -122,3 +122,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 07:24 UTC, Dec. 24: root 1658 added 22 exact keys in an eight-second sweep of 4:12–43, then nine more in the 23-second retry batch. First ledger 41/52, remaining 3:2, 3:3, 3:4, 3:6, 4:0, 4:24, 4:25, 4:32, 4:33, 4:38, 4:39. Next try the remaining 4 keys at 45s, then split the hard 3 keys by second-bank index. Root ledger 4,648/4,673 unchanged.
 
 07:35 UTC, Dec. 24: root 1658 all seven remaining weight-four first keys finished at 45 seconds. First ledger 48/52; remaining 3:2,3:3,3:4,3:6. Bridge 3:2 (target 6) has 22/34 exact second slices ([0,2200000)), [partial ledger](weight-nine-eight-joins-u46-1658-3-2-second-coverage.tsv). Resume remaining twelve intervals only. Root ledger 4,648/4,673, 25 remain. No overall bound change.
+
+07:45 UTC, Dec. 24: root 1658 bridge 3:2 gained nine exact second slices, now 31/34, covering [0,3100000). The next interval capped again at 170 seconds. Split the remaining [3100000,3389801) into 20,000-row subintervals, which the independent auditor permits as long as they form a contiguous partition. First ledger 48/52 unchanged. No global bound change.
