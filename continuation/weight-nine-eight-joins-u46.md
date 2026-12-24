@@ -230,3 +230,7 @@ The 32-second and 45-second first-key retries completed eleven more weight-four 
 ### 2026-12-24 12:05 UTC — root 4048 at 49/52
 
 Clean rebuild matched hashes. Exact retries completed 3:6, 4:12 and 4:32, leaving only 3:2, 3:3 and 3:4. For 3:2, the first ten 100,000-entry second-bank intervals are exact, covering [0,1000000), with zero terminal completions. Resume the missing suffix using bounded partitions. Complete ledger unchanged at 4,670.
+
+### 2026-12-24 12:14 UTC — root 4048 at 50/52
+
+Key 3:4 completed all 68 second-bank intervals; independent aggregate audit passes. Key 3:2 added 32 exact 20,000-entry intervals, giving contiguous coverage [0,1640000). Only 3:2 and 3:3 remain for this root. All completed intervals have zero terminal completions. Complete ledger unchanged at 4,670.
