@@ -384,3 +384,7 @@ Fourteen more exact third-bridge checks completed at second index 3193864: T4 ke
 ### 2026-12-24 18:24 UTC — fourth-bridge split of expensive key
 
 The direct retry of third T3 key 1 at second index 3193864 interrupted without an exact summary. The fourth-bridge partition subsequently completed 36 exact T4 keys (8–43), all zero terminal completions and common first three visit counts 1, 1, 150958. Interruption at fourth T4 key 7. Continue the remaining 16 fourth keys; third T3 key 0 also remains. No root closure or range change.
+
+### 2026-12-24 18:32 UTC — fourth-bridge split reduced to one key
+
+Fifteen additional exact fourth-bridge partitions at second index 3193864, third T3 key 1, completed (T4 0–7, T3 1–7). All terminal counts zero, with the same shared first three counts. The combined ledger has 51 of 52 fourth keys; only fourth T3 key 0 was interrupted. Retry that key alone. Third T3 key 0 remains separately unresolved. Root ledger and overall bounds unchanged.
