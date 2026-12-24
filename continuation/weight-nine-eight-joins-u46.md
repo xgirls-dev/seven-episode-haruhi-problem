@@ -316,3 +316,7 @@ A subsequent bounded T3 0 second-bank run completed eight 100,000-entry interval
 ### 2026-12-24 15:32 UTC — T3 0 second-bank prefix extended
 
 Twenty-two additional exact intervals extend the contiguous prefix to [0,1200000), all zero terminal completions. The next [1200000,1300000) interval interrupted after index 1275708. Resume at 1200000 (smaller partitions), with no credit for the unfinished slice. T3 0 and 2 remain; overall range unchanged.
+
+### 2026-12-24 15:42 UTC — T3 0 second-bank prefix 1.45M
+
+Thirteen additional unique exact intervals cover through [0,1450000), all zero terminal completions. The next interval [1450000,1500000) interrupted after index 1473878. Resume at 1450000, subdividing if needed. No credit for the unfinished interval; two T3 representative keys remain.
