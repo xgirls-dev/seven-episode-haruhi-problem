@@ -1,0 +1,53 @@
+--- third-u46.cpp	2026-12-24 07:03:08.944109214 -0600
++++ fourth-u46.cpp	2026-12-24 07:13:20.122750884 -0600
+@@ -21,7 +21,7 @@
+ bool firstLog=false, firstSeriesCapped=false;
+ int secondLo=0,secondHi=INT_MAX;
+ bool reportSecond=false;
+-int thirdType=0,thirdKey=0;
++int thirdType=0,thirdKey=0,fourthType=0,fourthKey=0;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+@@ -247,12 +247,13 @@
+     }
+     if(n && ranks[n][d][e][q]<minRank)return;
+     for(int j=3;j<=5;++j){
+-        if(left[j]==0 || (n==Bn-1 && firstType && j!=firstType) || (n==Bn-2 && thirdType && j!=thirdType))continue;
++        if(left[j]==0 || (n==Bn-1 && firstType && j!=firstType) || (n==Bn-2 && thirdType && j!=thirdType) || (n==Bn-3 && fourthType && j!=fourthType))continue;
+         --left[j];
+         for(int k=0;k<int(edges[j][state].size());++k) {
+             const int t=edges[j][state][k];
+             if(n==Bn-1 && firstType && (k<firstA||k>=firstB))continue;
+             if(n==Bn-2 && thirdType && k!=thirdKey)continue;
++            if(n==Bn-3 && fourthType && k!=fourthKey)continue;
+             if(n==Bn-1 && firstLog)cerr<<"bridge-start "<<j<<" "<<k<<" "<<t<<"\n";
+             if(!contains(mask,cls[t])){
+                 const auto& opts=choices(n,d,e,q);
+@@ -395,6 +396,26 @@
+         require(U==46 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType && firstB==firstA+1 && firstLog && !rootSeconds && !fs,"invalid second series mode");
+     }
+     transitions();bank(argv[1]);
++    if(const char* ts=getenv("FOURTH_SERIES")){
++        require(U==46 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType==3 && firstB==firstA+1 && firstLog && reportSecond && !rootSeconds && !fs && !ss && !getenv("THIRD_SERIES"),"invalid fourth series");
++        const char* si=getenv("SECOND_INDEX"),*ti=getenv("THIRD_KEY");require(si&&ti,"missing fixed prefix");
++        secondLo=stoi(si);secondHi=secondLo+1;thirdType=3;thirdKey=stoi(ti);
++        require(0<=secondLo && secondHi<=int(blocks.size()) && 0<=thirdKey && thirdKey<8,"bad prefix");
++        ifstream spec(ts);require(bool(spec),"missing fourth series");
++        set<pair<int,int>> unique;vector<pair<int,int>> keys;string line;
++        while(getline(spec,line)){
++            istringstream row(line);int j,k;string extra;
++            require(bool(row>>j>>k)&&!(row>>extra)&&(j==3||j==4)&&k>=0&&k<int(edges[j][0].size())&&unique.insert({j,k}).second,"invalid fourth key");
++            keys.push_back({j,k});
++        }
++        require(spec.eof()&&!keys.empty(),"empty fourth series");
++        for(auto [j,k]:keys){
++            fourthType=j;fourthKey=k;
++            auto stamp=[&](ostream& o,const char* status){o<<"fourth-slice-"<<status<<" "<<secondLo<<" "<<thirdKey<<" "<<j<<" "<<k<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");run(U,E,Q,9,7,1,0);stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     if(const char* ts=getenv("THIRD_SERIES")){
+         require(U==46 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType==3 && firstB==firstA+1 && firstLog && reportSecond && !rootSeconds && !fs && !ss,"invalid third series");
+         const char* si=getenv("SECOND_INDEX");require(si,"missing second index");
