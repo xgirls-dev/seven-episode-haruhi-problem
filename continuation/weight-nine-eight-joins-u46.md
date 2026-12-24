@@ -70,3 +70,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 05:21 UTC, Dec. 24: root 358 (previously repeatedly capped) completed all 52 first keys in a single ten-second-per-key series with no caps. [Complete ledger](weight-nine-eight-joins-u46-358-first-coverage.tsv) independently audited; vector (1, 108308, 1242805, 3859218, 6518055, 4979959, 282508, 10, 0). Root ledger 4,634/4,673, 39 remain. No global bound change.
 
 05:25 UTC, Dec. 24: root 443 completed 48 of 52 first keys in a ten-second-per-key sweep; the last four (3:2–3:5) all completed exactly at thirty seconds per key. [Full first ledger](weight-nine-eight-joins-u46-443-first-coverage.tsv) audited to root vector (1, 360469, 4327847, 14689779, 25767963, 21070599, 1636843, 324, 0). 4,635/4,673, 38 remaining. No global bound change.
+
+05:28 UTC, Dec. 24: root 519 completed 51/52 at ten seconds per first key, then final 3:4 at sixty seconds (finished early). [All 52 exact keys](weight-nine-eight-joins-u46-519-first-coverage.tsv) independently audited to (1, 182683, 1738432, 5398971, 8829735, 8113478, 1080126, 314, 0). Root ledger 4,636/4,673, 37 remain. No global bound change.
