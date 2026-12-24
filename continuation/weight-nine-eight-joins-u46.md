@@ -352,3 +352,7 @@ Seven exact second-bank intervals cover [2777941,2900000), with zero terminal co
 ### 2026-12-24 17:02 UTC — second expensive offset isolated
 
 Two new exact intervals extend the suffix segment to [2777941,2920000), with zero terminal completions. [2920000,2930000) interrupted again at second index 2921368. Isolate that index separately; only exact intervals count. T3 0 prefix and suffix are still incomplete, and T3 2 remains.
+
+### 2026-12-24 17:12 UTC — suffix through 3.15M except one singleton
+
+Eight new exact intervals extend the suffix to [2777941,3150000) except isolated [2921368,2921369), with zero terminal completions. The next interval [3150000,3200000) interrupted after second index 3193864. Next partition around 3193864 to verify the rest of the bank separately; neither it nor the isolated 2777940 and 2921368 have been excluded. T3 2 remains, root and overall bounds unchanged.
