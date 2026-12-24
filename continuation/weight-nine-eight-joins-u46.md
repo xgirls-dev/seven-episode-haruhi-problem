@@ -206,3 +206,7 @@ Keys 4:2 and 4:14 completed under 65-second direct retries. Key 3:0 completed al
 ### 2026-12-24 11:06 UTC — resume exact suffixes
 
 The remaining two keys of root 3761 are still incomplete. Key 3:2 gained 58 exact 20,000-entry intervals, bringing contiguous coverage to [0,3060000). Key 3:3 hit a wall-time cap at its first 20,000-entry interval; reducing the interval width to 2,000 yielded six exact intervals and coverage [0,3192000). All retained intervals have zero terminal completions. Continue exact suffix partitioning from those endpoints; neither partial key is credited. Root ledger unchanged at 4,669.
+
+### 2026-12-24 11:15 UTC — one first-bridge key remains for root 3761
+
+Key 3:2 completed all 66 remaining 5,000-entry intervals. Combined with the existing prefix, all 143 exact intervals cover [0,3389801); independent aggregate audit passes. Key 3:3 capped at the first [3192000,3194000) interval despite a 180-second budget; no new exact rows credited there. Root 3761 now has 51/52 first keys. Isolate the expensive second-bank index with narrower intervals and/or later independent suffix intervals. Root ledger remains 4,669 of 4,673, no overall bound change.
