@@ -344,3 +344,7 @@ Seven new intervals extend the contiguous prefix to [0,2750000), all zero termin
 ### 2026-12-24 16:42 UTC — isolated expensive second-bank index
 
 Six additional exact slices, including [2775000,2777940), extend the prefix to [0,2777940), all zero terminal completions. The isolated singleton [2777940,2777941) remained unfinished after the time budget. Next partition that singleton by its third bridge and separately finish the suffix. No credit for the singleton or untested suffix. Two T3 representative keys remain.
+
+### 2026-12-24 16:52 UTC — T3 0 suffix started
+
+Seven exact second-bank intervals cover [2777941,2900000), with zero terminal completions. Stored separately from the exact prefix [0,2777940). Interrupted next slice [2900000,2950000) after second index 2921368. The isolated singleton 2777940 and residual suffix [2900000,3389801) remain. T3 2 representative also remains; root and overall bounds unchanged.
