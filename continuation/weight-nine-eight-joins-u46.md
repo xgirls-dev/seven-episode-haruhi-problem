@@ -108,3 +108,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 06:46 UTC, Dec. 24: root 1518 (offset 1368753) completed 34/52 exact keys; eight capped and ten interrupted in the first sweep. The first retry (3:2) capped again, so no new credit. [Partial first ledger](weight-nine-eight-joins-u46-1518-first-coverage.tsv). Next finish 4:34–43 and 4:32–33 in a short sweep, then split costly 3 and 4 keys as warranted. No overall bound change.
 
 06:53 UTC, Dec. 24: root 1518 audited ten more first keys (4:33, 35–43), first ledger 44/52. Its 3:2 bridge (target 4044) completed 31/34 exact second-bank slices, [partial second ledger](weight-nine-eight-joins-u46-1518-3-2-second-coverage.tsv) covers [0,3100000). Retry only [3100000,3200000), [3200000,3300000), [3300000,3389801). Other first keys still open: 3:3, 3:4, 3:6, 4:12, 4:26, 4:32, 4:34. Root ledger 4,646/4,673, 27 remain. No global bound change.
+
+06:56 UTC, Dec. 24: final three second slices of root 1518 bridge 3:2 completed exactly. Aggregate (1, 133601, 4996529, 23229064, 48867420, 54693067, 8853060, 11356, 0). First ledger 45/52; other seven keys remain. No root or bound change.
