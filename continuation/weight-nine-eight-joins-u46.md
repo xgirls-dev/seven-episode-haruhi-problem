@@ -138,3 +138,7 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 08:22 UTC, Dec. 24: root 1837 completed 50/52 first keys at ten seconds, 3:3 at 55 seconds; 3:2 completed all 34 exact second slices. Independent root audit vector (1, 441105, 4279212, 13529481, 22324660, 19916907, 2170719, 290, 0). Root ledger 4,651/4,673, 22 remain.
 
 08:25 UTC, Dec. 24: root 2023 (offset 1843056) completed 48/52 exact first keys at ten seconds; 3:0 capped again at 55 seconds. [Partial first ledger](weight-nine-eight-joins-u46-2023-first-coverage.tsv). Remaining 3:0–3; split expensive first keys by second-bank index. No overall bound change.
+
+08:33 UTC, Dec. 24: root 2023 bridge 3:0 and 3:2 completed all 34 exact second slices each; 3:1 and 3:3 completed at 65 seconds. Independent root audit vector (1, 648098, 7727200, 25705509, 42675761, 37148878, 4325049, 2105, 0). Root ledger 4,652/4,673, 21 remain.
+
+08:35 UTC, Dec. 24: root 2092 (offset 1939860) completed 50/52 exact first keys at eight seconds. [Partial first ledger](weight-nine-eight-joins-u46-2092-first-coverage.tsv). Remaining 3:2 and 3:3; retry at 65 seconds. No overall bound change.
