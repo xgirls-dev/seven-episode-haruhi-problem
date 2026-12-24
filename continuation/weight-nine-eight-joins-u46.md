@@ -312,3 +312,7 @@ All 34 second-bank intervals cover [0,3389801) without gaps, with zero terminal 
 All 34 second-bank intervals for T4 0 cover [0,3389801), zero terminal completions. First-key aggregate `4476 3193864 4 0 1680 1 427002 3588336 10635131 17737700 16901074 2942799 6256 0`; T4 1 follows by exact relabeling. Direct/partition coverage 32/52, expanded 48/52 (24/26 pairs). Only T3 0 and 2 representatives remain. Root ledger 4,672/4,673, unrestricted range unchanged.
 
 A subsequent bounded T3 0 second-bank run completed eight 100,000-entry intervals (exact prefix [0,800000)) and reached index 828503 within the interrupted ninth interval. No credit for that partial interval. Resume with smaller subdivisions starting at 800000; T3 keys 0 and 2 remain.
+
+### 2026-12-24 15:32 UTC — T3 0 second-bank prefix extended
+
+Twenty-two additional exact intervals extend the contiguous prefix to [0,1200000), all zero terminal completions. The next [1200000,1300000) interval interrupted after index 1275708. Resume at 1200000 (smaller partitions), with no credit for the unfinished slice. T3 0 and 2 remain; overall range unchanged.
