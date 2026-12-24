@@ -164,3 +164,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 09:12 UTC, Dec. 24: root 2523 final 3:3 completed all 46 exact second slices. Independent root audit verified all 52 first keys and both complete 46-interval partitions. Vector (1, 855786, 13403954, 50966144, 94961133, 102422070, 20799353, 32299, 0). Root ledger 4,658/4,673, 15 remain.
 
 09:16 UTC, Dec. 24: root 2619 (offset 2208141) completed 24/52 exact first keys; ten capped, 18 interrupted. 3:2 capped at 55s retry. [Partial first ledger](weight-nine-eight-joins-u46-2619-first-coverage.tsv). Next sweep untouched 4:26–43 in short batches then retry cheaper keys. No overall bound change.
+
+09:25 UTC, Dec. 24: root 2619 added 15 exact first keys at eight seconds, 10 at 30 seconds, then 3:4 at 65 seconds. First ledger 50/52. Bridge 3:2 target 2718 has 22/34 exact second slices covering [0,2200000). Resume remaining 12; 3:3 also remains. Root ledger unchanged 4,658/4,673.
