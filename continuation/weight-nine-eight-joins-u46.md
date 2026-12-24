@@ -336,3 +336,7 @@ Six new exact intervals extend the contiguous prefix to [0,2200000), zero termin
 ### 2026-12-24 16:22 UTC — T3 0 exact prefix 2.6M
 
 Seventeen additional exact intervals extend the contiguous prefix to [0,2600000), zero terminal completions. Interrupted [2600000,2650000) after second index 2624470. No credit for the partial interval; resume at 2600000. Two T3 representative keys remain, root ledger unchanged.
+
+### 2026-12-24 16:32 UTC — T3 0 exact prefix 2.75M
+
+Seven new intervals extend the contiguous prefix to [0,2750000), all zero terminal completions. The next [2750000,2800000) slice interrupted after index 2777940. This index is itself the previously closed root 3761's bank offset, but no implication of exclusion under the current prefix is inferred. Resume at 2750000 with tighter partitions. Two T3 representatives remain.
