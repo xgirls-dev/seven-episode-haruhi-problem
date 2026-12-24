@@ -20,3 +20,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 ## Exact-only progress
 
 02:12 UTC, Dec. 24: first attempt [0,4673) was capped at 235 s. Pinned log auditor credited the completed prefix [0,271), each with zero terminal paths. Root 271 was interrupted and receives no credit. See [exact replay ledger](weight-nine-eight-joins-u46-replayed-roots.tsv). **271/4,673** completed; next root 271. Remaining U46/U47/U48 unresolved.
+
+02:22 UTC, Dec. 24: fresh bank and census rebuilt and both SHA-256 pins checked. Exact [271,332) completed (61 additional roots); 332/4,673 now excluded. Root 332 interrupted, no credit. Next ordinal 332. Overall range unchanged.
