@@ -801,3 +801,5 @@ Fresh replay 0056 UTC, Dec. 24: one-T5 root 5732, 150/152 representative orbits 
 Fresh replay 0106 UTC, Dec. 24: one-T5 root 5732 key 3:0, main 38/41 exact; [19000000,19500000) has first two 50k intervals exact. Third 50k interval capped; divided into ten 5k slices, 7/10 exact through19135000. No full interval increment. Key 3:2 remains. Ledger 11,769/11,770; unrestricted bounds unchanged.
 
 Fresh replay 0116 UTC, Dec. 24: root 5732 key 3:0, [19135000,19140000) capped, subdivided into 1,000-index intervals; four of five complete through 19139000. No complete larger interval yet. Key 3:2 remains; ledger 11,769/11,770, unrestricted bounds unchanged.
+
+Fresh replay 0126 UTC, Dec. 24: root 5732 key 3:0, isolated costly second-block offset 19139041 using REPORT_SECOND. All other indices in [19139000,19150000) exactly audited in four disjoint intervals. The singleton remains; third-block subdivision is being prepared. No full interval increment. Ledger 11,769/11,770; unrestricted bounds unchanged.
