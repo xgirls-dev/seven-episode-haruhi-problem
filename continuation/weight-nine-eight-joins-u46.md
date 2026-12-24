@@ -320,3 +320,7 @@ Twenty-two additional exact intervals extend the contiguous prefix to [0,1200000
 ### 2026-12-24 15:42 UTC — T3 0 second-bank prefix 1.45M
 
 Thirteen additional unique exact intervals cover through [0,1450000), all zero terminal completions. The next interval [1450000,1500000) interrupted after index 1473878. Resume at 1450000, subdividing if needed. No credit for the unfinished interval; two T3 representative keys remain.
+
+### 2026-12-24 15:52 UTC — T3 0 exact prefix 1.9M
+
+Thirteen new exact intervals extend the complete prefix to [0,1900000), zero terminal completions. The next slice [1900000,1950000) interrupted after index 1921537. No credit for that slice. Resume from 1900000; T3 0 and 2 remain.
