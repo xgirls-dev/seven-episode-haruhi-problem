@@ -170,3 +170,7 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 09:33 UTC, Dec. 24: root 2619 final 3:2 and 3:3 completed all 46 exact contiguous second slices each. Independent root audit verified all 52 first keys and both second partitions. Vector (1, 1443987, 15169852, 52342796, 95480669, 94131426, 12674492, 9878, 0). Root ledger 4,659/4,673, 14 remain.
 
 09:36 UTC, Dec. 24: root 2725 (offset 2298657) completed 50/52 keys at eight seconds; 3:2 finished at 55 seconds and 3:3 interrupted. [Partial first ledger](weight-nine-eight-joins-u46-2725-first-coverage.tsv) 51/52; retry 3:3 at 65 seconds. No overall bound change.
+
+### 2026-12-24 09:45 UTC — three additional roots excluded
+
+The exact retry for root 2725's last first-bridge key (3:3) finished with zero depth-nine completions. Roots 2897 and 2962 each passed 50 of 52 keys under the 10-second per-key budget; exact retries at 65 seconds finished both remaining keys (3:2 and 3:3). For every root all 52 keys were then checked by the independent direct-root auditor against the pinned census. The complete first-bridge tables and aggregated root rows are committed. **4,662 of 4,673** normalized starts now excluded. Remaining: 3325, 3382, 3537, 3690, 3757, 3760, 3761, 4047, 4048, 4475, 4476. No change to the unrestricted 5,901–5,905 range.
