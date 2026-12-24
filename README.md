@@ -15,6 +15,8 @@ The six-long-join, weight-eight branch at 5,901 plays is now fully excluded:
 
 [C999](certificates/C999-5901-weight-eight-six-joins-u52/STATEMENT.md), [C1000](certificates/C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) and [C1001](certificates/C1001-5901-weight-eight-six-joins-u53/STATEMENT.md) together exclude every possible deficit in this family. Both U53 and U54 have tested standalone verifiers (clean bank/census audit and short exact replay, not a fresh full direct run). These are scoped computer-assisted exclusions, not new unrestricted lower bounds. The minimum remains between 5,901 and 5,905 plays.
 
+[C1002](certificates/C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md) excludes deficit 46 in the weight-nine, eight-long-join family at 5,901 plays (all 4,673 normalized starts; completed exact nested partitions and checked symmetry). Deficits 47 and 48 remain in this family. The new verifier passed a clean bank/census and full-ledger audit plus roots [0,2) direct replay.
+
 ## Verified work
 
 | Result | Scope | Evidence |
