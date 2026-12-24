@@ -400,3 +400,7 @@ For second index 3193864, third T3 key 0, 49 of 52 fourth-bridge partitions comp
 ### 2026-12-24 19:02 UTC — first T3 key 0 completely excluded
 
 The last three fourth partitions completed exactly. All 52 fourth keys of third T3 key 0 are checked, and all 52 third keys of second index 3193864 are checked. The second-bank prefix and suffix jointly form 134 gap-free intervals covering [0,3389801), each with zero terminal completions. The resulting first-bridge visit vector is `1 504144 24886329 135895254 336790848 424684682 75912427 136547 0`. The independent normalized-mask equivalence auditor expands 33 exact direct or partition-derived rows to 50 of 52 first keys. The sole remaining pair is T3 keys 2 and 4 (targets 866 and 868). Start T3 key 2 second-bank sweep next. Root 4476 and overall range are not yet closed.
+
+### 2026-12-24 19:12 UTC — last representative T3 key 2 started
+
+Fifteen exact second-bank intervals cover [0,750000) for T3 key 2 (target 866), with zero terminal completions. The next [750000,800000) interval was interrupted after second index 771403; no credit for it. Resume from 750000, using smaller slices if needed. The normalized-mask equivalence reduces the remaining first keys to this representative, but no second-bank checks are inferred from the T3 key 0 proof. Root ledger and overall bounds unchanged.
