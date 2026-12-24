@@ -202,3 +202,7 @@ Root 4047 last key 3:0 passed all 46 exact second-bank intervals, and the indepe
 ### 2026-12-24 10:55 UTC — root 3761 at 50/52 keys
 
 Keys 4:2 and 4:14 completed under 65-second direct retries. Key 3:0 completed all 46 second-bank intervals and passed the independent aggregate check. Only 3:2 and 3:3 remain. Their verified contiguous second-bank prefixes are [0,1900000) (19 intervals) and [0,3180000) (35 intervals) respectively, all with zero depth-nine completions. Resume the uncovered suffixes rather than restarting. Complete root ledger still 4,669 of 4,673, unchanged unrestricted range.
+
+### 2026-12-24 11:06 UTC — resume exact suffixes
+
+The remaining two keys of root 3761 are still incomplete. Key 3:2 gained 58 exact 20,000-entry intervals, bringing contiguous coverage to [0,3060000). Key 3:3 hit a wall-time cap at its first 20,000-entry interval; reducing the interval width to 2,000 yielded six exact intervals and coverage [0,3192000). All retained intervals have zero terminal completions. Continue exact suffix partitioning from those endpoints; neither partial key is credited. Root ledger unchanged at 4,669.
