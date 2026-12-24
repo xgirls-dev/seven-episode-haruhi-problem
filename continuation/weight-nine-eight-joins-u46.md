@@ -238,3 +238,7 @@ Key 3:4 completed all 68 second-bank intervals; independent aggregate audit pass
 ### 2026-12-24 12:25 UTC — extend both remaining 4048 partitions
 
 Key 3:2 added 56 exact 20,000-entry intervals; contiguous coverage [0,2760000). Key 3:3 completed 38 exact 50,000-entry intervals, covering [0,1900000). All completed intervals have zero terminal completions; both keys remain uncredited until their suffixes are complete. Root 4048 still has 50/52 exact keys and the root ledger remains 4,670.
+
+### 2026-12-24 12:35 UTC — further exact suffix coverage
+
+Clean regeneration again matches bank and census hashes. Root 4048 key 3:2 added eight exact 20,000-entry intervals; contiguous coverage [0,2920000). Key 3:3 added 64 exact 20,000-entry intervals; coverage [0,3180000). Both remaining keys have zero terminal completions in their checked prefixes, and neither is yet complete. Complete ledger remains 4,670.
