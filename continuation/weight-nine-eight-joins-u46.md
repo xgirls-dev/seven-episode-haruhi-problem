@@ -242,3 +242,7 @@ Key 3:2 added 56 exact 20,000-entry intervals; contiguous coverage [0,2760000). 
 ### 2026-12-24 12:35 UTC — further exact suffix coverage
 
 Clean regeneration again matches bank and census hashes. Root 4048 key 3:2 added eight exact 20,000-entry intervals; contiguous coverage [0,2920000). Key 3:3 added 64 exact 20,000-entry intervals; coverage [0,3180000). Both remaining keys have zero terminal completions in their checked prefixes, and neither is yet complete. Complete ledger remains 4,670.
+
+### 2026-12-24 12:45 UTC — both remaining keys at 3,190,000
+
+Root 4048 key 3:2 completed 27 further 10,000-entry intervals, and key 3:3 two further 5,000-entry intervals. Both now have exact contiguous coverage [0,3190000). The next interval is expensive for both; subdivide it instead of repeating the same capped range. Complete ledger remains 4,670.
