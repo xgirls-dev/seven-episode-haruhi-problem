@@ -372,3 +372,7 @@ The exact audit accepts 51 of 52 third keys for second index 2921368 under root 
 ### 2026-12-24 17:52 UTC — singleton 2921368 excluded
 
 The last third T3 key 0 completed independently, with zero terminal completions. All 52 distinct third keys are now checked for second index 2921368; their combined visit vector is `1 1 740969 7897698 26217357 38312102 7031752 10256 0`. The second-bank suffix now covers [2777941,3389801) except index 3193864. Together with the prefix this leaves exactly one isolated second index for T3 0. T3 2 remains; root ledger and overall range unchanged.
+
+### 2026-12-24 18:02 UTC — final T3 0 singleton partially partitioned
+
+For second index 3193864, 36 exact third-bridge keys (T4 8 through 43) completed with zero terminal completions. The time limit interrupted T4 key 7. The remaining third keys are T4 0 through 7 and T3 0 through 7. No credit for the interrupted key. T3 2 remains; root ledger and overall range unchanged.
