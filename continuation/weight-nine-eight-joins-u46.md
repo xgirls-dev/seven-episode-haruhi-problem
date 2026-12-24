@@ -348,3 +348,7 @@ Six additional exact slices, including [2775000,2777940), extend the prefix to [
 ### 2026-12-24 16:52 UTC — T3 0 suffix started
 
 Seven exact second-bank intervals cover [2777941,2900000), with zero terminal completions. Stored separately from the exact prefix [0,2777940). Interrupted next slice [2900000,2950000) after second index 2921368. The isolated singleton 2777940 and residual suffix [2900000,3389801) remain. T3 2 representative also remains; root and overall bounds unchanged.
+
+### 2026-12-24 17:02 UTC — second expensive offset isolated
+
+Two new exact intervals extend the suffix segment to [2777941,2920000), with zero terminal completions. [2920000,2930000) interrupted again at second index 2921368. Isolate that index separately; only exact intervals count. T3 0 prefix and suffix are still incomplete, and T3 2 remains.
