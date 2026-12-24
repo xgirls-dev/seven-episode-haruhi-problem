@@ -266,3 +266,7 @@ All 52 fourth-bridge keys completed, giving the last third-bridge vector; all 52
 ### 2026-12-24 13:35 UTC — root 4048 excluded
 
 Both remaining third keys at second index 3193864 completed all 52 fourth keys. The nested aggregate is exact, the full three second-bank partitions are gap-free, and the independent full root audit gives zero terminal completions. **4,671 of 4,673** normalized roots excluded. Root 3761's remaining key 3:3 now also has exact prefix and suffix except singleton 3193864, of which 51/52 third keys are exact (T3 index 2 remains). Remaining roots 3761 and 4476. Unrestricted range unchanged.
+
+### Root 3761 complete (2026-12-24, 13:40 UTC)
+
+The last third key (T3 index 2) within first bridge 3:3, second bank index 3193864 was exhausted via all 52 fourth keys. The fourth-series auditor returned 52 rows with zero depth-9 completions; summing only the disjoint depth-4 through depth-9 counts reproduced the final third row. The complete third, second-bank (including the previously audited suffix), and first-key partitions were then independently checked by the direct-root aggregator. Root 3761: `3761 2777940 1 1623402 20746593 78434215 150695516 168138732 37903100 115642 0`. The main replay ledger now contains **4,672/4,673** exact exclusions; only root 4476 remains. This is not a new unrestricted lower bound.
