@@ -328,3 +328,7 @@ Thirteen new exact intervals extend the complete prefix to [0,1900000), zero ter
 ### 2026-12-24 16:02 UTC — T3 0 exact prefix 2.1M
 
 Eight new exact intervals extend the complete prefix to [0,2100000), all zero terminal completions. The next [2100000,2150000) slice interrupted after second index 2125624. No credit for that slice. Resume from 2100000; T3 0 and 2 remain.
+
+### 2026-12-24 16:12 UTC — T3 0 exact prefix 2.2M
+
+Six new exact intervals extend the contiguous prefix to [0,2200000), zero terminal completions. Interrupted [2200000,2250000) after second index 2208141. Resume with smaller slices at 2200000; no credit for the interrupted slice. T3 0 and 2 remain.
