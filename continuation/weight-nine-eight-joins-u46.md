@@ -246,3 +246,7 @@ Clean regeneration again matches bank and census hashes. Root 4048 key 3:2 added
 ### 2026-12-24 12:45 UTC — both remaining keys at 3,190,000
 
 Root 4048 key 3:2 completed 27 further 10,000-entry intervals, and key 3:3 two further 5,000-entry intervals. Both now have exact contiguous coverage [0,3190000). The next interval is expensive for both; subdivide it instead of repeating the same capped range. Complete ledger remains 4,670.
+
+### 2026-12-24 12:55 UTC — isolate expensive interval
+
+A clean regeneration matched the hashes. Root 4476 gained five exact first-bridge keys and now has 13/52. For root 4048 key 3:3, seven exact 500-entry intervals extended the prefix to [0,3193500). The interval [3193500,3194000) capped; the last logged second-bank index was 3193864 (after 3193810). This provides a specific next subdivision, not an exclusion of either index. Complete ledger still 4,670.
