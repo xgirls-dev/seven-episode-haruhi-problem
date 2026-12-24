@@ -76,3 +76,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 05:30 UTC, Dec. 24: root 615 completed 51/52 at ten seconds, then final 3:2 at sixty seconds (finished early). [All 52 exact keys](weight-nine-eight-joins-u46-615-first-coverage.tsv) independently audited to (1, 161201, 1597486, 5033454, 7953124, 7483330, 1756335, 3456, 0). 4,637/4,673, 36 remain. No global bound change.
 
 05:32 UTC, Dec. 24: root 637 completed 50/52 at ten seconds, then final keys 3:2 and 3:3 at sixty seconds (both finished early). [All 52 exact keys](weight-nine-eight-joins-u46-637-first-coverage.tsv) independently audited to (1, 258271, 2400578, 7823155, 13836354, 13528159, 2364174, 3556, 0). 4,638/4,673, 35 remain. No global bound change.
+
+05:35 UTC, Dec. 24: root 660 (offset 730931) finished 50/52 exact first keys at ten seconds per key; remaining 3:2 and 3:3 capped again at thirty seconds. [First-bridge ledger](weight-nine-eight-joins-u46-660-first-coverage.tsv) preserves exact partitions. Next split the last two by literal second-bank index. 4,638/4,673, 35 remaining; no global bound change.
