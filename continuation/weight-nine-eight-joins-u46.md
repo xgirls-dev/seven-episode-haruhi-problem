@@ -364,3 +364,7 @@ All 14 requested exact slices completed, each with zero terminal completions. Th
 ### 2026-12-24 17:32 UTC — singleton 2777940 excluded
 
 All 52 third-bridge partitions (eight T3 and 44 T4) of root 4476, first T3 key 0, second index 2777940 completed with zero terminal completions. Third-series audit confirmed exact prefix and summaries, bank and census hashes matched. The summed second row has visits `1 1 554719 5497382 18297419 28798309 7520930 26911 0`. The contiguous prefix is now [0,2777941); its third-partition ledger is retained. Only isolated second indices 2921368 and 3193864 remain for T3 0, plus the other representative T3 2. Root ledger and overall bounds unchanged.
+
+### 2026-12-24 17:42 UTC — singleton 2921368 third-bridge split
+
+The exact audit accepts 51 of 52 third keys for second index 2921368 under root 4476, T3 0; all 44 T4 and seven T3 keys (1 through 7) completed with zero terminal completions. The time limit interrupted T3 key 0. Retry it alone or partition by fourth bridge; no credit for the interrupted key. Second index 3193864 remains and T3 2 is untouched. Root ledger and overall range unchanged.
