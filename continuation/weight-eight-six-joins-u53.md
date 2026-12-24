@@ -803,3 +803,7 @@ Fresh replay 0106 UTC, Dec. 24: one-T5 root 5732 key 3:0, main 38/41 exact; [190
 Fresh replay 0116 UTC, Dec. 24: root 5732 key 3:0, [19135000,19140000) capped, subdivided into 1,000-index intervals; four of five complete through 19139000. No complete larger interval yet. Key 3:2 remains; ledger 11,769/11,770, unrestricted bounds unchanged.
 
 Fresh replay 0126 UTC, Dec. 24: root 5732 key 3:0, isolated costly second-block offset 19139041 using REPORT_SECOND. All other indices in [19139000,19150000) exactly audited in four disjoint intervals. The singleton remains; third-block subdivision is being prepared. No full interval increment. Ledger 11,769/11,770; unrestricted bounds unchanged.
+
+### 01:33 UTC, Dec. 24: isolated second-block singleton, third-block replay
+
+For the final one-T5 root 5732, bridge 3:0 (target 864), second-bank index 19139041, the tertiary partition now has 34/41 exact slices, covering [0, 17000000) in the 20,334,270-row bank. All have depth 1 = depth 2 = 1 and zero depth-7 terminals. The cap interrupted the next slice; it receives no credit. See [third-block coverage](weight-eight-six-joins-u53-5732-one-t5-3-0-second-19139041-third-coverage.tsv) and [log auditor](audit-u53-third-series.py). The remaining interval [17000000, 20334270) must be replayed before the singleton may be aggregated; bridge 3:2 also remains. No completed root or global bound change: 11,769/11,770 in this fresh audit, and 5,901–5,905 overall.
