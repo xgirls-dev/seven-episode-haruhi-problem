@@ -811,3 +811,7 @@ For the final one-T5 root 5732, bridge 3:0 (target 864), second-bank index 19139
 ### 01:40 UTC, Dec. 24: second-block singleton excluded
 
 All 41 third-bank intervals for second index 19139041 are now exact, spanning [0, 20334270). Each repeats only the first two visits. Keeping those two counts at one and summing depths 3–7 gives the singleton vector (1, 1, 6262028, 40953040, 5400816, 3692, 0). Combining it with the four previously exact surrounding second intervals gives [19139000, 19140000), (1, 14, 6263277, 40953094, 5400816, 3692, 0), and successive exact aggregates [19135000, 19140000) and [19100000, 19150000). The [complete third ledger](weight-eight-six-joins-u53-5732-one-t5-3-0-second-19139041-third-coverage.tsv) and parent ledgers on main have been read back. No terminal paths. The next remaining second-bank interval is [19150000, 19500000), followed by the final two full ranges. Root 5732 and the global bound are not yet closed.
+
+### 01:43 UTC, Dec. 24: bridge 3:0 fully excluded
+
+The seven remaining 50,000-row slices and both trailing full slices finished exactly, completing 41/41 second ranges. The aggregate first-bridge vector for 3:0 (target 864) is (1, 241653, 86419998, 257220249, 24664344, 18549, 0). The [full second coverage](weight-eight-six-joins-u53-5732-one-t5-3-0-second-coverage.tsv) and [first coverage](weight-eight-six-joins-u53-5732-one-t5-first-coverage.tsv) now reflect this result. One representative (3:2, target 866) remains, so no final root or bound change yet.
