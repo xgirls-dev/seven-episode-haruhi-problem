@@ -198,3 +198,7 @@ Clean rebuild again matches the pinned bank and census hashes. Root 3761 complet
 ### 2026-12-24 10:45 UTC — 4047 ruled out; 3761 nearly complete
 
 Root 4047 last key 3:0 passed all 46 exact second-bank intervals, and the independent full-root audit returned zero terminal completions. Root 3761 now has 47/52 exact first-bridge keys: 30 new keys in the reverse-order 10-second pass and four more in the 25-second retry. Remaining keys are 3:0, 3:2, 3:3, 4:2, 4:14. **4,669 of 4,673** starts excluded; remaining roots 3761, 4048, 4475, 4476. No bound change.
+
+### 2026-12-24 10:55 UTC — root 3761 at 50/52 keys
+
+Keys 4:2 and 4:14 completed under 65-second direct retries. Key 3:0 completed all 46 second-bank intervals and passed the independent aggregate check. Only 3:2 and 3:3 remain. Their verified contiguous second-bank prefixes are [0,1900000) (19 intervals) and [0,3180000) (35 intervals) respectively, all with zero depth-nine completions. Resume the uncovered suffixes rather than restarting. Complete root ledger still 4,669 of 4,673, unchanged unrestricted range.
