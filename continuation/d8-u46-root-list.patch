@@ -1,0 +1,26 @@
+--- budget-u46.cpp
++++ list-u46.cpp
+@@ -319,7 +319,22 @@
+     const auto& starts=target?roots:choices(n,D,E,Q);
+     int l=target?lo:0, h=target&&hi>=0?hi:int(starts.size());
+     require(0<=l&&l<=h&&h<=int(starts.size()),"bad root range");
+-    for(int p=l;p<h;++p){
++    vector<int> selected;
++    if(const char* list=getenv("ROOT_LIST")){
++        require(target && orient && rootSeconds && !firstLog && !firstType && hi<0 && lo==0,"ROOT_LIST requires budgeted full-root mode without a range");
++        ifstream in(list);
++        require(bool(in),"missing ROOT_LIST");
++        int p=-1,prior=-1;
++        while(in>>p){
++            require(l<=p && p<h && p>prior,"invalid or unsorted ROOT_LIST ordinal");
++            selected.push_back(p);
++            prior=p;
++        }
++        require(in.eof() && !selected.empty(),"invalid or empty ROOT_LIST");
++    } else {
++        for(int p=l;p<h;++p)selected.push_back(p);
++    }
++    for(int p:selected){
+         const int i=starts[p];
+         require(ordinal[i]>=0,"unmapped root spelling");
+         const auto& v=templates[ordinal[i]];const Block& b=blocks[i];
