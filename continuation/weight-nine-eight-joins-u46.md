@@ -128,3 +128,7 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 07:54 UTC, Dec. 24: root 1658 bridge 3:2 completed the 15 narrower intervals, now all 46 exact contiguous second slices. Aggregate (1, 156959, 7656601, 39870935, 93732813, 107503467, 15500857, 17398, 0). Both 3:6 and 3:4 then completed exactly in the 65-second first-key retry. First ledger 51/52, only 3:3 remains. Root count still 4,648/4,673.
 
 08:06 UTC, Dec. 24: root 1658 final bridge 3:3 target 7 has 35/46 exact second-bank slices, covering [0,3180000). The remaining eleven 20,000-row intervals must be replayed. First ledger 51/52 unchanged; no root or bound change.
+
+08:11 UTC, Dec. 24: root 1658 final bridge 3:3 completed the last eleven narrower second slices. Independent root audit checked all 52 first keys and both complete 46-interval partitions. Vector (1, 2723040, 33598784, 130890003, 268593709, 281990416, 38111333, 41797, 0). Root ledger 4,649/4,673, 24 remain.
+
+08:14 UTC, Dec. 24: root 1804 (offset 1633266) completed 50/52 keys at ten seconds, then 3:2 finished at 55 seconds, 3:3 interrupted. [Partial first ledger](weight-nine-eight-joins-u46-1804-first-coverage.tsv) 51/52; next retry 3:3 at 65 seconds or split. No overall bound change.
