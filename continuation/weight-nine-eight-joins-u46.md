@@ -118,3 +118,5 @@ python3 continuation/audit-weight-nine-eight-joins-u46-shard.py 0 271 census.txt
 07:10 UTC, Dec. 24: root 1657 completed 49/52 keys at ten seconds, then 3:0, 3:1 and 3:2 at 55 seconds each. [Full first ledger](weight-nine-eight-joins-u46-1657-first-coverage.tsv) independently audited to (1, 269725, 3272336, 10604810, 17334861, 13506692, 1068291, 85, 0). Root ledger 4,648/4,673, 25 remain.
 
 07:15 UTC, Dec. 24: root 1658 (offset 1473878) completed 10/52 exact keys; eleven capped, 31 interrupted; two further first keys capped at 55 seconds. [Partial first ledger](weight-nine-eight-joins-u46-1658-first-coverage.tsv) preserves exact keys. Next run untouched 4:12–43 in short batches, then split expensive keys. No overall bound change.
+
+07:24 UTC, Dec. 24: root 1658 added 22 exact keys in an eight-second sweep of 4:12–43, then nine more in the 23-second retry batch. First ledger 41/52, remaining 3:2, 3:3, 3:4, 3:6, 4:0, 4:24, 4:25, 4:32, 4:33, 4:38, 4:39. Next try the remaining 4 keys at 45s, then split the hard 3 keys by second-bank index. Root ledger 4,648/4,673 unchanged.
