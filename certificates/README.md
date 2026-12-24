@@ -45,6 +45,8 @@ Each certificate states its scope in `STATEMENT.md`. Run the command listed for 
 * [Deficit 54 at weight eight and six long joins is excluded](C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) covers 13,022 normalized starts in both patterns. Run `python3 -B certificates/C1000-5901-weight-eight-six-joins-u54/verify.py --smoke` for the complete ledger audit or omit `--smoke` for full replay. The unrestricted length interval is unchanged.
 * [Weight eight requires at least seven long joins at 5,901 plays](C1001-5901-weight-eight-six-joins-u53/STATEMENT.md). Deficit 53 is excluded in all 11,770 normalized starts; together with C999 and C1000 this closes the six-join family. The packaged verifier regenerates the bank, reconciles both censuses, checks the full ledger and offers uncapped exact slices. The unrestricted interval remains 5,901–5,905.
 
+* [Deficit 46 at weight nine and eight long joins is excluded](C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md). All 4,673 normalized starts have zero terminal paths. The last root has checked nested partitions and normalized-mask symmetry. Run `python3 -B certificates/C1002-5901-weight-nine-eight-joins-u46/verify.py --smoke` for the control, independent census and full ledger audit, or `--slice LO HI` for uncapped direct replay. U47 and U48 remain; the unrestricted interval is unchanged.
+
 ### Deficit 24
 
 * [Zero rotors, all 0–16 join counts](U24-all-joins/STATEMENT.md) covers the full unmarked loss-nine family in one enumeration. The 115 canonical masks at 13 joins and four at 14 joins all fail ring union. No paths reach 15 or 16 joins. Run `python -B certificates/U24-all-joins/verify.py` from the repository root.
