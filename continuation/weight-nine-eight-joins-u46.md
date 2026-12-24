@@ -332,3 +332,7 @@ Eight new exact intervals extend the complete prefix to [0,2100000), all zero te
 ### 2026-12-24 16:12 UTC — T3 0 exact prefix 2.2M
 
 Six new exact intervals extend the contiguous prefix to [0,2200000), zero terminal completions. Interrupted [2200000,2250000) after second index 2208141. Resume with smaller slices at 2200000; no credit for the interrupted slice. T3 0 and 2 remain.
+
+### 2026-12-24 16:22 UTC — T3 0 exact prefix 2.6M
+
+Seventeen additional exact intervals extend the contiguous prefix to [0,2600000), zero terminal completions. Interrupted [2600000,2650000) after second index 2624470. No credit for the partial interval; resume at 2600000. Two T3 representative keys remain, root ledger unchanged.
