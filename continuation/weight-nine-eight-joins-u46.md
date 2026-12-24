@@ -250,3 +250,7 @@ Root 4048 key 3:2 completed 27 further 10,000-entry intervals, and key 3:3 two f
 ### 2026-12-24 12:55 UTC — isolate expensive interval
 
 A clean regeneration matched the hashes. Root 4476 gained five exact first-bridge keys and now has 13/52. For root 4048 key 3:3, seven exact 500-entry intervals extended the prefix to [0,3193500). The interval [3193500,3194000) capped; the last logged second-bank index was 3193864 (after 3193810). This provides a specific next subdivision, not an exclusion of either index. Complete ledger still 4,670.
+
+### 2026-12-24 13:06 UTC — third-bridge split
+
+The fixed second index 3193864 caps at 250 seconds. Exact preceding intervals now cover [0,3193864). The third-bridge patch partitions that isolated index by all 8 T3 and 44 T4 successors. All 52 partitions on control index 3193810 sum to its direct exact visit vector (depths 1 and 2 are common, depths 3–9 summed). The new audit validates exact markers and fixed prefix. On index 3193864, 47 of 52 third-bridge keys are exact, none terminal; five remain (T3 indices 0–4). No credit for the incomplete index. Complete ledger 4,670.
