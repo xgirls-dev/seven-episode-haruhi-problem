@@ -254,3 +254,7 @@ A clean regeneration matched the hashes. Root 4476 gained five exact first-bridg
 ### 2026-12-24 13:06 UTC — third-bridge split
 
 The fixed second index 3193864 caps at 250 seconds. Exact preceding intervals now cover [0,3193864). The third-bridge patch partitions that isolated index by all 8 T3 and 44 T4 successors. All 52 partitions on control index 3193810 sum to its direct exact visit vector (depths 1 and 2 are common, depths 3–9 summed). The new audit validates exact markers and fixed prefix. On index 3193864, 47 of 52 third-bridge keys are exact, none terminal; five remain (T3 indices 0–4). No credit for the incomplete index. Complete ledger 4,670.
+
+### 2026-12-24 13:16 UTC — isolate the last third key and complete the suffix
+
+For key 3:3 at root 4048, second index 3193864 now has 51/52 third keys exact; only T3 index 2 capped. The full suffix [3193865,3389801) is exact, so this single index is the only missing part of that second-bank partition. The fourth-bridge patch subdivides T3 index 2 by the next bridge. On control third key 3:5, all 52 fourth keys sum to the direct third vector [1,1,5,24,14,2,0,0,0] (depths 1–3 common). The hard third key has 36/52 fourth keys exact; remaining T4 0–7 and T3 0–7. No incomplete index credited. Root ledger unchanged at 4,670.
