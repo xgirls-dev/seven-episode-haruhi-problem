@@ -1,0 +1,36 @@
+--- budget-u47.cpp	2026-12-24 14:57:33.051810611 -0600
++++ list-u47.cpp	2026-12-24 15:01:20.873011975 -0600
+@@ -20,6 +20,7 @@
+ int firstType=0,firstA=0,firstB=INT_MAX;
+ bool firstLog=false;
+ int rootSeconds=0;
++vector<bool> selectedRoots;
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+ struct RootBudget {};
+@@ -320,6 +321,7 @@
+     int l=target?lo:0, h=target&&hi>=0?hi:int(starts.size());
+     require(0<=l&&l<=h&&h<=int(starts.size()),"bad root range");
+     for(int p=l;p<h;++p){
++        if(target && !selectedRoots.empty() && !selectedRoots[p])continue;
+         const int i=starts[p];
+         require(ordinal[i]>=0,"unmapped root spelling");
+         const auto& v=templates[ordinal[i]];const Block& b=blocks[i];
+@@ -373,6 +375,17 @@
+         require(rootSeconds>=1 && !firstLog && !firstType && U==47 && Bn==9 && mode=="one-t4" && intermediate_bad,"invalid budget mode");
+     }
+     transitions();bank(argv[1]);
++    if(const char* file=getenv("ROOT_LIST")){
++        require(U==47 && Bn==9 && argc==4 && mode=="one-t4" && intermediate_bad && orient && !firstLog && !firstType && rootSeconds>0,"invalid root list mode");
++        selectedRoots.assign(roots.size(),false);
++        ifstream list(file);require(bool(list),"missing root list");
++        int p, count=0, prev=-1;
++        while(list>>p){
++            require(p>prev && p<int(roots.size()),"invalid or unsorted root");
++            selectedRoots[p]=true;prev=p;++count;
++        }
++        require(list.eof() && count>0,"bad or empty root list");
++    }
+     if(census)return 0;
+     if(mode=="marked-control") run(2,3,1,1,0,0,0);
+     else if(mode=="control") for(int j=3;j<=5;++j)run(0,0,0,2,j==3,j==4,j==5);
