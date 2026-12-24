@@ -258,3 +258,7 @@ The fixed second index 3193864 caps at 250 seconds. Exact preceding intervals no
 ### 2026-12-24 13:16 UTC — isolate the last third key and complete the suffix
 
 For key 3:3 at root 4048, second index 3193864 now has 51/52 third keys exact; only T3 index 2 capped. The full suffix [3193865,3389801) is exact, so this single index is the only missing part of that second-bank partition. The fourth-bridge patch subdivides T3 index 2 by the next bridge. On control third key 3:5, all 52 fourth keys sum to the direct third vector [1,1,5,24,14,2,0,0,0] (depths 1–3 common). The hard third key has 36/52 fourth keys exact; remaining T4 0–7 and T3 0–7. No incomplete index credited. Root ledger unchanged at 4,670.
+
+### 2026-12-24 13:25 UTC — hard nested singleton closed for key 3:3
+
+All 52 fourth-bridge keys completed, giving the last third-bridge vector; all 52 third keys aggregate to the exact singleton second-bank vector and the prefix/suffix combine without a gap. The independent direct-root ledger audit confirms 51/52 first keys, with 3:2 the only missing key. For that remaining key, the entire second-bank prefix and suffix also finish except singleton 3193864; 50 of its 52 third keys are exact, only T3 indices 2 and 3 remain. All completed checks have zero terminal completions. Complete root ledger remains 4,670.
