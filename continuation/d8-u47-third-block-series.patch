@@ -1,0 +1,73 @@
+--- third-u47.cpp	2026-12-25 10:47:39.771191530 -0600
++++ third-block-u47.cpp	2026-12-25 13:31:04.449021782 -0600
+@@ -21,6 +21,8 @@
+ bool firstLog=false, firstSeriesCapped=false;
+ int secondLo=0,secondHi=INT_MAX;
+ int thirdType=0,thirdKey=-1;
++int thirdLo=0,thirdHi=INT_MAX;
++bool reportThird=false;
+ bool reportSecond=false;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+@@ -262,6 +264,7 @@
+                 if(opts.size()<=size_t(n<=3?48:16)) {
+                     for(int i:opts){
+                         if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
++                        if(n==Bn-2 && (i<thirdLo || i>=thirdHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates.at(ordinal[i]);
+                         bool hit=false;
+@@ -271,6 +274,7 @@
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
+                         if(n==Bn-1 && reportSecond)cerr<<"second-index "<<i<<endl;
++                        if(n==Bn-2 && reportThird)cerr<<"third-index "<<i<<endl;
+                         trace.push_back({j,t,i});
+                         dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                         trace.pop_back();
+@@ -296,6 +300,7 @@
+                     for(int k=g*Batch;k<min(int(opts.size()),(g+1)*Batch);++k){
+                         const int i=opts[k];
+                         if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
++                        if(n==Bn-2 && (i<thirdLo || i>=thirdHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates[ordinal[i]];
+                         if(!disjoint(normalized,sh.normal))continue;
+@@ -304,6 +309,7 @@
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
+                         if(n==Bn-1 && reportSecond)cerr<<"second-index "<<i<<endl;
++                        if(n==Bn-2 && reportThird)cerr<<"third-index "<<i<<endl;
+                         trace.push_back({j,t,i});
+                         dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                         trace.pop_back();
+@@ -396,6 +402,29 @@
+         require(U==47 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType && firstB==firstA+1 && firstLog && !rootSeconds && !fs,"invalid second series mode");
+     }
+     transitions();bank(argv[1]);
++    if(const char* tb=getenv("THIRD_BLOCK_SERIES")){
++        const char* si=getenv("SECOND_SINGLE");
++        const char* tj=getenv("THIRD_TYPE");const char* tk=getenv("THIRD_KEY");
++        require(si && tj && tk && !ss && !fs && !getenv("THIRD_SERIES") && reportSecond && firstType==3 && firstB==firstA+1 && U==47 && Bn==9 && mode=="one-t4" && argc==6 && hi==lo+1 && orient && intermediate_bad && !rootSeconds,"invalid third block series mode");
++        secondLo=stoi(si);secondHi=secondLo+1;thirdType=stoi(tj);thirdKey=stoi(tk);reportThird=true;
++        require(0<=secondLo && secondHi<=int(blocks.size()) && (thirdType==3||thirdType==4) && 0<=thirdKey && thirdKey<int(edges[thirdType][0].size()),"bad nested selector");
++        ifstream spec(tb);require(bool(spec),"missing third block series");
++        vector<pair<int,int>> ranges;int prior=0;string line;
++        while(getline(spec,line)){
++            istringstream row(line);int l,h;string extra;
++            require(bool(row>>l>>h)&&!(row>>extra)&&prior<=l&&l<h&&h<=int(blocks.size()),"invalid third block interval");
++            ranges.push_back({l,h});prior=h;
++        }
++        require(spec.eof()&&!ranges.empty(),"empty third block series");
++        for(auto [l,h]:ranges){
++            thirdLo=l;thirdHi=h;
++            auto stamp=[&](ostream& o,const char* state){o<<"third-block-"<<state<<" "<<l<<" "<<h<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");
++            run(U,E,Q,9,7,1,0);
++            stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     if(const char* ts=getenv("THIRD_SERIES")){
+         const char* si=getenv("SECOND_SINGLE");
+         require(si && !ss && !fs && reportSecond && firstType==3 && firstB==firstA+1 && U==47 && Bn==9 && mode=="one-t4" && argc==6 && hi==lo+1 && orient && intermediate_bad,"invalid third series mode");
