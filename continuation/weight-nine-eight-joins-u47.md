@@ -111,3 +111,5 @@ Added [root signature auditor](audit-weight-nine-eight-joins-u47-root-equivalenc
 2026-12-25 02:24 UTC: Finished the thirty-second sweep on the final four deferred starts. Roots 9377 and 9442 were exactly excluded; 9268 and 9391 were re-deferred. Every root ordinal has now either been excluded or attempted with a thirty-second budget. Total **9,367/9,444** exact exclusions; 77 remain. Start a 60-second targeted sweep of the current complement at root143, using bridge partitions for the expensive outliers. Overall bounds unchanged.
 
 2026-12-25 02:32 UTC: Fresh bank and census hashes matched. Targeted ROOT_SECONDS=60 replay from deferred ordinal143 completed one exact root: 435. Total **9,368/9,444** exact exclusions; 76 remain. Re-deferred 143,272,287. Interrupted 449; resume there using current ledger complement. Overall bounds unchanged.
+
+2026-12-25 02:42 UTC: Fresh bank and census hashes matched. Targeted ROOT_SECONDS=60 replay from deferred ordinal449 completed one exact root: 449. Total **9,369/9,444** exact exclusions; 75 remain. Re-deferred 653,704,774. Interrupted 838; resume there using current ledger complement. Overall bounds unchanged.
