@@ -251,3 +251,7 @@ After the initial 50 exact first bridges, both remaining T3 keys (2 and 3) compl
 ### Root 6819 closed (2026-12-25)
 
 The first sweep excluded 51 keys and the last T3 key 2 completed on a longer replay. All 52 first keys verified, yielding a zero-terminal-visits root row. U47 now has 9,429 of 9,444 normalized starts excluded, with 15 remaining; the unrestricted range remains unchanged.
+
+### Root 6976 closed (2026-12-25)
+
+All 52 first bridges completed the initial 15-second-per-key sweep. The independent root auditor verified zero terminal visits. U47 now has 9,430 of 9,444 normalized starts excluded, 14 remaining. The unrestricted range is unchanged.
