@@ -287,3 +287,7 @@ The initial sweep and longer T3 keys 3 and 4 replay excluded 51 first keys. Key 
 ### Root 7996 closed (2026-12-25)
 
 Fifty-one first keys completed directly. For the last T3 key 2, all 230 second-bank intervals are exact, including independent 52-key third-bridge replay at singleton 6897682. All 52 first keys audited with zero terminal visits. U47 now has 9,438 of 9,444 starts excluded, with six remaining. The unrestricted range is unchanged.
+
+### Root 7997 closed (2026-12-25)
+
+All 52 first bridges now audit exactly. The last two T3 keys 2 and 3 required independently checked second-bank ledgers, third-bridge splits at singleton 6897682, third-block splits for third key 2, and fourth-bridge splits for the remaining third-bank singleton 6897682. The deeper split patch, independent auditors, and assembler preserve fixed-prefix counts once and sum disjoint suffix visits. Control replays matched unsplit counters, and every completed interval and fourth key recorded zero terminal visits. The direct-root auditor emits the complete root row. U47 now has 9,439 of 9,444 normalized starts excluded, with five remaining; the unrestricted range is unchanged.
