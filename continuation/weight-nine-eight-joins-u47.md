@@ -271,3 +271,7 @@ First-bridge sweeps and longer replays excluded 50 keys. The two remaining T3 ke
 ### Root 7629 closed (2026-12-25)
 
 The initial sweep excluded 50 first keys. Both remaining T3 keys 2 and 3 completed exactly at the longer budget. The direct-root audit verified all 52 with zero terminal visits. U47 now has 9,434 of 9,444 starts excluded; 10 remain. The unrestricted range is unchanged.
+
+### Root 7704 closed (2026-12-25)
+
+The initial sweep excluded 51 keys, and the remaining T3 key 2 completed under the longer budget. All 52 exact first keys audited with no terminal visits. U47 has 9,435 of 9,444 starts excluded, with nine remaining; no unrestricted bound change.
