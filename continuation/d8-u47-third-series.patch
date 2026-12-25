@@ -1,0 +1,54 @@
+--- second-u47.cpp
++++ third-u47.cpp
+@@ -20,6 +20,7 @@
+ int firstType=0,firstA=0,firstB=INT_MAX;
+ bool firstLog=false, firstSeriesCapped=false;
+ int secondLo=0,secondHi=INT_MAX;
++int thirdType=0,thirdKey=-1;
+ bool reportSecond=false;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+@@ -246,11 +247,13 @@
+     }
+     if(n && ranks[n][d][e][q]<minRank)return;
+     for(int j=3;j<=5;++j){
+-        if(left[j]==0 || (n==Bn-1 && firstType && j!=firstType))continue;
++        if(left[j]==0 || (n==Bn-1 && firstType && j!=firstType) || (n==Bn-2 && thirdType && j!=thirdType))continue;
+         --left[j];
+         for(int k=0;k<int(edges[j][state].size());++k) {
+             const int t=edges[j][state][k];
+             if(n==Bn-1 && firstType && (k<firstA||k>=firstB))continue;
++            if(n==Bn-2 && thirdType && k!=thirdKey)continue;
++            if(n==Bn-2 && thirdType)cerr<<"third-bridge "<<j<<" "<<k<<" "<<t<<endl;
+             if(n==Bn-1 && firstLog)cerr<<"bridge-start "<<j<<" "<<k<<" "<<t<<"\n";
+             if(!contains(mask,cls[t])){
+                 const auto& opts=choices(n,d,e,q);
+@@ -393,6 +396,28 @@
+         require(U==47 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType && firstB==firstA+1 && firstLog && !rootSeconds && !fs,"invalid second series mode");
+     }
+     transitions();bank(argv[1]);
++    if(const char* ts=getenv("THIRD_SERIES")){
++        const char* si=getenv("SECOND_SINGLE");
++        require(si && !ss && !fs && reportSecond && firstType==3 && firstB==firstA+1 && U==47 && Bn==9 && mode=="one-t4" && argc==6 && hi==lo+1 && orient && intermediate_bad,"invalid third series mode");
++        secondLo=stoi(si);secondHi=secondLo+1;
++        require(0<=secondLo && secondHi<=int(blocks.size()),"bad singleton");
++        ifstream spec(ts);require(bool(spec),"missing third series");
++        vector<pair<int,int>> keys;set<pair<int,int>> unique;string line;
++        while(getline(spec,line)){
++            istringstream row(line);int j,k;string extra;
++            require(bool(row>>j>>k)&&!(row>>extra)&&(j==3||j==4)&&0<=k&&k<int(edges[j][0].size())&&unique.insert({j,k}).second,"bad third key");
++            keys.push_back({j,k});
++        }
++        require(spec.eof()&&!keys.empty(),"empty third series");
++        for(auto [j,k]:keys){
++            thirdType=j;thirdKey=k;
++            auto stamp=[&](ostream& o,const char* state){o<<"third-series-"<<state<<" "<<secondLo<<" "<<j<<" "<<k<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");
++            run(U,E,Q,9,7,1,0);
++            stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     if(ss){
+         ifstream spec(ss);
+         require(bool(spec),"missing second series");
