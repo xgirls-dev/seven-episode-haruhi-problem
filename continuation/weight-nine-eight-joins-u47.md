@@ -243,3 +243,7 @@ The initial first-bridge sweep excluded 50 keys, and a longer exact replay exclu
 ### Root 6582 closed (2026-12-25)
 
 The initial sweep excluded 50 first bridges, a longer replay excluded T3 key 3, and 230 exact second-bank intervals covered the final T3 key 2. The direct-root auditor verified the complete 52-key ledger with zero terminal visits. U47 now has 9,427 of 9,444 normalized starts excluded; 17 remain, and the unrestricted range is unchanged.
+
+### Root 6782 closed (2026-12-25)
+
+After the initial 50 exact first bridges, both remaining T3 keys (2 and 3) completed under the longer per-key budget. The direct-root auditor verified all 52 with zero terminal visits. U47 now has 9,428 of 9,444 normalized starts excluded; 16 remain. The unrestricted range is unchanged.
