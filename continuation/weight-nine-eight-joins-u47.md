@@ -231,3 +231,7 @@ Added [root signature auditor](audit-weight-nine-eight-joins-u47-root-equivalenc
 ### Root 5732 closed (2026-12-25)
 
 The two remaining T3 first keys (2 and 3) each have a gap-free 194-interval second-bank ledger. For each, the singleton at index 6897682 was independently audited over all 52 third-bridge keys. All 52 first keys for root 5732 are now exact; the direct-root auditor emitted the whole-root row with zero terminal visits. The replayed-roots ledger contains 9,424 of 9,444 normalized starts. Twenty starts remain; this is a partial U47 exclusion, not a new unrestricted bound.
+
+### Root 5996 closed (2026-12-25)
+
+The 49 first bridges excluded in the initial sweep and the additional T3 key 4 replay were supplemented with exact, gap-free 194-interval second-bank ledgers for T3 keys 2 and 3. Both singleton intervals were completed directly. The direct-root auditor emitted a whole-root row with zero terminal visits. U47 now has 9,425 of 9,444 normalized starts excluded, with 19 remaining; the unrestricted bound is unchanged.
