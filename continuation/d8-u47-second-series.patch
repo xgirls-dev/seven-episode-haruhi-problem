@@ -1,0 +1,78 @@
+--- first-u47.cpp
++++ second-u47.cpp
+@@ -19,6 +19,8 @@
+ int lo=0,hi=-1;
+ int firstType=0,firstA=0,firstB=INT_MAX;
+ bool firstLog=false, firstSeriesCapped=false;
++int secondLo=0,secondHi=INT_MAX;
++bool reportSecond=false;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+@@ -256,6 +258,7 @@
+                 // usually aborts in a few bits when only a few candidates fit.
+                 if(opts.size()<=size_t(n<=3?48:16)) {
+                     for(int i:opts){
++                        if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates.at(ordinal[i]);
+                         bool hit=false;
+@@ -264,6 +267,7 @@
+                         Mask next=mask;for(int c:sh.classes)add(next,invClass[t][c]);
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
++                        if(n==Bn-1 && reportSecond)cerr<<"second-index "<<i<<endl;
+                         trace.push_back({j,t,i});
+                         dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                         trace.pop_back();
+@@ -288,6 +292,7 @@
+                     if(!disjoint(normalized,common[g]))continue;
+                     for(int k=g*Batch;k<min(int(opts.size()),(g+1)*Batch);++k){
+                         const int i=opts[k];
++                        if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates[ordinal[i]];
+                         if(!disjoint(normalized,sh.normal))continue;
+@@ -295,6 +300,7 @@
+                         for(int c:sh.classes)add(next,invClass[t][c]);
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
++                        if(n==Bn-1 && reportSecond)cerr<<"second-index "<<i<<endl;
+                         trace.push_back({j,t,i});
+                         dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                         trace.pop_back();
+@@ -381,7 +387,34 @@
+         rootSeconds=stoi(fb);
+         require(rootSeconds>=1,"invalid first series budget");
+     }
++    const char* ss=getenv("SECOND_SERIES");
++    reportSecond=getenv("REPORT_SECOND")!=nullptr;
++    if(ss || reportSecond){
++        require(U==47 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType && firstB==firstA+1 && firstLog && !rootSeconds && !fs,"invalid second series mode");
++    }
+     transitions();bank(argv[1]);
++    if(ss){
++        ifstream spec(ss);
++        require(bool(spec),"missing second series");
++        vector<pair<int,int>> ranges;
++        int prior=0;
++        string line;
++        while(getline(spec,line)){
++            istringstream row(line);
++            int l,h;string extra;
++            require(bool(row>>l>>h)&&!(row>>extra)&&prior<=l&&l<h&&h<=int(blocks.size()),"invalid second interval");
++            ranges.push_back({l,h});prior=h;
++        }
++        require(spec.eof()&&!ranges.empty(),"empty second series");
++        for(auto [l,h]:ranges){
++            secondLo=l;secondHi=h;
++            auto stamp=[&](ostream& o,const char* state){o<<"second-slice-"<<state<<" "<<l<<" "<<h<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");
++            run(U,E,Q,9,7,1,0);
++            stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     if(fs){
+         ifstream spec(fs);
+         require(bool(spec),"missing first series");
