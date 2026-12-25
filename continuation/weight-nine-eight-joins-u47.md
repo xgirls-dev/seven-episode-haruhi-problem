@@ -227,3 +227,7 @@ Added [root signature auditor](audit-weight-nine-eight-joins-u47-root-equivalenc
 2026-12-25 15:16 UTC: Root5533 fully excluded: final T3 key3 completed all230 second intervals and 52 third-bridge singleton keys. [All 52 first keys](weight-nine-eight-joins-u47-5533-first-coverage.tsv) independently reconciled. Whole vector `5533 4861159 1 1856449 33288259 140182996 282032927 316823682 61954427 86575 0`. Whole total **9,422/9,444**, 22 pending. Root5731 [51/52 first keys](weight-nine-eight-joins-u47-5731-first-coverage.tsv) complete; T3 index2 remains. Overall bounds unchanged.
 
 2026-12-25 15:26 UTC: Root5731 fully excluded via [52 exact first keys](weight-nine-eight-joins-u47-5731-first-coverage.tsv). Whole vector `5731 5008424 1 522310 5648067 17578724 27196157 23096246 2701037 798 0`. Whole total **9,423/9,444**, 21 pending. Root5732 [26/52 first keys](weight-nine-eight-joins-u47-5732-first-coverage.tsv) verified; T3 keys2,3,4,6 and 22 T4 keys still open. Next unattempted T4 34–43, then capped keys. Overall bounds unchanged.
+
+### Root 5732 closed (2026-12-25)
+
+The two remaining T3 first keys (2 and 3) each have a gap-free 194-interval second-bank ledger. For each, the singleton at index 6897682 was independently audited over all 52 third-bridge keys. All 52 first keys for root 5732 are now exact; the direct-root auditor emitted the whole-root row with zero terminal visits. The replayed-roots ledger contains 9,424 of 9,444 normalized starts. Twenty starts remain; this is a partial U47 exclusion, not a new unrestricted bound.
