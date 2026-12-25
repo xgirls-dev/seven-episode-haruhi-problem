@@ -82,3 +82,5 @@ python3 continuation/audit-weight-nine-eight-joins-u47-budget.py 0 143 census47.
 2026-12-25 00:32 UTC: Fresh bank and census hashes matched. Targeted ROOT_SECONDS=30 replay from deferred ordinal3427 completed three exact roots: 3499,3597,3905. Total **9,308/9,444** exact exclusions; 136 remain. Re-deferred 3427,3428,3654,3655. Interrupted 3913; resume there using current ledger complement. Overall bounds unchanged.
 
 2026-12-25 00:42 UTC: Fresh bank and census hashes matched. Targeted ROOT_SECONDS=30 replay from deferred ordinal3913 completed two exact roots: 4033,4041. Total **9,310/9,444** exact exclusions; 134 remain. Re-deferred 3913,3982,4044,4116. Interrupted 4462; resume there using current ledger complement. Overall bounds unchanged.
+
+2026-12-25 00:52 UTC: Fresh bank and census hashes matched. Targeted ROOT_SECONDS=30 replay from deferred ordinal4462 completed three exact roots: 4462,4535,4604. Total **9,313/9,444** exact exclusions; 131 remain. Re-deferred 4471,4493,4536,4615. Interrupted 4713; resume there using current ledger complement. Overall bounds unchanged.
