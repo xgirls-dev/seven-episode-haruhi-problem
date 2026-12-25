@@ -235,3 +235,7 @@ The two remaining T3 first keys (2 and 3) each have a gap-free 194-interval seco
 ### Root 5996 closed (2026-12-25)
 
 The 49 first bridges excluded in the initial sweep and the additional T3 key 4 replay were supplemented with exact, gap-free 194-interval second-bank ledgers for T3 keys 2 and 3. Both singleton intervals were completed directly. The direct-root auditor emitted a whole-root row with zero terminal visits. U47 now has 9,425 of 9,444 normalized starts excluded, with 19 remaining; the unrestricted bound is unchanged.
+
+### Root 6391 closed (2026-12-25)
+
+The initial first-bridge sweep excluded 50 keys, and a longer exact replay excluded T3 key 3. The remaining T3 key 2 was excluded over 230 disjoint second-bank intervals spanning the full filtered bank. After independent audit, the complete 52-key first ledger yielded the zero-terminal-visits root row. U47 now has 9,426 of 9,444 starts excluded, with 18 remaining. The unrestricted range is unchanged.
