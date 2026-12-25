@@ -1,0 +1,56 @@
+--- third-block-u47.cpp	2026-12-25 13:31:04.449021782 -0600
++++ fourth-u47.cpp	2026-12-25 13:38:20.533753374 -0600
+@@ -22,6 +22,7 @@
+ int secondLo=0,secondHi=INT_MAX;
+ int thirdType=0,thirdKey=-1;
+ int thirdLo=0,thirdHi=INT_MAX;
++int fourthType=0,fourthKey=-1;
+ bool reportThird=false;
+ bool reportSecond=false;
+ int rootSeconds=0;
+@@ -249,12 +250,14 @@
+     }
+     if(n && ranks[n][d][e][q]<minRank)return;
+     for(int j=3;j<=5;++j){
+-        if(left[j]==0 || (n==Bn-1 && firstType && j!=firstType) || (n==Bn-2 && thirdType && j!=thirdType))continue;
++        if(left[j]==0 || (n==Bn-1 && firstType && j!=firstType) || (n==Bn-2 && thirdType && j!=thirdType) || (n==Bn-3 && fourthType && j!=fourthType))continue;
+         --left[j];
+         for(int k=0;k<int(edges[j][state].size());++k) {
+             const int t=edges[j][state][k];
+             if(n==Bn-1 && firstType && (k<firstA||k>=firstB))continue;
+             if(n==Bn-2 && thirdType && k!=thirdKey)continue;
++            if(n==Bn-3 && fourthType && k!=fourthKey)continue;
++            if(n==Bn-3 && fourthType)cerr<<"fourth-bridge "<<j<<" "<<k<<" "<<t<<endl;
+             if(n==Bn-2 && thirdType)cerr<<"third-bridge "<<j<<" "<<k<<" "<<t<<endl;
+             if(n==Bn-1 && firstLog)cerr<<"bridge-start "<<j<<" "<<k<<" "<<t<<"\n";
+             if(!contains(mask,cls[t])){
+@@ -402,6 +405,29 @@
+         require(U==47 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType && firstB==firstA+1 && firstLog && !rootSeconds && !fs,"invalid second series mode");
+     }
+     transitions();bank(argv[1]);
++    if(const char* fs4=getenv("FOURTH_SERIES")){
++        const char* si=getenv("SECOND_SINGLE"),*ti=getenv("THIRD_SINGLE"),*tj=getenv("THIRD_TYPE"),*tk=getenv("THIRD_KEY");
++        require(si && ti && tj && tk && !ss && !fs && !getenv("THIRD_SERIES") && !getenv("THIRD_BLOCK_SERIES") && reportSecond && firstType==3 && firstB==firstA+1 && U==47 && Bn==9 && mode=="one-t4" && argc==6 && hi==lo+1 && orient && intermediate_bad && !rootSeconds,"invalid fourth series mode");
++        secondLo=stoi(si);secondHi=secondLo+1;thirdLo=stoi(ti);thirdHi=thirdLo+1;
++        thirdType=stoi(tj);thirdKey=stoi(tk);reportThird=true;
++        require(0<=secondLo && secondHi<=int(blocks.size()) && 0<=thirdLo && thirdHi<=int(blocks.size()) && (thirdType==3||thirdType==4) && 0<=thirdKey && thirdKey<int(edges[thirdType][0].size()),"bad nested selector");
++        ifstream spec(fs4);require(bool(spec),"missing fourth series");
++        vector<pair<int,int>> keys;set<pair<int,int>> unique;string line;
++        while(getline(spec,line)){
++            istringstream row(line);int j,k;string extra;
++            require(bool(row>>j>>k)&&!(row>>extra)&&(j==3||j==4)&&0<=k&&k<int(edges[j][0].size())&&unique.insert({j,k}).second,"bad fourth key");
++            keys.push_back({j,k});
++        }
++        require(spec.eof()&&!keys.empty(),"empty fourth series");
++        for(auto [j,k]:keys){
++            fourthType=j;fourthKey=k;
++            auto stamp=[&](ostream& o,const char* state){o<<"fourth-series-"<<state<<" "<<thirdLo<<" "<<j<<" "<<k<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");
++            run(U,E,Q,9,7,1,0);
++            stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     if(const char* tb=getenv("THIRD_BLOCK_SERIES")){
+         const char* si=getenv("SECOND_SINGLE");
+         const char* tj=getenv("THIRD_TYPE");const char* tk=getenv("THIRD_KEY");
