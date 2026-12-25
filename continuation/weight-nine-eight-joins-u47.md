@@ -295,3 +295,7 @@ All 52 first bridges now audit exactly. The last two T3 keys 2 and 3 required in
 ### Root 8416 closed (2026-12-25)
 
 The initial sweep and longer T3 key 2 retry excluded 50 first bridges. Keys 0 and 1 each required 230 exact second-bank intervals, including independently checked 52-third-bridge splits for singleton 6897682. All 52 first bridges audited with zero terminal visits. U47 now has 9,440 of 9,444 starts excluded; four remain. The unrestricted range is unchanged.
+
+### Root 8417 closed (2026-12-25)
+
+All 52 first bridges have exact zero-terminal coverage. T3 keys 4 and 6 were verified by complete second-bank interval ledgers; keys 2 and 3 required deeper third-bridge and third-bank partitions at indices 6448447 and 6897682, with all deferred singleton checks independently replayed. The direct-root auditor emitted the full row. U47 now has 9,441 of 9,444 normalized starts excluded, with roots 9057, 9268, and 9391 remaining. The unrestricted range is unchanged.
