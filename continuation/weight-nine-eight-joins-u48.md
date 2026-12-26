@@ -233,3 +233,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 17:44 UTC: Completed all missing T3 first-choice replays for roots 6494, 6639, 6643 and 6645. Combined and audited the full 52-choice ledgers for each; all have terminal depth zero. Whole-root coverage is 7,165/7,233 (68 remain).
 
 - 2026-12-26 17:54 UTC: Rebuilt the bank and census with matching hashes. Completed exact first-choice coverage for roots 6644 and 6658 (52/52 each); the direct auditor emits terminal-zero rows. Additional exact partial coverage: 6659 (31/52), 6699 (6/52), 6703 (6/52), 6704 (2/52). Whole-root coverage is 7,167/7,233 (66 remain).
+
+- 2026-12-26 18:05 UTC: Added exact partial first-choice replays for 6659 (45/52), 6699 (19/52), 6703 (33/52), 6704 (4/52), 6747 (51/52) and 6768 (46/52). Capped or unstarted choices are not credited. Whole-root coverage remains 7,167/7,233 (66 remain).
