@@ -297,3 +297,7 @@ Root 4525 is fully excluded: 50 direct first bridges plus complete T3/2 and T3/3
 ### 2026-12-26 22:16 UTC: two further whole-root exclusions
 
 Root 6395 is excluded by combining 49 direct first bridges with complete T3/2, T3/3 and T3/4 second-bank partitions (403, 398 and 398 intervals). Root 5882 is excluded by combining 50 direct first bridges (including newly replayed T4/6 and T4/28) with complete T3/0 and T3/2 second-bank partitions (398 intervals each). Both were checked by the direct-root auditor. Whole-root coverage is **7,192 / 7,233**, leaving 41. Root 4659 has 48 direct first bridges and two complete second-bank partitions (T3/1 and T3/3); T3/0 and T3/2 have gap-free prefixes ending at second indices 6,820,000 and 6,640,000, respectively. No interrupted interval is credited. The unrestricted range remains 5,901–5,905.
+
+### 2026-12-26 22:26 UTC: root 4659 closed
+
+All four T3 partitions for root 4659 are complete (411, 398, 414, 398 intervals), and the direct-root auditor combined them with the 48 direct first bridges. Whole-root coverage is **7,193 / 7,233**; 40 remain. Roots 1464 and 6699 each gained one direct first-bridge exclusion (38/52 each). Root 1464 T3/5 has 74 exact second-bank intervals through index 1,480,000. Capped and incomplete intervals receive no credit. The overall range remains 5,901–5,905.
