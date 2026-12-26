@@ -193,3 +193,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 14:55 UTC: direct replay excludes root 3874; exact partial coverage for 3720 (4/52), 3800 (46/52), 3804 (46/52), and 3886 (37/52) is preserved. Whole-root coverage is 7,116/7,233 (117 remain).
 
 - 2026-12-26 15:03 UTC: direct audits close roots 3800, 3804, 3929 and 3930. Partial coverage for 3931 (6/52) and 4004 (47/52) is retained. Whole-root coverage is 7,120/7,233 (113 remain).
+
+- 2026-12-26 15:05 UTC: direct replay excludes root 4004; exact partial coverage for 4053 (44/52) is preserved. Whole-root coverage is 7,121/7,233 (112 remain).
