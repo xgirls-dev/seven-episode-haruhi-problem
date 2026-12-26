@@ -321,3 +321,7 @@ The direct-root auditor combined 49 direct first bridges with three complete 398
 ### 2026-12-26 23:16 UTC: root 2136 excluded
 
 Root 2136 is excluded by 50 direct first bridges and two complete 398-interval second-bank partitions for T3/2 and T3/3, verified by the direct-root auditor. Whole-root coverage is **7,196 / 7,233**, leaving 37. Further first-bridge exclusions bring root 2031 to 41/52, root 1755 to 40/52, root 2237 to 50/52 (remaining 3 2, 3 4), and root 2475 to 42/52. Capped or incomplete bridges are not credited. The overall range remains 5,901–5,905.
+
+### 2026-12-26 23:26 UTC: root 2237 excluded
+
+Root 2237 is excluded by 50 direct first bridges plus two complete 398-interval second-bank partitions (T3/2 and T3/4), verified by the direct-root auditor. Whole-root coverage is **7,197 / 7,233**, leaving 36. Root 2475 is now 49/52 direct; T3/0 complete (398 intervals), T3/2 verified through 5,820,000 (291 intervals), and T3/3 has 399 exact intervals except the singleton [7595997,7595998). A capped replay of that singleton receives no credit. The overall range remains 5,901–5,905.
