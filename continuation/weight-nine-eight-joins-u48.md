@@ -239,3 +239,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 18:14 UTC: Completed the missing first choices of roots 6747 and 6768; both complete 52-choice ledgers pass the direct auditor with terminal-zero rows. Root 6703 advances to 46/52 and 6824 to 7/52. Capped probes at 6659 and 6823 are not credited. Whole-root coverage is 7,169/7,233 (64 remain).
 
 - 2026-12-26 18:25 UTC: All 52 exact first-choice rows for root 6930 passed the complete direct audit (terminal zero); the enclosing timeout did not invalidate the completed rows. Other partial advances: 6659 (48/52), 6703 (50/52), 6823 (9/52), 6925 (51/52). No new exact rows for 6824. Whole-root coverage is 7,170/7,233 (63 remain).
+
+- 2026-12-26 18:35 UTC: Completed all 52 choices for 6925 and 7089; direct audit emits terminal-zero rows for both. Exact partial advances: 6703 (51/52), 6659 (49/52), 6953 (36/52), 7025 (4/52), 7026 (2/52). Whole-root coverage is 7,172/7,233 (61 remain).
