@@ -159,3 +159,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 13:05 UTC: roots 2007 and 2026's final choices completed under 45s caps. Whole-root coverage is 7,084/7,233 (149 remain).
 
 - 2026-12-26 13:15 UTC: root 2014 now has 51/52 exact first choices. Roots 2031, 2049, 2050 and 2136 have 3, 51, 1 and 8 of 52 exact choices respectively. Whole-root coverage remains 7,084/7,233.
+
+- 2026-12-26 13:22 UTC: roots 2014 and 2049 fully excluded by all 52 exact first choices. Roots 2237, 2291 and 2368 have 3, 50 and 51 of 52 exact choices. Whole-root coverage is 7,086/7,233 (147 remain).
