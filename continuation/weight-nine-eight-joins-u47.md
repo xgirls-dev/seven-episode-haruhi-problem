@@ -299,3 +299,7 @@ The initial sweep and longer T3 key 2 retry excluded 50 first bridges. Keys 0 an
 ### Root 8417 closed (2026-12-25)
 
 All 52 first bridges have exact zero-terminal coverage. T3 keys 4 and 6 were verified by complete second-bank interval ledgers; keys 2 and 3 required deeper third-bridge and third-bank partitions at indices 6448447 and 6897682, with all deferred singleton checks independently replayed. The direct-root auditor emitted the full row. U47 now has 9,441 of 9,444 normalized starts excluded, with roots 9057, 9268, and 9391 remaining. The unrestricted range is unchanged.
+
+### Root 9057 partial frontier (2026-12-26 UTC)
+
+Of 52 first keys, 29 have exact independent direct or split rows, and 19 more are covered by checked local symmetry. Remaining representatives T3:0 and T3:2 each have one symmetry partner. For T3:0, the second-bank ledger covers all 7,309,927 indices except 6,897,682. This singleton's direct third-series runs capped at T3:0, T3:1 and T4:0; none of those interrupted runs is credited. The next replay subdivides these expensive third-bank choices. Root 9057 remains open; U47 remains 9,441/9,444 excluded and no unrestricted bound changes.
