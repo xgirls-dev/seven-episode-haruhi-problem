@@ -71,3 +71,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 2026-12-26 07:16 UTC: root 366 completed all 52 first choices and independently audited to a zero-terminal root row. Whole ledger **7,032/7,233**. Root 323 remains partial at 50/52. Overall bounds unchanged.
 
 2026-12-26 07:46 UTC: roots 323,398,415,473 fully excluded. Root 323's final two T3 keys required disjoint second-bank ledgers of 417 and 415 exact intervals, with the final expensive singleton 7595997 verified directly. Root 480 has 50/52 exact first choices. Whole ledger **7,036/7,233**; 197 remain. Overall bounds unchanged.
+
+2026-12-26 07:56 UTC: roots 480,606,610 fully excluded by complete first-key ledgers and longer T3 replays. Root 485 now has 50/52 exact first choices; T3:2,3 remain. Whole ledger **7,039/7,233**, 194 remaining. Overall bounds unchanged.
