@@ -277,3 +277,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 21:03 UTC: Added 87 audited exact first-choice rows across four roots: 4579 (46/52), 3226 (50/52), 6159 (50/52), 6699 (37/52). Capped choices have no credit. Whole-root coverage remains 7,186/7,233 (47 remain).
 
 - 2026-12-26 21:04 UTC: Replayed the final T4/24 and T4/38 choices at root 6159 with longer caps; both exact. The complete 52-choice direct audit gives terminal zero. Whole-root coverage is 7,187/7,233 (46 remain).
+
+- 2026-12-26 21:14 UTC: Root 3226 T3/3 completes 398 exact second-bank slices; T3/2 covers [0,7580000) in 379 exact slices. Root 4579 advances to 49/52 through additional exact first-choice replay. Whole-root coverage remains 7,187/7,233 (46 remain).
