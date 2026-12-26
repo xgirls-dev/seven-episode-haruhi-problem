@@ -129,3 +129,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 11:33 UTC: roots 1413 and 1417 each finished their last T3 choice and are fully excluded. Roots 1439, 1451, 1463, and 1464 have 31, 7, 50, and 6 of 52 exact first choices respectively. Whole-root coverage is 7,068/7,233 (165 remain).
 
 - 2026-12-26 11:34 UTC: root 1463's final two T3 choices completed under a 50s budget; all 52 are exact. Whole-root coverage is 7,069/7,233 (164 remain).
+
+- 2026-12-26 11:43 UTC: clean rebuild matched both pinned hashes. Root 1439 now has 51/52 exact first choices; root 1451 has 38/52. Whole-root coverage remains 7,069/7,233, with incomplete choices not credited.
