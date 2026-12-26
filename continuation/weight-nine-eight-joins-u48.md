@@ -123,3 +123,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 11:05 UTC: roots 1153 and 1160's final T3 choices completed under the longer cap; both are exact exclusions. Whole-root coverage is 7,062/7,233 (171 remain).
 
 - 2026-12-26 11:15 UTC: roots 1294 and 1301 are fully excluded by 52 exact first choices each. Root 1165 is at 50/52 with T3:4 and T3:5 remaining; root 1306 has 32/52 exact. Whole-root coverage is 7,064/7,233 (169 remain).
+
+- 2026-12-26 11:23 UTC: roots 1165 and 1306 are fully excluded by all 52 exact first choices; both completed under longer per-choice budgets. Whole-root coverage is 7,066/7,233 (167 remain).
