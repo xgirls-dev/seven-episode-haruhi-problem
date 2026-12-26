@@ -135,3 +135,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 11:50 UTC: root 1439's last first choice T3:2 is fully excluded by 398 exact gap-free second-bank intervals covering [0,7954067). The auditor credits the final bridge and the whole root. Whole-root coverage is 7,070/7,233 (163 remain).
 
 - 2026-12-26 11:55 UTC: root 1451 now has 50/52 exact first choices; root 1464 has 22/52. Whole-root coverage remains 7,070/7,233.
+
+- 2026-12-26 12:05 UTC: root 1464 now has 29/52 exact first choices. Root 1451's last two T3 choices exceeded the longer replay budget; no credit is taken. Whole-root coverage remains 7,070/7,233.
