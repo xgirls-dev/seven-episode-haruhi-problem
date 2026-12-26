@@ -93,3 +93,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 09:15 UTC: clean rebuild reproduced both hashes. Root 698 T3:2 is fully excluded by 400 gap-free exact second-bank intervals, including the isolated index 7595997. Direct-root auditor credits this choice; only T3:3 remains. Whole-root coverage remains 7,044/7,233.
 
 - 2026-12-26 09:24 UTC: root 698 T3:3 is fully excluded by 400 gap-free exact second-bank intervals, including isolated index 7595997. The direct-root auditor credits both second-bank partitions and all 50 literal first rows. Whole-root coverage is 7,045/7,233 (188 remain).
+
+- 2026-12-26 09:32 UTC: roots 718, 719, and 744 have 50, 5, and 12 of 52 exact first choices respectively. Capped and interrupted choices receive no credit. Whole-root coverage remains 7,045/7,233.
