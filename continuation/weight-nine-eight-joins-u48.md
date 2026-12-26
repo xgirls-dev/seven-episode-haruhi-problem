@@ -33,3 +33,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 2026-12-26 05:21 UTC: [Root-list selection patch](d8-u48-root-list.patch) and [auditor](audit-weight-nine-eight-joins-u48-root-list.py) tested against exact control roots 0,2,5. Targeted 240-second pass at ROOT_SECONDS=10 excluded 13 more starts. **6,865/7,233** exact. Re-deferred 37,82,85,91,120,179,183,237,279,309,313,317,322,323; interrupted 366. Next continue ordered ledger complement from 366. Overall bounds unchanged.
 
 2026-12-26 05:26 UTC: targeted replay from 366 at ROOT_SECONDS=10 excluded 13 further roots. **6,878/7,233** exact. Re-deferred 366,398,415,473,480,485,606,610,680,684,686,697,698,718,719; interrupted 744. Continue ordered ledger complement from 744. Overall bounds unchanged.
+
+2026-12-26 05:31 UTC: targeted replay from 744 at ROOT_SECONDS=10 excluded 12 further roots. **6,890/7,233** exact. Re-deferred 744,798,842,845,889,930,934,938,962,963,1013,1046,1052,1097,1153,1160; interrupted 1164. Continue ordered ledger complement from 1164. Overall bounds unchanged.
