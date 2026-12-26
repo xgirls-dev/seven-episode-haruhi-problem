@@ -303,3 +303,7 @@ All 52 first bridges have exact zero-terminal coverage. T3 keys 4 and 6 were ver
 ### Root 9057 partial frontier (2026-12-26 UTC)
 
 Of 52 first keys, 29 have exact independent direct or split rows, and 19 more are covered by checked local symmetry. Remaining representatives T3:0 and T3:2 each have one symmetry partner. For T3:0, the second-bank ledger covers all 7,309,927 indices except 6,897,682. This singleton's direct third-series runs capped at T3:0, T3:1 and T4:0; none of those interrupted runs is credited. The next replay subdivides these expensive third-bank choices. Root 9057 remains open; U47 remains 9,441/9,444 excluded and no unrestricted bound changes.
+
+### Root 9057 closed (2026-12-26 UTC)
+
+All 52 first bridges now have exact zero-terminal coverage: 31 direct or audited split rows, plus 21 independently checked local symmetry equivalents. The last T3:0 singleton was exhaustively replayed through third- and fourth-bridge partitions; T3:2 is covered by 563 disjoint second-bank intervals. The [complete first ledger](weight-nine-eight-joins-u47-9057-first-complete.tsv) was independently audited, yielding `9057 6897682 1 18979154 278680212 1272682808 2974427200 3561094042 581948706 923040 0`. The whole ledger now excludes **9,442/9,444** starts; roots 9268 and 9391 remain. No unrestricted bound change.
