@@ -289,3 +289,7 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 21:45 UTC: Added 21 exact partial first-choice rows: 6704 (26/52), 6823 (11/52), 6824 (13/52); 6699 remains unchanged after capped probes. Whole-root coverage remains 7,189/7,233 (44 remain).
 
 - 2026-12-26 21:53 UTC: Added 112 exact first-choice rows across four older roots: 4525 (50/52), 5882 (48/52), 4659 (48/52), and 6395 (49/52). Capped choices receive no credit. Whole-root coverage remains 7,189/7,233 (44 remain).
+
+### 2026-12-26 22:05 UTC: exact second-bank partitions
+
+Root 4525 is fully excluded: 50 direct first bridges plus complete T3/2 and T3/3 second-bank partitions (403 and 398 intervals respectively). The direct-root auditor combined both gap-free partitions with the direct ledger; its terminal depth is zero. The whole-root ledger now contains **7,190 / 7,233** starts, leaving 43. For root 6395, T3/3 and T3/4 each have 398 complete intervals; T3/2 has 400 intervals with exactly three singleton gaps at 7318903, 7318904 and 7595997. These gaps receive no exclusion credit until completed. The unrestricted range remains 5,901–5,905.
