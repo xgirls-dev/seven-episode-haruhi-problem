@@ -109,3 +109,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 10:19 UTC: roots 798, 842 and 889 are excluded by 52 exact first choices each. Root 845 has 50/52 exact choices, with T3:2 and T3:3 capped. Whole-root coverage is 7,050/7,233 (183 remain).
 
 - 2026-12-26 10:23 UTC: root 845's last two choices completed with the longer budget, excluding all 52. Roots 930 and 934 have 51/52 and 50/52 exact choices respectively. Whole-root coverage is 7,051/7,233 (182 remain).
+
+- 2026-12-26 10:34 UTC: clean rebuild matched both pinned hashes. Roots 930 and 934 are fully excluded by all 52 exact first choices each. Roots 938, 962 and 963 have 20, 44 and 1 of 52 exact choices respectively. Whole-root coverage is 7,053/7,233 (180 remain).
