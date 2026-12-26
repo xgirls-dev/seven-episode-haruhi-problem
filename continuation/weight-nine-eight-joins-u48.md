@@ -209,3 +209,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 16:17 UTC: clean rebuild matched both hashes. Direct audits close 4578, 4881 and 4885. Partial coverage for 4660 (2/52), 4889 (51/52), 4892 (28/52) retained. Whole-root coverage is 7,134/7,233 (99 remain).
 
 - 2026-12-26 16:26 UTC: direct audits close 4889 and 5318. Partial coverage for 5179 (46/52), 5182 (44/52), 5196 (46/52), 5241 (7/52), 5321 (51/52) retained; 4943 yielded no exact keys. Whole-root coverage is 7,136/7,233 (97 remain).
+
+- 2026-12-26 16:33 UTC: direct audits close 5179, 5182, 5196 and 5321. Partial coverage for 5393 (46/52), 5440 (7/52) retained. Whole-root coverage is 7,140/7,233 (93 remain).
