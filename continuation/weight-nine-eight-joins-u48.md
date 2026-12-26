@@ -137,3 +137,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 11:55 UTC: root 1451 now has 50/52 exact first choices; root 1464 has 22/52. Whole-root coverage remains 7,070/7,233.
 
 - 2026-12-26 12:05 UTC: root 1464 now has 29/52 exact first choices. Root 1451's last two T3 choices exceeded the longer replay budget; no credit is taken. Whole-root coverage remains 7,070/7,233.
+
+- 2026-12-26 12:14 UTC: root 1481 is fully excluded by 52 exact choices. Root 1451 T3:2 has 379/398 exact second-bank slices covering [0,7580000); the interrupted slice is not credited. Root 1489 has no exact choices yet, root 1490 has one. Whole-root coverage is 7,071/7,233 (162 remain).
