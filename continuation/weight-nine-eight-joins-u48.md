@@ -107,3 +107,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 10:14 UTC: root 719 now has 36/52 exact choices. Twelve remaining T4 choices capped at 30s; use longer budgets or second-bank splits rather than crediting interrupted walks. Whole-root coverage remains 7,047/7,233.
 
 - 2026-12-26 10:19 UTC: roots 798, 842 and 889 are excluded by 52 exact first choices each. Root 845 has 50/52 exact choices, with T3:2 and T3:3 capped. Whole-root coverage is 7,050/7,233 (183 remain).
+
+- 2026-12-26 10:23 UTC: root 845's last two choices completed with the longer budget, excluding all 52. Roots 930 and 934 have 51/52 and 50/52 exact choices respectively. Whole-root coverage is 7,051/7,233 (182 remain).
