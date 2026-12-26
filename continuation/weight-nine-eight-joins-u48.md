@@ -213,3 +213,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 16:33 UTC: direct audits close 5179, 5182, 5196 and 5321. Partial coverage for 5393 (46/52), 5440 (7/52) retained. Whole-root coverage is 7,140/7,233 (93 remain).
 
 - 2026-12-26 16:36 UTC: direct replay excludes root 5393; exact partial coverage for 5506 (47/52) retained. Whole-root coverage is 7,141/7,233 (92 remain).
+
+- 2026-12-26 16:46 UTC: direct audits close 5506, 5559, 5652, 5660 and 5670. Partial coverage for 5675 and 5691 (46/52 each) retained. Whole-root coverage is 7,146/7,233 (87 remain).
