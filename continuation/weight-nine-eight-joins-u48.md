@@ -187,3 +187,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 14:35 UTC: root 3390 is fully excluded; partial coverage for 3371 (45/52), 3373 (6/52) and 3391 (6/52) is retained. Whole-root coverage is 7,110/7,233 (123 remain).
 
 - 2026-12-26 14:44 UTC: exact direct audits close roots 3371 and 3498. Partial coverage for 3650 (46/52), 3654 (46/52), 3668 (7/52), and 3719 (50/52) is retained. Whole-root coverage is 7,112/7,233 (121 remain).
+
+- 2026-12-26 14:51 UTC: residual T3 checks completed for roots 3650, 3654 and 3719; all three direct audits pass. Whole-root coverage is 7,115/7,233 (118 remain).
