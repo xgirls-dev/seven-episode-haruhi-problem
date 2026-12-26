@@ -253,3 +253,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 19:25 UTC: Clean rebuild and matching bank/census hashes. Added exact first-choice rows at roots 6659 (50/52), 719 (37/52), and 1464 (31/52). Same-root equivalence found no missing keys in these three roots or 7224. Capped/incomplete 7224 probes have no credit. Whole-root coverage remains 7,178/7,233 (55 remain).
 
 - 2026-12-26 19:34 UTC: Prioritized near-complete older roots. Root 5968 now has all 52 exact first-choice rows and passes terminal-zero direct audit. Root 4206 advances to 50/52 and 4599 to 51/52; 5691 T3/2 remains incomplete. No same-root symmetry transfers were available. Whole-root coverage is 7,179/7,233 (54 remain).
+
+- 2026-12-26 19:35 UTC: Root 4599's missing T3/2 first choice excluded via 398 exact second-bank slices, covering [0,7954067) without gaps. Direct auditor credits the separate second ledger and emits terminal-zero whole-root row. Whole-root coverage is 7,180/7,233 (53 remain).
