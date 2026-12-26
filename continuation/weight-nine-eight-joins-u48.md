@@ -75,3 +75,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 2026-12-26 07:56 UTC: roots 480,606,610 fully excluded by complete first-key ledgers and longer T3 replays. Root 485 now has 50/52 exact first choices; T3:2,3 remain. Whole ledger **7,039/7,233**, 194 remaining. Overall bounds unchanged.
 
 - 2026-12-26 08:04 UTC: roots 485 and 680 are excluded by all 52 exact first choices each. Root 485's last two choices completed with the longer budget; root 684 has 51/52 exact and root 686 has 17/52 exact. Whole-root coverage is 7,041/7,233 (192 remain); capped and incomplete choices receive no credit.
+
+- 2026-12-26 08:13 UTC: root 684 is excluded after all 52 first choices, and root 686 has 50/52 exact (T3:4 and T3:5 remain capped). Whole-root coverage is 7,042/7,233 (191 remain). No credit is taken for either capped choice.
