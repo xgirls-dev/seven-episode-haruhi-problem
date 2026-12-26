@@ -301,3 +301,7 @@ Root 6395 is excluded by combining 49 direct first bridges with complete T3/2, T
 ### 2026-12-26 22:26 UTC: root 4659 closed
 
 All four T3 partitions for root 4659 are complete (411, 398, 414, 398 intervals), and the direct-root auditor combined them with the 48 direct first bridges. Whole-root coverage is **7,193 / 7,233**; 40 remain. Roots 1464 and 6699 each gained one direct first-bridge exclusion (38/52 each). Root 1464 T3/5 has 74 exact second-bank intervals through index 1,480,000. Capped and incomplete intervals receive no credit. The overall range remains 5,901–5,905.
+
+### 2026-12-26 22:36 UTC: bounded first-bridge replays
+
+New audited first-bridge ledgers for root 1489 (47/52), 2960 (12/52), 4943 (19/52), and 5969 (18/52) contain 96 exact exclusions. Root 1489 still needs 3 0, 3 1, 3 2, 3 3, 3 4. All capped intervals are omitted and no whole-root exclusion is credited. The whole-root total remains **7,193 / 7,233**, and the unrestricted range 5,901–5,905.
