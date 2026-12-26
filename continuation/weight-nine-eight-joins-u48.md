@@ -181,3 +181,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 14:14 UTC: T4-first replay closes roots 2933, 3014 and 3100 after direct auditing. Partial coverage for 2889 (10/52), 2959 (2/52) retained; no exact keys obtained for 2960. Whole-root coverage is 7,104/7,233 (129 remain).
 
 - 2026-12-26 14:25 UTC: clean rebuild matched pinned bank and census. Direct audit closes roots 3215 and 3219. Partial coverage for 3223 (50/52), 3226 (24/52), 3301 (46/52), and 3367 (50/52) is preserved separately. Whole-root coverage is 7,106/7,233 (127 remain).
+
+- 2026-12-26 14:32 UTC: completed residual T3 keys for roots 3223, 3301 and 3367; all three direct audits pass. Whole-root coverage is 7,109/7,233 (124 remain).
