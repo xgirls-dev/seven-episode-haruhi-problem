@@ -282,4 +282,6 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 
 - 2026-12-26 21:22 UTC: Root 3226 T3/2's final singleton is exact. Both second-bank partitions and 50 direct choices pass the whole-root auditor with terminal zero. Root 4579 now has 50/52 direct rows, with both missing T3/0 and T3/2 partitioned through [0,2240000), 112 exact slices each. Whole-root coverage is 7,188/7,233 (45 remain).
 
-- 2026-12-26 21:36 UTC: Root 4579 T3/0 and T3/2 now have exact coverage of all second-bank intervals except isolated singleton indices. T3/0 has 408 exact intervals, 11 indices remain; T3/2 has 409 exact intervals, 10 remain. Interrupted short singleton attempts were not credited. Whole-root coverage remains 7,188/7,233 (45 remain).
+- 2026-12-26 21:36 UTC: Root 4579 T3/0 and T3/2 now have exact coverage of all second-bank intervals except isolated singleton indices. T3/0 has 408 exact intervals, 10 indices remain; T3/2 has 409 exact intervals, 9 remain. Interrupted short singleton attempts were not credited. Whole-root coverage remains 7,188/7,233 (45 remain).
+
+- 2026-12-26 21:41 UTC: Root 4579 T3/0 and T3/2 both finish all remaining singleton indices, using ascending grouped exact checks and isolated heavy checks. Each partition comprises 418 gap-free exact intervals. The whole-root auditor combines these with 50 direct rows, terminal zero. Whole-root coverage is 7,189/7,233 (44 remain).
