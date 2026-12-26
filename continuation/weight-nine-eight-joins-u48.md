@@ -201,3 +201,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 15:25 UTC: direct audits close roots 4203, 4442 and 4473. Partial coverage for 4206 (46/52), 4298 (46/52), 4522 (46/52) is retained. Whole-root coverage is 7,127/7,233 (106 remain).
 
 - 2026-12-26 15:29 UTC: residual T3 checks close root 4298. Whole-root coverage is 7,128/7,233 (105 remain).
+
+- 2026-12-26 15:46 UTC: rebuilt and hash-verified bank/census; direct replay closes root 4522. Partial coverage for 4206 (48/52), 4525 (22/52), 4538 (51/52), 4539 (6/52) is retained. Whole-root coverage is 7,129/7,233 (104 remain).
