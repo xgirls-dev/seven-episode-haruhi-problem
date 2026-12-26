@@ -145,3 +145,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 12:26 UTC: root 1451 T3:3 is fully excluded by 400 exact gap-free intervals, including isolated index 7595997. The auditor credits both partitions and all 50 literal first rows. Whole-root coverage is 7,072/7,233 (161 remain).
 
 - 2026-12-26 12:31 UTC: root 1587 fully excluded by 52 exact first choices. Roots 1629 and 1634 have 50/52 and 15/52 exact first choices. Whole-root coverage is 7,073/7,233 (160 remain).
+
+- 2026-12-26 12:34 UTC: root 1629's last two T3 choices are exact and the root is fully excluded. Root 1634 has 50/52 exact first choices. Whole-root coverage is 7,074/7,233 (159 remain).
