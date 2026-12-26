@@ -67,3 +67,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 2026-12-26 07:06 UTC: roots 317 and 322 fully excluded. For root 317 the final T3:2 replay finished under a 170-second cap. Root 323 has 6/52 exact first choices; four T3 keys capped and T4:2 interrupted. Whole ledger **7,031/7,233**; 202 remain. Overall bounds unchanged.
 
 2026-12-26 07:15 UTC: root 323 all T4 first keys and T3:4,6 exact. 50/52 first choices complete; T3:2,3 capped at 65s and need a longer replay or exact second-bank partition. Whole ledger remains **7,031/7,233**. Overall bounds unchanged.
+
+2026-12-26 07:16 UTC: root 366 completed all 52 first choices and independently audited to a zero-terminal root row. Whole ledger **7,032/7,233**. Root 323 remains partial at 50/52. Overall bounds unchanged.
