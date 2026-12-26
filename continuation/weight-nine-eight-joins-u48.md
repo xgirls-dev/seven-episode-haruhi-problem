@@ -133,3 +133,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 11:43 UTC: clean rebuild matched both pinned hashes. Root 1439 now has 51/52 exact first choices; root 1451 has 38/52. Whole-root coverage remains 7,069/7,233, with incomplete choices not credited.
 
 - 2026-12-26 11:50 UTC: root 1439's last first choice T3:2 is fully excluded by 398 exact gap-free second-bank intervals covering [0,7954067). The auditor credits the final bridge and the whole root. Whole-root coverage is 7,070/7,233 (163 remain).
+
+- 2026-12-26 11:55 UTC: root 1451 now has 50/52 exact first choices; root 1464 has 22/52. Whole-root coverage remains 7,070/7,233.
