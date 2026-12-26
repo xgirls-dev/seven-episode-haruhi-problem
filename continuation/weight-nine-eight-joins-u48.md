@@ -165,3 +165,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 13:25 UTC: roots 2291 and 2368's final T3 choices completed under 50s caps, excluding both whole roots. Whole-root coverage is 7,088/7,233 (145 remain).
 
 - 2026-12-26 13:32 UTC: roots 2462 and 2466 fully excluded; roots 2372, 2472, 2475 and 2487 have 51, 50, 2 and 2 of 52 exact choices. Whole-root coverage is 7,090/7,233 (143 remain).
+
+- 2026-12-26 13:34 UTC: roots 2372 and 2472's final choices completed at 50s caps. Whole-root coverage is 7,092/7,233 (141 remain).
