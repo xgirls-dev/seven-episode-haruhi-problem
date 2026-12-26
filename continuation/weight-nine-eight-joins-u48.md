@@ -119,3 +119,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 10:54 UTC: root 1052's remaining ten choices completed under the longer budget; all 52 are exact. Whole-root coverage is 7,058/7,233 (175 remain).
 
 - 2026-12-26 11:02 UTC: clean rebuild reproduced both pinned hashes. Roots 1097 and 1218 are fully excluded; roots 1153, 1160 and 1165 have 51, 50 and 11 of 52 exact choices respectively. Whole-root coverage is 7,060/7,233 (173 remain).
+
+- 2026-12-26 11:05 UTC: roots 1153 and 1160's final T3 choices completed under the longer cap; both are exact exclusions. Whole-root coverage is 7,062/7,233 (171 remain).
