@@ -103,3 +103,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 09:53 UTC: root 744's four remaining T3 choices completed under the longer budget; all 52 are exact. Root 719 now has 13/52 exact first choices. Whole-root coverage is 7,047/7,233 (186 remain).
 
 - 2026-12-26 10:04 UTC: clean rebuild reproduced both pinned hashes. Root 719 advanced to 35/52 exact literal first choices; no equivalence-derived rows are credited. Whole-root coverage remains 7,047/7,233.
+
+- 2026-12-26 10:14 UTC: root 719 now has 36/52 exact choices. Twelve remaining T4 choices capped at 30s; use longer budgets or second-bank splits rather than crediting interrupted walks. Whole-root coverage remains 7,047/7,233.
