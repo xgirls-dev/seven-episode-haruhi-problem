@@ -1,0 +1,13 @@
+# Weight nine, eight long joins, U=48 (5,901 plays)
+
+[C1003](../certificates/C1003-5901-weight-nine-eight-joins-u47/STATEMENT.md) excludes U47. At U48, C+q+7S=48−U=0 implies C=q=S=0. The nine class-disjoint blocks have total excess 13 and exact deficit 48, joined by seven T3 and one T4. No q seams and no repeated classes are possible. This remains a scoped open-path exclusion search, not a full 5,901-play proof.
+
+## Bank and census
+
+We use [a restricted bank generator patch](corridor-blocks-u48-q0.patch): q and repeated-class counts are monotonic along a spelling, so pruning the first q or collision removes only inadmissible extensions. At cap 12 its output exactly matches the original bank filtered by q=r=0 (3,012,752 rows, SHA-256 `0c4d5bd588c4b0ac775ad90ec9ca8024f71a7b82b85469b70204550ba82df7cf`). At cap 13 the bank has 7,954,067 rows (SHA-256 `f5211255752f9f9067b4b8fd6f38bc5455424efbf8b88a86ad301e60ebd9c224`). C990 and C987 independent census agree on 4,001,089 admissible starts before reversal and 7,233 normalized starts in exact order. Pinned C++ census SHA-256 `f1c6c2ad18bfc47159012fc2e12b473ac3063ce8b802065b4b0b0306fcd6bebc`.
+
+Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch](d8-u48-root-budget.patch) to C990 d8-hybrid.cpp, compile with C++20 and the research/dot include path. Generate cap 13, run D8=1 with `48 census-bad`, then run `D8=1 ROOT_SECONDS=3 ./budget bank13q0.tsv 48 one-t4-bad 0 7233`. [Auditor](audit-weight-nine-eight-joins-u48-budget.py) checks the pinned census, each exact root boundary and terminal counter, and rolls back capped roots. Direct and budgeted control replays [0,2) agree exactly.
+
+## Progress
+
+2026-12-26: First 210-second pass completed **513/7,233** exact root exclusions. Deferred roots 16,37,80,82,85,91,113,120,144,174,176,179,182,183,204,230,234,237,277,279,307,309,313,317,322,323,364,366,393,398,415,438,440,473,477,480,485,510,537. Interrupted at 552; resume there. [Ledger](weight-nine-eight-joins-u48-replayed-roots.tsv) contains only completed roots. Unrestricted length range remains 5,901–5,905.
