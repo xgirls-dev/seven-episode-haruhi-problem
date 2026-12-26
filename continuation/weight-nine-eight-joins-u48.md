@@ -255,3 +255,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 19:34 UTC: Prioritized near-complete older roots. Root 5968 now has all 52 exact first-choice rows and passes terminal-zero direct audit. Root 4206 advances to 50/52 and 4599 to 51/52; 5691 T3/2 remains incomplete. No same-root symmetry transfers were available. Whole-root coverage is 7,179/7,233 (54 remain).
 
 - 2026-12-26 19:35 UTC: Root 4599's missing T3/2 first choice excluded via 398 exact second-bank slices, covering [0,7954067) without gaps. Direct auditor credits the separate second ledger and emits terminal-zero whole-root row. Whole-root coverage is 7,180/7,233 (53 remain).
+
+- 2026-12-26 19:44 UTC: Replaced several capped whole-choice checks with exact second-bank partitions. Recorded 5691 T3/2 [0,7300000), 4206 T3/3 [0,7180000), 4206 T3/2 [0,5720000), 6659 T3/3 [0,5720000), and 6659 T3/2 [0,2460000). Each is independently audited and partial; no whole-root credit. Whole-root coverage remains 7,180/7,233 (53 remain).
