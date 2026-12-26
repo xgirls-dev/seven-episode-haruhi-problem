@@ -87,3 +87,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 08:44 UTC: clean rebuild reproduced both pinned hashes; root 698 now has 37/52 exact first choices. Whole-root coverage remains 7,044/7,233. Capped and interrupted choices receive no credit.
 
 - 2026-12-26 08:54 UTC: root 698 now has 48/52 exact first choices. The remaining four choices are capped; next use second-bank partition for costly T3 choices. Whole-root coverage remains 7,044/7,233.
+
+- 2026-12-26 09:03 UTC: clean rebuild matched both pinned hashes. The last two T4 choices of root 698 are exact, leaving only T3:2 and T3:3. T3:2 has 269/398 exact second-bank intervals covering [0,5380000). Whole-root coverage remains 7,044/7,233.
