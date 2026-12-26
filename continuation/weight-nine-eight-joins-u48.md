@@ -305,3 +305,7 @@ All four T3 partitions for root 4659 are complete (411, 398, 414, 398 intervals)
 ### 2026-12-26 22:36 UTC: bounded first-bridge replays
 
 New audited first-bridge ledgers for root 1489 (47/52), 2960 (12/52), 4943 (19/52), and 5969 (18/52) contain 96 exact exclusions. Root 1489 still needs 3 0, 3 1, 3 2, 3 3, 3 4. All capped intervals are omitted and no whole-root exclusion is credited. The whole-root total remains **7,193 / 7,233**, and the unrestricted range 5,901–5,905.
+
+### 2026-12-26 22:46 UTC: root 1489 narrowed to one singleton
+
+Root 1489 now has 48 direct first bridges (T3/4 newly excluded), complete T3/1, T3/2 and T3/3 partitions (400, 398, 398 intervals), and 399 exact T3/0 intervals covering all second indices except [7595997,7595998). Only that singleton remains for this root. No whole-root exclusion is credited yet; coverage remains **7,193 / 7,233** and the unrestricted range 5,901–5,905.
