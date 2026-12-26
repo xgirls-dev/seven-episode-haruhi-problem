@@ -269,3 +269,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 20:33 UTC: Root 7224 T3/0 and T3/1 complete both gap-free second-bank partitions (406 slices each). All ten isolated singleton checks passed, and the whole-root auditor credits both missing first choices against 50 exact direct rows. Whole-root coverage is 7,184/7,233 (49 remain).
 
 - 2026-12-26 20:43 UTC: Exact partial first-choice replays advance 3886 to 49/52, 1464 to 37/52, and 4892 to 50/52. Root 719 capped with no new exact rows. Whole-root coverage remains 7,184/7,233 (49 remain).
+
+- 2026-12-26 20:48 UTC: Root 4892's T3/2 and T3/3 partitions both cover all [0,7954067) in 398 audited slices each. The combined whole-root auditor gives terminal zero. Whole-root coverage is 7,185/7,233 (48 remain).
