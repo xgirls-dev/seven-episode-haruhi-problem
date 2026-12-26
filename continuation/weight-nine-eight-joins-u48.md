@@ -41,3 +41,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 2026-12-26 05:41 UTC: targeted replay from 1627 at ROOT_SECONDS=10 excluded 11 further roots. **6,914/7,233** exact. Re-deferred 1629,1634,1733,1738,1755,1805,1818,1902,1906,2004,2007,2014,2026,2030,2031; interrupted 2049. Overall bounds unchanged.
 
 2026-12-26 05:46 UTC: targeted replay from 2049 at ROOT_SECONDS=10 excluded 14 additional roots. **6,928/7,233** exact. Re-deferred 2049,2050,2136,2237,2291,2368,2372,2462,2466,2472,2475,2487,2569,2705; interrupted 2733. Overall bounds unchanged.
+
+2026-12-26 05:51 UTC: targeted replay from 2733 at ROOT_SECONDS=10 excluded 9 additional roots. **6,937/7,233** exact. Re-deferred 2733,2772,2775,2782,2785,2797,2814,2815,2848,2849,2888,2889,2933,2959,2960,3014,3100; interrupted 3215. Overall bounds unchanged.
