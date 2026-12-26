@@ -227,3 +227,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 17:26 UTC: direct replay excludes root 6253; partial coverage for 6256 (46/52) and 6340 (47/52) is retained. Whole-root coverage is 7,157/7,233 (76 remain).
 
 - 2026-12-26 17:34 UTC: direct audits close 6256, 6340 and 6637. Partial coverage for 6395 (20/52), 6471 (51/52), 6494 (44/52), 6639 and 6643 (46/52 each) is retained. Whole-root coverage is 7,160/7,233 (73 remain).
+
+- 2026-12-26 17:36 UTC: direct replay excludes 6471; partial coverage for 6644 (26/52) and 6645 (46/52) retained. Whole-root coverage is 7,161/7,233 (72 remain).
