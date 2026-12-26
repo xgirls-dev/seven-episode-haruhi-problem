@@ -143,3 +143,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 12:23 UTC: clean rebuild matched both pinned hashes. Root 1451 T3:2 is fully excluded by 400 exact gap-free intervals, including singleton 7595997. The final choice T3:3 has 379/398 exact intervals covering [0,7580000); no credit for interrupted interval. Whole-root coverage remains 7,071/7,233.
 
 - 2026-12-26 12:26 UTC: root 1451 T3:3 is fully excluded by 400 exact gap-free intervals, including isolated index 7595997. The auditor credits both partitions and all 50 literal first rows. Whole-root coverage is 7,072/7,233 (161 remain).
+
+- 2026-12-26 12:31 UTC: root 1587 fully excluded by 52 exact first choices. Roots 1629 and 1634 have 50/52 and 15/52 exact first choices. Whole-root coverage is 7,073/7,233 (160 remain).
