@@ -37,3 +37,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 2026-12-26 05:31 UTC: targeted replay from 744 at ROOT_SECONDS=10 excluded 12 further roots. **6,890/7,233** exact. Re-deferred 744,798,842,845,889,930,934,938,962,963,1013,1046,1052,1097,1153,1160; interrupted 1164. Continue ordered ledger complement from 1164. Overall bounds unchanged.
 
 2026-12-26 05:36 UTC: targeted replay from 1164 at ROOT_SECONDS=10 excluded 13 more roots. **6,903/7,233** exact. Re-deferred 1165,1218,1294,1301,1306,1413,1417,1439,1451,1463,1464,1481,1489,1490,1587; interrupted 1627. Continue ordered ledger complement from 1627. Overall bounds unchanged.
+
+2026-12-26 05:41 UTC: targeted replay from 1627 at ROOT_SECONDS=10 excluded 11 further roots. **6,914/7,233** exact. Re-deferred 1629,1634,1733,1738,1755,1805,1818,1902,1906,2004,2007,2014,2026,2030,2031; interrupted 2049. Overall bounds unchanged.
