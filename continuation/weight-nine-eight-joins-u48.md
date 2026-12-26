@@ -13,3 +13,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 2026-12-26: First 210-second pass completed **513/7,233** exact root exclusions. Deferred roots 16,37,80,82,85,91,113,120,144,174,176,179,182,183,204,230,234,237,277,279,307,309,313,317,322,323,364,366,393,398,415,438,440,473,477,480,485,510,537. Interrupted at 552; resume there. [Ledger](weight-nine-eight-joins-u48-replayed-roots.tsv) contains only completed roots. Unrestricted length range remains 5,901–5,905.
 
 2026-12-26 04:36 UTC: 120-second pass from 552 verified 266 further starts, **779/7,233** exact. Deferred 552,577,600,603,606,610,646,677,680,684,685,686,697,698,718,719,744,764,776,798. Interrupted 838. Overall bounds unchanged.
+
+2026-12-26 04:41 UTC: 240-second pass from 838 verified 583 further starts, **1,362/7,233** exact. Deferred 838,842,845,887,889,923,930,934,937,938,944,962,963,1010,1013,1046,1052,1095,1097,1120,1122,1153,1157,1160,1164,1165,1189,1218,1234,1263,1294,1298,1301,1306,1329,1367,1413,1417,1438,1439,1450,1451. Interrupted 1463. Overall bounds unchanged.
