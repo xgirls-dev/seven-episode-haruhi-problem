@@ -317,3 +317,7 @@ The final singleton of T3/0 was replayed exactly, completing its 400-interval pa
 ### 2026-12-26 23:06 UTC: root 1738 excluded
 
 The direct-root auditor combined 49 direct first bridges with three complete 398-interval second-bank partitions for T3/0, T3/1 and T3/2, all terminal-zero. The whole-root ledger now contains **7,195 / 7,233** starts; 38 remain. Bounded first-bridge passes added 30 exact exclusions to root 1755 (32/52), 31 to root 2031 (34/52), 18 to root 2050 (19/52) and 40 to root 2136 (48/52). Root 2136 still needs 3 2, 3 3, 4 2, 4 10. No capped bridge receives credit. Unrestricted range remains 5,901–5,905.
+
+### 2026-12-26 23:16 UTC: root 2136 excluded
+
+Root 2136 is excluded by 50 direct first bridges and two complete 398-interval second-bank partitions for T3/2 and T3/3, verified by the direct-root auditor. Whole-root coverage is **7,196 / 7,233**, leaving 37. Further first-bridge exclusions bring root 2031 to 41/52, root 1755 to 40/52, root 2237 to 50/52 (remaining 3 2, 3 4), and root 2475 to 42/52. Capped or incomplete bridges are not credited. The overall range remains 5,901–5,905.
