@@ -1,0 +1,28 @@
+--- corridor-blocks.cpp
++++ corridor-blocks-q0.cpp
+@@ -15,11 +15,8 @@
+     // e = 5 + 2d - (number of strands) + q + 6r.
+     const int limit = cap + 5;
+     e -= 1;
+-    if (connector == 'q') {
+-        ++q;
+-        ++e;
+-        require(contains(m, cls[start]), "q must begin in the current class");
+-    }
++    // U48 permits no q seams, so these subtrees cannot contribute.
++    if (connector == 'q') return;
+     if (connector == 'B') ++b;
+     if (e > limit) return;
+     if (connector) trace += connector;
+@@ -28,9 +25,8 @@
+         if (length) s = O[Right][s];
+         if (length || connector != 'q') {
+             if (contains(m, cls[s])) {
+-                ++r;
+-                e += 6;
+-                if (e > limit) break;
++                // Repeated classes are forbidden; later strands cannot undo a repeat.
++                break;
+             } else add(m, cls[s]);
+         }
+         int u = d + 5 - length;
