@@ -85,3 +85,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 08:34 UTC: root 697 is excluded after 52 exact first choices; root 698 has 12/52 exact choices. Whole-root coverage 7,044/7,233 (189 remain).
 
 - 2026-12-26 08:44 UTC: clean rebuild reproduced both pinned hashes; root 698 now has 37/52 exact first choices. Whole-root coverage remains 7,044/7,233. Capped and interrupted choices receive no credit.
+
+- 2026-12-26 08:54 UTC: root 698 now has 48/52 exact first choices. The remaining four choices are capped; next use second-bank partition for costly T3 choices. Whole-root coverage remains 7,044/7,233.
