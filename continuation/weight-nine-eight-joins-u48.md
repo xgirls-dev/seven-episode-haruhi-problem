@@ -177,3 +177,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 13:54 UTC: root 2785's final T3:2 choice completed under the longer budget. Whole-root coverage is 7,099/7,233 (134 remain).
 
 - 2026-12-26 14:05 UTC: exact first-choice audits close roots 2814 and 2848. Partial direct coverage for 2797 (9/52), 2815 (4/52), 2849 (2/52), and 2888 (3/52) is preserved separately; capped keys receive no credit. Whole-root coverage is 7,101/7,233 (132 remain).
+
+- 2026-12-26 14:14 UTC: T4-first replay closes roots 2933, 3014 and 3100 after direct auditing. Partial coverage for 2889 (10/52), 2959 (2/52) retained; no exact keys obtained for 2960. Whole-root coverage is 7,104/7,233 (129 remain).
