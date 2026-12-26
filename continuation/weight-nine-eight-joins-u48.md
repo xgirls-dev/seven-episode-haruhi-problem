@@ -221,3 +221,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 17:04 UTC: residual direct audits close 5873, 5876, 5881 and 5913. Root 5691 still lacks T3/2; interrupted computation receives no credit. Whole-root coverage is 7,151/7,233 (82 remain).
 
 - 2026-12-26 17:16 UTC: direct audit closes 5924; exact partial coverage for 5914 (48/52), 5968 (44/52), 6104 (49/52), 6107 (47/52), 6111 (51/52) is retained. Root 5969 yielded no exact keys. Whole-root coverage is 7,152/7,233 (81 remain).
+
+- 2026-12-26 17:23 UTC: direct audits close 5914, 6104, 6107 and 6111. Partial coverage for 6159 (24/52), 6253 (51/52) is retained. Whole-root coverage is 7,156/7,233 (77 remain).
