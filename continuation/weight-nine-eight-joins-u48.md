@@ -175,3 +175,5 @@ Apply the bank patch to research/dot/corridor-blocks.cpp and [root budget patch]
 - 2026-12-26 13:54 UTC: root 2569 fully excluded by all 52 exact first choices. Root 2785 now has 51/52 exact choices. Whole-root coverage is 7,098/7,233 (135 remain).
 
 - 2026-12-26 13:54 UTC: root 2785's final T3:2 choice completed under the longer budget. Whole-root coverage is 7,099/7,233 (134 remain).
+
+- 2026-12-26 14:05 UTC: exact first-choice audits close roots 2814 and 2848. Partial direct coverage for 2797 (9/52), 2815 (4/52), 2849 (2/52), and 2888 (3/52) is preserved separately; capped keys receive no credit. Whole-root coverage is 7,101/7,233 (132 remain).
