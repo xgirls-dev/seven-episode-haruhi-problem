@@ -345,3 +345,7 @@ Root 1755 now has 48/52 direct first bridges. T3/3 has a complete 398-interval s
 ### 2026-12-27 00:16 UTC: root 1755 excluded
 
 Root 1755 is excluded by 48 direct first bridges and complete T3/2, T3/3, T3/4 and T3/5 second-bank partitions (417, 398, 420, 400 intervals). The direct-root auditor verified terminal-zero coverage. Whole-root total **7,200 / 7,233**, leaving 33. Bounded first-bridge passes bring root 3373 to 37/52, root 3391 to 17/52, and root 3668 to 34/52. Capped and incomplete work receives no credit. Overall range remains 5,901–5,905.
+
+### 2026-12-27 00:26 UTC: bounded first-bridge replays
+
+New exact first-bridge coverage: root 3373 40/52 (+3), 3668 38/52 (+4), 3720 16/52 (+12), 3931 19/52 (+13), 4218 36/52 (+24), 4539 36/52 (+30), 4600 33/52 (+26). No capped or incomplete bridge receives credit; whole-root coverage is unchanged at **7,200 / 7,233**, and overall range 5,901–5,905.
