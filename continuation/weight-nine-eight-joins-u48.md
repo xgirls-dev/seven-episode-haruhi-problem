@@ -365,3 +365,7 @@ Root 4539 now has 48/52 direct first bridges. T3/0 and T3/5 have complete 398-in
 ### 2026-12-27 01:06 UTC: root 4539 reduced to two singleton gaps
 
 The T3/2 second-bank ledger now has 433 exact intervals, T3/3 has 399. In each case the sole uncovered interval is [7595997,7595998). The long singleton replays capped; neither is credited. All other first and second bridges for root 4539 are excluded. A further partition of the third-bridge choices is a candidate for exact replay of these expensive singletons. Whole-root coverage remains **7,201 / 7,233**; overall range 5,901–5,905.
+
+### 2026-12-27 01:16 UTC: third-bridge partition for hard singletons
+
+`d8-u48-third-series.patch` restricts the next join at depth after a fixed second-bank singleton: flattened keys 0–7 (T3), 8–51 (T4). `audit-weight-nine-eight-joins-u48-third-series.py` audits exact terminal-zero slices. The 2797 T3/3 control at singleton 7595997 was independently replayed in [0,8), [8,30), [30,52); summing downstream visit counters and counting the first two visits once exactly reproduces the previous singleton row. For root 4539, both residual singletons have all T4 keys [8,52) excluded and T3 keys 0,1 excluded. T3/2 also excludes T3 keys 4–7, leaving only 2 and 3. T3/3 leaves keys 2–7. Exact occupancy-mask normalization after the two blocks differs for the two first-bridge choices, so identical T4 counters do not justify transferring exclusions. No whole-root credit yet. Whole-root total **7,201 / 7,233**; overall range 5,901–5,905.
