@@ -357,3 +357,7 @@ Root 4218 has 49/52 direct first bridges and complete T3/0 (398 intervals); exac
 ### 2026-12-27 00:46 UTC: root 4218 excluded
 
 Root 4218 is excluded by 49 direct first bridges plus complete T3/0, T3/2 and T3/3 second-bank partitions (398, 433, 400 intervals), including all isolated singleton slices. The direct-root auditor verified the whole row. Whole-root coverage is **7,201 / 7,233**, leaving 32. Additional exact first bridges bring roots 4539 and 5925 to 43/52 and 40/52 respectively. No capped intervals are credited. Overall range remains 5,901–5,905.
+
+### 2026-12-27 00:56 UTC: root 4539 narrowed
+
+Root 4539 now has 48/52 direct first bridges. T3/0 and T3/5 have complete 398-interval partitions. T3/3 has 399 exact intervals and one singleton gap at [7595997,7595998). T3/2 has 354 exact intervals, with isolated gaps before 6,920,000 and the uncompleted residual [6,920,000,7,954,067). Whole-root coverage is unchanged at **7,201 / 7,233**, and the unrestricted range remains 5,901–5,905. No interrupted interval is credited.
