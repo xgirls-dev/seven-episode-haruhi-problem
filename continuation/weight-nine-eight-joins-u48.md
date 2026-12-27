@@ -385,3 +385,7 @@ Root 5925 has 47 direct first bridges; T4/26 and T3/6 each have complete 398-int
 ### 2026-12-27 01:56 UTC: root 5925 second-bank partitions narrowed
 
 All three remaining second-bank partitions now cover every index except a finite singleton set. T3/2 has 437 exact intervals; T3/4 has 438; T3/3 has 483 exact intervals and only [7595997,7595998) uncovered after 49/50 singleton replays. No new root closure; **7,202 / 7,233** complete, range 5,901–5,905. Interrupted slices are not credited.
+
+### 2026-12-27 02:06 UTC: root 5925 reduced to four singleton gaps
+
+T3/4 is complete (495 exact intervals); T3/2 now has 490 exact intervals and only 7318904, 7595996, 7595997 uncovered. T3/3 still has only 7595997 uncovered. All other branches for this root are excluded. Capped singleton attempts are not credited. The whole-root count remains **7,202 / 7,233** and unrestricted range 5,901–5,905.
