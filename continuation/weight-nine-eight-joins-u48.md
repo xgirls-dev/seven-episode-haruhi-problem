@@ -417,3 +417,7 @@ The 38 direct rows and 14 gap-free second-index ledgers cover all 52 first joins
 ### Root 3668 excluded (2026-12-27 UTC)
 
 The 38 direct first-join rows and 14 complete second-index ledgers (nine T4, five T3) cover all 52 first bridges. Each secondary partition comprises 398 exact contiguous intervals through 7,954,067 with terminal count zero. The T3/0 and T3/1 prefixes were resumed from their exact completed endpoints; capped intervals were not credited until fully replayed. The direct root auditor checked every ledger and emitted the terminal-zero root row. Coverage: 7,208 of 7,233 roots, 25 remaining; no unrestricted bound change.
+
+### Root 719 excluded (2026-12-27 UTC)
+
+The 37 direct rows and 15 complete second-index ledgers cover all 52 first joins (11 T4 and four T3 secondary replays). At second index 7318904 the two T3/2 and T3/3 third partitions were independently replayed over all 52 keys, including expensive key 2. At second index 7595997, T3/3 was independently replayed over all 52 third keys; `audit-weight-nine-eight-joins-u48-719-third-equivalence.py` verifies exact equality of all 52 corresponding T3/2 suffix states (target, occupied cyclic-class set, blocked flag and remaining resources). T3/2 keys 8–18 were also independently replayed and agree; the other rows are equivalence-derived. The third aggregators emitted the final second-index rows and the root auditor verified all 52 first bridges and emitted the terminal-zero root row. Coverage: 7,209 of 7,233, 24 remaining; no unrestricted bound change.
