@@ -1,0 +1,59 @@
+--- third-block-u48.cpp	2026-12-27 11:37:52.814166081 -0600
++++ fourth-u48.cpp	2026-12-27 12:27:57.746671192 -0600
+@@ -23,6 +23,7 @@
+ bool reportSecond=false;
+ int thirdLo=0,thirdHi=INT_MAX;
+ int thirdBlockLo=0,thirdBlockHi=INT_MAX;
++int fourthLo=0,fourthHi=INT_MAX;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+@@ -252,6 +253,10 @@
+         --left[j];
+         for(int k=0;k<int(edges[j][state].size());++k) {
+             const int t=edges[j][state][k];
++            if(n==Bn-3 && fourthHi!=INT_MAX){
++                int fourthKey=(j==3?k:j==4?8+k:52);
++                if(fourthKey<fourthLo || fourthKey>=fourthHi)continue;
++            }
+             if(n==Bn-2 && thirdHi!=INT_MAX){
+                 int thirdKey=(j==3?k:j==4?8+k:52);
+                 if(thirdKey<thirdLo || thirdKey>=thirdHi)continue;
+@@ -408,6 +413,37 @@
+                 "invalid third series mode");
+     }
+     transitions();bank(argv[1]);
++    const char* fs4=getenv("FOURTH_SERIES");
++    const char* fi=getenv("FOURTH_THIRD_BLOCK_INDEX");
++    require(bool(fs4)==bool(fi),"fourth series needs third block index");
++    if(fs4){
++        const char* fk=getenv("FOURTH_THIRD_BRIDGE_KEY");
++        const char* si=getenv("FOURTH_SECOND_INDEX");
++        require(fk&&si&&!ss&&!ts&&!getenv("THIRD_BLOCK_SERIES")&&reportSecond&&firstLog&&firstType==3&&firstB==firstA+1,"invalid fourth series mode");
++        secondLo=stoi(si);secondHi=secondLo+1;
++        thirdLo=stoi(fk);thirdHi=thirdLo+1;
++        thirdBlockLo=stoi(fi);thirdBlockHi=thirdBlockLo+1;
++        require(0<=secondLo&&secondHi<=int(blocks.size())&&0<=thirdLo&&thirdHi<=52&&0<=thirdBlockLo&&thirdBlockHi<=int(blocks.size()),"invalid fourth selectors");
++        ifstream spec(fs4);
++        require(bool(spec),"missing fourth series");
++        vector<pair<int,int>> ranges;
++        int prior=0;
++        for(string line;getline(spec,line);){
++            istringstream row(line);
++            int l,h;string extra;
++            require(bool(row>>l>>h)&&!(row>>extra)&&prior<=l&&l<h&&h<=52,"invalid fourth interval");
++            ranges.push_back({l,h});prior=h;
++        }
++        require(spec.eof()&&!ranges.empty(),"empty fourth series");
++        for(auto [l,h]:ranges){
++            fourthLo=l;fourthHi=h;
++            auto stamp=[&](ostream& o,const char* state){o<<"fourth-slice-"<<state<<" "<<secondLo<<" "<<thirdLo<<" "<<thirdBlockLo<<" "<<l<<" "<<h<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");
++            run(U,E,Q,9,7,1,0);
++            stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     const char* bs=getenv("THIRD_BLOCK_SERIES");
+     const char* bk=getenv("THIRD_BRIDGE_KEY");
+     const char* bi=getenv("THIRD_BLOCK_SECOND_INDEX");
