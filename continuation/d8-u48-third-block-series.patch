@@ -1,0 +1,62 @@
+--- third-u48.cpp	2026-12-27 10:57:40.505851721 -0600
++++ third-block-u48.cpp	2026-12-27 11:37:52.814166081 -0600
+@@ -22,6 +22,7 @@
+ int secondLo=0,secondHi=INT_MAX;
+ bool reportSecond=false;
+ int thirdLo=0,thirdHi=INT_MAX;
++int thirdBlockLo=0,thirdBlockHi=INT_MAX;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+@@ -264,6 +265,7 @@
+                 if(opts.size()<=size_t(n<=3?48:16)) {
+                     for(int i:opts){
+                         if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
++                        if(n==Bn-2 && (i<thirdBlockLo || i>=thirdBlockHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates.at(ordinal[i]);
+                         bool hit=false;
+@@ -298,6 +300,7 @@
+                     for(int k=g*Batch;k<min(int(opts.size()),(g+1)*Batch);++k){
+                         const int i=opts[k];
+                         if(n==Bn-1 && (i<secondLo || i>=secondHi))continue;
++                        if(n==Bn-2 && (i<thirdBlockLo || i>=thirdBlockHi))continue;
+                         if(n==1&&rankOf[i]<minRank)continue;
+                         const auto& sh=templates[ordinal[i]];
+                         if(!disjoint(normalized,sh.normal))continue;
+@@ -405,6 +408,35 @@
+                 "invalid third series mode");
+     }
+     transitions();bank(argv[1]);
++    const char* bs=getenv("THIRD_BLOCK_SERIES");
++    const char* bk=getenv("THIRD_BRIDGE_KEY");
++    const char* bi=getenv("THIRD_BLOCK_SECOND_INDEX");
++    require(bool(bs)==bool(bk)&&bool(bs)==bool(bi),"third block series requires fixed bridge and second index");
++    if(bs){
++        require(!ss&&!ts&&reportSecond&&firstLog&&firstType==3&&firstB==firstA+1,"invalid third block series mode");
++        secondLo=stoi(bi);secondHi=secondLo+1;
++        thirdLo=stoi(bk);thirdHi=thirdLo+1;
++        require(0<=secondLo&&secondHi<=int(blocks.size())&&0<=thirdLo&&thirdHi<=52,"invalid fixed selectors");
++        ifstream spec(bs);
++        require(bool(spec),"missing third block series");
++        vector<pair<int,int>> ranges;
++        int prior=0;
++        for(string line;getline(spec,line);){
++            istringstream row(line);
++            int l,h;string extra;
++            require(bool(row>>l>>h)&&!(row>>extra)&&prior<=l&&l<h&&h<=int(blocks.size()),"invalid third block interval");
++            ranges.push_back({l,h});prior=h;
++        }
++        require(spec.eof()&&!ranges.empty(),"empty third block series");
++        for(auto [l,h]:ranges){
++            thirdBlockLo=l;thirdBlockHi=h;
++            auto stamp=[&](ostream& o,const char* state){o<<"third-block-slice-"<<state<<" "<<secondLo<<" "<<thirdLo<<" "<<l<<" "<<h<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");
++            run(U,E,Q,9,7,1,0);
++            stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     if(ts){
+         secondLo=stoi(ti);secondHi=secondLo+1;
+         require(0<=secondLo && secondHi<=int(blocks.size()),"invalid second singleton");
