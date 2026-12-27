@@ -389,3 +389,7 @@ All three remaining second-bank partitions now cover every index except a finite
 ### 2026-12-27 02:06 UTC: root 5925 reduced to four singleton gaps
 
 T3/4 is complete (495 exact intervals); T3/2 now has 490 exact intervals and only 7318904, 7595996, 7595997 uncovered. T3/3 still has only 7595997 uncovered. All other branches for this root are excluded. Capped singleton attempts are not credited. The whole-root count remains **7,202 / 7,233** and unrestricted range 5,901–5,905.
+
+### Root 5925: final second-index split (2026-12-27 UTC)
+
+Isolated exact replays excluded T3/2 second indices 7318904 and 7595996; the only remaining second index for both T3/2 and T3/3 is 7595997. At that index the third-join ledgers now cover `[0,2)` and `[4,52)` with terminal zero, independently for both first joins. Third keys 2 and 3 remain unclosed. The root is not yet excluded. A preliminary literal mask replay finds equal third targets and occupied class sets for T3/2 versus T3/3 at each remaining key; this is not counted until the exact suffix checks and a scoped equivalence verifier are published.
