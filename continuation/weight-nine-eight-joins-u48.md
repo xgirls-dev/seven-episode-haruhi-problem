@@ -373,3 +373,7 @@ The T3/2 second-bank ledger now has 433 exact intervals, T3/3 has 399. In each c
 ### 2026-12-27 01:28 UTC: root 4539 excluded by third-bridge replay and suffix equivalence
 
 Both previously unresolved second-bank singletons are now complete. Their third key 2 suffixes have identical third target `(2,1,4,0,5,3,6)` and normalized occupied class set (142 classes), as independently verified from the pinned bank and census by `audit-weight-nine-eight-joins-u48-third-equivalence.py`. Both have the same root rank and remaining block/join resources. We directly replayed T3/2 third key 2, transferred only that exact row to T3/3 by the proved equivalence, and retained all other directly audited third slices. Both 52-key partitions are gap-free. The `audit-weight-nine-eight-joins-u48-third-aggregate.py` tool sums depths 3–9, counting depths 1–2 once, and was cross-checked on the independent 2797 control. The two second singleton rows were aggregated from these partitions, closing both second-bank ledgers; the direct-root auditor combined them and T3/0 and T3/5 with 48 direct first bridges. Whole-root coverage is **7,202 / 7,233**, leaving 31. Overall range remains 5,901–5,905.
+
+### 2026-12-27 01:36 UTC: further bounded first-bridge exclusions
+
+Root 5925 is now 42/52 direct; 6823 22/52, 6824 28/52, 7025 8/52, and 7026 10/52. No additional normalized root is excluded. Whole-root coverage remains **7,202 / 7,233**, overall range 5,901–5,905.
