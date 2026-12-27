@@ -349,3 +349,7 @@ Root 1755 is excluded by 48 direct first bridges and complete T3/2, T3/3, T3/4 a
 ### 2026-12-27 00:26 UTC: bounded first-bridge replays
 
 New exact first-bridge coverage: root 3373 40/52 (+3), 3668 38/52 (+4), 3720 16/52 (+12), 3931 19/52 (+13), 4218 36/52 (+24), 4539 36/52 (+30), 4600 33/52 (+26). No capped or incomplete bridge receives credit; whole-root coverage is unchanged at **7,200 / 7,233**, and overall range 5,901–5,905.
+
+### 2026-12-27 00:36 UTC: root 4218 narrowed
+
+Root 4218 has 49/52 direct first bridges and complete T3/0 (398 intervals); exact second-bank prefixes T3/2 through 3,500,000 (175 intervals) and T3/3 through 7,580,000 (379 intervals). Other exact first-bridge ledgers: 4539 39/52, 4660 11/52, 5241 27/52, 5440 24/52, 5925 35/52. Whole-root coverage is unchanged at **7,200 / 7,233**; overall 5,901–5,905. No capped or incomplete bridge is credited.
