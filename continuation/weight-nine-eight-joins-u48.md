@@ -353,3 +353,7 @@ New exact first-bridge coverage: root 3373 40/52 (+3), 3668 38/52 (+4), 3720 16/
 ### 2026-12-27 00:36 UTC: root 4218 narrowed
 
 Root 4218 has 49/52 direct first bridges and complete T3/0 (398 intervals); exact second-bank prefixes T3/2 through 3,500,000 (175 intervals) and T3/3 through 7,580,000 (379 intervals). Other exact first-bridge ledgers: 4539 39/52, 4660 11/52, 5241 27/52, 5440 24/52, 5925 35/52. Whole-root coverage is unchanged at **7,200 / 7,233**; overall 5,901–5,905. No capped or incomplete bridge is credited.
+
+### 2026-12-27 00:46 UTC: root 4218 excluded
+
+Root 4218 is excluded by 49 direct first bridges plus complete T3/0, T3/2 and T3/3 second-bank partitions (398, 433, 400 intervals), including all isolated singleton slices. The direct-root auditor verified the whole row. Whole-root coverage is **7,201 / 7,233**, leaving 32. Additional exact first bridges bring roots 4539 and 5925 to 43/52 and 40/52 respectively. No capped intervals are credited. Overall range remains 5,901–5,905.
