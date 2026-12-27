@@ -433,3 +433,7 @@ The 35 direct rows and 17 complete second-index ledgers cover all 52 first joins
 ### Root 4600 closure
 
 Root 4600 (bank offset 5729064) is excluded by the exact direct-root auditor: 33 direct first choices and 19 complete second-bank partitions. The last T3/2 gap at 7318904 is covered by independent third intervals. T3/3 at 7595997 is covered by 52 independently replayed third choices, and the scoped `audit-weight-nine-eight-joins-u48-4600-third-equivalence.py` verifies all 52 corresponding T3/2 suffix states, including normalized occupied masks and blocked flags, before deriving its third ledger. Both complete second ledgers pass the direct-root auditor. Global replay ledger: 7,212 of 7,233 roots excluded, 21 remaining. This is a restricted U48 family, not a proof excluding all 5,901-play playlists.
+
+### Root 2888 closure
+
+Root 2888 (bank offset 3853171) was excluded with 32 direct first choices and 20 exact second-bank partitions, covering all 52 first choices. T3/2's terminal range was divided into disjoint intervals with the hard singleton at 7595997 independently replayed. All ledgers were fetched from main and passed the exact direct-root auditor. Global replay ledger: 7,213 of 7,233 roots excluded, 20 remaining, within the restricted U48 family.
