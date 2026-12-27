@@ -377,3 +377,7 @@ Both previously unresolved second-bank singletons are now complete. Their third 
 ### 2026-12-27 01:36 UTC: further bounded first-bridge exclusions
 
 Root 5925 is now 42/52 direct; 6823 22/52, 6824 28/52, 7025 8/52, and 7026 10/52. No additional normalized root is excluded. Whole-root coverage remains **7,202 / 7,233**, overall range 5,901–5,905.
+
+### 2026-12-27 01:46 UTC: root 5925 narrowed and literal blocked bridges
+
+Root 5925 has 47 direct first bridges; T4/26 and T3/6 each have complete 398-interval second-bank partitions. T3/2, T3/3, T3/4 have prefixes through 1,920,000, 2,300,000, 1,240,000 respectively. A literal occupied-class audit across the 31 unresolved roots excluded four previously uncredited first bridges: 3391 T3/0 and T3/1, 3931 T3/1, and 6699 T3/1. The separate blocked-first ledgers preserve their provenance. No additional root closure; **7,202 / 7,233** complete, overall 5,901–5,905. No capped or incomplete bridge receives credit.
