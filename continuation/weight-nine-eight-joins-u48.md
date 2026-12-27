@@ -361,3 +361,7 @@ Root 4218 is excluded by 49 direct first bridges plus complete T3/0, T3/2 and T3
 ### 2026-12-27 00:56 UTC: root 4539 narrowed
 
 Root 4539 now has 48/52 direct first bridges. T3/0 and T3/5 have complete 398-interval partitions. T3/3 has 399 exact intervals and one singleton gap at [7595997,7595998). T3/2 has 354 exact intervals, with isolated gaps before 6,920,000 and the uncompleted residual [6,920,000,7,954,067). Whole-root coverage is unchanged at **7,201 / 7,233**, and the unrestricted range remains 5,901–5,905. No interrupted interval is credited.
+
+### 2026-12-27 01:06 UTC: root 4539 reduced to two singleton gaps
+
+The T3/2 second-bank ledger now has 433 exact intervals, T3/3 has 399. In each case the sole uncovered interval is [7595997,7595998). The long singleton replays capped; neither is credited. All other first and second bridges for root 4539 are excluded. A further partition of the third-bridge choices is a candidate for exact replay of these expensive singletons. Whole-root coverage remains **7,201 / 7,233**; overall range 5,901–5,905.
