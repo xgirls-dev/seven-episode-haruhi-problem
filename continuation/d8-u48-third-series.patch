@@ -1,0 +1,59 @@
+--- second-u48.cpp
++++ third-u48.cpp
+@@ -21,6 +21,7 @@
+ bool firstLog=false, firstSeriesCapped=false;
+ int secondLo=0,secondHi=INT_MAX;
+ bool reportSecond=false;
++int thirdLo=0,thirdHi=INT_MAX;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+@@ -250,6 +251,10 @@
+         --left[j];
+         for(int k=0;k<int(edges[j][state].size());++k) {
+             const int t=edges[j][state][k];
++            if(n==Bn-2 && thirdHi!=INT_MAX){
++                int thirdKey=(j==3?k:j==4?8+k:52);
++                if(thirdKey<thirdLo || thirdKey>=thirdHi)continue;
++            }
+             if(n==Bn-1 && firstType && (k<firstA||k>=firstB))continue;
+             if(n==Bn-1 && firstLog)cerr<<"bridge-start "<<j<<" "<<k<<" "<<t<<"\n";
+             if(!contains(mask,cls[t])){
+@@ -392,7 +397,37 @@
+     if(ss || reportSecond){
+         require(U==48 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType && firstB==firstA+1 && firstLog && !rootSeconds && !fs,"invalid second series mode");
+     }
++    const char* ts=getenv("THIRD_SERIES");
++    const char* ti=getenv("THIRD_SECOND_INDEX");
++    require(bool(ts)==bool(ti),"third series requires second index");
++    if(ts){
++        require(!ss && reportSecond && firstLog && firstType==3 && firstB==firstA+1,
++                "invalid third series mode");
++    }
+     transitions();bank(argv[1]);
++    if(ts){
++        secondLo=stoi(ti);secondHi=secondLo+1;
++        require(0<=secondLo && secondHi<=int(blocks.size()),"invalid second singleton");
++        ifstream spec(ts);
++        require(bool(spec),"missing third series");
++        vector<pair<int,int>> ranges;
++        int prior=0;
++        for(string line;getline(spec,line);){
++            istringstream row(line);
++            int l,h;string extra;
++            require(bool(row>>l>>h)&&!(row>>extra)&&prior<=l&&l<h&&h<=52,"invalid third interval");
++            ranges.push_back({l,h});prior=h;
++        }
++        require(spec.eof()&&!ranges.empty(),"empty third series");
++        for(auto [l,h]:ranges){
++            thirdLo=l;thirdHi=h;
++            auto stamp=[&](ostream& o,const char* state){o<<"third-slice-"<<state<<" "<<secondLo<<" "<<l<<" "<<h<<endl;};
++            stamp(cout,"start");stamp(cerr,"start");
++            run(U,E,Q,9,7,1,0);
++            stamp(cout,"done");stamp(cerr,"done");
++        }
++        return 0;
++    }
+     if(ss){
+         ifstream spec(ss);
+         require(bool(spec),"missing second series");
