@@ -461,3 +461,7 @@ The direct-root auditor confirms all 52 first joins: 27 direct rows and 25 gap-f
 ### Root 5440 closure (2026-12-28)
 
 The direct-root auditor confirms all 52 first joins: 24 direct rows and 28 gap-free second-bank ledgers. Both T3/2 and T3/3 singleton gaps were independently replayed exactly, with terminal depth 9 equal to zero. The replayed-root ledger is now 7,219/7,233, leaving 14 normalized starts: 963, 1490, 2050, 2959, 2960, 3391, 3720, 3931, 4660, 4943, 5969, 6823, 7025, 7026. The unrestricted length interval remains 5,901–5,905.
+
+### Root 6823 closure (2026-12-28)
+
+The direct-root auditor confirms all 52 first joins: 22 direct rows and 30 gap-free second-bank ledgers. The T3/1 singleton at second index 7595997 was independently replayed across all 52 third keys, including complete third-block partitions for keys 2 and 3. `audit-weight-nine-eight-joins-u48-6823-third-equivalence.py` checks literal equality of the actual third targets, normalized occupied cyclic-class sets and blocked flags, with the same remaining resources, for all 52 corresponding T3/0 and T3/1 suffix states. The T3/0 derived rows match every independently replayed source interval. Both third aggregations fill the final singleton second-index gaps. All ledgers were fetched from main and the root auditor emitted terminal depth 9 equal to zero. The replayed-root ledger is now 7,220/7,233, leaving 13 normalized starts: 963, 1490, 2050, 2959, 2960, 3391, 3720, 3931, 4660, 4943, 5969, 7025, 7026. The unrestricted length interval remains 5,901–5,905.
