@@ -457,3 +457,7 @@ All 52 first joins are now excluded: 28 direct first-coverage rows and 24 comple
 ### Root 5241 closure (2026-12-28)
 
 The direct-root auditor confirms all 52 first joins: 27 direct rows and 25 gap-free second-bank ledgers. Both T3/2 and T3/3 singleton gaps were independently replayed exactly, with terminal depth 9 equal to zero. The replayed-root ledger is now 7,218/7,233, leaving 15 normalized starts: 963, 1490, 2050, 2959, 2960, 3391, 3720, 3931, 4660, 4943, 5440, 5969, 6823, 7025, 7026. The unrestricted length interval remains 5,901–5,905.
+
+### Root 5440 closure (2026-12-28)
+
+The direct-root auditor confirms all 52 first joins: 24 direct rows and 28 gap-free second-bank ledgers. Both T3/2 and T3/3 singleton gaps were independently replayed exactly, with terminal depth 9 equal to zero. The replayed-root ledger is now 7,219/7,233, leaving 14 normalized starts: 963, 1490, 2050, 2959, 2960, 3391, 3720, 3931, 4660, 4943, 5969, 6823, 7025, 7026. The unrestricted length interval remains 5,901–5,905.
