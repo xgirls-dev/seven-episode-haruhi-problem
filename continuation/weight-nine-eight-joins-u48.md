@@ -453,3 +453,7 @@ Root 2487 (bank offset 3529018) is excluded by the exact direct-root auditor: 29
 ### Root 6824 closure (2026-12-28)
 
 All 52 first joins are now excluded: 28 direct first-coverage rows and 24 complete second-bank ledgers. The direct-root auditor checked the census and every gap-free second partition. The T3/2 second index 7595997 was derived using the separately checked literal equivalence of all 52 normalized suffix states with the complete T3/3 third ledger. The final T3/2 second index 7318904 was resolved by complete third and third-block partitions. The aggregate has terminal depth 9 equal to zero. The replayed-root ledger is now 7,217/7,233, leaving 16 normalized starts: 963, 1490, 2050, 2959, 2960, 3391, 3720, 3931, 4660, 4943, 5241, 5440, 5969, 6823, 7025, 7026. This is scoped to U48; the unrestricted length interval remains 5,901–5,905.
+
+### Root 5241 closure (2026-12-28)
+
+The direct-root auditor confirms all 52 first joins: 27 direct rows and 25 gap-free second-bank ledgers. Both T3/2 and T3/3 singleton gaps were independently replayed exactly, with terminal depth 9 equal to zero. The replayed-root ledger is now 7,218/7,233, leaving 15 normalized starts: 963, 1490, 2050, 2959, 2960, 3391, 3720, 3931, 4660, 4943, 5440, 5969, 6823, 7025, 7026. The unrestricted length interval remains 5,901–5,905.
