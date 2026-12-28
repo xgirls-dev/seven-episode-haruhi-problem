@@ -1,0 +1,4 @@
+root	bank_offset	bridge_weight	bridge_index	target	second_index	third_lo	third_hi	depth_1	depth_2	depth_3	depth_4	depth_5	depth_6	depth_7	depth_8	depth_9
+2487	3529018	3	2	3012	7318904	0	2	1	1	0	0	0	0	0	0	0
+2487	3529018	3	2	3012	7318904	2	3	1	1	3334	125172	430441	502670	53936	13	0
+2487	3529018	3	2	3012	7318904	3	4	1	1	0	0	0	0	0	0	0
