@@ -1,0 +1,11 @@
+--- third-u48.cpp
++++ third-t4-u48.cpp
+@@ -401,7 +401,7 @@
+     const char* ti=getenv("THIRD_SECOND_INDEX");
+     require(bool(ts)==bool(ti),"third series requires second index");
+     if(ts){
+-        require(!ss && reportSecond && firstLog && firstType==3 && firstB==firstA+1,
++        require(!ss && reportSecond && firstLog && (firstType==3||firstType==4) && firstB==firstA+1,
+                 "invalid third series mode");
+     }
+     transitions();bank(argv[1]);
