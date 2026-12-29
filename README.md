@@ -15,7 +15,9 @@ The six-long-join, weight-eight branch at 5,901 plays is now fully excluded:
 
 [C999](certificates/C999-5901-weight-eight-six-joins-u52/STATEMENT.md), [C1000](certificates/C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) and [C1001](certificates/C1001-5901-weight-eight-six-joins-u53/STATEMENT.md) together exclude every possible deficit in this family. Both U53 and U54 have tested standalone verifiers (clean bank/census audit and short exact replay, not a fresh full direct run). These are scoped computer-assisted exclusions, not new unrestricted lower bounds. The minimum remains between 5,901 and 5,905 plays.
 
-[C1002](certificates/C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md) excludes deficit 46 in the weight-nine, eight-long-join family at 5,901 plays (all 4,673 normalized starts; completed exact nested partitions and checked symmetry). Deficits 47 and 48 remain in this family. The new verifier passed a clean bank/census and full-ledger audit plus roots [0,2) direct replay.
+[C1002](certificates/C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md) excludes deficit 46 in the weight-nine, eight-long-join family at 5,901 plays (all 4,673 normalized starts). [C1003](certificates/C1003-5901-weight-nine-eight-joins-u47/STATEMENT.md) excludes deficit 47 (all 9,444 normalized starts). Both use audited exact partitions and checked symmetry, with clean bank/census and full-ledger audits and bounded direct controls.
+
+[Deficit 48](continuation/weight-nine-eight-joins-u48.md) is in progress: 7,229 of 7,233 normalized starts are fully excluded, leaving four starts. At root 7026, all T4 first joins and 24 of 26 exact first-choice pairs are excluded; the other two pairs have audited nested partitions in progress. This is a restricted family at 5,901 plays, not a proof of the unrestricted minimum.
 
 ## Verified work
 
