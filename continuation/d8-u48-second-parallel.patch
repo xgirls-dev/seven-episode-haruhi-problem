@@ -1,0 +1,95 @@
+--- second-u48-adaptive.cpp	2026-12-29 11:03:24.223073723 -0600
++++ second-u48-parallel.cpp	2026-12-29 11:09:39.882825211 -0600
+@@ -1,6 +1,9 @@
+ #include "u24-geometry.hpp"
+ #include <climits>
+ #include <chrono>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <unistd.h>
+ using namespace u24;
+ struct Block { int d,e,q; string spelling; };
+ struct Variant { Mask classes; int end; };
+@@ -435,7 +438,67 @@
+         secondBudget=stoull(p);
+         require(secondBudget>0 && ss && reportSecond && getenv("SECOND_EXACT_MANIFEST") && getenv("SECOND_SKIPPED_MANIFEST"),"invalid second cap");
+     }
+-    transitions();bank(argv[1]);
++    // Optional two-worker local fork, only after the large literal bank
++    // and geometry have been initialized. Read-only bank/geometry pages
++    // are shared by copy-on-write; each child's search/cache/log is private.
++    const char* parallel=getenv("SECOND_PARALLEL");
++    string parallelSeries;
++    ofstream parallelOut,parallelErr;
++    if(parallel){
++        require(ss && secondBudget && firstType==3 && firstB==firstA+1 && hi==lo+1,
++                "parallel mode requires bounded fixed T3 series");
++        struct Job{int key;string series,exact,skipped,out,err;};
++        vector<Job> jobs;
++        ifstream list(parallel);
++        require(bool(list),"missing parallel spec");
++        string line;
++        set<int> keys;
++        set<string> outputs;
++        while(getline(list,line)){
++            Job job;string extra;istringstream row(line);
++            require(bool(row>>job.key>>job.series>>job.exact>>job.skipped>>job.out>>job.err)&&!(row>>extra),
++                    "invalid parallel job");
++            require(0<=job.key&&job.key<8&&keys.insert(job.key).second,"duplicate/out-of-range key");
++            for(const string* p:{&job.exact,&job.skipped,&job.out,&job.err})
++                require(outputs.insert(*p).second,"duplicate parallel output");
++            jobs.push_back(move(job));
++        }
++        require(list.eof()&&jobs.size()==2,"parallel mode requires exactly two jobs");
++        ostringstream head;
++        auto* old=cout.rdbuf(head.rdbuf());
++        transitions();bank(argv[1]);
++        cout.rdbuf(old);
++        string prefix=head.str();
++        vector<pid_t> children;
++        bool child=false;
++        for(const auto& job:jobs){
++            pid_t pid=fork();
++            require(pid>=0,"fork failed");
++            if(pid==0){
++                child=true;
++                firstA=job.key;firstB=firstA+1;
++                parallelSeries=job.series;ss=parallelSeries.c_str();
++                setenv("SECOND_EXACT_MANIFEST",job.exact.c_str(),1);
++                setenv("SECOND_SKIPPED_MANIFEST",job.skipped.c_str(),1);
++                parallelOut.open(job.out);parallelErr.open(job.err);
++                require(bool(parallelOut)&&bool(parallelErr),"cannot open worker logs");
++                cout.rdbuf(parallelOut.rdbuf());cerr.rdbuf(parallelErr.rdbuf());
++                cout<<prefix<<flush;
++                break;
++            }
++            children.push_back(pid);
++        }
++        if(!child) {
++            bool ok=true;
++            for(pid_t pid:children){
++                int status=0;
++                if(waitpid(pid,&status,0)!=pid || !WIFEXITED(status)||WEXITSTATUS(status)!=0)ok=false;
++            }
++            return ok?0:1;
++        }
++    }else{
++        transitions();bank(argv[1]);
++    }
+     if(ss){
+         ifstream spec(ss);
+         require(bool(spec),"missing second series");
+@@ -493,6 +556,13 @@
+                 p=q+1;
+             }
+         }
++        if(parallel){
++            cout.flush();cerr.flush();
++            // _Exit avoids global iostream teardown against worker-local
++            // buffers (all files and markers have already been flushed).
++            parallelOut.flush();parallelErr.flush();
++            std::_Exit(0);
++        }
+         return 0;
+     }
+     if(fs){
