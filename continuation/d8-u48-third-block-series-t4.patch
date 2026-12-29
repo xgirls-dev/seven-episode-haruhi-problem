@@ -1,0 +1,20 @@
+--- third-block-u48.cpp
++++ third-block-t4-u48.cpp
+@@ -404,7 +404,7 @@
+     const char* ti=getenv("THIRD_SECOND_INDEX");
+     require(bool(ts)==bool(ti),"third series requires second index");
+     if(ts){
+-        require(!ss && reportSecond && firstLog && firstType==3 && firstB==firstA+1,
++        require(!ss && reportSecond && firstLog && (firstType==3||firstType==4) && firstB==firstA+1,
+                 "invalid third series mode");
+     }
+     transitions();bank(argv[1]);
+@@ -413,7 +413,7 @@
+     const char* bi=getenv("THIRD_BLOCK_SECOND_INDEX");
+     require(bool(bs)==bool(bk)&&bool(bs)==bool(bi),"third block series requires fixed bridge and second index");
+     if(bs){
+-        require(!ss&&!ts&&reportSecond&&firstLog&&firstType==3&&firstB==firstA+1,"invalid third block series mode");
++        require(!ss&&!ts&&reportSecond&&firstLog&&(firstType==3||firstType==4)&&firstB==firstA+1,"invalid third block series mode");
+         secondLo=stoi(bi);secondHi=secondLo+1;
+         thirdLo=stoi(bk);thirdHi=thirdLo+1;
+         require(0<=secondLo&&secondHi<=int(blocks.size())&&0<=thirdLo&&thirdHi<=52,"invalid fixed selectors");
