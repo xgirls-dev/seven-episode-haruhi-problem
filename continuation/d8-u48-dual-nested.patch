@@ -1,0 +1,23 @@
+--- second-u48-parallel-third-block.cpp	2026-12-29 16:28:07.929818304 -0600
++++ second-u48-dual-nested.cpp	2026-12-29 16:44:13.424843761 -0600
+@@ -517,6 +517,11 @@
+     const char* thirdPlan=getenv("THIRD_PARALLEL_PLAN");
+     const char* thirdWorker=getenv("THIRD_PARALLEL_KEY");
+     require(bool(thirdPlan)==bool(thirdWorker),"third worker requires plan and key");
++    if(thirdPlan && getenv("THIRD_BLOCK_PARALLEL_PLAN")){
++        const char* otherKey=getenv("THIRD_BLOCK_PARALLEL_KEY");
++        require(parallel && otherKey && stoi(thirdWorker)!=stoi(otherKey),
++                "third and third-block plans must use distinct workers");
++    }
+     if(thirdPlan && parallel && firstA==stoi(thirdWorker)){
+         require(firstType==3&&firstB==firstA+1&&secondBudget,"invalid third worker");
+         ifstream plan(thirdPlan);
+@@ -578,7 +583,7 @@
+     const char* blockWorker=getenv("THIRD_BLOCK_PARALLEL_KEY");
+     require(bool(blockPlan)==bool(blockWorker),"third-block worker requires plan and key");
+     if(blockPlan && parallel && firstA==stoi(blockWorker)){
+-        require(firstType==3&&firstB==firstA+1&&secondBudget&&!thirdPlan,"invalid third-block worker");
++        require(firstType==3&&firstB==firstA+1&&secondBudget,"invalid third-block worker");
+         ifstream plan(blockPlan);require(bool(plan),"missing third-block plan");
+         set<pair<int,int>> tasks;set<string> outputs;
+         string line;
