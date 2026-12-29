@@ -1,0 +1,5 @@
+# Mixed third-block replay
+
+Apply `d8-u48-parallel-third-block.patch` to `second-u48-parallel-third.cpp` and compile with `g++ -O3 -std=c++20 -I.`. Set `THIRD_BLOCK_PARALLEL_KEY=2` and `THIRD_BLOCK_PARALLEL_PLAN` instead of `THIRD_PARALLEL_PLAN`. Each plan line: second index, third key, requested intervals, exact manifest, skipped manifest, stdout and stderr logs. Each capped interval is wholly unexcluded; the worker continues to the next interval. Run `audit-weight-nine-eight-joins-u48-third-block-adaptive.py requested exact skipped`, then the existing exact third-block auditor on the exact manifest and logs. Only full gap-free bank partitions can be aggregated.
+
+Controls: root 7026 T3/0 [1862709,1866556) matched the prior serial counts; T3/2 second 559880 keys 51 and 7 across the full bank matched the prior exact third rows at every depth. In between these, second 577004 key 1 capped both [0,4000000) and [4000000,7954067), with no exact credit; the next control still matched. All manifest and exact log checks passed. No new coverage from controls.
