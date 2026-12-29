@@ -1,0 +1,106 @@
+--- second-u48-parallel.cpp	2026-12-29 11:09:39.882825211 -0600
++++ second-u48-parallel-third.cpp	2026-12-29 11:37:55.312821871 -0600
+@@ -24,6 +24,7 @@
+ bool firstLog=false, firstSeriesCapped=false;
+ int secondLo=0,secondHi=INT_MAX;
+ bool reportSecond=false;
++int thirdLo=0,thirdHi=INT_MAX;
+ int rootSeconds=0;
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+@@ -293,6 +294,10 @@
+         for(int k=0;k<int(edges[j][state].size());++k) {
+             const int t=edges[j][state][k];
+             const int bridgeKey=k;
++            if(n==Bn-2 && thirdHi!=INT_MAX){
++                int thirdKey=(j==3?k:j==4?8+k:52);
++                if(thirdKey<thirdLo || thirdKey>=thirdHi)continue;
++            }
+             if(n==Bn-1 && firstType && (k<firstA||k>=firstB))continue;
+             if(n==Bn-1 && firstLog)cerr<<"bridge-start "<<j<<" "<<k<<" "<<t<<"\n";
+             if(!contains(mask,cls[t])){
+@@ -442,7 +447,7 @@
+     // and geometry have been initialized. Read-only bank/geometry pages
+     // are shared by copy-on-write; each child's search/cache/log is private.
+     const char* parallel=getenv("SECOND_PARALLEL");
+-    string parallelSeries;
++    string parallelSeries,parallelPrefix;
+     ofstream parallelOut,parallelErr;
+     if(parallel){
+         require(ss && secondBudget && firstType==3 && firstB==firstA+1 && hi==lo+1,
+@@ -469,6 +474,7 @@
+         transitions();bank(argv[1]);
+         cout.rdbuf(old);
+         string prefix=head.str();
++        parallelPrefix=prefix;
+         vector<pid_t> children;
+         bool child=false;
+         for(const auto& job:jobs){
+@@ -499,6 +505,67 @@
+     }else{
+         transitions();bank(argv[1]);
+     }
++    // One optional parallel worker may handle fixed-second third-key
++    // partitions instead of second-bank intervals. Each run has exactly
++    // one second index. A node cap discards the whole third interval,
++    // records it as unexcluded, and proceeds to the next interval.
++    const char* thirdPlan=getenv("THIRD_PARALLEL_PLAN");
++    const char* thirdWorker=getenv("THIRD_PARALLEL_KEY");
++    require(bool(thirdPlan)==bool(thirdWorker),"third worker requires plan and key");
++    if(thirdPlan && parallel && firstA==stoi(thirdWorker)){
++        require(firstType==3&&firstB==firstA+1&&secondBudget,"invalid third worker");
++        ifstream plan(thirdPlan);
++        require(bool(plan),"missing third plan");
++        set<int> seconds;set<string> outputs;
++        string line;
++        while(getline(plan,line)){
++            int index;string keys,exactPath,skipPath,outPath,errPath,extra;
++            istringstream row(line);
++            require(bool(row>>index>>keys>>exactPath>>skipPath>>outPath>>errPath)&&!(row>>extra),"bad third plan row");
++            require(0<=index&&index<int(blocks.size())&&seconds.insert(index).second,"invalid/repeated second index");
++            for(const string* p:{&exactPath,&skipPath,&outPath,&errPath})
++                require(outputs.insert(*p).second,"duplicate third output");
++            ifstream spec(keys);require(bool(spec),"missing third keys");
++            vector<pair<int,int>> ranges;
++            int prior=0;
++            for(string l;getline(spec,l);){
++                int a,b;string x;istringstream rr(l);
++                require(bool(rr>>a>>b)&&!(rr>>x)&&prior<=a&&a<b&&b<=52,"bad third interval");
++                ranges.push_back({a,b});prior=b;
++            }
++            require(spec.eof()&&!ranges.empty(),"empty third keys");
++            ofstream exact(exactPath),skips(skipPath),outFile(outPath),errFile(errPath);
++            require(bool(exact)&&bool(skips)&&bool(outFile)&&bool(errFile),"cannot open third logs");
++            outFile<<parallelPrefix<<flush;
++            secondLo=index;secondHi=index+1;
++            for(auto [l,h]:ranges){
++                thirdLo=l;thirdHi=h;secondCut=-1;
++                ostringstream out,err;
++                auto* oldOut=cout.rdbuf(out.rdbuf());
++                auto* oldErr=cerr.rdbuf(err.rdbuf());
++                run(U,E,Q,9,7,1,0);
++                cout.rdbuf(oldOut);cerr.rdbuf(oldErr);
++                if(survivors){
++                    outFile<<out.str()<<flush;
++                    errFile<<err.str()<<flush;
++                    require(false,"terminal path in third worker");
++                }
++                if(secondCut>=0){
++                    require(secondCut==index,"wrong capped second");
++                    skips<<l<<" "<<h<<endl;
++                    continue;
++                }
++                exact<<l<<" "<<h<<endl;
++                auto stamp=[&](ostream& o,const char* state){o<<"third-slice-"<<state<<" "<<index<<" "<<l<<" "<<h<<endl;};
++                stamp(outFile,"start");stamp(errFile,"start");
++                outFile<<out.str()<<flush;errFile<<err.str()<<flush;
++                stamp(outFile,"done");stamp(errFile,"done");
++            }
++        }
++        require(plan.eof()&&!seconds.empty(),"empty third plan");
++        cout.flush();cerr.flush();parallelOut.flush();parallelErr.flush();
++        std::_Exit(0);
++    }
+     if(ss){
+         ifstream spec(ss);
+         require(bool(spec),"missing second series");
