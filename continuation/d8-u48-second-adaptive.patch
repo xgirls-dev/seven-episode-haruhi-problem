@@ -1,0 +1,168 @@
+--- second-u48-window.cpp	2026-12-29 10:50:32.769589376 -0600
++++ second-u48-adaptive.cpp	2026-12-29 11:03:24.223073723 -0600
+@@ -25,6 +25,11 @@
+ uint64_t budgetTick=0;
+ chrono::steady_clock::time_point deadline;
+ struct RootBudget {};
++struct SecondBudget {};
++// A deterministic child-node quota. The full first-join scan is still
++// ordered by the exact bank index; capped children are NOT excluded.
++uint64_t secondBudget=0, secondTick=0;
++int secondCut=-1;
+ 
+ bool intermediate_bad=false;
+ vector<int> ordinal;
+@@ -235,6 +240,7 @@
+ 
+ void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,6> left) {
+     if(rootSeconds && ((++budgetTick & 4095)==0) && chrono::steady_clock::now()>=deadline)throw RootBudget{};
++    if(secondBudget && n < Bn-1 && ++secondTick > secondBudget) throw SecondBudget{};
+     ++visits[n];
+     if(n==0){
+         require(d==0&&e==0&&left[3]+left[4]+left[5]==0,"incomplete terminal resources");
+@@ -245,11 +251,45 @@
+         return;
+     }
+     if(n && ranks[n][d][e][q]<minRank)return;
++    auto bridgeDone = [&](int j,int k,int t) {
++        if(n==Bn-1 && firstLog) {
++            cerr<<"bridge-done "<<j<<" "<<k<<" "<<t<<" "<<survivors;
++            for(int i=Bn-1;i>=0;--i)cerr<<" "<<visits[i];
++            cerr<<"\n";
++        }
++    };
++    auto child = [&](int j,int k,int t,int i,const Mask& next,const State& end,const Block& b, const array<int,6>& leftNow) {
++        bool bounded = secondBudget && n==Bn-1;
++        uint64_t saved[10], before=survivors;
++        size_t traceSize=trace.size();
++        if(bounded){
++            copy(begin(visits),std::end(visits),saved);
++            secondTick=0;
++        }
++        if(n==Bn-1 && reportSecond && !bounded)cerr<<"second-index "<<i<<endl;
++        trace.push_back({j,t,i});
++        try {
++            dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,leftNow);
++        } catch(const SecondBudget&) {
++            if(!bounded)throw;
++            // A terminal path is never discarded. Stop and expose the
++            // buffered witness privately; the outer audit rejects the run.
++            if(survivors==before)copy(begin(saved),std::end(saved),visits);
++            trace.resize(traceSize);
++            secondCut=i;
++            bridgeDone(j,k,t);
++            return false;
++        }
++        trace.pop_back();
++        if(bounded && reportSecond)cerr<<"second-index "<<i<<endl;
++        return true;
++    };
+     for(int j=3;j<=5;++j){
+         if(left[j]==0 || (n==Bn-1 && firstType && j!=firstType))continue;
+         --left[j];
+         for(int k=0;k<int(edges[j][state].size());++k) {
+             const int t=edges[j][state][k];
++            const int bridgeKey=k;
+             if(n==Bn-1 && firstType && (k<firstA||k>=firstB))continue;
+             if(n==Bn-1 && firstLog)cerr<<"bridge-start "<<j<<" "<<k<<" "<<t<<"\n";
+             if(!contains(mask,cls[t])){
+@@ -267,10 +307,7 @@
+                         Mask next=mask;for(int c:sh.classes)add(next,invClass[t][c]);
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
+-                        if(n==Bn-1 && reportSecond)cerr<<"second-index "<<i<<endl;
+-                        trace.push_back({j,t,i});
+-                        dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+-                        trace.pop_back();
++                        if(!child(j,bridgeKey,t,i,next,end,b,left))return;
+                     }
+                 } else {
+                 Mask normalized{};
+@@ -309,19 +346,12 @@
+                         for(int c:sh.classes)add(next,invClass[t][c]);
+                         auto end=sh.end;for(int& c:end)c=states[t][c];
+                         const Block& b=blocks[i];
+-                        if(n==Bn-1 && reportSecond)cerr<<"second-index "<<i<<endl;
+-                        trace.push_back({j,t,i});
+-                        dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+-                        trace.pop_back();
++                        if(!child(j,bridgeKey,t,i,next,end,b,left))return;
+                     }
+                 }
+             }
+             }
+-            if(n==Bn-1 && firstLog) {
+-                cerr<<"bridge-done "<<j<<" "<<k<<" "<<t<<" "<<survivors;
+-                for(int i=Bn-1;i>=0;--i)cerr<<" "<<visits[i];
+-                cerr<<"\n";
+-            }
++            bridgeDone(j,k,t);
+         }
+         ++left[j];
+     }
+@@ -401,6 +431,10 @@
+     if(ss || reportSecond){
+         require(U==48 && Bn==9 && mode=="one-t4" && intermediate_bad && orient && argc==6 && hi==lo+1 && firstType && firstB==firstA+1 && firstLog && !rootSeconds && !fs,"invalid second series mode");
+     }
++    if(const char* p=getenv("SECOND_NODE_CAP")){
++        secondBudget=stoull(p);
++        require(secondBudget>0 && ss && reportSecond && getenv("SECOND_EXACT_MANIFEST") && getenv("SECOND_SKIPPED_MANIFEST"),"invalid second cap");
++    }
+     transitions();bank(argv[1]);
+     if(ss){
+         ifstream spec(ss);
+@@ -415,12 +449,49 @@
+             ranges.push_back({l,h});prior=h;
+         }
+         require(spec.eof()&&!ranges.empty(),"empty second series");
++        ofstream exact,skips;
++        if(secondBudget){
++            exact.open(getenv("SECOND_EXACT_MANIFEST"));
++            skips.open(getenv("SECOND_SKIPPED_MANIFEST"));
++            require(bool(exact)&&bool(skips),"cannot open adaptive manifests");
++        }
+         for(auto [l,h]:ranges){
+-            secondLo=l;secondHi=h;
+-            auto stamp=[&](ostream& o,const char* state){o<<"second-slice-"<<state<<" "<<l<<" "<<h<<endl;};
+-            stamp(cout,"start");stamp(cerr,"start");
+-            run(U,E,Q,9,7,1,0);
+-            stamp(cout,"done");stamp(cerr,"done");
++            if(!secondBudget){
++                secondLo=l;secondHi=h;
++                auto stamp=[&](ostream& o,const char* state){o<<"second-slice-"<<state<<" "<<l<<" "<<h<<endl;};
++                stamp(cout,"start");stamp(cerr,"start");
++                run(U,E,Q,9,7,1,0);
++                stamp(cout,"done");stamp(cerr,"done");
++                continue;
++            }
++            int p=l;
++            while(p<h) {
++                secondLo=p;secondHi=h;secondCut=-1;
++                ostringstream out,err;
++                auto* oldOut=cout.rdbuf(out.rdbuf());
++                auto* oldErr=cerr.rdbuf(err.rdbuf());
++                run(U,E,Q,9,7,1,0);
++                cout.rdbuf(oldOut);cerr.rdbuf(oldErr);
++                if(survivors){
++                    cout<<out.str()<<flush;
++                    cerr<<err.str()<<flush;
++                    require(false,"terminal path in adaptive search");
++                }
++                int q=secondCut<0?h:secondCut;
++                require(p<=q&&q<=h&&(secondCut<0||q<h),"invalid second cut");
++                if(q>p){
++                    // The source loop has exhausted exactly the sorted
++                    // indices [p,q). The capped child was rolled back.
++                    exact<<p<<" "<<q<<endl;
++                    auto stamp=[&](ostream& o,const char* state){o<<"second-slice-"<<state<<" "<<p<<" "<<q<<endl;};
++                    stamp(cout,"start");stamp(cerr,"start");
++                    cout<<out.str()<<flush;cerr<<err.str()<<flush;
++                    stamp(cout,"done");stamp(cerr,"done");
++                }
++                if(secondCut<0)break;
++                skips<<q<<" "<<q+1<<endl;
++                p=q+1;
++            }
+         }
+         return 0;
+     }
