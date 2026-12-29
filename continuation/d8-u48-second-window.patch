@@ -1,0 +1,20 @@
+--- second-u48.cpp	2026-12-29 09:39:15.068255409 -0600
++++ second-u48-window.cpp	2026-12-29 10:50:32.769589376 -0600
+@@ -288,7 +288,16 @@
+                         common.push_back(m);
+                     }
+                 }
+-                for(int g=0;g<int(common.size());++g){
++                // Opts is sorted, and the existing per-index filter remains.
++                // The common mask of a full batch is safe for any subset of it.
++                int groupLo=0,groupHi=int(common.size());
++                if(n==Bn-1){
++                    int a=lower_bound(opts.begin(),opts.end(),secondLo)-opts.begin();
++                    int b=lower_bound(opts.begin(),opts.end(),secondHi)-opts.begin();
++                    groupLo=a/Batch;
++                    groupHi=(b+Batch-1)/Batch;
++                }
++                for(int g=groupLo;g<groupHi;++g){
+                     if(!disjoint(normalized,common[g]))continue;
+                     for(int k=g*Batch;k<min(int(opts.size()),(g+1)*Batch);++k){
+                         const int i=opts[k];
