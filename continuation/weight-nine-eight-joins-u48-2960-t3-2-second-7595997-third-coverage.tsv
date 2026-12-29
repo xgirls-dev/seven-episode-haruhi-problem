@@ -1,0 +1,4 @@
+root	bank_offset	bridge_weight	bridge_index	target	second_index	third_lo	third_hi	depth_1	depth_2	depth_3	depth_4	depth_5	depth_6	depth_7	depth_8	depth_9
+2960	3979067	3	2	6	7595997	6	7	1	1	0	0	0	0	0	0	0
+2960	3979067	3	2	6	7595997	7	8	1	1	0	0	0	0	0	0	0
+2960	3979067	3	2	6	7595997	8	9	1	1	130485	1102487	3490518	4709922	762230	2057	0
