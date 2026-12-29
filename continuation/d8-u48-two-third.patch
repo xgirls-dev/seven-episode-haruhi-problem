@@ -1,0 +1,18 @@
+--- second-u48-dual-nested.cpp	2026-12-29 17:08:15.327239053 -0600
++++ second-u48-two-third.cpp	2026-12-29 17:18:48.594723366 -0600
+@@ -517,6 +517,15 @@
+     const char* thirdPlan=getenv("THIRD_PARALLEL_PLAN");
+     const char* thirdWorker=getenv("THIRD_PARALLEL_KEY");
+     require(bool(thirdPlan)==bool(thirdWorker),"third worker requires plan and key");
++    const char* altPlan=getenv("THIRD_PARALLEL_PLAN_ALT");
++    const char* altWorker=getenv("THIRD_PARALLEL_KEY_ALT");
++    require(bool(altPlan)==bool(altWorker),"alternate third worker requires plan and key");
++    if(altPlan){
++        require(parallel && thirdPlan && stoi(thirdWorker)!=stoi(altWorker),
++                "two third plans require distinct parallel workers");
++        require(!getenv("THIRD_BLOCK_PARALLEL_PLAN"),"two third plans exclude a block plan");
++        if(firstA==stoi(altWorker)){thirdPlan=altPlan;thirdWorker=altWorker;}
++    }
+     if(thirdPlan && getenv("THIRD_BLOCK_PARALLEL_PLAN")){
+         const char* otherKey=getenv("THIRD_BLOCK_PARALLEL_KEY");
+         require(parallel && otherKey && stoi(thirdWorker)!=stoi(otherKey),
