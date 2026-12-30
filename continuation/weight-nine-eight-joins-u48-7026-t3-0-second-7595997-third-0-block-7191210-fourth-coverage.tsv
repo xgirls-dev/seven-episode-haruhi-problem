@@ -1,0 +1,4 @@
+root	bank_offset	bridge_weight	bridge_index	target	second_index	third_key	third_block_index	fourth_lo	fourth_hi	depth_1	depth_2	depth_3	depth_4	depth_5	depth_6	depth_7	depth_8	depth_9
+7026	7595997	3	0	864	7595997	0	7191210	0	1	1	1	1	8310	353560	1277866	243467	161	0
+7026	7595997	3	0	864	7595997	0	7191210	1	2	1	1	1	74	1090	963	18	0	0
+7026	7595997	3	0	864	7595997	0	7191210	2	3	1	1	1	46656	1746802	8008464	3677297	26333	0
