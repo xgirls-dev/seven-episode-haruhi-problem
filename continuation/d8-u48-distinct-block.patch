@@ -1,0 +1,15 @@
+--- second-u48-two-third.cpp
++++ second-u48-distinct-block.cpp
+@@ -458,10 +458,10 @@
+     const char* alternateBlockWorker=getenv("THIRD_BLOCK_PARALLEL_KEY_ALT");
+     require(bool(alternateBlockPlan)==bool(alternateBlockWorker),"alternate block requires plan and key");
+     if(alternateBlockPlan){
+-        require(parallel && commonFirst && getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
++        require(parallel && getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
+                 getenv("THIRD_BLOCK_PARALLEL_KEY") && !getenv("THIRD_PARALLEL_PLAN") &&
+                 stoi(getenv("THIRD_BLOCK_PARALLEL_KEY"))!=stoi(alternateBlockWorker),
+-                "two block plans require distinct common-first workers");
++                "two block plans require distinct workers");
+     }
+     if(commonFirst){
+         bool mixed=getenv("THIRD_PARALLEL_PLAN") && getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
