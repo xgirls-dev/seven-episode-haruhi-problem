@@ -1,0 +1,45 @@
+--- corridor-blocks.cpp
++++ corridor-blocks-qcap.cpp
+@@ -5,7 +5,7 @@
+ using namespace u24;
+ 
+ namespace {
+-int Q[N], B[N], cap;
++int Q[N], B[N], cap, qcap;
+ uint64_t prefixes, retained, marked, repeating;
+ int maxDeficit;
+ ofstream bank;
+@@ -17,6 +17,7 @@
+     e -= 1;
+     if (connector == 'q') {
+         ++q;
++        if(q>qcap)return;
+         ++e;
+         require(contains(m, cls[start]), "q must begin in the current class");
+     }
+@@ -28,9 +29,7 @@
+         if (length) s = O[Right][s];
+         if (length || connector != 'q') {
+             if (contains(m, cls[s])) {
+-                ++r;
+-                e += 6;
+-                if (e > limit) break;
++                break; // a repeated class cannot become admissible later
+             } else add(m, cls[s]);
+         }
+         int u = d + 5 - length;
+@@ -58,11 +57,12 @@
+ }
+ 
+ int main(int argc, char** argv) {
+-    if (argc != 3) {
+-        cerr << "usage: blocks excess-limit output.tsv\n";
++    if (argc != 4) {
++        cerr << "usage: blocks excess-limit output.tsv q-limit\n";
+         return 2;
+     }
+     cap = stoi(argv[1]);
++    qcap=stoi(argv[3]); require(qcap>=0 && qcap<=20,"q limit");
+     require(0 <= cap && cap <= 20, "excess limit");
+     geometry();
+     map<State,int> index;
