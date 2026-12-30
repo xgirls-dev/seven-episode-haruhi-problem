@@ -1,0 +1,9 @@
+# Batched interval replays and ledger reconciliation
+
+The [block-plan patch](w7d5-normal53-block-plan.patch) processes a sorted sequence of (root, first-target shard, low kept-offset, high kept-offset) records on one initialized bank. Offsets must be disjoint within a shard. Every individual slice is the same as the existing exact block-range replay. The [plan auditor](audit-w7d5-53-block-plan.py) verifies the actual start records against a prefix of the declared plan and reconciles each root/target pair independently with the established interval audit. The S1/P1 root 0 controls on targets 0 and 42 reproduce the earlier single-interval logs and complete shard row, including the nonzero depth vector (1,162,671,13,0,0).
+
+The [shard merger](merge-w7d5-53-shards.py) combines independently audited **direct** shard ledgers, checks any duplicate row for literal equality, then derives additional rows only by equal normalized masks and equal first join length. It outputs a separate direct ledger, filled shard ledger, and the exact remaining representative list and plan. It reproduces the full P0 root 5053 ledger and the earlier partial P1 ledger. Do not supply previously derived rows as direct evidence.
+
+The [aggregate audit](audit-w7d5-53-ledgers.py) verifies root-census offsets, zero terminal depths, direct/derived shard reconciliation, sums of complete shards, and complete interval coverage for block ledgers. On the prior published snapshot all 12,632 completed U53 root-pattern rows and their associated shard/interval ledgers reconciled. A partial shard ledger does not certify a complete root; if a separate ordinary full-root replay is already complete, the partial ledger may remain as supplementary evidence.
+
+These are replay and bookkeeping improvements, not a stronger unrestricted bound.

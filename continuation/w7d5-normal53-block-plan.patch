@@ -1,0 +1,51 @@
+--- normal53compact.cpp
++++ normal53blockplan.cpp
+@@ -409,7 +409,48 @@
+         cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"shard visits");
+     }
+ }
++void blockPlanRun(array<int,7> left,const char* filename){
++    require(pattern>=0&&0<=low&&low<=high&&high<=int(roots.size()),"block plan range");
++    require(!getenv("FIRST_SPLIT")&&!getenv("FIRST_PLAN")&&!getenv("FIRST_LIST")&&!getenv("FIRST_BLOCK_FROM")&&!getenv("FIRST_BLOCK_TO"),"block plan mode exclusive");
++    ifstream in(filename);require(bool(in),"missing block plan");
++    vector<array<int,4>> plan;int i,z,a,b;
++    const int count=pattern==0?304:52;
++    while(in>>i>>z>>a>>b){
++        array<int,4> x{i,z,a,b};
++        require(low<=i&&i<high&&0<=z&&z<count&&0<=a&&a<b&&b<=int(kept.size()),"invalid block plan");
++        if(!plan.empty()){
++            require(plan.back()<x,"block plan order");
++            if(plan.back()[0]==i&&plan.back()[1]==z)require(plan.back()[3]<=a,"overlapping block plan");
++        }
++        plan.push_back(x);
++    }
++    require(in.eof()&&!plan.empty(),"empty or invalid block plan");
++    int lastRoot=-1;vector<pair<int,int>> choices;
++    for(auto [i,z,a,b]:plan){
++        const int k=roots[i],state=shapes[k].end;
++        const auto& block=kept[k];const auto& v=shapes[k];
++        minRank=orient?rankOf[k]:0;
++        if(i!=lastRoot){
++            choices.clear();
++            for(int j=3;j<=6;++j)if(left[j])for(int t:bridge[j][state])choices.push_back({j,t});
++            require(int(choices.size())==count,"first choice count");
++            lastRoot=i;
++        }
++        tie(firstJ,firstT)=choices[z];blockLo=a;blockHi=b;
++        fill(begin(visits),end(visits),0);
++        ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);
++        trace={{0,k}};
++        auto emit=[&](string label){cerr<<"block-"<<label<<" "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT<<" "<<blockLo<<" "<<blockHi;};
++        emit("start");cerr<<endl;
++        try{dfs(state,v.mask,Bn-1,U-block.d,E-block.e,Q-block.q,left);}
++        catch(const RootBudget&){trace.clear();emit("skip");cerr<<endl;continue;}
++        emit("done");
++        for(int z=0;z<Bn;++z)cerr<<" "<<visits[z];
++        cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"block slice visits");
++    }
++}
+ void run(array<int,7> left){
++    if(const char* plan=getenv("BLOCK_PLAN")){blockPlanRun(left,plan);return;}
+     if(const char* plan=getenv("FIRST_PLAN")){planRun(left,plan);return;}
+     if(getenv("FIRST_SPLIT")){splitRun(left);return;}
+     fill(begin(visits),end(visits),0);
