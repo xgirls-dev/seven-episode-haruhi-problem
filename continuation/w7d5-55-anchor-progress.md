@@ -7,15 +7,15 @@ An exact hypothesis is indexed by join pattern, anchor position (number of block
 | Pattern | Position | Exact | Total | Depth 2 | Depth 3 | Depth 4 | Depth 5 | Complete paths |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 0 | 136 | 191 | 1,450,827 | 2,813,319 | 108,631 | 23 | 0 |
-| 0 | 1 | 124 | 191 | 1,280,454 | 2,339,134 | 83,445 | 17 | 0 |
-| 0 | 2 | 101 | 191 | 964,576 | 1,814,440 | 60,354 | 20 | 0 |
-| 1 | 0 | 133 | 191 | 119,620 | 700,601 | 38,088 | 32 | 0 |
+| 0 | 1 | 136 | 191 | 1,450,827 | 2,474,852 | 84,636 | 17 | 0 |
+| 0 | 2 | 134 | 191 | 1,247,745 | 2,096,999 | 64,475 | 20 | 0 |
+| 1 | 0 | 136 | 191 | 178,557 | 2,134,579 | 465,992 | 126 | 0 |
 | 1 | 1 | 107 | 191 | 844,380 | 8,073,236 | 2,340,955 | 606 | 0 |
-| 1 | 2 | 93 | 191 | 560,044 | 10,712,657 | 1,521,592 | 622 | 0 |
+| 1 | 2 | 97 | 191 | 631,649 | 11,593,691 | 1,554,097 | 636 | 0 |
 
-694 exact hypotheses of 1,146; [452 remain](w7d5-55-anchor-open.tsv). Timed-out or interrupted hypotheses receive no credit. No complete paths were found. The unrestricted interval is still 5,901–5,905.
+746 exact hypotheses of 1,146; [400 remain](w7d5-55-anchor-open.tsv). Timed-out or interrupted hypotheses receive no credit. No complete paths were found. The unrestricted interval is still 5,901–5,905.
 
-SHA-256 of ledger: `66e520bf40683d5aa80d31058357650921f3d948bf152e6c7700e4d543f7a9a7`. Bank and ordered anchor census digests are in the [target bank](w7d5-target-prefix.md) and [anchor census](w7d5-min-anchor.md).
+SHA-256 of ledger: `7967af385d7689d8bd2b70c38f172f7057c24aebfa145caf4819e435f36cdd97`. Bank and ordered anchor census digests are in the [target bank](w7d5-target-prefix.md) and [anchor census](w7d5-min-anchor.md).
 
 The optimized checker source is constructed from the portable U54 source and the documented fork, clip, cut, mixed, adaptive, anchor and optimized-anchor patches, followed by [the U55 constants patch](w7d5-anchor55-opt.patch). The optimized U53 controls exactly reproduced six nontrivial known vectors; the previous literal reversal and positive toy tests also passed. The [anchor-run auditor](audit-w7d5-anchor-run.py) validates every completed row against its assigned range and ordered census. Use ANCHOR=1 CENSUS=1 to rebuild the census, then ANCHOR=1 ANCHOR_PLAN=plan.txt with rows `pattern position low high seconds log out`. For targeted retries the verified optional list patch accepts noncontiguous anchor indices. Whole hypotheses are complete only if their search exits normally with zero terminal depth.
 
@@ -37,4 +37,6 @@ The preceding commit retains those exact partial ledgers. Selected root and miss
 
 In the next pass, all seven remaining representatives were split into half-open kept-bank intervals (mode 2). The first run completed 78 intervals and left two gaps; eight-way subdivision of each gap completed all 16 residual intervals. The [block auditor and merger](merge-w7d5-anchor-blocks.py) reconciled 94 exact intervals over all 42,112,931 kept-bank slots of the seven [block targets](w7d5-55-anchor-block-targets.txt). The [interval ledger](w7d5-55-anchor-block-intervals.tsv) has no gaps. All 412 of 412 representatives are now complete for the 14 selected hypotheses. The newly complete (pattern, position, root) vectors are (1,1,72): (1,157544,2211430,793747,309,0), (1,1,74): (1,397154,3184029,1219483,236,0), and (1,2,74): (1,397154,8594605,1219483,544,0). The three attempted unsplit replay controls hit the 45-second cap and received no additional credit; this is an exact partition exclusion, not a completed fresh unsplit replay. Two fresh direct passes completed 95/126 and 62/80 previously unchecked P0 hypotheses. Total gain: 160 whole hypotheses, zero terminal paths. U55 is still open.
 
-Current representative ledger SHA-256: `d31f0e210f15b4e947707245fb7e5ab12ae66cd9d86e96d4b91f975f17d55b16`; block intervals: `6aa89e8d33b5816993f78605782f46da8a1e54f55e8ce7ebc0201262b363f494`; open hypotheses: `08e8e0d9a364f5dffa0d18e4ad1b64ca0ba1b2a9425abf3d6b0661b969d46d2f`. The [missing representatives list](w7d5-55-anchor-missing-reps.txt) is empty for this selected subset, not for the entire U55 census.
+The preceding commit preserves the complete selected subset and its block partition; the block interval ledger remains unchanged.
+
+The next pass completed 45 of 62 previously unchecked P0 hypotheses in a bounded direct replay (all previously unattempted P0 anchors have now had a first pass). The partition checker assigned 329 first-target representatives across ten additional P1 hypotheses and completed 283. A longer-budget retry completed 20 of 26 selected capped representatives. The current representative ledger has 715 of 741 exact rows and 21 of 24 selected hypotheses fully reconciled; [26 representatives remain](w7d5-55-anchor-missing-reps.txt) across three selected hypotheses. The net gain was 52 whole hypotheses, including seven via exact partition reconstruction. The new rows passed the ordered-census and representative auditors; all terminal counts are zero. U55 remains open. SHA-256 of current representative ledger: `f8dc3e009c8ecf5d50c1995c4b340bc50efd7a84603d222c337c7688d0201367`; open hypothesis list: `c962bbdba7ce240c50f891e23e4aa26ca1d054ac5102706456b2206c360830ec`.
