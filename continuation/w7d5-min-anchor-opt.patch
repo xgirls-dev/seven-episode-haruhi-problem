@@ -1,0 +1,141 @@
+--- normal54-anchor-fork.cpp
++++ normal54-anchor-opt.cpp
+@@ -377,6 +377,30 @@
+     require(sizeOf(out)==sizeOf(mask),"reverse mask size");
+     return out;
+ }
++// Exact rank-threshold resource filtering before the geometric scan.
++map<array<int,4>,vector<int>> anchorOptions;
++map<array<int,4>,vector<PrefixNode>> anchorTrees;
++int cacheRank=-1;
++const vector<int>& getAnchorOptions(int n,int d,int e,int q){
++    auto key=array<int,4>{n,d,e,q};
++    auto [it,inserted]=anchorOptions.try_emplace(key);
++    if(inserted){
++        auto& opts=it->second;
++        for(const auto& [p,ks]:profileGroups){
++            auto [a,b,c]=p;
++            if(a<=d&&b<=e&&c<=q&&rankOf[ks.front()]>=minRank&&bestMin[n-1][d-a][e-b][q-c]>=minRank)
++                opts.insert(opts.end(),ks.begin(),ks.end());
++        }
++        sort(opts.begin(),opts.end());
++    }
++    return it->second;
++}
++int normalizedState(int t,int s){
++    State p=states[s],inv{};
++    for(int i=0;i<7;++i)inv[states[t][i]]=i;
++    for(int& x:p)x=inv[x];
++    int j=ids[code(p)];require(states[j]==p,"normalized endpoint");return j;
++}
+ void anchorDfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left,int lt,bool turn){
+     if(turn&&lt==0){anchorDfs(anchorRight,reversedMask(mask),n,d,e,q,left,0,false);return;}
+     if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
+@@ -390,18 +414,18 @@
+         return;
+     }
+     if(bestMin[n][d][e][q]<minRank)return;
+-    const auto& opts=getOptions(n,d,e,q);
++    const auto& opts=getAnchorOptions(n,d,e,q);
+     if(opts.empty())return;
+     for(int j=3;j<=6;++j)if(left[j]&&(!firstJ||n!=Bn-1||j==firstJ)){
+         --left[j];
+-        map<Mask,array<uint64_t,MaxBn>> firstMemo;
+-        const bool reuse=false;
++        map<pair<Mask,int>,array<uint64_t,MaxBn>> firstMemo;
++        const bool reuse=n==Bn-1&&!firstJ;
+         for(int t:bridge[j][state]){
+             if(firstJ&&n==Bn-1&&t!=firstT)continue;
+             if(contains(mask,cls[t]))continue;
+-            Mask key{};array<uint64_t,MaxBn> before{};
++            pair<Mask,int> key{};array<uint64_t,MaxBn> before{};
+             if(reuse){
+-                key=normalizeSparse(t,mask);
++                key={normalizeSparse(t,mask),turn?normalizedState(t,revState[anchorRight]):-1};
+                 auto it=firstMemo.find(key);
+                 if(it!=firstMemo.end()){
+                     for(int z=0;z<MaxBn;++z)visits[z]+=it->second[z];
+@@ -421,63 +445,19 @@
+                 anchorDfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left,turn?lt-1:0,turn);
+                 trace.pop_back();
+             };
+-            if(blockLo>=0&&n==Bn-1){
+-                // Root block interval restricts the ordered kept-bank offsets.
+-                // The original per-candidate mask and extend checks are unchanged.
+-                auto lo=lower_bound(opts.begin(),opts.end(),blockLo);
+-                auto hi=lower_bound(lo,opts.end(),blockHi);
+-                Mask normalized=normalizeSparse(t,mask);
+-                for(auto it=lo;it!=hi;++it)
+-                    if(disjoint(normalized,shapes[*it].mask))extend(*it);
+-            }else if(opts.size()<=48){
+-                for(int k:opts){
+-                    bool hit=false;
+-                    for(int w=0;w<12&&!hit;++w)for(uint64_t x=shapes[k].mask[w];x;x&=x-1)
+-                        if(contains(mask,invClass[t][w*64+countr_zero(x)])){hit=true;break;}
+-                    if(!hit)extend(k);
++            Mask normalized=reuse?key.first:normalizeSparse(t,mask);
++            if(opts.size()>=256){
++                auto [it,inserted]=anchorTrees.try_emplace({n,d,e,q});
++                auto& nodes=it->second;
++                if(inserted)buildPrefix(nodes,opts,0,opts.size(),0);
++                for(int z=0;z<int(nodes.size());){
++                    const auto& node=nodes[z];
++                    if(!disjoint(normalized,node.mask)){z=node.after;continue;}
++                    if(node.after==z+1)for(int i=node.lo;i<node.hi;++i)
++                        if(disjoint(normalized,shapes[opts[i]].mask))extend(opts[i]);
++                    ++z;
+                 }
+-            }else{
+-                Mask normalized=reuse?key:normalizeSparse(t,mask);
+-                if(opts.size()>=512){
+-                    auto [it,inserted]=prefixTrees.try_emplace({n,d,e,q});
+-                    auto& nodes=it->second;
+-                    if(inserted)buildPrefix(nodes,opts,0,opts.size(),0);
+-                    for(int z=0;z<int(nodes.size());){
+-                        const auto& node=nodes[z];
+-                        if(!disjoint(normalized,node.mask)){z=node.after;continue;}
+-                        if(node.after==z+1)
+-                            for(int i=node.lo;i<node.hi;++i)
+-                                if(disjoint(normalized,shapes[opts[i]].mask))extend(opts[i]);
+-                        ++z;
+-                    }
+-                }else{
+-                auto& groups=common[n][d][e][q];
+-                auto& large=coarse[n][d][e][q];
+-                if(!ready[n][d][e][q]){
+-                    ready[n][d][e][q]=true;
+-                    for(int i=0;i<int(opts.size());i+=16){
+-                        Mask m=shapes[opts[i]].mask;
+-                        for(int k=i+1;k<min(int(opts.size()),i+16);++k)
+-                            for(int w=0;w<12;++w)m[w]&=shapes[opts[k]].mask[w];
+-                        groups.push_back(m);
+-                    }
+-                    for(int i=0;i<int(groups.size());i+=16){
+-                        Mask m=groups[i];
+-                        for(int j=i+1;j<min(int(groups.size()),i+16);++j)
+-                            for(int w=0;w<12;++w)m[w]&=groups[j][w];
+-                        large.push_back(m);
+-                    }
+-                }
+-                for(int base=0;base<int(opts.size());base+=256){
+-                    if(!disjoint(normalized,large[base/256]))continue;
+-                    for(int i=base;i<min(int(opts.size()),base+256);i+=16){
+-                        if(!disjoint(normalized,groups[i/16]))continue;
+-                        for(int k=i;k<min(int(opts.size()),i+16);++k)
+-                            if(disjoint(normalized,shapes[opts[k]].mask))extend(opts[k]);
+-                    }
+-                }
+-                }
+-            }
++            }else for(int k:opts)if(disjoint(normalized,shapes[k].mask))extend(k);
+             if(reuse){
+                 array<uint64_t,MaxBn> delta{};
+                 for(int z=0;z<MaxBn;++z)delta[z]=visits[z]-before[z];
+@@ -492,6 +472,7 @@
+     require(0<=pos&&pos<=2&&0<=low&&low<=high&&high<=int(roots.size()),"anchor range");
+     for(int i=low;i<high;++i){
+         int k=roots[i];const auto& b=kept[k];const auto& sh=shapes[k];minRank=rankOf[k];anchorRight=sh.end;
++        if(cacheRank!=minRank){anchorOptions.clear();anchorTrees.clear();cacheRank=minRank;}
+         fill(begin(visits),end(visits),0);ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);trace={{0,k}};
+         cerr<<"anchor-start "<<pattern<<" "<<pos<<" "<<i<<" "<<k<<endl;
+         try{

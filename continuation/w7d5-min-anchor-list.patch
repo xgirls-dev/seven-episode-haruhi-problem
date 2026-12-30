@@ -1,0 +1,63 @@
+--- normal54-anchor-opt.cpp
++++ normal54-anchor-list.cpp
+@@ -470,7 +470,13 @@
+ 
+ void anchorRun(array<int,7> left,int pos){
+     require(0<=pos&&pos<=2&&0<=low&&low<=high&&high<=int(roots.size()),"anchor range");
+-    for(int i=low;i<high;++i){
++    vector<int> chosen;
++    if(const char* f=getenv("ANCHOR_ROOT_LIST")){
++        ifstream list(f);require(bool(list),"anchor list missing");int i,prev=low-1;
++        while(list>>i){require(low<=i&&i<high&&prev<i,"anchor list order/range");chosen.push_back(i);prev=i;}
++        require(list.eof()&&!chosen.empty(),"invalid anchor list");
++    }else for(int i=low;i<high;++i)chosen.push_back(i);
++    for(int i:chosen){
+         int k=roots[i];const auto& b=kept[k];const auto& sh=shapes[k];minRank=rankOf[k];anchorRight=sh.end;
+         if(cacheRank!=minRank){anchorOptions.clear();anchorTrees.clear();cacheRank=minRank;}
+         fill(begin(visits),end(visits),0);ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);trace={{0,k}};
+@@ -740,17 +746,24 @@
+     }
+     require(ok,"fork child failed");
+ }
+-void anchorFork(const char* filename){
++void anchorFork(const char* filename,bool listmode=false){
+     require(anchorMode&&pattern==-1,"anchor fork mode");
+-    struct Job{int p,pos,lo,hi,budget;string log,out;};
++    struct Job{int p,pos,lo,hi,budget;string list,log,out;};
+     vector<Job> jobs;set<tuple<int,int,int>> assigned;set<string> paths;
+     ifstream f(filename);require(bool(f),"anchor plan missing");Job j;
+-    while(f>>j.p>>j.pos>>j.lo>>j.hi>>j.budget>>j.log>>j.out){
++    while(f>>j.p>>j.pos){
++        if(listmode){require(bool(f>>j.budget>>j.list>>j.log>>j.out),"anchor list job");j.lo=0;j.hi=roots.size();}
++        else require(bool(f>>j.lo>>j.hi>>j.budget>>j.log>>j.out),"anchor range job");
+         require((j.p==0||j.p==1)&&0<=j.pos&&j.pos<=2&&0<=j.lo&&j.lo<j.hi&&j.hi<=int(roots.size())&&j.budget>=0,"anchor plan range");
+         require(paths.insert(j.log).second&&paths.insert(j.out).second,"anchor output collision");
+-        for(int i=j.lo;i<j.hi;++i)require(assigned.emplace(j.p,j.pos,i).second,"overlapping anchor hypotheses");
++        if(listmode){
++            ifstream list(j.list);require(bool(list),"anchor list file");int i,prev=-1,count=0;
++            while(list>>i){require(0<=i&&i<int(roots.size())&&prev<i&&assigned.emplace(j.p,j.pos,i).second,"anchor list overlap/order");prev=i;++count;}
++            require(list.eof()&&count>0,"invalid anchor list");
++        }else for(int i=j.lo;i<j.hi;++i)require(assigned.emplace(j.p,j.pos,i).second,"overlapping anchor hypotheses");
+         jobs.push_back(j);
+     }
++    if(listmode)for(auto& x:jobs)require(!paths.contains(x.list),"anchor list/output collision");
+     require(f.eof()&&!jobs.empty()&&jobs.size()<=8,"anchor plan invalid");
+     cout.flush();cerr.flush();vector<pid_t> children;
+     for(auto& x:jobs){
+@@ -759,6 +772,7 @@
+             require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"anchor log");
+             require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"anchor output");
+             pattern=x.p;low=x.lo;high=x.hi;rootSeconds=x.budget;
++            if(listmode)require(setenv("ANCHOR_ROOT_LIST",x.list.c_str(),1)==0,"anchor child list setup");
+             if(pattern==0)anchorRun({0,0,0,4,0,1,0},x.pos);
+             else anchorRun({0,0,0,3,2,0,0},x.pos);
+             cout.flush();cerr.flush();_exit(0);
+@@ -786,7 +800,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
+-    if(anchorMode){if(const char* ap=getenv("ANCHOR_PLAN")){anchorFork(ap);return 0;}const char* v=getenv("ANCHOR_POS");require(v&&pattern>=0,"anchor position/pattern");if(pattern==0)anchorRun({0,0,0,4,0,1,0},stoi(v));else anchorRun({0,0,0,3,2,0,0},stoi(v));return 0;}
++    if(anchorMode){if(const char* ap=getenv("ANCHOR_LIST_PLAN")){require(!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorFork(ap,true);return 0;}if(const char* ap=getenv("ANCHOR_PLAN")){anchorFork(ap);return 0;}const char* v=getenv("ANCHOR_POS");require(v&&pattern>=0,"anchor position/pattern");if(pattern==0)anchorRun({0,0,0,4,0,1,0},stoi(v));else anchorRun({0,0,0,3,2,0,0},stoi(v));return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+     if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
