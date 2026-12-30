@@ -1,0 +1,44 @@
+--- normal53splitlist.cpp
++++ normal53splitblock.cpp
+@@ -9,7 +9,7 @@
+ vector<int> roots,rankOf;
+ int maxRank[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int low=0,high=-1,pattern=-1,rootSeconds=0,minRank=0;
+-int firstJ=0,firstT=-1;
++int firstJ=0,firstT=-1,blockLo=-1,blockHi=-1;
+ uint64_t ticks=0;
+ chrono::steady_clock::time_point deadline;
+ struct RootBudget{};
+@@ -206,6 +206,7 @@
+             if(firstJ&&n==Bn-1&&t!=firstT)continue;
+             if(contains(mask,cls[t]))continue;
+             auto extend=[&](int k){
++                if(blockLo>=0&&n==Bn-1&&(k<blockLo||k>=blockHi))return;
+                 if(orient&&n==1&&rankOf[k]<minRank)return;
+                 const auto& sh=shapes[k];Mask next=mask;
+                 for(int c:sh.classes)add(next,invClass[t][c]);
+@@ -278,15 +279,21 @@
+         }
+         require(in.eof()&&!selected.empty(),"empty or invalid shard list");
+     }else for(int z=lo;z<hi;++z)selected.push_back(z);
++    if(const char*x=getenv("FIRST_BLOCK_FROM")){
++        require(selected.size()==1&&getenv("FIRST_BLOCK_TO"),"block slice requires one shard and range");
++        blockLo=stoi(x);blockHi=stoi(getenv("FIRST_BLOCK_TO"));
++        require(0<=blockLo&&blockLo<blockHi&&blockHi<=int(kept.size()),"block slice range");
++    }else require(!getenv("FIRST_BLOCK_TO"),"block slice requires both bounds");
+     for(int z:selected){
+         tie(firstJ,firstT)=choices[z];
+         fill(begin(visits),end(visits),0);
+         ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);
+         trace={{0,k}};
+-        cerr<<"shard-start "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT<<endl;
++        auto emit=[&](string label){cerr<<(blockLo>=0?"block-":"shard-")<<label<<" "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT;if(blockLo>=0)cerr<<" "<<blockLo<<" "<<blockHi;};
++        emit("start");cerr<<endl;
+         try{dfs(state,v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left);}
+-        catch(const RootBudget&){trace.clear();cerr<<"shard-skip "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT<<endl;continue;}
+-        cerr<<"shard-done "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT;
++        catch(const RootBudget&){trace.clear();emit("skip");cerr<<endl;continue;}
++        emit("done");
+         for(int q=0;q<Bn;++q)cerr<<" "<<visits[q];
+         cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"shard visits");
+     }

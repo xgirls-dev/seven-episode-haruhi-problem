@@ -21,10 +21,10 @@ subprocess.run([d/"profiles","13",d/"bank53.tsv","7",d/"eligible53.tsv"],check=T
 pin(d/"bank53.tsv","0240d6977bc94f2c4c656b146f54ea9722533aaf1cde0a4e4ee6feaa37cc5741")
 subprocess.run([sys.executable,cont/"eligible-w7d5-53.py",d/"profiles13.tsv",d/"eligible53.tsv",d/"bank53.tsv"],check=True)
 prev=repo/"certificates/C994-5901-close-weight-eight-five-joins/check-paths.cpp"
-for i,pa in enumerate([repo/"certificates/C1006-5901-weight-seven-four-joins-u57/check-paths-normal-u57.patch",*[cont/n for n in ["w7d4-stream-u58.patch","w7d4-orient-u58.patch","w7d4-list-u58.patch","w7d4-eligible-u59.patch","w7d4-eligible-u60.patch"]],repo/"certificates/C1011-5901-weight-seven-five-joins-u46-u50/w7d5-normal.patch",*[cont/n for n in ["w7d5-normal51.patch","w7d5-normal52.patch","w7d5-normal53.patch","w7d5-normal53-lazy.patch","w7d5-normal53-coarse.patch","w7d5-normal53-split.patch","w7d5-normal53-split-list.patch"]]]):
+for i,pa in enumerate([repo/"certificates/C1006-5901-weight-seven-four-joins-u57/check-paths-normal-u57.patch",*[cont/n for n in ["w7d4-stream-u58.patch","w7d4-orient-u58.patch","w7d4-list-u58.patch","w7d4-eligible-u59.patch","w7d4-eligible-u60.patch"]],repo/"certificates/C1011-5901-weight-seven-five-joins-u46-u50/w7d5-normal.patch",*[cont/n for n in ["w7d5-normal51.patch","w7d5-normal52.patch","w7d5-normal53.patch","w7d5-normal53-lazy.patch","w7d5-normal53-coarse.patch","w7d5-normal53-split.patch","w7d5-normal53-split-list.patch","w7d5-normal53-split-block.patch"]]]):
  nxt=d/f"normal{i}.cpp";apply(prev,pa,nxt);prev=nxt
 subprocess.run([*cc,prev,"-o",d/"normal53"],check=True)
-env={k:v for k,v in os.environ.items() if k not in {"NO_ORIENT","CENSUS","ROOT_SECONDS","ROOT_LIST","FIRST_SPLIT","FIRST_CENSUS","FIRST_FROM","FIRST_TO","FIRST_LIST"}}
+env={k:v for k,v in os.environ.items() if k not in {"NO_ORIENT","CENSUS","ROOT_SECONDS","ROOT_LIST","FIRST_SPLIT","FIRST_CENSUS","FIRST_FROM","FIRST_TO","FIRST_LIST","FIRST_BLOCK_FROM","FIRST_BLOCK_TO"}}
 for s,h in [(0,"72dc9ac4976dbefe8b4c8ab7f190501d8530c9e87c5446124f15f4052a8cfd1e"),(1,"67fc12aa4262e3f9fe5b83b212f9c5bc7c89921a900cb5896065f41701b3dc23")]:
  census=d/f"census53s{s}.txt"
  census.write_bytes(subprocess.check_output([d/"normal53",d/"bank53.tsv","53",str(s)],env=dict(env,CENSUS="1")))
