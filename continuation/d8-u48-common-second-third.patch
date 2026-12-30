@@ -1,0 +1,16 @@
+--- second-u48-two-third.cpp	2026-12-30 01:17:58.971742702 -0600
++++ second-u48-common-second-third.cpp	2026-12-30 01:47:52.121486939 -0600
+@@ -467,8 +467,11 @@
+         bool mixed=getenv("THIRD_PARALLEL_PLAN") && getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
+                    getenv("THIRD_PARALLEL_KEY") && getenv("THIRD_BLOCK_PARALLEL_KEY") &&
+                    stoi(getenv("THIRD_PARALLEL_KEY"))!=stoi(getenv("THIRD_BLOCK_PARALLEL_KEY"));
+-        require(parallel && (mixed || alternateBlockPlan) && 0<=stoi(commonFirst) && stoi(commonFirst)<8,
+-                "common first requires distinct nested workers");
++        bool singleThird=getenv("THIRD_PARALLEL_PLAN") && getenv("THIRD_PARALLEL_KEY") &&
++                         !getenv("THIRD_PARALLEL_PLAN_ALT") && !getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
++                         !alternateBlockPlan;
++        require(parallel && (mixed || alternateBlockPlan || singleThird) && 0<=stoi(commonFirst) && stoi(commonFirst)<8,
++                "common first requires distinct nested or second/third workers");
+     }
+     string parallelSeries,parallelPrefix;
+     ofstream parallelOut,parallelErr;
