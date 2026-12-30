@@ -1,0 +1,29 @@
+--- check-paths.cpp
++++ check-paths-u56.cpp
+@@ -2,7 +2,7 @@
+ using namespace u24;
+ 
+ namespace {
+-constexpr int MaxU=55,MaxE=10,MaxQ=7,MaxBn=6;
++constexpr int MaxU=56,MaxE=11,MaxQ=7,MaxBn=6;
+ int U,E,Bn,Q;
+ struct Block {int d,e,q; string word;};
+ struct Shape {Mask mask; State end;};
+@@ -65,7 +65,7 @@
+         ++total;if(r)continue;
+         if(d<=U&&e<=E&&q<=Q)bank.push_back({d,e,q,w});
+     }
+-    require(f.eof()&&total==1180617,"bank census");
++    require(f.eof()&&total==3641065,"bank census");
+     set<array<int,3>> profiles;
+     for(auto b:bank)profiles.insert({b.d,b.e,b.q});
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
+@@ -139,7 +139,7 @@
+     require(argc==4,"usage: check bank.tsv weight deficit");
+     const string w=argv[2];
+     U=stoi(argv[3]);E=U-45;
+-    if(w=="7"){require(U>=53&&U<=55,"weight-seven deficit");Bn=5;Q=60-U;}
++    if(w=="7"){require(U>=53&&U<=56,"weight-seven deficit");Bn=5;Q=60-U;}
+     else if(w=="8"){require(U>=53&&U<=54,"weight-eight deficit");Bn=6;Q=54-U;}
+     else require(false,"weight");
+     init();load(argv[1]);masks();
