@@ -1,0 +1,22 @@
+--- second-u48-t4-parallel.cpp	2026-12-29 23:53:11.626811780 -0600
++++ second-u48-two-third.cpp	2026-12-30 00:57:34.103067298 -0600
+@@ -536,6 +536,19 @@
+     const char* thirdPlan=getenv("THIRD_PARALLEL_PLAN");
+     const char* thirdWorker=getenv("THIRD_PARALLEL_KEY");
+     require(bool(thirdPlan)==bool(thirdWorker),"third worker requires plan and key");
++    const char* alternateThirdPlan=getenv("THIRD_PARALLEL_PLAN_ALT");
++    const char* alternateThirdWorker=getenv("THIRD_PARALLEL_KEY_ALT");
++    require(bool(alternateThirdPlan)==bool(alternateThirdWorker),"alternate third worker requires plan and key");
++    if(alternateThirdPlan){
++        require(parallel && thirdPlan && thirdWorker &&
++                stoi(thirdWorker)!=stoi(alternateThirdWorker) &&
++                !getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
++                !getenv("THIRD_BLOCK_PARALLEL_PLAN_ALT"),
++                "two third plans need distinct workers");
++        if(workerIdentity==stoi(alternateThirdWorker)){
++            thirdPlan=alternateThirdPlan; thirdWorker=alternateThirdWorker;
++        }
++    }
+     if(thirdPlan && getenv("THIRD_BLOCK_PARALLEL_PLAN")){
+         const char* otherKey=getenv("THIRD_BLOCK_PARALLEL_KEY");
+         require(parallel && otherKey && stoi(thirdWorker)!=stoi(otherKey),
