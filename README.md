@@ -17,7 +17,7 @@ The six-long-join, weight-eight branch at 5,901 plays is now fully excluded:
 
 [C1002](certificates/C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md) excludes deficit 46 in the weight-nine, eight-long-join family at 5,901 plays (all 4,673 normalized starts). [C1003](certificates/C1003-5901-weight-nine-eight-joins-u47/STATEMENT.md) excludes deficit 47 (all 9,444 normalized starts). Both use audited exact partitions and checked symmetry, with clean bank/census and full-ledger audits and bounded direct controls.
 
-[Deficit 48](continuation/weight-nine-eight-joins-u48.md) is in progress: 7,232 of 7,233 normalized starts are fully excluded, leaving only root 7025. Root 1490 is excluded by a complete first-join census. This is a restricted family at 5,901 plays, not a proof of the unrestricted minimum.
+[C1004](certificates/C1004-5901-weight-nine-eight-joins-u48/STATEMENT.md) excludes deficit 48 in all 7,233 normalized starts. Together with C987–C990 and C1002–C1003, this closes the weight-nine eight-long-join family at 5,901 plays. The full restricted ledger matches both ordered censuses; the packaged verifier passed its literal control and exact replay of roots [0,2). Other join counts and weights remain, and the unrestricted minimum is still between 5,901 and 5,905.
 
 ## Verified work
 
