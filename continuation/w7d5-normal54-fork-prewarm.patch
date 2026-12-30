@@ -1,0 +1,50 @@
+--- normal54-adaptive.cpp
++++ normal54-prewarm.cpp
+@@ -579,6 +579,47 @@
+         }
+     }
+     for(auto &x:jobs) require(!paths.contains(x.list),"root list collides with output");
++    // Optional shared read-only cache warmup. Candidate sets depend only on
++    // remaining resources, not on the worker's root or orientation. Warm a
++    // bounded subset before fork; ordinary lazy construction remains exact.
++    if(getenv("FORK_PREWARM_OPTIONS")){
++        set<array<int,4>> warm;
++        for(auto [p,i,z,a,b]:assigned){
++            const auto& root=kept[roots[i]];
++            int d=U-root.d,e=E-root.e,q=Q-root.q;
++            warm.insert({Bn-1,d,e,q});
++            for(const auto& [profile,ks]:profileGroups){
++                auto [dd,ee,qq]=profile;
++                if(dd<=d&&ee<=e&&qq<=q&&reachable[Bn-2][d-dd][e-ee][q-qq])
++                    warm.insert({Bn-2,d-dd,e-ee,q-qq});
++            }
++        }
++        vector<pair<size_t,array<int,4>>> candidates;
++        for(auto k:warm){
++            auto [n,d,e,q]=k;size_t count=0;
++            if(reachable[n][d][e][q])
++                for(const auto& [p,ks]:profileGroups){
++                    auto [a,b,c]=p;
++                    if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c])count+=ks.size();
++                }
++            candidates.push_back({count,k});
++        }
++        sort(candidates.rbegin(),candidates.rend());
++        size_t indices=0,treeIndices=0,profiles=0,trees=0;
++        for(auto [count,k]:candidates){
++            auto [n,d,e,q]=k;
++            if(!count||indices+count>8000000)continue;
++            const auto& opts=getOptions(n,d,e,q);
++            require(opts.size()==count,"prewarm option count");
++            indices+=count;++profiles;
++            if(n==Bn-2&&count>=512&&treeIndices+count<=2000000){
++                auto [it,inserted]=prefixTrees.try_emplace(k);
++                if(inserted)buildPrefix(it->second,opts,0,opts.size(),0);
++                treeIndices+=count;++trees;
++            }
++        }
++        cout<<"prewarm "<<profiles<<" "<<indices<<" "<<trees<<" "<<treeIndices<<endl;
++    }
+     vector<pid_t> children;
+     cout.flush();cerr.flush();
+     for(auto &x:jobs){
