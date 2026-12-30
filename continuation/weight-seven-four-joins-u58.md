@@ -1,0 +1,5 @@
+# Weight seven, four long joins, U=58 (5,901 plays)
+
+C1006 excludes U ≤ 57. At U58, C+q+7S=2, hence S=0, q≤2. Five mutually disjoint blocks have exact deficit 58 and excess 13; the three join patterns are unchanged.
+
+The [q-cap bank patch](w7d4-qcap.patch) prunes q>2 and any non-q class collision, both monotone. At cap 12 the output matches the original filtered bank byte for byte (10,017,128 rows; SHA-256 c2ea01700abce6df91e561b292bb83224b4925f577e14273fb3e9f2a7e51961c). At cap 13 it contains 28,957,416 rows, SHA-256 d3b3ebf968015f0298707deef15ae2d07d57cee823f380ad9e6e0585e0c8a91c. The [streaming patch](w7d4-stream-u58.patch) applies to the C1006 normalized solver, uses the same exact profile eligibility test in a first pass, and retains only eligible spellings in a second pass. Independent Python convolution and C++ agree on 255 profiles and 72,773 spellings. All U57 control counts match C1006. The initial U58 run timed out before a complete pattern; no exclusion credit is taken. Next apply checked reversal normalization and partition by pattern/root. The unrestricted interval is unchanged.
