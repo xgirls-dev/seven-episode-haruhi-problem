@@ -1,0 +1,47 @@
+--- normal53plan.cpp
++++ normal53sparse.cpp
+@@ -214,6 +214,23 @@
+         for(int w=0;w<12;++w)m[w]&=shapes[opts[i]].mask[w];
+     nodes[id].mask=m;nodes[id].after=nodes.size();return id;
+ }
++Mask normalizeSparse(int t,const Mask& mask){
++    Mask result{};
++    const bool invert=sizeOf(mask)>C/2;
++    for(int w=0;w<12;++w){
++        const uint64_t full=w<11?~uint64_t(0):(uint64_t(1)<<(C-64*11))-1;
++        uint64_t x=invert?(full^mask[w]):mask[w];
++        while(x){
++            add(result,normalize[t][64*w+countr_zero(x)]);
++            x&=x-1;
++        }
++    }
++    if(invert)for(int w=0;w<12;++w){
++        const uint64_t full=w<11?~uint64_t(0):(uint64_t(1)<<(C-64*11))-1;
++        result[w]^=full;
++    }
++    return result;
++}
+ void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left){
+     if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
+     ++visits[Bn-1-n];
+@@ -237,8 +254,7 @@
+             if(contains(mask,cls[t]))continue;
+             Mask key{};array<uint64_t,MaxBn> before{};
+             if(reuse){
+-                for(int w=0;w<12;++w)for(uint64_t x=mask[w];x;x&=x-1)
+-                    add(key,normalize[t][w*64+countr_zero(x)]);
++                key=normalizeSparse(t,mask);
+                 auto it=firstMemo.find(key);
+                 if(it!=firstMemo.end()){
+                     for(int z=0;z<MaxBn;++z)visits[z]+=it->second[z];
+@@ -264,9 +280,7 @@
+                     if(!hit)extend(k);
+                 }
+             }else{
+-                Mask normalized{};
+-                for(int w=0;w<12;++w)for(uint64_t x=mask[w];x;x&=x-1)
+-                     add(normalized,normalize[t][w*64+countr_zero(x)]);
++                Mask normalized=reuse?key:normalizeSparse(t,mask);
+                 if(opts.size()>=512){
+                     auto [it,inserted]=prefixTrees.try_emplace({n,d,e,q});
+                     auto& nodes=it->second;

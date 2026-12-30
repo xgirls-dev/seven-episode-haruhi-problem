@@ -1,0 +1,85 @@
+--- normal53sparse.cpp
++++ normal53compact.cpp
+@@ -15,7 +15,7 @@
+ struct RootBudget{};
+ vector<pair<int,int>> trace;
+ struct Block {int d,e,q; string word;};
+-struct Shape {Mask mask; State end; vector<uint16_t> classes;};
++struct Shape {Mask mask; uint16_t end;};
+ struct Variant {Mask mask; int end;};
+ vector<Block> bank,kept;
+ vector<Shape> shapes;
+@@ -169,10 +169,8 @@
+ void masks(){
+     require(states[0]==State{0,1,2,3,4,5,6},"base identity");
+     for(const auto& b:kept){
+-        auto v=literal(0,b);Shape sh{v.mask,states[v.end],{}};
+-        for(int w=0;w<12;++w)for(uint64_t x=v.mask[w];x;x&=x-1)
+-            sh.classes.push_back(w*64+countr_zero(x));
+-        shapes.push_back(move(sh));
++        auto v=literal(0,b);require(0<=v.end&&v.end<N,"shape end");
++        shapes.push_back({v.mask,uint16_t(v.end)});
+     }
+     for(int s=0;s<N;++s){
+         array<bool,C> seen{};
+@@ -182,8 +180,9 @@
+         }
+         if(s%433==0)for(int k=0;k<int(kept.size());k+=41){
+             auto v=literal(s,kept[k]);auto& sh=shapes[k];Mask m{};
+-            for(int c:sh.classes)add(m,invClass[s][c]);
+-            auto end=sh.end;for(int& c:end)c=states[s][c];
++            for(int w=0;w<12;++w)for(uint64_t x=sh.mask[w];x;x&=x-1)
++                add(m,invClass[s][w*64+countr_zero(x)]);
++            auto end=states[sh.end];for(int& c:end)c=states[s][c];
+             require(v.mask==m&&v.end==ids[code(end)],"relabel mismatch");
+         }
+     }
+@@ -266,8 +265,9 @@
+                 if(blockLo>=0&&n==Bn-1&&(k<blockLo||k>=blockHi))return;
+                 if(orient&&n==1&&rankOf[k]<minRank)return;
+                 const auto& sh=shapes[k];Mask next=mask;
+-                for(int c:sh.classes)add(next,invClass[t][c]);
+-                auto end=sh.end;for(int& c:end)c=states[t][c];
++                for(int w=0;w<12;++w)for(uint64_t x=sh.mask[w];x;x&=x-1)
++                    add(next,invClass[t][w*64+countr_zero(x)]);
++                auto end=states[sh.end];for(int& c:end)c=states[t][c];
+                 const auto& b=kept[k];
+                 trace.push_back({t,k});
+                 dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+@@ -276,7 +276,8 @@
+             if(opts.size()<=48){
+                 for(int k:opts){
+                     bool hit=false;
+-                    for(int c:shapes[k].classes)if(contains(mask,invClass[t][c])){hit=true;break;}
++                    for(int w=0;w<12&&!hit;++w)for(uint64_t x=shapes[k].mask[w];x;x&=x-1)
++                        if(contains(mask,invClass[t][w*64+countr_zero(x)])){hit=true;break;}
+                     if(!hit)extend(k);
+                 }
+             }else{
+@@ -333,7 +334,7 @@
+ 
+ void splitRun(array<int,7> left){
+     require(pattern>=0&&high==low+1&&0<=low&&low<int(roots.size()),"one root and pattern required");
+-    const int i=low,k=roots[i],state=ids[code(shapes[k].end)];
++    const int i=low,k=roots[i],state=shapes[k].end;
+     const auto& b=kept[k];const auto& v=shapes[k];
+     minRank=orient?rankOf[k]:0;
+     vector<pair<int,int>> choices;
+@@ -386,7 +387,7 @@
+     require(in.eof()&&!plan.empty(),"empty or invalid shard plan");
+     int lastRoot=-1;vector<pair<int,int>> choices;
+     for(auto [i,z]:plan){
+-        const int k=roots[i],state=ids[code(shapes[k].end)];
++        const int k=roots[i],state=shapes[k].end;
+         const auto& b=kept[k];const auto& v=shapes[k];
+         minRank=orient?rankOf[k]:0;
+         if(i!=lastRoot){
+@@ -430,7 +431,7 @@
+         ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);
+         trace={{0,k}};
+         cerr<<"root-start "<<i<<" "<<k<<endl;
+-        try{ dfs(ids[code(v.end)],v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left); }
++        try{ dfs(v.end,v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left); }
+         catch(const RootBudget&){
+             copy(begin(old),end(old),begin(visits));trace.clear();
+             cerr<<"root-skip "<<i<<" "<<k<<endl;continue;

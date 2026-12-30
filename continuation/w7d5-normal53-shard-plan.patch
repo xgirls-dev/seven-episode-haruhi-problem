@@ -1,0 +1,47 @@
+--- normal53prefix.cpp
++++ normal53plan.cpp
+@@ -358,7 +358,44 @@
+         cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"shard visits");
+     }
+ }
++void planRun(array<int,7> left,const char* filename){
++    require(pattern>=0&&0<=low&&low<=high&&high<=int(roots.size()),"plan range");
++    require(!getenv("FIRST_SPLIT")&&!getenv("FIRST_LIST")&&!getenv("FIRST_BLOCK_FROM")&&!getenv("FIRST_BLOCK_TO"),"plan mode exclusive");
++    ifstream in(filename);require(bool(in),"missing shard plan");
++    vector<pair<int,int>> plan;int i,z;
++    const int count=pattern==0?304:52;
++    while(in>>i>>z){
++        pair<int,int> x{i,z};
++        require(low<=i&&i<high&&0<=z&&z<count&&(plan.empty()||plan.back()<x),"invalid shard plan");
++        plan.push_back(x);
++    }
++    require(in.eof()&&!plan.empty(),"empty or invalid shard plan");
++    int lastRoot=-1;vector<pair<int,int>> choices;
++    for(auto [i,z]:plan){
++        const int k=roots[i],state=ids[code(shapes[k].end)];
++        const auto& b=kept[k];const auto& v=shapes[k];
++        minRank=orient?rankOf[k]:0;
++        if(i!=lastRoot){
++            choices.clear();
++            for(int j=3;j<=6;++j)if(left[j])for(int t:bridge[j][state])choices.push_back({j,t});
++            require(int(choices.size())==count,"first choice count");
++            lastRoot=i;
++        }
++        tie(firstJ,firstT)=choices[z];
++        fill(begin(visits),end(visits),0);
++        ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);
++        trace={{0,k}};
++        auto emit=[&](string label){cerr<<"shard-"<<label<<" "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT;};
++        emit("start");cerr<<endl;
++        try{dfs(state,v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left);}
++        catch(const RootBudget&){trace.clear();emit("skip");cerr<<endl;continue;}
++        emit("done");
++        for(int z=0;z<Bn;++z)cerr<<" "<<visits[z];
++        cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"shard visits");
++    }
++}
+ void run(array<int,7> left){
++    if(const char* plan=getenv("FIRST_PLAN")){planRun(left,plan);return;}
+     if(getenv("FIRST_SPLIT")){splitRun(left);return;}
+     fill(begin(visits),end(visits),0);
+     int hi=high<0?int(roots.size()):high;
