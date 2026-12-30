@@ -1,0 +1,75 @@
+--- check-paths-normal.cpp
++++ check-paths-stream.cpp
+@@ -2,7 +2,7 @@
+ using namespace u24;
+ 
+ namespace {
+-constexpr int MaxU=57,MaxE=12,MaxQ=7,MaxBn=6;
++constexpr int MaxU=58,MaxE=13,MaxQ=7,MaxBn=6;
+ int U,E,Bn,Q;
+ struct Block {int d,e,q; string word;};
+ struct Shape {Mask mask; State end; vector<uint16_t> classes;};
+@@ -61,30 +61,38 @@
+ void load(const char* filename){
+     ifstream f(filename);
+     require(bool(f),"cannot open bank");
+-    int d,e,q,r,c;
+-    string w;
+-    int total=0;
++    int d,e,q,r,c;string w;uint64_t total=0;
++    set<array<int,3>> profiles;
+     while(f>>d>>e>>q>>r>>c>>w){
+-        ++total;if(r)continue;
+-        if(d<=U&&e<=E&&q<=Q)bank.push_back({d,e,q,w});
++        ++total;
++        if(!r&&d<=U&&e<=E&&q<=Q)profiles.insert({d,e,q});
+     }
+-    require(f.eof()&&total==11031549,"bank census");
+-    set<array<int,3>> profiles;
+-    for(auto b:bank)profiles.insert({b.d,b.e,b.q});
++    require(f.eof()&&total==(U==58?28957416:11031549),"bank census");
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
+     for(int n=1;n<=Bn;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q)
+         for(auto [a,b,c]:profiles)if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c]){
+-            reachable[n][d][e][q]=true;
+-            break;
++            reachable[n][d][e][q]=true;break;
++        }
++    f.clear();f.seekg(0);
++    map<array<int,3>,vector<int>> groups;uint64_t secondTotal=0;
++    while(f>>d>>e>>q>>r>>c>>w){
++        ++secondTotal;
++        if(!r&&d<=U&&e<=E&&q<=Q&&reachable[Bn-1][U-d][E-e][Q-q]){
++            groups[{d,e,q}].push_back(kept.size());
++            kept.push_back({d,e,q,w});
+         }
+-    for(auto b:bank)if(reachable[Bn-1][U-b.d][E-b.e][Q-b.q])kept.push_back(b);
++    }
++    require(f.eof()&&secondTotal==total,"second bank pass differs");
+     cout<<"bank "<<kept.size()<<endl;
+-    for(int n=1;n<=Bn-1;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q)
+-        for(int k=0;k<int(kept.size());++k){
+-            auto& b=kept[k];
+-            if(b.d<=d&&b.e<=e&&b.q<=q&&reachable[n-1][d-b.d][e-b.e][q-b.q])
+-                options[n][d][e][q].push_back(k);
++    for(int n=1;n<=Bn-1;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q){
++        auto& opts=options[n][d][e][q];
++        for(const auto& [p,ks]:groups){
++            auto [a,b,c]=p;
++            if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c])
++                opts.insert(opts.end(),ks.begin(),ks.end());
+         }
++        sort(opts.begin(),opts.end());
++    }
+ }
+ 
+ Variant literal(int s,const Block& b){
+@@ -189,7 +197,7 @@
+     require(argc==4,"usage: check bank.tsv weight deficit");
+     const string w=argv[2];
+     U=stoi(argv[3]);E=U-45;
+-    if(w=="7"){require(U>=53&&U<=57,"weight-seven deficit");Bn=5;Q=60-U;}
++    if(w=="7"){require(U>=53&&U<=58,"weight-seven deficit");Bn=5;Q=60-U;}
+     else if(w=="8"){require(U>=53&&U<=54,"weight-eight deficit");Bn=6;Q=54-U;}
+     else require(false,"weight");
+     init();load(argv[1]);masks();
