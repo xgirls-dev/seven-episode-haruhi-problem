@@ -7,11 +7,11 @@ The [minimum-profile normalization](w7d5-min-anchor.md) gives 165 anchors × thr
 | Pattern | Position | Exact | Total | Depth 2 | Depth 3 | Depth 4 | Depth 5 | Complete paths |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 0–2 | 0 | 495 | 0 | 0 | 0 | 0 | 0 |
-| 1 | 0 | 91 | 165 | 74,530 | 484,134 | 28,842 | 1 | 0 |
-| 1 | 1 | 93 | 165 | 97,989 | 586,104 | 32,884 | 3 | 0 |
-| 1 | 2 | 95 | 165 | 109,514 | 774,055 | 43,432 | 3 | 0 |
+| 1 | 0 | 93 | 165 | 88,019 | 618,226 | 35,810 | 3 | 0 |
+| 1 | 1 | 94 | 165 | 105,932 | 677,167 | 35,583 | 3 | 0 |
+| 1 | 2 | 97 | 165 | 123,445 | 960,427 | 47,716 | 3 | 0 |
 
-279 of 990 exact; 216 pattern-1 hypotheses remain and no complete path has been found. Capped/interrupted hypotheses are not credited. Ledger SHA-256 `a9144fd964f7eb07d66a96ac9d8d2bc2e722a4aad44285a4a7ebf2cb71718feb`; full anchor census SHA-256 `2e0e7418f8b6d2cdd26d74d36d3fb8e2972d7c9b12902bc6062e62264a68255a`. The [range auditor](audit-w7d5-anchor-run.py) verifies every completed row and its exact ordered census offset.
+284 of 990 exact; 211 pattern-1 hypotheses remain and no complete path has been found. Capped/interrupted hypotheses are not credited. Ledger SHA-256 `f6c34c10a1db96ac6d09bdaddaed322c0d7931d8d7ed2c638a0bb36fd1dc25c8`; full anchor census SHA-256 `2e0e7418f8b6d2cdd26d74d36d3fb8e2972d7c9b12902bc6062e62264a68255a`. The [range auditor](audit-w7d5-anchor-run.py) verifies every completed row and its exact ordered census offset.
 
 ## Optional literal anchor partitions
 
@@ -24,3 +24,18 @@ Control replays on the U53 S=0 bank (660,263 words): all 304 literal shards of p
 Run the optional partition dispatcher with `ANCHOR=1 ANCHOR_PARTITION_PLAN=plan.txt`; each plan row is `pattern position mode seconds list log out`. For mode 1 list rows are `anchor shard`; for mode 2 they are `anchor shard lo hi` (half-open, ascending, disjoint; use `ADAPTIVE_BLOCK=1` for capped retries). Audit each job using `python3 -B continuation/audit-w7d5-anchor-partition.py pattern position mode census list log` (add `--adaptive` if applicable). Merge mode 2 audited interval files with `python3 -B continuation/merge-w7d5-anchor-partitions.py 2 census bank_count audited.tsv ...`, then mode 1 with all completed shard rows. No terminal count is silently discarded.
 
 Unrestricted interval: 5,901–5,905 plays.
+
+## Literal representatives, exact equivalent targets, and balanced cuts
+
+The [independent anchor geometry](w7d5_anchor_first_geometry.py) reconstructs each occupied rotation class from the word, reverses it for the leftward extension, and groups unblocked first targets only when the join length, relabeled occupied mask, and (for a leftward extension) relabeled reversed right endpoint all agree. The latter endpoint is necessary for the later direction switch. The [representative merger](merge-w7d5-anchor-reps.py) checks the complete literal target geometry, fills analytically blocked targets and copies only exact equivalent target vectors, and adds deeper counts with their literal multiplicities. The first depth remains one.
+
+Controls: U53 pattern 0 position 0 anchor 12 has 304 literal targets grouped into 152 representatives; their completed depth vectors reproduce (1,8184,3632,4,0,0) exactly. Literal targets 0 and 5 independently reproduce (1,9,202,0,0,0). U53 anchor 21 and interior anchor 75 were also checked against every previously completed literal row, including the 24 analytically blocked targets of anchor 75.
+
+For the U54 subset of 48 pattern-1 hypotheses, [selected anchors](w7d5-54-anchor-selected.txt) and [exact representative ledger](w7d5-54-anchor-reps.tsv) record 805 of 1,802 representatives, completing five anchor hypotheses (already included in the 284 above). The remaining 997 representative searches are open; none is counted as a complete hypothesis. SHA-256 of the selected list `c673e52dccf4401e65259ba6cc377c9bd24b987c73cdaf5a82135c536d631d30`; representative ledger `5d59e198246e105d8f3304394dd2ab070d027481c98e2a81d77fea805e5afa37`.
+
+Reconstruct exact missing work:
+```sh
+python3 -B continuation/merge-w7d5-anchor-reps.py /tmp/u54/anchor-census.txt continuation/w7d5-54-anchor-selected.txt /tmp/u54/anchor-reps continuation/w7d5-54-anchor-reps.tsv
+```
+
+The optional [anchor cut patch](w7d5-anchor-cut.patch), applied after the literal partition patch, creates balanced first-appended-block offset intervals using the same rank-filtered candidates and direction-specific occupancy. Use `ANCHOR=1 ANCHOR_CUT_PLAN=jobs.txt CUT_OUT=cuts.tsv`, with job rows `pattern position anchor shard maximum_candidates`. [Audit](audit-w7d5-anchor-cuts.py) verifies gap-free coverage. On U53 pattern 1 position 2 anchor 75 shard 0, six cuts with limit 100 sum to 547 exact compatible first appended blocks, matching depth 2 of the previously completed literal shard. Cut counts are scheduling information only; only complete interval replays credit exclusions.

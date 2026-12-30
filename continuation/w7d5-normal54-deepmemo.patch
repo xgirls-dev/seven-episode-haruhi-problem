@@ -1,0 +1,79 @@
+--- normal54-adaptive.cpp
++++ normal54-deepmemo.cpp
+@@ -5,6 +5,7 @@
+ #include <cerrno>
+ #include <deque>
+ #include <cstdio>
++#include <unordered_map>
+ using namespace u24;
+ 
+ namespace {
+@@ -237,7 +238,45 @@
+     }
+     return result;
+ }
++// Optional exact subtrees keyed by relabeled occupancy, resources, and join multiset.
++struct DeepKey {
++    Mask occupied;
++    array<int,7> left;
++    int n,d,e,q,rank;
++    bool operator==(const DeepKey&)const=default;
++};
++struct DeepHash {
++    size_t operator()(const DeepKey& k)const noexcept{
++        uint64_t h=0x9e3779b97f4a7c15ULL;
++        auto mix=[&](uint64_t v){h^=v+0x9e3779b97f4a7c15ULL+(h<<6)+(h>>2);};
++        for(auto w:k.occupied)mix(w);
++        for(int l:k.left)mix(l);
++        mix(k.n);mix(k.d);mix(k.e);mix(k.q);mix(k.rank);return h;
++    }
++};
++unordered_map<DeepKey,array<uint64_t,MaxBn>,DeepHash> deep;
++uint64_t deepHits=0,deepMisses=0;
++int deepLevel=0;
++void dfsCore(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left);
+ void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left){
++    if(!deepLevel||n!=deepLevel){dfsCore(state,mask,n,d,e,q,left);return;}
++    if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
++    DeepKey key{normalizeSparse(state,mask),left,n,d,e,q,minRank};
++    if(auto it=deep.find(key);it!=deep.end()){
++        ++deepHits;
++        for(int z=0;z<MaxBn;++z)visits[z]+=it->second[z];
++        return;
++    }
++    ++deepMisses;
++    array<uint64_t,MaxBn> before{};copy(begin(visits),end(visits),before.begin());
++    dfsCore(state,mask,n,d,e,q,left);
++    // A budget exception or terminal witness bypasses insertion. Cache only verified complete subtrees.
++    if(deep.size()>=65536)deep.clear();
++    array<uint64_t,MaxBn> delta{};
++    for(int z=0;z<MaxBn;++z)delta[z]=visits[z]-before[z];
++    require(deep.emplace(move(key),delta).second,"deep memo insertion");
++}
++void dfsCore(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left){
+     if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
+     ++visits[Bn-1-n];
+     if(!n){
+@@ -590,6 +629,7 @@
+             pattern=x.p;low=0;high=roots.size();rootSeconds=x.budget;
+             if(pattern==0)run({0,0,0,4,0,1,0});
+             else run({0,0,0,3,2,0,0});
++            if(deepLevel)cout<<"deep memo "<<deepHits<<" "<<deepMisses<<endl;
+             cout.flush();cerr.flush();
+             _exit(0);
+         }
+@@ -614,6 +654,7 @@
+     U=stoi(argv[2]);int S=stoi(argv[3]);
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
++    if(const char* dl=getenv("DEEP_MEMO")){deepLevel=stoi(dl);require(deepLevel==2,"deep memo level");}
+     init();load(argv[1]);if(census)return 0;masks();
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+@@ -622,5 +663,6 @@
+     if(const char* fp=getenv("FORK_MIXED_PLAN")){forkRun(fp,3);return 0;}
+     if(pattern<0||pattern==0)run({0,0,0,4,0,1,0});
+     if(pattern<0||pattern==1)run({0,0,0,3,2,0,0});
++    if(deepLevel)cout<<"deep memo "<<deepHits<<" "<<deepMisses<<endl;
+ }
+ 

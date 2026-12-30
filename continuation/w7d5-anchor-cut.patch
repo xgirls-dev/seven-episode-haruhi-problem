@@ -1,0 +1,48 @@
+--- normal54-anchor-partition.cpp
++++ normal54-anchor-cut.cpp
+@@ -833,6 +833,36 @@
+     }
+     require(ok,"anchor child failed");
+ }
++// Anchor-aware scheduling cuts, not exclusion evidence.
++void anchorCutPlan(const char* filename){
++    require(!getenv("ANCHOR_PARTITION_PLAN")&&!getenv("ANCHOR_LIST_PLAN")&&!getenv("ANCHOR_PLAN"),"anchor cut exclusive");
++    const char* dest=getenv("CUT_OUT");require(dest,"anchor cut output");
++    ifstream in(filename);ofstream out(dest);require(bool(in)&&bool(out),"anchor cut files");
++    set<tuple<int,int,int,int>> seen;
++    int p,pos,i,z,limit;
++    while(in>>p>>pos>>i>>z>>limit){
++        require((p==0||p==1)&&0<=pos&&pos<=2&&0<=i&&i<int(roots.size())&&0<=z&&z<(p==0?304:52)&&limit>0,"anchor cut job");
++        require(seen.emplace(p,pos,i,z).second,"duplicate anchor cut");
++        int k=roots[i];const auto& v=shapes[k];const auto& b=kept[k];
++        minRank=rankOf[k];if(cacheRank!=minRank){anchorOptions.clear();anchorTrees.clear();cacheRank=minRank;}
++        int state=pos?revState[0]:v.end;
++        Mask m=pos?reversedMask(v.mask):v.mask;
++        vector<pair<int,int>> choices;
++        for(int j:{3,p==0?5:4})for(int t:bridge[j][state])choices.push_back({j,t});
++        require(int(choices.size())==(p==0?304:52),"anchor cut targets");
++        int t=choices[z].second,lo=0,count=0;
++        auto emit=[&](int hi){require(lo<hi,"empty anchor cut");out<<p<<" "<<pos<<" "<<i<<" "<<z<<" "<<lo<<" "<<hi<<" "<<count<<"\n";lo=hi;count=0;};
++        if(!contains(m,cls[t])){
++            const auto& opts=getAnchorOptions(Bn-1,U-b.d,E-b.e,Q-b.q);
++            Mask normalized=normalizeSparse(t,m);
++            for(int h:opts)if(disjoint(normalized,shapes[h].mask)){
++                ++count;if(count==limit)emit(h+1);
++            }
++        }
++        if(lo<int(kept.size()))emit(kept.size());
++    }
++    require(in.eof()&&!seen.empty()&&bool(out),"anchor cut state");
++}
+ void anchorPartitionFork(const char* filename){
+     require(anchorMode&&pattern==-1,"anchor partition fork");
+     struct Job{int p,pos,mode,budget;string list,log,out;};
+@@ -888,7 +918,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
+-    if(anchorMode){if(const char* ap=getenv("ANCHOR_PARTITION_PLAN")){require(!getenv("ANCHOR_LIST_PLAN")&&!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorPartitionFork(ap);return 0;}if(const char* ap=getenv("ANCHOR_LIST_PLAN")){require(!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorFork(ap,true);return 0;}if(const char* ap=getenv("ANCHOR_PLAN")){anchorFork(ap);return 0;}const char* v=getenv("ANCHOR_POS");require(v&&pattern>=0,"anchor position/pattern");if(pattern==0)anchorRun({0,0,0,4,0,1,0},stoi(v));else anchorRun({0,0,0,3,2,0,0},stoi(v));return 0;}
++    if(anchorMode){if(const char* cp=getenv("ANCHOR_CUT_PLAN")){anchorCutPlan(cp);return 0;}if(const char* ap=getenv("ANCHOR_PARTITION_PLAN")){require(!getenv("ANCHOR_LIST_PLAN")&&!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorPartitionFork(ap);return 0;}if(const char* ap=getenv("ANCHOR_LIST_PLAN")){require(!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorFork(ap,true);return 0;}if(const char* ap=getenv("ANCHOR_PLAN")){anchorFork(ap);return 0;}const char* v=getenv("ANCHOR_POS");require(v&&pattern>=0,"anchor position/pattern");if(pattern==0)anchorRun({0,0,0,4,0,1,0},stoi(v));else anchorRun({0,0,0,3,2,0,0},stoi(v));return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+     if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
