@@ -1,0 +1,69 @@
+--- normal54-prewarm.cpp
++++ normal54-cache-cap.cpp
+@@ -29,6 +29,7 @@
+ vector<Mask> coarse[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
+ struct PrefixNode {Mask mask;int lo,hi,after;};
+ map<array<int,4>,vector<PrefixNode>> prefixTrees;
++size_t prefixCacheLimitBytes=0,prefixCacheBytes=0,prefixTemporaryTrees=0;
+ 
+ bool ready[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ vector<int> bridge[7][N];
+@@ -298,9 +299,20 @@
+             }else{
+                 Mask normalized=reuse?key:normalizeSparse(t,mask);
+                 if(opts.size()>=512){
+-                    auto [it,inserted]=prefixTrees.try_emplace({n,d,e,q});
+-                    auto& nodes=it->second;
+-                    if(inserted)buildPrefix(nodes,opts,0,opts.size(),0);
++                    array<int,4> treeKey{n,d,e,q};
++                    auto it=prefixTrees.find(treeKey);
++                    vector<PrefixNode> temporary;
++                    if(it==prefixTrees.end()){
++                        buildPrefix(temporary,opts,0,opts.size(),0);
++                        size_t bytes=temporary.capacity()*sizeof(PrefixNode);
++                        if(!prefixCacheLimitBytes||bytes<=prefixCacheLimitBytes-prefixCacheBytes){
++                            it=prefixTrees.emplace(treeKey,move(temporary)).first;
++                            prefixCacheBytes+=bytes;
++                        }else ++prefixTemporaryTrees;
++                    }
++                    // A temporary tree is owned by this recursive call, so
++                    // deeper calls cannot invalidate an active tree reference.
++                    const auto& nodes=it==prefixTrees.end()?temporary:it->second;
+                     for(int z=0;z<int(nodes.size());){
+                         const auto& node=nodes[z];
+                         if(!disjoint(normalized,node.mask)){z=node.after;continue;}
+@@ -613,9 +625,15 @@
+             require(opts.size()==count,"prewarm option count");
+             indices+=count;++profiles;
+             if(n==Bn-2&&count>=512&&treeIndices+count<=2000000){
+-                auto [it,inserted]=prefixTrees.try_emplace(k);
+-                if(inserted)buildPrefix(it->second,opts,0,opts.size(),0);
+-                treeIndices+=count;++trees;
++                vector<PrefixNode> temporary;
++                buildPrefix(temporary,opts,0,opts.size(),0);
++                size_t bytes=temporary.capacity()*sizeof(PrefixNode);
++                if(!prefixCacheLimitBytes||bytes<=prefixCacheLimitBytes-prefixCacheBytes){
++                    auto [it,inserted]=prefixTrees.emplace(k,move(temporary));
++                    require(inserted,"prewarm unique tree");
++                    prefixCacheBytes+=bytes;
++                    treeIndices+=count;++trees;
++                }
+             }
+         }
+         cout<<"prewarm "<<profiles<<" "<<indices<<" "<<trees<<" "<<treeIndices<<endl;
+@@ -631,6 +649,7 @@
+             pattern=x.p;low=0;high=roots.size();rootSeconds=x.budget;
+             if(pattern==0)run({0,0,0,4,0,1,0});
+             else run({0,0,0,3,2,0,0});
++            if(prefixCacheLimitBytes)cout<<"prefix-cache "<<prefixCacheBytes<<" "<<prefixTemporaryTrees<<endl;
+             cout.flush();cerr.flush();
+             _exit(0);
+         }
+@@ -648,6 +667,7 @@
+ }
+ int main(int argc,char** argv){
+     require(argc==4||argc==7,"usage: check bank.tsv weight deficit [pattern low high]");
++    if(const char* lim=getenv("PREFIX_CACHE_MB")){auto mb=stoull(lim);require(mb>0&&mb<=4096,"prefix cache limit");prefixCacheLimitBytes=mb*1024*1024;}
+     orient=getenv("NO_ORIENT")==nullptr;
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
