@@ -25,6 +25,8 @@ The six-long-join, weight-eight branch at 5,901 plays is now fully excluded:
 
 [C1012](certificates/C1012-5901-weight-seven-five-joins-u51/STATEMENT.md) excludes deficit 51 in the same five-long-join family. All 3,878 normalized root-pattern pairs are complete, and the additional short-cycle case is excluded by literal replay. Deficits 52–60 remain for this family.
 
+[C1013](certificates/C1013-5901-weight-seven-five-joins-u52/STATEMENT.md) excludes deficit 52, including the additional one-repeat and split long-cycle cases. All 6,996 normalized root-pattern pairs are complete, and the special cases passed exact literal replays. Deficits 53–60 remain in the five-long-join family.
+
 ## Verified work
 
 | Result | Scope | Evidence |
