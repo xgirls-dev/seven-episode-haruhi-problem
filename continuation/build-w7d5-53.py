@@ -14,10 +14,15 @@ cc=[os.getenv("CXX","g++"),"-std=c++20","-O3","-I",shared]
 apply(shared/"corridor-blocks.cpp",cont/"w7d4-qcap.patch",d/"qcap.cpp")
 apply(d/"qcap.cpp",cont/"w7d4-profiles.patch",d/"profiles.cpp")
 subprocess.run([*cc,d/"profiles.cpp","-o",d/"profiles"],check=True)
-subprocess.run([d/"profiles","13",d/"profiles13.tsv","7","profiles"],check=True)
+if not (d/"profiles13.tsv").exists():
+ subprocess.run([d/"profiles","13",d/"profiles13.tsv","7","profiles"],check=True)
 pin(d/"profiles13.tsv","3c1ceea74c201bbf4bc6ff23f38af931137b6a7de96e3ce46c4a11a4615db93a")
 subprocess.run([sys.executable,cont/"eligible-w7d5-53.py",d/"profiles13.tsv",d/"eligible53.tsv"],check=True)
-subprocess.run([d/"profiles","13",d/"bank53.tsv","7",d/"eligible53.tsv"],check=True)
+subprocess.run([sys.executable,cont/"eligible-w7d5-prefix.py","53","13","7",d/"profiles13.tsv",d/"target-eligible53.tsv",d/"allowed53.tsv"],check=True)
+if (d/"target-eligible53.tsv").read_bytes()!=(d/"eligible53.tsv").read_bytes():raise SystemExit("eligible profile list differs")
+apply(d/"profiles.cpp",cont/"w7d5-target-prefix.patch",d/"target.cpp")
+subprocess.run([*cc,d/"target.cpp","-o",d/"target"],check=True)
+subprocess.run([d/"target","13",d/"bank53.tsv","7",d/"eligible53.tsv",d/"allowed53.tsv"],check=True)
 pin(d/"bank53.tsv","0240d6977bc94f2c4c656b146f54ea9722533aaf1cde0a4e4ee6feaa37cc5741")
 subprocess.run([sys.executable,cont/"eligible-w7d5-53.py",d/"profiles13.tsv",d/"eligible53.tsv",d/"bank53.tsv"],check=True)
 prev=repo/"certificates/C994-5901-close-weight-eight-five-joins/check-paths.cpp"

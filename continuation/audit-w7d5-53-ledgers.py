@@ -51,10 +51,14 @@ for s,n in [(0,5188),(1,1142)]:
     # A later complete ordinary replay can supersede a partial shard ledger.
     pass
    print("Shards",s,p,i,len(recorded),"/",len(choices))
-   blocks=cont/(base+f"-root{i}-blocks.tsv")
-   if blocks.exists():
+   block_files=sorted(cont.glob(base+f"-root{i}-shard*-blocks.tsv"))
+   conventional=cont/(base+f"-root{i}-blocks.tsv")
+   if conventional.exists():block_files.append(conventional)
+   seen_block_shards=set()
+   for blocks in block_files:
     b=blocks.read_text().splitlines();need(b[0]=="S\tpattern\troot\tkept_offset\tshard\tjoin\ttarget\tlo\thi\tdepth_1\tdepth_2\tdepth_3\tdepth_4\tdepth_5\tdepth_6","block header")
-    vals=[list(map(int,l.split())) for l in b[1:]];z=vals[0][4];cursor=0
+    vals=[list(map(int,l.split())) for l in b[1:]];need(bool(vals),"empty block ledger");z=vals[0][4];cursor=0
+    need(z not in seen_block_shards and z in recorded,"repeated or absent block shard");seen_block_shards.add(z)
     for v in vals:
      need(len(v)==15 and v[:5]==[s,p,i,k,z] and tuple(v[5:7])==choices[z] and v[7]==cursor and cursor<v[8] and v[9]==1 and v[-1]==0,"block row")
      cursor=v[8]

@@ -67,3 +67,5 @@ Checkable claims, each with a verifier that recomputes rather than rereads a log
 A shorter construction should include the full word and the command output from the independent playlist checker. An exclusion should include the precise family it covers, a verifier we can rerun, and a record of any capped or unfinished runs.
 
 The record catalogue is attributed in its [source notice](research/sol/delivery/SOURCE-NOTICE.txt), alongside its [source license](research/sol/delivery/SOURCE-LICENSE.txt). The earlier archives retain their original notices and licenses.
+
+[C1014](certificates/C1014-5901-weight-seven-five-joins-u53/STATEMENT.md) excludes deficit 53 in the five-long-join, weight-seven family. All 12,660 normalized root-pattern pairs and all special S=1 cases are excluded; the final root ledgers reconcile exact first-target and kept-offset partitions. Deficits 54–60 remain in this family. The unrestricted interval remains 5,901–5,905.

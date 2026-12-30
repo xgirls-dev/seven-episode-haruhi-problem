@@ -1,3 +1,3 @@
-# U53 progress, 30 December 2026
+# U53 complete, 30 December 2026
 
-S1 fully excluded (2,284/2,284). S0/P0 5,184/5,188 complete, S0/P1 5,186/5,188 complete. Aggregate audit: 12,654/12,660 with only six root-pattern pairs left. P0 roots 2637, 4337, 4341, 4672; P1 roots 4341, 4672. The published exact shard ledgers preserve all finished parts. P1 root5053 was completed by four block-offset intervals and exact target equivalence. All completed terminal depths are zero; no credit for interrupted or capped rows. Unrestricted range unchanged.
+All 12,660/12,660 normalized root-pattern pairs at U53 and all special S1 cases have been excluded. See [C1014](../certificates/C1014-5901-weight-seven-five-joins-u53/STATEMENT.md) for the scoped claim and replay. The final four shards of the last two roots were completed by exact disjoint kept-bank offset intervals. The unrestricted interval remains 5,901–5,905.
