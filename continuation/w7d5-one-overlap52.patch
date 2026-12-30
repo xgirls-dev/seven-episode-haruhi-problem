@@ -1,0 +1,39 @@
+--- check-w7d5-literal52.cpp
++++ check-w7d5-one-overlap52.cpp
+@@ -100,10 +100,10 @@
+     }
+ }
+ 
+-void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left){
++void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left,int overlap){
+     ++visits[Bn-1-n];
+     if(!n){
+-        require(d==0&&e==0&&sizeOf(mask)==30*Bn+11*U-6*E+5*(Q-q),"terminal resources");
++        require(d==0&&e==0&&sizeOf(mask)==30*Bn+11*U-6*E+5*(Q-q)-overlap,"terminal resources");
+         return;
+     }
+     const auto& opts=options[n][d][e][q];
+@@ -112,11 +112,12 @@
+         --left[j];
+         for(int t:bridge[j][state])for(int k:opts){
+             const auto& v=variant[t][k];
+-            if(!disjoint(mask,v.mask))continue;
++            int added=0;for(int w=0;w<12;++w)added+=popcount(mask[w]&v.mask[w]);
++            if(overlap+added>1)continue;
+             Mask next{};
+             for(int w=0;w<12;++w)next[w]=mask[w]|v.mask[w];
+             const auto& b=kept[k];
+-            dfs(v.end,next,n-1,d-b.d,e-b.e,q-b.q,left);
++            dfs(v.end,next,n-1,d-b.d,e-b.e,q-b.q,left,overlap+added);
+         }
+         ++left[j];
+     }
+@@ -127,7 +128,7 @@
+     for(int k=0;k<int(kept.size());++k){
+         const auto& v=variant[0][k];
+         const auto& b=kept[k];
+-        dfs(v.end,v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left);
++        dfs(v.end,v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left,0);
+     }
+     for(int j=3;j<=6;++j)cout<<left[j]<<" ";
+     for(int i=0;i<Bn;++i)cout<<visits[i]<<" ";
