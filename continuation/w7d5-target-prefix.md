@@ -20,7 +20,7 @@ The [eligibility script](eligible-w7d5-prefix.py) and [target prefix patch](w7d5
 
 For U54/E14/Q6 (necessarily S=0), the conservative table gives 780 eligible profiles, including 77 relaxed high-excess profiles. Generating the actual words takes 132,727,504 admitted prefixes and emits 2,116,749 exact spellings, in 719 actual profiles. The low-profile counts reconcile against the full cap-13 census: 2,105,564 low-excess words, and 11,185 words in 16 actual excess-14 profiles. The [bank audit](audit-w7d5-54-bank.py) checks these counts. The generated bank's SHA-256 is 8ce0fd0e79160859e928fee7a3089cb5e090404b08d2f7e7f19c0fb68f649156.
 
-The unchanged reversal-normalized path census yields 8,907 roots for each of the two long-join patterns. The [independent ordered census audit](audit-w7d5-54-census.py) reproduced all 8,907 roots. Census SHA-256: 7e1a2acb52efd707b8269ad4e43bd2da77b8d377698e0194cae30bddb0f2773d. No U54 roots have yet been searched or excluded. U53's remaining roots must still be completed.
+The unchanged reversal-normalized path census yields 8,907 roots for each of the two long-join patterns. The [independent ordered census audit](audit-w7d5-54-census.py) reproduced all 8,907 roots. Census SHA-256: 7e1a2acb52efd707b8269ad4e43bd2da77b8d377698e0194cae30bddb0f2773d. U53 is now closed by [C1014](../certificates/C1014-5901-weight-seven-five-joins-u53/STATEMENT.md). The [U54 continuation](w7d5-54-progress.md) records exact audited root coverage.
 
 The [builder](build-w7d5-54.py) reconstructs the pinned bank and census using portable C++20 and Python.
 
