@@ -1,0 +1,45 @@
+--- normal54-adaptive.cpp
++++ normal54-gapcut.cpp
+@@ -540,6 +540,34 @@
+     }
+     require(in.eof()&&!seen.empty()&&bool(out),"cut plan input/output");
+ }
++void gapCutPlan(const char* filename){
++    require(!getenv("FORK_PLAN")&&!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"cut mode exclusive");
++    const char* outname=getenv("CUT_OUT");require(outname,"cut output required");
++    ifstream in(filename);ofstream out(outname);require(bool(in)&&bool(out),"cut files");
++    set<tuple<int,int,int,int,int>> seen;
++    int p,i,z,loBound,hiBound,limit;
++    while(in>>p>>i>>z>>loBound>>hiBound>>limit){
++        require((p==0||p==1)&&0<=i&&i<int(roots.size())&&0<=z&&z<(p==0?304:52)&&0<=loBound&&loBound<hiBound&&hiBound<=int(kept.size())&&limit>0,"invalid gap cut job");
++        require(seen.emplace(p,i,z,loBound,hiBound).second,"duplicate cut job");
++        int k=roots[i],state=shapes[k].end;
++        const auto& v=shapes[k];const auto& b=kept[k];
++        vector<pair<int,int>> choices;
++        for(int j:{3,p==0?5:4})for(int t:bridge[j][state])choices.push_back({j,t});
++        require(int(choices.size())==(p==0?304:52),"cut targets");
++        int t=choices[z].second,lo=loBound,count=0;
++        auto emit=[&](int hi){require(lo<hi,"empty cut");out<<p<<" "<<i<<" "<<z<<" "<<lo<<" "<<hi<<" "<<count<<"\n";lo=hi;count=0;};
++        if(!contains(v.mask,cls[t])){
++            const auto& opts=getOptions(Bn-1,U-b.d,E-b.e,Q-b.q);
++            Mask normalized=normalizeSparse(t,v.mask);
++            auto begin=lower_bound(opts.begin(),opts.end(),loBound),end=lower_bound(begin,opts.end(),hiBound);
++            for(auto it=begin;it!=end;++it){int h=*it;if(disjoint(normalized,shapes[h].mask)){
++                ++count;if(count==limit)emit(h+1);
++            }}
++        }
++        if(lo<hiBound)emit(hiBound);
++    }
++    require(in.eof()&&!seen.empty()&&bool(out),"cut plan input/output");
++}
+ void forkRun(const char* filename,int mode=0){
+     require(pattern==-1&&!getenv("ROOT_LIST")&&!getenv("FIRST_SPLIT")&&!getenv("FIRST_PLAN")&&!getenv("BLOCK_PLAN"),"fork plan exclusive");
+     struct Job{int p,kind,budget;string list,log,out;};
+@@ -615,6 +643,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
++    if(const char* cp=getenv("GAP_CUT_PLAN")){gapCutPlan(cp);return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+     if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}

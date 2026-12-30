@@ -1,0 +1,22 @@
+--- normal54-adaptive.cpp
++++ normal54-earlyrank.cpp
+@@ -271,11 +271,18 @@
+             auto extend=[&](int k){
+                 if(blockLo>=0&&n==Bn-1&&(k<blockLo||k>=blockHi))return;
+                 if(orient&&n==1&&rankOf[k]<minRank)return;
++                const auto& b=kept[k];
++                // This is the same rank-reachability rejection at the entrance
++                // to the child. Preserve its exact visit count and budget tick,
++                // but avoid materializing a mask and copying a trace to reject it.
++                if(orient&&n>1&&maxRank[n-1][d-b.d][e-b.e][q-b.q]<minRank){
++                    if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
++                    ++visits[Bn-n];return;
++                }
+                 const auto& sh=shapes[k];Mask next=mask;
+                 for(int w=0;w<12;++w)for(uint64_t x=sh.mask[w];x;x&=x-1)
+                     add(next,invClass[t][w*64+countr_zero(x)]);
+                 auto end=states[sh.end];for(int& c:end)c=states[t][c];
+-                const auto& b=kept[k];
+                 trace.push_back({t,k});
+                 dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                 trace.pop_back();
