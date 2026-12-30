@@ -1,0 +1,54 @@
+--- literal53.cpp
++++ repeat53.cpp
+@@ -2,7 +2,7 @@
+ using namespace u24;
+ 
+ namespace {
+-constexpr int MaxU=55,MaxE=12,MaxQ=16,MaxBn=6;
++constexpr int MaxU=55,MaxE=13,MaxQ=16,MaxBn=6;
+ int U,E,Bn,Q;
+ struct Block {int d,e,q; string word;};
+ struct Shape {Mask mask; State end;};
+@@ -62,13 +62,13 @@
+     string w;
+     int total=0;
+     while(f>>d>>e>>q>>r>>c>>w){
+-        ++total;if(r)continue;
++        ++total;require(q==0&&r<=1,"q0 repeat bank");q=r;
+         if(d<=U&&e<=E&&q<=Q)bank.push_back({d,e,q,w});
+     }
+-    require(f.eof()&&total==17227,"bank census");
++    require(f.eof()&&total==223,"bank census");
+     set<array<int,3>> profiles;
+     for(auto b:bank)profiles.insert({b.d,b.e,b.q});
+-    for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
++    reachable[0][0][0][0]=true;
+     for(int n=1;n<=Bn;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q)
+         for(auto [a,b,c]:profiles)if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c]){
+             reachable[n][d][e][q]=true;
+@@ -88,14 +88,14 @@
+     for(int s=0;s<N;++s)for(const auto& b:kept){
+         int p=s;
+         Mask m{};add(m,cls[p]);
+-        auto place=[&](){require(!contains(m,cls[p]),"literal repeat");add(m,cls[p]);};
++        int repeat=0;auto place=[&](){if(contains(m,cls[p]))++repeat;else add(m,cls[p]);};
+         for(char c:b.word){
+             if(c=='A'){p=A[Right][p];place();}
+             else if(c=='B'){p=bmove[p];place();}
+             else if(c=='q'){p=qmove[p];require(contains(m,cls[p]),"q merge");}
+             else for(int i=0;i<c-'0';++i){p=O[Right][p];place();}
+         }
+-        require(sizeOf(m)==30+11*b.d-6*b.e+5*b.q,"mask size");
++        require(repeat==b.q&&sizeOf(m)==30+11*b.d-6*b.e+35*b.q,"mask size");
+         variant[s].push_back({m,p});
+     }
+ }
+@@ -103,7 +103,7 @@
+ void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left){
+     ++visits[Bn-1-n];
+     if(!n){
+-        require(d==0&&e==0&&sizeOf(mask)==30*Bn+11*U-6*E+5*(Q-q),"terminal resources");
++        require(d==0&&e==0&&q==0&&sizeOf(mask)==30*Bn+11*U-6*E+35*Q,"terminal resources");
+         return;
+     }
+     const auto& opts=options[n][d][e][q];

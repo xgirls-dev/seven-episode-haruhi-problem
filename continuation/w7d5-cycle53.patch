@@ -1,0 +1,11 @@
+--- cycle53.tmp.cpp
++++ cycle53.cpp
+@@ -157,7 +157,7 @@
+ }
+ int main(int argc,char**argv){
+     require(argc==2,"usage: bank");
+-    U=52;E=6;Q=1;Bn=6;
++    U=53;E=7;Q=0;Bn=6;
+     init();load(argv[1]);masks();
+     run({0,0,0,4,0,1,0});
+     run({0,0,0,3,2,0,0});

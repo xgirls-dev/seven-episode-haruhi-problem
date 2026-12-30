@@ -1,0 +1,35 @@
+--- corridor-blocks.cpp
++++ corridor-blocks-q0-census.cpp
+@@ -6,6 +6,7 @@
+ 
+ namespace {
+ int Q[N], B[N], cap;
++map<array<int,5>,uint64_t> profiles;
+ uint64_t prefixes, retained, marked, repeating;
+ int maxDeficit;
+ ofstream bank;
+@@ -17,6 +18,7 @@
+     e -= 1;
+     if (connector == 'q') {
+         ++q;
++        if(q>0)return;
+         ++e;
+         require(contains(m, cls[start]), "q must begin in the current class");
+     }
+@@ -42,7 +44,7 @@
+         if (x <= cap) {
+             require(sizeOf(m) == 30 + 11*u - 6*x + 5*q + 35*r, "class count");
+             int closure = A[Right][s] == 0 ? 1 : B[s] == 0 ? 2 : 0;
+-            bank << u << ' ' << x << ' ' << q << ' ' << r << ' ' << closure << ' ' << trace << '\n';
++            ++profiles[{u,x,q,r,closure}];
+             ++retained;
+             if (q || b) ++marked;
+             if (r) ++repeating;
+@@ -76,6 +78,7 @@
+     bank.open(argv[2], ios::binary);
+     require(bool(bank), "cannot open output");
+     extend(0, 0, Mask{}, 0, 5, 0, 0, 0);
++    for(const auto &[p,n]:profiles){for(int v:p)bank<<v<<' ';bank<<n<<'\n';}
+     bank.close();
+     require(bool(bank), "could not write bank");
+     cout << "cap prefixes retained marked repeating max-deficit\n"

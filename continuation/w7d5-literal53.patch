@@ -1,0 +1,11 @@
+--- literal52.cpp
++++ literal53.cpp
+@@ -65,7 +65,7 @@
+         ++total;if(r)continue;
+         if(d<=U&&e<=E&&q<=Q)bank.push_back({d,e,q,w});
+     }
+-    require(f.eof()&&total==11031549,"bank census");
++    require(f.eof()&&total==17227,"bank census");
+     set<array<int,3>> profiles;
+     for(auto b:bank)profiles.insert({b.d,b.e,b.q});
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;

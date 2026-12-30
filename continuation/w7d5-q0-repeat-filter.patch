@@ -1,0 +1,43 @@
+--- corridor-blocks-q0-census.cpp
++++ corridor-blocks-q0-repeat-filter.cpp
+@@ -6,7 +6,7 @@
+ 
+ namespace {
+ int Q[N], B[N], cap;
+-map<array<int,5>,uint64_t> profiles;
++set<array<int,3>> eligible;
+ uint64_t prefixes, retained, marked, repeating;
+ int maxDeficit;
+ ofstream bank;
+@@ -44,7 +44,7 @@
+         if (x <= cap) {
+             require(sizeOf(m) == 30 + 11*u - 6*x + 5*q + 35*r, "class count");
+             int closure = A[Right][s] == 0 ? 1 : B[s] == 0 ? 2 : 0;
+-            ++profiles[{u,x,q,r,closure}];
++            if(eligible.count({u,x,r})) bank<<u<<' '<<x<<' '<<q<<' '<<r<<' '<<closure<<' '<<trace<<'\n';
+             ++retained;
+             if (q || b) ++marked;
+             if (r) ++repeating;
+@@ -60,11 +60,12 @@
+ }
+ 
+ int main(int argc, char** argv) {
+-    if (argc != 3) {
++    if (argc != 4) {
+         cerr << "usage: blocks excess-limit output.tsv\n";
+         return 2;
+     }
+     cap = stoi(argv[1]);
++    ifstream in(argv[3]);int d,e,r;while(in>>d>>e>>r)require(eligible.insert({d,e,r}).second,"duplicate");require(in.eof()&&!eligible.empty(),"invalid eligible profiles");
+     require(0 <= cap && cap <= 20, "excess limit");
+     geometry();
+     map<State,int> index;
+@@ -78,7 +79,7 @@
+     bank.open(argv[2], ios::binary);
+     require(bool(bank), "cannot open output");
+     extend(0, 0, Mask{}, 0, 5, 0, 0, 0);
+-    for(const auto &[p,n]:profiles){for(int v:p)bank<<v<<' ';bank<<n<<'\n';}
++    
+     bank.close();
+     require(bool(bank), "could not write bank");
+     cout << "cap prefixes retained marked repeating max-deficit\n"
