@@ -1,0 +1,94 @@
+--- normal54.cpp
++++ normal54-fork.cpp
+@@ -1,5 +1,9 @@
+ #include "u24-geometry.hpp"
+ #include <chrono>
++#include <unistd.h>
++#include <sys/wait.h>
++#include <cerrno>
++#include <cstdio>
+ using namespace u24;
+ 
+ namespace {
+@@ -103,6 +107,7 @@
+             reachable[n][d][e][q]=true;break;
+         }
+     f.clear();f.seekg(0);
++    kept.reserve(total);
+     auto& groups=profileGroups;uint64_t secondTotal=0;
+     while(f>>d>>e>>q>>r>>c>>w){
+         ++secondTotal;
+@@ -168,6 +173,7 @@
+ }
+ void masks(){
+     require(states[0]==State{0,1,2,3,4,5,6},"base identity");
++    shapes.reserve(kept.size());
+     for(const auto& b:kept){
+         auto v=literal(0,b);require(0<=v.end&&v.end<N,"shape end");
+         shapes.push_back({v.mask,uint16_t(v.end)});
+@@ -486,17 +492,64 @@
+     cout<<endl;
+     require(visits[Bn-1]==0,"complete path found");
+ }
++// Linux/POSIX accelerator: share the immutable precomputed bank and
++// literal shapes through copy-on-write after initialization. Each child
++// owns its search state, options caches, output files and root budget.
++void forkRun(const char* filename){
++    require(pattern==-1&&!getenv("ROOT_LIST")&&!getenv("FIRST_SPLIT")&&!getenv("FIRST_PLAN")&&!getenv("BLOCK_PLAN"),"fork plan exclusive");
++    struct Job{int p;string list,log,out;};
++    vector<Job> jobs;set<pair<int,int>> assigned;set<string> paths;
++    ifstream plan(filename);require(bool(plan),"fork plan missing");
++    Job j;
++    while(plan>>j.p>>j.list>>j.log>>j.out){
++        require(j.p==0||j.p==1,"fork plan pattern");
++        require(j.list!=j.log&&j.list!=j.out&&j.log!=j.out,"fork plan paths");
++        require(paths.insert(j.log).second&&paths.insert(j.out).second,"duplicate output path");
++        ifstream list(j.list);require(bool(list),"fork root list missing");
++        int i,prior=-1,count=0;
++        while(list>>i){require(0<=i&&i<int(roots.size())&&prior<i,"fork root list order");require(assigned.emplace(j.p,i).second,"overlapping fork root assignment");prior=i;++count;}
++        require(list.eof()&&count>0,"empty or invalid fork root list");
++        jobs.push_back(j);
++    }
++    require(plan.eof()&&!jobs.empty()&&jobs.size()<=8,"invalid fork plan");
++    for(auto &x:jobs) require(!paths.contains(x.list),"root list collides with output");
++    vector<pid_t> children;
++    cout.flush();cerr.flush();
++    for(auto &x:jobs){
++        pid_t pid=fork();require(pid>=0,"fork failed");
++        if(pid==0){
++            require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"fork log");
++            require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"fork output");
++            require(setenv("ROOT_LIST",x.list.c_str(),1)==0,"fork root list setup");
++            pattern=x.p;low=0;high=roots.size();
++            if(pattern==0)run({0,0,0,4,0,1,0});
++            else run({0,0,0,3,2,0,0});
++            cout.flush();cerr.flush();
++            _exit(0);
++        }
++        children.push_back(pid);
++    }
++    bool ok=true;
++    for(size_t k=0;k<children.size();++k){
++        int status;pid_t r;do{r=waitpid(children[k],&status,0);}while(r<0&&errno==EINTR);
++        require(r==children[k],"waitpid failed");
++        cout<<"fork-child "<<k<<" "<<status<<endl;
++        ok=ok&&WIFEXITED(status)&&WEXITSTATUS(status)==0;
++    }
++    require(ok,"fork child failed");
++}
+ }
+ int main(int argc,char** argv){
+     require(argc==4||argc==7,"usage: check bank.tsv weight deficit [pattern low high]");
+     orient=getenv("NO_ORIENT")==nullptr;
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
+-    if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&pattern>=0,"root budget");}
++    if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&(pattern>=0||getenv("FORK_PLAN")),"root budget");}
+     U=stoi(argv[2]);int S=stoi(argv[3]);
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
++    if(const char* fp=getenv("FORK_PLAN")){forkRun(fp);return 0;}
+     if(pattern<0||pattern==0)run({0,0,0,4,0,1,0});
+     if(pattern<0||pattern==1)run({0,0,0,3,2,0,0});
+ }
