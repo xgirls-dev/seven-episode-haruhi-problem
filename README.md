@@ -23,6 +23,8 @@ The six-long-join, weight-eight branch at 5,901 plays is now fully excluded:
 
 [C1010](certificates/C1010-5901-weight-seven-five-joins-u44/STATEMENT.md) and [C1011](certificates/C1011-5901-weight-seven-five-joins-u46-u50/STATEMENT.md) reduce the weight-seven five-long-join family at 5,901 to deficits 51–60. The most recent certificate checks both join patterns for every resource-surviving cycle/path case at deficits 46–50, with a full uncapped standalone replay. The unrestricted interval remains 5,901–5,905.
 
+[C1012](certificates/C1012-5901-weight-seven-five-joins-u51/STATEMENT.md) excludes deficit 51 in the same five-long-join family. All 3,878 normalized root-pattern pairs are complete, and the additional short-cycle case is excluded by literal replay. Deficits 52–60 remain for this family.
+
 ## Verified work
 
 | Result | Scope | Evidence |
