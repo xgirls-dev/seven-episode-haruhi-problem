@@ -1,0 +1,72 @@
+--- normal53firstmemo.cpp
++++ normal53prefix.cpp
+@@ -22,6 +22,9 @@
+ uint16_t invClass[N][C];
+ vector<Mask> common[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
+ vector<Mask> coarse[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
++struct PrefixNode {Mask mask;int lo,hi,after;};
++map<array<int,4>,vector<PrefixNode>> prefixTrees;
++
+ bool ready[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ vector<int> bridge[7][N];
+ int ids[117649];
+@@ -186,6 +189,31 @@
+     }
+ }
+ 
++int buildPrefix(vector<PrefixNode>& nodes,const vector<int>& opts,int lo,int hi,size_t prefix){
++    int id=nodes.size();nodes.push_back({{},lo,hi,0});
++    Mask m=shapes[opts[lo]].mask;
++    bool divided=false;
++    if(hi-lo>16){
++        // The bank is traversed in prefix order. Splitting by consecutive
++        // runs is safe even without that property: every index belongs
++        // to exactly one child, and each intersection is computed literally.
++        const auto& first=kept[opts[lo]].word;const auto& last=kept[opts[hi-1]].word;
++        while(prefix<first.size()&&prefix<last.size()&&first[prefix]==last[prefix])++prefix;
++        auto symbol=[&](int i){const auto& w=kept[opts[i]].word;return prefix<w.size()?w[prefix]:'\0';};
++        int end=lo+1;while(end<hi&&symbol(end)==symbol(lo))++end;
++        if(end<hi){
++            divided=true;m.fill(~uint64_t(0));
++            for(int start=lo;start<hi;start=end){
++                end=start+1;while(end<hi&&symbol(end)==symbol(start))++end;
++                int child=buildPrefix(nodes,opts,start,end,prefix+1);
++                for(int w=0;w<12;++w)m[w]&=nodes[child].mask[w];
++            }
++        }
++    }
++    if(!divided)for(int i=lo+1;i<hi;++i)
++        for(int w=0;w<12;++w)m[w]&=shapes[opts[i]].mask[w];
++    nodes[id].mask=m;nodes[id].after=nodes.size();return id;
++}
+ void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left){
+     if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
+     ++visits[Bn-1-n];
+@@ -239,6 +267,19 @@
+                 Mask normalized{};
+                 for(int w=0;w<12;++w)for(uint64_t x=mask[w];x;x&=x-1)
+                      add(normalized,normalize[t][w*64+countr_zero(x)]);
++                if(opts.size()>=512){
++                    auto [it,inserted]=prefixTrees.try_emplace({n,d,e,q});
++                    auto& nodes=it->second;
++                    if(inserted)buildPrefix(nodes,opts,0,opts.size(),0);
++                    for(int z=0;z<int(nodes.size());){
++                        const auto& node=nodes[z];
++                        if(!disjoint(normalized,node.mask)){z=node.after;continue;}
++                        if(node.after==z+1)
++                            for(int i=node.lo;i<node.hi;++i)
++                                if(disjoint(normalized,shapes[opts[i]].mask))extend(opts[i]);
++                        ++z;
++                    }
++                }else{
+                 auto& groups=common[n][d][e][q];
+                 auto& large=coarse[n][d][e][q];
+                 if(!ready[n][d][e][q]){
+@@ -264,6 +305,7 @@
+                             if(disjoint(normalized,shapes[opts[k]].mask))extend(opts[k]);
+                     }
+                 }
++                }
+             }
+             if(reuse){
+                 array<uint64_t,MaxBn> delta{};

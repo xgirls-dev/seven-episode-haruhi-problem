@@ -1,0 +1,52 @@
+--- corridor-blocks-profiles.cpp
++++ corridor-blocks-target-prefix.cpp
+@@ -10,7 +10,7 @@
+ int maxDeficit;
+ bool profilesOnly=false, filter=false;
+ uint64_t profiles[100][21][21]{}, emitted=0;
+-bool eligible[100][21][21]{};
++bool eligible[100][21][21]{},allowed[100][26][21]{};
+ ofstream bank;
+ string trace;
+ 
+@@ -38,6 +38,8 @@
+         int u = d + 5 - length;
+         int x = e + 2*(5-length);
+         if (x > limit) continue;
++        require(u>=0&&u<100&&x>=0&&x<=25,"prefix range");
++        if(!allowed[u][x][q])continue;
+         ++prefixes;
+         require(x >= 0, "negative excess");
+         trace += char('0'+length);
+@@ -65,13 +67,13 @@
+ }
+ 
+ int main(int argc, char** argv) {
+-    if (argc != 4 && argc != 5) {
+-        cerr << "usage: blocks excess-limit output.tsv q-limit [profiles|eligible-profile-file]\n";
++    if (argc != 6) {
++        cerr << "usage: blocks excess-limit output.tsv q-limit eligible-profile-file allowed-prefix-file\n";
+         return 2;
+     }
+     cap = stoi(argv[1]);
+     qcap=stoi(argv[3]); require(qcap>=0 && qcap<=20,"q limit");
+-    if(argc==5){
++    if(argc==6){
+         profilesOnly=string(argv[4])=="profiles";
+         if(!profilesOnly){
+             filter=true;ifstream in(argv[4]);require(bool(in),"missing eligible profiles file");
+@@ -83,6 +85,14 @@
+         }
+     }
+     require(0 <= cap && cap <= 20, "excess limit");
++    ifstream allow(argv[5]);require(bool(allow),"missing allowed prefixes");
++    int d,e,q;while(allow>>d>>e>>q){
++        require(0<=d&&d<100&&0<=e&&e<=cap+5&&0<=q&&q<=qcap&&!allowed[d][e][q],"bad allowed prefix");
++        allowed[d][e][q]=true;
++    }
++    require(allow.eof(),"bad prefix file");
++    for(d=0;d<100;++d)for(e=0;e<=cap;++e)for(q=0;q<=qcap;++q)
++        require(!eligible[d][e][q]||allowed[d][e][q],"eligible prefix missing");
+     geometry();
+     map<State,int> index;
+     for (int i = 0; i < N; ++i) index[states[i]] = i;

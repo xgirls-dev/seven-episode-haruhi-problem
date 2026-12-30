@@ -1,0 +1,20 @@
+--- normal53prefix.cpp
++++ normal54prefix.cpp
+@@ -96,7 +96,7 @@
+         ++total;
+         if(!r&&d<=U&&e<=E&&q<=Q)profiles.insert({d,e,q});
+     }
+-    require(f.eof()&&total==660263,"bank census");
++    require(f.eof()&&total==2116749,"bank census");
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
+     for(int n=1;n<=Bn;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q)
+         for(auto [a,b,c]:profiles)if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c]){
+@@ -401,7 +401,7 @@
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
+     if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&pattern>=0,"root budget");}
+     U=stoi(argv[2]);int S=stoi(argv[3]);
+-    require(53<=U&&U<=53&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
++    require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
+     if(pattern<0||pattern==0)run({0,0,0,4,0,1,0});
