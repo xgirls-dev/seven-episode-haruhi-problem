@@ -1,0 +1,20 @@
+--- check-w7d5-literal-small.cpp
++++ check-w7d5-literal51.cpp
+@@ -2,7 +2,7 @@
+ using namespace u24;
+ 
+ namespace {
+-constexpr int MaxU=55,MaxE=10,MaxQ=16,MaxBn=6;
++constexpr int MaxU=55,MaxE=11,MaxQ=16,MaxBn=6;
+ int U,E,Bn,Q;
+ struct Block {int d,e,q; string word;};
+ struct Shape {Mask mask; State end;};
+@@ -65,7 +65,7 @@
+         ++total;if(r)continue;
+         if(d<=U&&e<=E&&q<=Q)bank.push_back({d,e,q,w});
+     }
+-    require(f.eof()&&total==1180617,"bank census");
++    require(f.eof()&&total==3641065,"bank census");
+     set<array<int,3>> profiles;
+     for(auto b:bank)profiles.insert({b.d,b.e,b.q});
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
