@@ -1,0 +1,45 @@
+--- check-paths-eligible60.cpp
++++ check-w7d5-normal.cpp
+@@ -3,7 +3,7 @@
+ using namespace u24;
+ 
+ namespace {
+-constexpr int MaxU=60,MaxE=15,MaxQ=7,MaxBn=6;
++constexpr int MaxU=60,MaxE=15,MaxQ=16,MaxBn=6;
+ int U,E,Bn,Q;
+ bool orient=true,census=false;
+ vector<int> roots,rankOf;
+@@ -89,7 +89,7 @@
+         ++total;
+         if(!r&&d<=U&&e<=E&&q<=Q)profiles.insert({d,e,q});
+     }
+-    require(f.eof()&&total==(U==60?289315:U==59?181547:72773),"bank census");
++    require(f.eof()&&total==1180617,"bank census");
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
+     for(int n=1;n<=Bn;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q)
+         for(auto [a,b,c]:profiles)if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c]){
+@@ -276,19 +276,10 @@
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
+     if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&pattern>=0,"root budget");}
+-    const string w=argv[2];
+-    U=stoi(argv[3]);E=U-45;
+-    if(w=="7"){require(U>=58&&U<=60,"weight-seven deficit");Bn=5;Q=60-U;}
+-    else if(w=="8"){require(U>=53&&U<=54,"weight-eight deficit");Bn=6;Q=54-U;}
+-    else require(false,"weight");
++    U=stoi(argv[2]);int S=stoi(argv[3]);
++    require(46<=U&&U<=50&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
++    E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
+-    if(w=="7"){
+-        if(pattern<0||pattern==0)run({0,0,0,3,0,0,1});
+-        if(pattern<0||pattern==1)run({0,0,0,2,1,1,0});
+-        if(pattern<0||pattern==2)run({0,0,0,1,3,0,0});
+-    }else{
+-        run({0,0,0,4,0,0,1});
+-        run({0,0,0,3,1,1,0});
+-        run({0,0,0,2,3,0,0});
+-    }
++    if(pattern<0||pattern==0)run({0,0,0,4,0,1,0});
++    if(pattern<0||pattern==1)run({0,0,0,3,2,0,0});
+ }
