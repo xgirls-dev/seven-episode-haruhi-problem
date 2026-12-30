@@ -1,0 +1,90 @@
+--- normal54-fork-cuts.cpp
++++ normal54-fork-mixed.cpp
+@@ -506,7 +506,7 @@
+ // Optional scheduling helper. Partition the full second-block offset
+ // domain by a bounded count of exact root/target-compatible extensions.
+ void cutPlan(const char* filename){
+-    require(!getenv("FORK_PLAN")&&!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN"),"cut mode exclusive");
++    require(!getenv("FORK_PLAN")&&!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"cut mode exclusive");
+     const char* outname=getenv("CUT_OUT");require(outname,"cut output required");
+     ifstream in(filename);ofstream out(outname);require(bool(in)&&bool(out),"cut files");
+     set<tuple<int,int,int>> seen;
+@@ -534,11 +534,14 @@
+ }
+ void forkRun(const char* filename,int mode=0){
+     require(pattern==-1&&!getenv("ROOT_LIST")&&!getenv("FIRST_SPLIT")&&!getenv("FIRST_PLAN")&&!getenv("BLOCK_PLAN"),"fork plan exclusive");
+-    struct Job{int p;string list,log,out;};
++    struct Job{int p,kind,budget;string list,log,out;};
+     vector<Job> jobs;set<tuple<int,int,int,int,int>> assigned;set<string> paths;
+     ifstream plan(filename);require(bool(plan),"fork plan missing");
+     Job j;
+-    while(plan>>j.p>>j.list>>j.log>>j.out){
++    while(plan>>j.p){
++        if(mode==3)require(bool(plan>>j.kind>>j.budget)&&0<=j.kind&&j.kind<=2&&j.budget>=0,"mixed job mode/budget");
++        else {j.kind=mode;j.budget=rootSeconds;}
++        require(bool(plan>>j.list>>j.log>>j.out),"fork child paths");
+         require(j.p==0||j.p==1,"fork plan pattern");
+         require(j.list!=j.log&&j.list!=j.out&&j.log!=j.out,"fork plan paths");
+         require(paths.insert(j.log).second&&paths.insert(j.out).second,"duplicate output path");
+@@ -546,21 +549,24 @@
+         int i,z=-1,lo=0,hi=0,count=0;
+         array<int,4> prior{-1,-1,0,0};
+         while(list>>i){
+-            if(mode>=1)require(bool(list>>z)&&0<=z&&z<(j.p==0?304:52),"fork shard ordinal");
+-            if(mode==2)require(bool(list>>lo>>hi)&&0<=lo&&lo<hi&&hi<=int(kept.size()),"fork block interval");
++            if(j.kind>=1)require(bool(list>>z)&&0<=z&&z<(j.p==0?304:52),"fork shard ordinal");
++            if(j.kind==2)require(bool(list>>lo>>hi)&&0<=lo&&lo<hi&&hi<=int(kept.size()),"fork block interval");
+             array<int,4> next{i,z,lo,hi};
+             require(0<=i&&i<int(roots.size())&&prior<next,"fork plan order");
+-            if(mode==2&&prior[0]==i&&prior[1]==z)require(prior[3]<=lo,"child interval overlap");
++            if(j.kind==2&&prior[0]==i&&prior[1]==z)require(prior[3]<=lo,"child interval overlap");
+             require(assigned.emplace(j.p,i,z,lo,hi).second,"duplicate fork assignment");prior=next;++count;
+         }
+         require(list.eof()&&count>0,"empty or invalid fork root list");
+         jobs.push_back(j);
+     }
+     require(plan.eof()&&!jobs.empty()&&jobs.size()<=8,"invalid fork plan");
+-    if(mode==2){
++    {
+         int prevP=-1,prevI=-1,prevZ=-1,prevHi=0;
+         for(auto [p,i,z,a,b]:assigned){
+-            if(p==prevP&&i==prevI&&z==prevZ)require(prevHi<=a,"cross-child interval overlap");
++            if(p==prevP&&i==prevI){
++                require(prevZ>=0&&z>=0,"root overlaps child shard/interval");
++                if(z==prevZ)require(prevHi>0&&b>0&&prevHi<=a,"shard or interval overlap");
++            }
+             prevP=p;prevI=i;prevZ=z;prevHi=b;
+         }
+     }
+@@ -572,8 +578,8 @@
+         if(pid==0){
+             require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"fork log");
+             require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"fork output");
+-            require(setenv(mode==2?"BLOCK_PLAN":mode==1?"FIRST_PLAN":"ROOT_LIST",x.list.c_str(),1)==0,"fork child plan setup");
+-            pattern=x.p;low=0;high=roots.size();
++            require(setenv(x.kind==2?"BLOCK_PLAN":x.kind==1?"FIRST_PLAN":"ROOT_LIST",x.list.c_str(),1)==0,"fork child plan setup");
++            pattern=x.p;low=0;high=roots.size();rootSeconds=x.budget;
+             if(pattern==0)run({0,0,0,4,0,1,0});
+             else run({0,0,0,3,2,0,0});
+             cout.flush();cerr.flush();
+@@ -596,15 +602,16 @@
+     orient=getenv("NO_ORIENT")==nullptr;
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
+-    if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&(pattern>=0||getenv("FORK_PLAN")||getenv("FORK_SHARD_PLAN")||getenv("FORK_BLOCK_PLAN")),"root budget");}
++    if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&(pattern>=0||getenv("FORK_PLAN")||getenv("FORK_SHARD_PLAN")||getenv("FORK_BLOCK_PLAN")||getenv("FORK_MIXED_PLAN")),"root budget");}
+     U=stoi(argv[2]);int S=stoi(argv[3]);
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+-    if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+-    if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
+-    if(const char* fp=getenv("FORK_BLOCK_PLAN")){forkRun(fp,2);return 0;}
++    if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
++    if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
++    if(const char* fp=getenv("FORK_BLOCK_PLAN")){require(!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,2);return 0;}
++    if(const char* fp=getenv("FORK_MIXED_PLAN")){forkRun(fp,3);return 0;}
+     if(pattern<0||pattern==0)run({0,0,0,4,0,1,0});
+     if(pattern<0||pattern==1)run({0,0,0,3,2,0,0});
+ }

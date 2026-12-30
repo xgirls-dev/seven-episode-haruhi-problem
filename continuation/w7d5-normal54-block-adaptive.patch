@@ -1,0 +1,35 @@
+--- normal54-fork-mixed.cpp
++++ normal54-fork-adaptive.cpp
+@@ -3,6 +3,7 @@
+ #include <unistd.h>
+ #include <sys/wait.h>
+ #include <cerrno>
++#include <deque>
+ #include <cstdio>
+ using namespace u24;
+ 
+@@ -440,7 +441,10 @@
+     }
+     require(in.eof()&&!plan.empty(),"empty or invalid block plan");
+     int lastRoot=-1;vector<pair<int,int>> choices;
+-    for(auto [i,z,a,b]:plan){
++    bool adaptive=getenv("ADAPTIVE_BLOCK")!=nullptr;
++    deque<array<int,4>> queue(plan.begin(),plan.end());
++    while(!queue.empty()){
++        auto [i,z,a,b]=queue.front();queue.pop_front();
+         const int k=roots[i],state=shapes[k].end;
+         const auto& block=kept[k];const auto& v=shapes[k];
+         minRank=orient?rankOf[k]:0;
+@@ -457,7 +461,11 @@
+         auto emit=[&](string label){cerr<<"block-"<<label<<" "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT<<" "<<blockLo<<" "<<blockHi;};
+         emit("start");cerr<<endl;
+         try{dfs(state,v.mask,Bn-1,U-block.d,E-block.e,Q-block.q,left);}
+-        catch(const RootBudget&){trace.clear();emit("skip");cerr<<endl;continue;}
++        catch(const RootBudget&){
++            trace.clear();emit("skip");cerr<<endl;
++            if(adaptive&&b-a>1){int mid=a+(b-a)/2;queue.push_back({i,z,a,mid});queue.push_back({i,z,mid,b});}
++            continue;
++        }
+         emit("done");
+         for(int z=0;z<Bn;++z)cerr<<" "<<visits[z];
+         cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"block slice visits");
