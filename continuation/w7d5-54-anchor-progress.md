@@ -7,11 +7,11 @@ The [minimum-profile normalization](w7d5-min-anchor.md) gives 165 anchors × thr
 | Pattern | Position | Exact | Total | Depth 2 | Depth 3 | Depth 4 | Depth 5 | Complete paths |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 0–2 | 0 | 495 | 0 | 0 | 0 | 0 | 0 |
-| 1 | 0 | 101 | 165 | 341,154 | 4,265,175 | 842,406 | 366 | 0 |
-| 1 | 1 | 102 | 165 | 440,270 | 2,715,984 | 569,851 | 112 | 0 |
-| 1 | 2 | 99 | 165 | 154,372 | 1,512,398 | 126,826 | 11 | 0 |
+| 1 | 0 | 105 | 165 | 576,373 | 8,244,831 | 2,023,538 | 733 | 0 |
+| 1 | 1 | 107 | 165 | 721,749 | 6,817,449 | 1,500,948 | 429 | 0 |
+| 1 | 2 | 101 | 165 | 358,664 | 4,940,083 | 726,216 | 247 | 0 |
 
-302 of 990 exact; 193 pattern-1 hypotheses remain and no complete path has been found. Capped/interrupted hypotheses are not credited. Ledger SHA-256 `fadd4f795036c8f3465a265fca648a34d622312ff50a1c36157642b0fda3deec`; full anchor census SHA-256 `2e0e7418f8b6d2cdd26d74d36d3fb8e2972d7c9b12902bc6062e62264a68255a`. The [range auditor](audit-w7d5-anchor-run.py) verifies every completed row and its exact ordered census offset.
+313 of 990 exact; 182 pattern-1 hypotheses remain and no complete path has been found. Capped/interrupted hypotheses are not credited. Ledger SHA-256 `6e15d22a049885ac1fce2b3e92ee64ebc25178909cc531c2291c12d62f16bd46`; full anchor census SHA-256 `2e0e7418f8b6d2cdd26d74d36d3fb8e2972d7c9b12902bc6062e62264a68255a`. The [range auditor](audit-w7d5-anchor-run.py) verifies every completed row and its exact ordered census offset.
 
 ## Optional literal anchor partitions
 
@@ -31,7 +31,7 @@ The [independent anchor geometry](w7d5_anchor_first_geometry.py) reconstructs ea
 
 Controls: U53 pattern 0 position 0 anchor 12 has 304 literal targets grouped into 152 representatives; their completed depth vectors reproduce (1,8184,3632,4,0,0) exactly. Literal targets 0 and 5 independently reproduce (1,9,202,0,0,0). U53 anchor 21 and interior anchor 75 were also checked against every previously completed literal row, including the 24 analytically blocked targets of anchor 75.
 
-For the U54 subset of 48 pattern-1 hypotheses, [selected anchors](w7d5-54-anchor-selected.txt) and [exact representative ledger](w7d5-54-anchor-reps.tsv) record 1,437 of 1,802 representatives, completing 23 anchor hypotheses (already included in the 302 above). The remaining 365 representative searches are open; none is counted as a complete hypothesis. SHA-256 of the selected list `c673e52dccf4401e65259ba6cc377c9bd24b987c73cdaf5a82135c536d631d30`; representative ledger `dd4489772160288aa7f1f6ce2622a9d10ccffb6ebfdc15aa6371247fd13b9107`.
+For the U54 subset of 48 pattern-1 hypotheses, [selected anchors](w7d5-54-anchor-selected.txt) and [exact representative ledger](w7d5-54-anchor-reps.tsv) record 1,506 of 1,802 representatives, completing 34 anchor hypotheses (already included in the 313 above). The remaining 296 representative searches are open; none is counted as a complete hypothesis. SHA-256 of the selected list `c673e52dccf4401e65259ba6cc377c9bd24b987c73cdaf5a82135c536d631d30`; representative ledger `2d9d8b1b3de75b8b46b40e87eb39fa04e0e8bfc0c691a5935b7c30d2e5d2d19b`.
 
 Reconstruct exact missing work:
 ```sh
@@ -42,7 +42,7 @@ The optional [anchor cut patch](w7d5-anchor-cut.patch), applied after the litera
 
 ## Gap-free anchor interval evidence
 
-The [anchor interval merger](merge-w7d5-anchor-blocks.py) independently validates literal representative geometry, rejects overlaps, and reconstructs a complete representative row only when the entire offset domain is covered. Its two-interval U53 control exactly reproduces the prior anchor75 shard0 vector. The U54 [selected block targets](w7d5-54-anchor-block-targets.txt) and [interval ledger](w7d5-54-anchor-block-intervals.tsv) contain 827 exact intervals over 60 representatives, with 113,112,848 of 127,004,940 offset slots covered. 52 of 60 targets are complete and already included in the representative ledger; eight interval gaps remain. The interval count and representative count are not additional anchor exclusions. SHA-256: targets `d715a9126565268e9bc562cec119fb2d02ee423c6e2c0fc5537263a29d1dba23`; intervals `fad62dc398be2b23e85ac1e1297e0bfc4e246b81dc3bb9f126536160204dfc74`.
+The [anchor interval merger](merge-w7d5-anchor-blocks.py) independently validates literal representative geometry, rejects overlaps, and reconstructs a complete representative row only when the entire offset domain is covered. Its two-interval U53 control exactly reproduces the prior anchor75 shard0 vector. The U54 [selected block targets](w7d5-54-anchor-block-targets.txt) and [interval ledger](w7d5-54-anchor-block-intervals.tsv) contain 2,229 exact intervals over 159 representatives, with 263,102,099 of 336,563,091 offset slots covered. 121 of 159 targets are complete and already included in the representative ledger; 108 interval gaps remain. The interval count and representative count are not additional anchor exclusions. SHA-256: targets `354ce0b0d37122199020a8c1198bd8bd3041dee7709b886fc51f689747a07ef5`; intervals `2df857295b72f790b2f7b8227bd263af98661d28568b6bbbf23149a3f2db01e6`.
 
 Reconstruct the missing offsets:
 ```sh
