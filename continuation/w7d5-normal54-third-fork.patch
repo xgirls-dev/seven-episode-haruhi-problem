@@ -1,0 +1,47 @@
+--- normal54-third.cpp
++++ normal54-third-fork.cpp
+@@ -519,6 +519,36 @@
+         require(visits[0]==1&&visits[1]==1&&visits[Bn-1]==0,"third slice visits");
+     }
+ }
++// Share one immutable initialized bank across independently audited third-slice jobs.
++void thirdFork(const char* filename){
++    require(pattern==-1,"third fork pattern");
++    struct Job{int p,budget;string list,log,out;};vector<Job> jobs;set<string> destinations;
++    set<tuple<int,int,int,int,int,int,int>> all;ifstream in(filename);require(bool(in),"third fork plan");
++    Job j;
++    while(in>>j.p>>j.budget>>j.list>>j.log>>j.out){
++        require((j.p==0||j.p==1)&&j.budget>=0,"third fork job");
++        require(destinations.insert(j.log).second&&destinations.insert(j.out).second,"third fork paths");
++        ifstream f(j.list);require(bool(f),"third fork list");int i,z,k2,z2,a,b,n=0;
++        while(f>>i>>z>>k2>>z2>>a>>b){
++            require(0<=i&&i<int(roots.size())&&0<=z&&z<(j.p?52:304)&&0<=k2&&k2<int(kept.size())&&z2>=0&&0<=a&&a<b&&b<=int(kept.size()),"third fork assignment");
++            require(all.emplace(j.p,i,z,k2,z2,a,b).second,"third fork duplicate");++n;
++        }
++        require(f.eof()&&n>0,"third fork empty child");jobs.push_back(j);
++    }
++    require(in.eof()&&!jobs.empty()&&jobs.size()<=8,"third fork malformed");
++    for(auto& j:jobs)require(!destinations.contains(j.list),"third fork path conflict");
++    tuple<int,int,int,int,int> key{-1,-1,-1,-1,-1};int last=0;
++    for(auto [p,i,z,k2,z2,a,b]:all){auto k=make_tuple(p,i,z,k2,z2);if(k==key)require(last<=a,"third fork overlap");key=k;last=b;}
++    cout.flush();cerr.flush();vector<pid_t> children;
++    for(auto &j:jobs){
++        pid_t pid=fork();require(pid>=0,"third fork error");
++        if(!pid){require(freopen(j.log.c_str(),"w",stderr)&&freopen(j.out.c_str(),"w",stdout),"third fork files");pattern=j.p;rootSeconds=j.budget;thirdPlan(j.list.c_str());cout.flush();cerr.flush();_exit(0);}
++        children.push_back(pid);
++    }
++    bool ok=true;
++    for(size_t i=0;i<children.size();++i){int status;pid_t got;do{got=waitpid(children[i],&status,0);}while(got<0&&errno==EINTR);require(got==children[i],"third child wait");cout<<"third-child "<<i<<" "<<status<<endl;ok=ok&&WIFEXITED(status)&&WEXITSTATUS(status)==0;}
++    require(ok,"third child failed");
++}
+ void run(array<int,7> left){
+     if(const char* plan=getenv("BLOCK_PLAN")){blockPlanRun(left,plan);return;}
+     if(const char* plan=getenv("FIRST_PLAN")){planRun(left,plan);return;}
+@@ -663,6 +693,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
++    if(const char* tp=getenv("THIRD_FORK_PLAN")){thirdFork(tp);return 0;}
+     if(const char* tp=getenv("THIRD_PLAN")){thirdPlan(tp);return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
