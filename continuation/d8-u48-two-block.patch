@@ -1,0 +1,39 @@
+--- second-u48-common-first.cpp	2026-12-29 20:47:56.382898840 -0600
++++ second-u48-two-block.cpp	2026-12-29 20:47:56.403326761 -0600
+@@ -454,12 +454,21 @@
+     const char* parallel=getenv("SECOND_PARALLEL");
+     int workerIdentity=-1;
+     const char* commonFirst=getenv("NESTED_COMMON_FIRST");
++    const char* alternateBlockPlan=getenv("THIRD_BLOCK_PARALLEL_PLAN_ALT");
++    const char* alternateBlockWorker=getenv("THIRD_BLOCK_PARALLEL_KEY_ALT");
++    require(bool(alternateBlockPlan)==bool(alternateBlockWorker),"alternate block requires plan and key");
++    if(alternateBlockPlan){
++        require(parallel && commonFirst && getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
++                getenv("THIRD_BLOCK_PARALLEL_KEY") && !getenv("THIRD_PARALLEL_PLAN") &&
++                stoi(getenv("THIRD_BLOCK_PARALLEL_KEY"))!=stoi(alternateBlockWorker),
++                "two block plans require distinct common-first workers");
++    }
+     if(commonFirst){
+-        require(parallel && getenv("THIRD_PARALLEL_PLAN") && getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
+-                getenv("THIRD_PARALLEL_KEY") && getenv("THIRD_BLOCK_PARALLEL_KEY") &&
+-                stoi(getenv("THIRD_PARALLEL_KEY"))!=stoi(getenv("THIRD_BLOCK_PARALLEL_KEY")) &&
+-                0<=stoi(commonFirst) && stoi(commonFirst)<8,
+-                "common first requires distinct mixed nested workers");
++        bool mixed=getenv("THIRD_PARALLEL_PLAN") && getenv("THIRD_BLOCK_PARALLEL_PLAN") &&
++                   getenv("THIRD_PARALLEL_KEY") && getenv("THIRD_BLOCK_PARALLEL_KEY") &&
++                   stoi(getenv("THIRD_PARALLEL_KEY"))!=stoi(getenv("THIRD_BLOCK_PARALLEL_KEY"));
++        require(parallel && (mixed || alternateBlockPlan) && 0<=stoi(commonFirst) && stoi(commonFirst)<8,
++                "common first requires distinct nested workers");
+     }
+     string parallelSeries,parallelPrefix;
+     ofstream parallelOut,parallelErr;
+@@ -592,6 +601,9 @@
+     const char* blockPlan=getenv("THIRD_BLOCK_PARALLEL_PLAN");
+     const char* blockWorker=getenv("THIRD_BLOCK_PARALLEL_KEY");
+     require(bool(blockPlan)==bool(blockWorker),"third-block worker requires plan and key");
++    if(alternateBlockPlan && workerIdentity==stoi(alternateBlockWorker)){
++        blockPlan=alternateBlockPlan;blockWorker=alternateBlockWorker;
++    }
+     if(blockPlan && parallel && workerIdentity==stoi(blockWorker)){
+         require(firstType==3&&firstB==firstA+1&&secondBudget,"invalid third-block worker");
+         ifstream plan(blockPlan);require(bool(plan),"missing third-block plan");
