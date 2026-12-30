@@ -1,0 +1,151 @@
+--- check-paths.cpp
++++ check-paths-normal.cpp
+@@ -2,13 +2,16 @@
+ using namespace u24;
+ 
+ namespace {
+-constexpr int MaxU=55,MaxE=10,MaxQ=7,MaxBn=6;
++constexpr int MaxU=57,MaxE=12,MaxQ=7,MaxBn=6;
+ int U,E,Bn,Q;
+ struct Block {int d,e,q; string word;};
+-struct Shape {Mask mask; State end;};
++struct Shape {Mask mask; State end; vector<uint16_t> classes;};
+ struct Variant {Mask mask; int end;};
+ vector<Block> bank,kept;
+-vector<Variant> variant[N];
++vector<Shape> shapes;
++uint16_t invClass[N][C];
++vector<Mask> common[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
++bool ready[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ vector<int> bridge[7][N];
+ int ids[117649];
+ vector<int> options[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
+@@ -65,7 +68,7 @@
+         ++total;if(r)continue;
+         if(d<=U&&e<=E&&q<=Q)bank.push_back({d,e,q,w});
+     }
+-    require(f.eof()&&total==1180617,"bank census");
++    require(f.eof()&&total==11031549,"bank census");
+     set<array<int,3>> profiles;
+     for(auto b:bank)profiles.insert({b.d,b.e,b.q});
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
+@@ -84,19 +87,38 @@
+         }
+ }
+ 
++Variant literal(int s,const Block& b){
++    int p=s;Mask m{};add(m,cls[p]);
++    auto place=[&](){require(!contains(m,cls[p]),"literal repeat");add(m,cls[p]);};
++    for(char c:b.word){
++        if(c=='A'){p=A[Right][p];place();}
++        else if(c=='B'){p=bmove[p];place();}
++        else if(c=='q'){p=qmove[p];require(contains(m,cls[p]),"q merge");}
++        else for(int i=0;i<c-'0';++i){p=O[Right][p];place();}
++    }
++    require(sizeOf(m)==30+11*b.d-6*b.e+5*b.q,"mask size");
++    return {m,p};
++}
+ void masks(){
+-    for(int s=0;s<N;++s)for(const auto& b:kept){
+-        int p=s;
+-        Mask m{};add(m,cls[p]);
+-        auto place=[&](){require(!contains(m,cls[p]),"literal repeat");add(m,cls[p]);};
+-        for(char c:b.word){
+-            if(c=='A'){p=A[Right][p];place();}
+-            else if(c=='B'){p=bmove[p];place();}
+-            else if(c=='q'){p=qmove[p];require(contains(m,cls[p]),"q merge");}
+-            else for(int i=0;i<c-'0';++i){p=O[Right][p];place();}
++    require(states[0]==State{0,1,2,3,4,5,6},"base identity");
++    for(const auto& b:kept){
++        auto v=literal(0,b);Shape sh{v.mask,states[v.end],{}};
++        for(int w=0;w<12;++w)for(uint64_t x=v.mask[w];x;x&=x-1)
++            sh.classes.push_back(w*64+countr_zero(x));
++        shapes.push_back(move(sh));
++    }
++    for(int s=0;s<N;++s){
++        array<bool,C> seen{};
++        for(int c=0;c<C;++c){
++            int j=normalize[s][c];require(j<C&&!seen[j],"not bijective");
++            seen[j]=true; invClass[s][j]=c;
++        }
++        if(s%433==0)for(int k=0;k<int(kept.size());k+=41){
++            auto v=literal(s,kept[k]);auto& sh=shapes[k];Mask m{};
++            for(int c:sh.classes)add(m,invClass[s][c]);
++            auto end=sh.end;for(int& c:end)c=states[s][c];
++            require(v.mask==m&&v.end==ids[code(end)],"relabel mismatch");
+         }
+-        require(sizeOf(m)==30+11*b.d-6*b.e+5*b.q,"mask size");
+-        variant[s].push_back({m,p});
+     }
+ }
+ 
+@@ -110,13 +132,41 @@
+     if(opts.empty())return;
+     for(int j=3;j<=6;++j)if(left[j]){
+         --left[j];
+-        for(int t:bridge[j][state])for(int k:opts){
+-            const auto& v=variant[t][k];
+-            if(!disjoint(mask,v.mask))continue;
+-            Mask next{};
+-            for(int w=0;w<12;++w)next[w]=mask[w]|v.mask[w];
+-            const auto& b=kept[k];
+-            dfs(v.end,next,n-1,d-b.d,e-b.e,q-b.q,left);
++        for(int t:bridge[j][state]){
++            if(contains(mask,cls[t]))continue;
++            auto extend=[&](int k){
++                const auto& sh=shapes[k];Mask next=mask;
++                for(int c:sh.classes)add(next,invClass[t][c]);
++                auto end=sh.end;for(int& c:end)c=states[t][c];
++                const auto& b=kept[k];
++                dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
++            };
++            if(opts.size()<=48){
++                for(int k:opts){
++                    bool hit=false;
++                    for(int c:shapes[k].classes)if(contains(mask,invClass[t][c])){hit=true;break;}
++                    if(!hit)extend(k);
++                }
++            }else{
++                Mask normalized{};
++                for(int w=0;w<12;++w)for(uint64_t x=mask[w];x;x&=x-1)
++                     add(normalized,normalize[t][w*64+countr_zero(x)]);
++                auto& groups=common[n][d][e][q];
++                if(!ready[n][d][e][q]){
++                    ready[n][d][e][q]=true;
++                    for(int i=0;i<int(opts.size());i+=16){
++                        Mask m=shapes[opts[i]].mask;
++                        for(int k=i+1;k<min(int(opts.size()),i+16);++k)
++                            for(int w=0;w<12;++w)m[w]&=shapes[opts[k]].mask[w];
++                        groups.push_back(m);
++                    }
++                }
++                for(int i=0;i<int(opts.size());i+=16){
++                    if(!disjoint(normalized,groups[i/16]))continue;
++                    for(int k=i;k<min(int(opts.size()),i+16);++k)
++                        if(disjoint(normalized,shapes[opts[k]].mask))extend(opts[k]);
++                }
++            }
+         }
+         ++left[j];
+     }
+@@ -125,9 +175,9 @@
+ void run(array<int,7> left){
+     fill(begin(visits),end(visits),0);
+     for(int k=0;k<int(kept.size());++k){
+-        const auto& v=variant[0][k];
++        const auto& v=shapes[k];
+         const auto& b=kept[k];
+-        dfs(v.end,v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left);
++        dfs(ids[code(v.end)],v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left);
+     }
+     for(int j=3;j<=6;++j)cout<<left[j]<<" ";
+     for(int i=0;i<Bn;++i)cout<<visits[i]<<" ";
+@@ -139,7 +189,7 @@
+     require(argc==4,"usage: check bank.tsv weight deficit");
+     const string w=argv[2];
+     U=stoi(argv[3]);E=U-45;
+-    if(w=="7"){require(U>=53&&U<=55,"weight-seven deficit");Bn=5;Q=60-U;}
++    if(w=="7"){require(U>=53&&U<=57,"weight-seven deficit");Bn=5;Q=60-U;}
+     else if(w=="8"){require(U>=53&&U<=54,"weight-eight deficit");Bn=6;Q=54-U;}
+     else require(false,"weight");
+     init();load(argv[1]);masks();
