@@ -47,17 +47,17 @@ Controls P0 root 40 (175 literal representatives, 129 exact equivalent targets) 
 
 | Pattern | Selected roots | Literal shards | Covered choices | All choices | Whole roots closed |
 |---:|---:|---:|---:|---:|---:|
-| [0](w7d5-54s0p0-shards.tsv) | 187 | 51,336 | 55,962 | 56,848 | 167 |
-| [1](w7d5-54s0p1-shards.tsv) | 141 | 6,200 | 7,269 | 7,332 | 138 |
+| [0](w7d5-54s0p0-shards.tsv) | 187 | 51,483 | 56,109 | 56,848 | 167 |
+| [1](w7d5-54s0p1-shards.tsv) | 141 | 6,208 | 7,283 | 7,332 | 138 |
 
-The shard ledgers contain only completed representative searches, including targets reconstructed from complete exact second-block interval partitions. Their SHA-256 digests are `22e8ba7ee6a9abdc9a5472527a62e9bdb1862512036f3080161550657a9e5556` (P0), `5388a71d02c2cf2ad3a91cdfef757996a9995424b19131b118793d0e3b55ba5e` (P1). All whole-root exclusions are included in the main root ledgers; do not count the partial choices as additional roots. Remaining literal representative plans can be reconstructed by running:
+The shard ledgers contain only completed representative searches, including targets reconstructed from complete exact second-block interval partitions. Their SHA-256 digests are `6dd23067cf75f39b79a3cb834b0a27acc8e0b5f43662e9b3d96e86401d822d6f` (P0), `b7fb03c1e62e978e1d1036f4dd257260951dbe77dfb3bea3d0d43c0cc965a8e8` (P1). All whole-root exclusions are included in the main root ledgers; do not count the partial choices as additional roots. Remaining literal representative plans can be reconstructed by running:
 
 ```sh
 python3 -B continuation/merge-w7d5-54-shards.py 0 /tmp/u54/census54s0.txt continuation/w7d5-54s0p0-shard-roots.txt /tmp/u54/p0 continuation/w7d5-54s0p0-shards.tsv continuation/w7d5-54s0p0-shards-early-mid.tsv continuation/w7d5-54s0p0-shards-mid.tsv continuation/w7d5-54s0p0-shards-late.tsv continuation/w7d5-54s0p0-shards-final.tsv
 python3 -B continuation/merge-w7d5-54-shards.py 1 /tmp/u54/census54s0.txt continuation/w7d5-54s0p1-shard-roots.txt /tmp/u54/p1 continuation/w7d5-54s0p1-shards.tsv
 ```
 
-There are 768 remaining representatives among all selected P0 roots and 46 among selected P1 roots; all open roots are selected. This is not a full U54 certificate.
+There are 621 remaining representatives among all selected P0 roots and 38 among selected P1 roots; all open roots are selected. This is not a full U54 certificate.
 
 ## Exact block-offset partitions for capped first targets
 
@@ -65,19 +65,19 @@ For a first-target representative that exceeds its search budget, split the seco
 
 | Pattern | Selected representatives | Completed representatives | Exact intervals | Covered offset slots | Total slots |
 |---:|---:|---:|---:|---:|---:|
-| [0](w7d5-54s0p0-block-intervals.tsv) | 660 | 501 | 18,104 | 1,093,435,832 | 1,397,054,340 |
-| [1](w7d5-54s0p1-block-intervals.tsv) | 724 | 678 | 21,115 | 1,452,423,292 | 1,532,526,276 |
+| [0](w7d5-54s0p0-block-intervals.tsv) | 720 | 549 | 25,096 | 1,226,816,321 | 1,524,059,280 |
+| [1](w7d5-54s0p1-block-intervals.tsv) | 724 | 686 | 25,310 | 1,494,591,671 | 1,532,526,276 |
 
-The offsets are index-range accounting, not counts of evaluated paths. These 1,179 completed first-target representatives are already included in the representative ledgers. Pinned interval ledger digests: `76b7d00f46b8bf8f87970f526ac8ce685bebe6661fba185bd559ee81d320bf1f` and `4f644a262b6922a860dae2d44e54669c81ef3501368ebb9f03d0b8f720a9eaea`. Remaining exact intervals can be reconstructed via:
+The offsets are index-range accounting, not counts of evaluated paths. These 1,235 completed first-target representatives are already included in the representative ledgers. Pinned interval ledger digests: `7457a473833ae069871d1ec59693ccd7d8a5e055c8db4afa0e9750d8660fbdf3` and `778f3c03c465f3c2c7985d50b5269b65791149f66ade9ef06658f489a26a49db`. Remaining exact intervals can be reconstructed via:
 
 ```sh
 python3 -B continuation/merge-w7d5-54-blocks.py 0 /tmp/u54/census54s0.txt continuation/w7d5-54s0p0-block-targets.txt /tmp/u54/block0 continuation/w7d5-54s0p0-block-intervals.tsv
 python3 -B continuation/merge-w7d5-54-blocks.py 1 /tmp/u54/census54s0.txt continuation/w7d5-54s0p1-block-targets.txt /tmp/u54/block1 continuation/w7d5-54s0p1-block-intervals.tsv
 ```
 
-206 gaps in P0 and 515 in P1 remain from this block interval subset. The complete representative rows reconstructed by the merger must agree with the corresponding published shard-ledger rows. The unrestricted range remains unchanged.
+381 gaps in P0 and 220 in P1 remain from this block interval subset. The complete representative rows reconstructed by the merger must agree with the corresponding published shard-ledger rows. The unrestricted range remains unchanged.
 
-The P0 ledger is partitioned into [0–1499](w7d5-54s0p0-shards.tsv), [1500–2999](w7d5-54s0p0-shards-early-mid.tsv), [3000–4499](w7d5-54s0p0-shards-mid.tsv), [4500–6999](w7d5-54s0p0-shards-late.tsv), and [7000+](w7d5-54s0p0-shards-final.tsv). SHA-256 digests respectively `8dab633ce7bceac1ab6657129ee5feb12ff6e9b6b59ad6fb5649e01a4de0d7cd`, `759f162c49f04260f9273ddcfcb3d7ebe29f53077b0a7874657030d90067476a`, `2ac0ffe520f7c3f328049f64fb927aefd8eef8331c4f479f0769f99877e32450`, `ad5ee29c1e5631cf92a87c71276b2d69e0f0b1b37dc12a17078df24321d913ef`, `254b8050ff730d194639047922005b5005412538cfaf5e1995749a62d35000fc`. Concatenate after dropping repeated headers to recover the combined digest; pass all five to the merger.
+The P0 ledger is partitioned into [0–1499](w7d5-54s0p0-shards.tsv), [1500–2999](w7d5-54s0p0-shards-early-mid.tsv), [3000–4499](w7d5-54s0p0-shards-mid.tsv), [4500–6999](w7d5-54s0p0-shards-late.tsv), and [7000+](w7d5-54s0p0-shards-final.tsv). SHA-256 digests respectively `8dab633ce7bceac1ab6657129ee5feb12ff6e9b6b59ad6fb5649e01a4de0d7cd`, `01598593a9fdb2c4d3932362381ebe254b9bbf9bfa8733f2d4c16c0c0c69e17e`, `b4eb3d86dfbadd8e21a35cca161aa9cbb729e700aa1bb7e9cbc0b0a6ac8a20ca`, `e1dc19def1ebec404d273829a1344195a051c078b5c044dbf3554a2f3dbbfb67`, `1eb90230d2ccb2ded2ff1465ae41108a34fae5d5a45bdda93ee5de68011c9373`. Concatenate after dropping repeated headers to recover the combined digest; pass all five to the merger.
 
 ## Balanced cuts for expensive first targets
 
@@ -91,9 +91,9 @@ The independent [minimum-profile anchor census](w7d5-min-anchor.md) reduces the 
 
 All U54 roots are now selected for direct or shard search. The [experimental minimum-anchor checker](w7d5-min-anchor.md) is tested on 542 of 756 previously closed U53 hypotheses and a literal positive toy case; [316 U54 minimum-anchor hypotheses](w7d5-54-anchor-progress.md) are checked separately, without adding them to the ordinary root tally.
 
-The separate [U55 anchor ledger](w7d5-55-anchor-progress.md) now contains 288 verified hypotheses. No additional U54 root is inferred from it.
+The separate [U55 anchor ledger](w7d5-55-anchor-progress.md) now contains 293 verified hypotheses. No additional U54 root is inferred from it.
 
-The latest bounded mixed run added five exact P0 roots and six exact P1 roots, 74 P0 and 13 P1 literal representatives, and 9,414 audited intervals across both patterns, including exactly reconstructed singleton rows. All terminal depths remain zero in these scoped searches.
+The latest bounded mixed run added 147 P0 and eight P1 literal representatives, and 11,187 audited intervals across both patterns, including two exactly reconstructed singleton rows. No additional whole start closed in this pass. All terminal depths remain zero in these scoped searches.
 
 ## Optional exact deep-subtree memoization
 
@@ -126,4 +126,6 @@ Reconstruct complete singleton rows and missing work:
 python3 -B continuation/merge-w7d5-third-ledgers.py /tmp/u54/census54s0.txt /tmp/u54/bank54.tsv 2116749 continuation/w7d5-54-third-selected.txt /tmp/u54/third continuation/w7d5-54-third-intervals.tsv
 ```
 
-The [selected singleton list](w7d5-54-third-selected.txt) and [complete third-stage ledger](w7d5-54-third-intervals.tsv) contain 1,542 audited intervals covering all second-target/offset pairs for all 15 selected singleton blocks. The [reconstructed ordinary singleton rows](w7d5-54-third-blocks.tsv) are included exactly once in the ordinary block interval ledgers; 15 third-stage closures are not 15 additional roots. The three remaining pattern-1 starts are still open. SHA-256: selected list `e63897ff7278998ff952e5816182acb1b0fec6e7eca7f56aed3df1a46cb3ecbf`, intervals `b6fea8f2b93d8903eb396c15fc3b77801c4edbdf63ca1fc8ea77ba6880130cfc`, singleton rows `21b667c6281891740fae42e4875fa136abda20cee881664171ccda589507d21c`.
+The [selected singleton list](w7d5-54-third-selected.txt) and [complete third-stage ledger](w7d5-54-third-intervals.tsv) contain 2,879 audited intervals covering 6,070,306,944 of 6,595,789,884 offset slots across 26 selected singleton blocks; 17 are complete and nine remain open. The [reconstructed ordinary singleton rows](w7d5-54-third-blocks.tsv) are included exactly once in the ordinary block interval ledgers; 17 third-stage closures are not 17 additional roots. The three remaining pattern-1 starts are still open. SHA-256: selected list `b7462384f21f0d5f963842a8b7d5a292c979a468247a0012fdc6fea5ccc3d0ce`, intervals `e42c8e99dcc6c50e0b5740d4c87eccfadcfdb7a2605789e2bc15761069c079ff`, singleton rows `3a0bb7bc45d6b038365af083652e8c1d094e0ffc57e21ca7c051c7598e5e3493`.
+
+The optional [third-stage cut patch](w7d5-normal54-third-cut.patch) balances next-block offset subintervals after fixing both literal long-join targets. Use `THIRD_CUT_PLAN=jobs.txt CUT_OUT=cuts.tsv` and ordinary pattern arguments, with rows `root first_shard first_block second_shard start stop maximum_candidates`. [The independent cut auditor](audit-w7d5-third-cuts.py) checks gap-free input-range coverage. All four U54 controls (P0 root6302, first shards 2/3, first appended offset 2,044,007, second targets 198/268) exactly reproduce previously verified depth-three counts 17,366 and 11,184 in both first shards. These cuts are scheduling hints, never additional proof credit. The nine unfinished selected singleton blocks retain their completed third-stage intervals for precise retries.

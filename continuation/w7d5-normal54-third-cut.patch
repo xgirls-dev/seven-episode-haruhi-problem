@@ -1,0 +1,49 @@
+--- normal54-third.cpp
++++ normal54-thirdcut.cpp
+@@ -519,6 +519,38 @@
+         require(visits[0]==1&&visits[1]==1&&visits[Bn-1]==0,"third slice visits");
+     }
+ }
++// Candidate-balanced cuts at the third block, after a literal singleton first appending.
++void thirdCut(const char* filename){
++    require(pattern>=0&&pattern<=1&&orient,"third cut orientation");
++    const char* dest=getenv("CUT_OUT");require(dest,"third cut output");
++    ifstream in(filename);ofstream out(dest);require(bool(in)&&bool(out),"third cut files");
++    array<int,7> left=pattern?array<int,7>{0,0,0,3,2,0,0}:array<int,7>{0,0,0,4,0,1,0};
++    int i,z,k2,z2,loBound,hiBound,limit;set<array<int,6>> seen;
++    while(in>>i>>z>>k2>>z2>>loBound>>hiBound>>limit){
++        require(0<=i&&i<int(roots.size())&&0<=k2&&k2<int(kept.size())&&0<=loBound&&loBound<hiBound&&hiBound<=int(kept.size())&&limit>0,"third cut row");
++        require(seen.insert({i,z,k2,z2,loBound,hiBound}).second,"third cut duplicate");
++        int k=roots[i],state=shapes[k].end;const auto &v=shapes[k],&v2=shapes[k2];const auto &w=kept[k],&w2=kept[k2];
++        vector<pair<int,int>> choices;
++        for(int j=3;j<=6;++j)if(left[j])for(int t:bridge[j][state])choices.push_back({j,t});
++        require(0<=z&&z<int(choices.size()),"third cut first target");
++        int j1,t1;tie(j1,t1)=choices[z];const auto& opts=getOptions(Bn-1,U-w.d,E-w.e,Q-w.q);
++        require(binary_search(opts.begin(),opts.end(),k2)&&!contains(v.mask,cls[t1])&&disjoint(normalizeSparse(t1,v.mask),v2.mask),"third cut first block compatible");
++        Mask m=v.mask;for(int w=0;w<12;++w)for(uint64_t x=v2.mask[w];x;x&=x-1)add(m,invClass[t1][w*64+countr_zero(x)]);
++        auto ep=states[v2.end];for(int& c:ep)c=states[t1][c];int state2=ids[code(ep)];auto remain=left;--remain[j1];choices.clear();
++        for(int j=3;j<=6;++j)if(remain[j])for(int t:bridge[j][state2])choices.push_back({j,t});
++        require(0<=z2&&z2<int(choices.size()),"third cut second target");
++        int t2=choices[z2].second,lo=loBound,count=0;
++        auto emit=[&](int hi){require(lo<hi,"third cut empty");out<<pattern<<" "<<i<<" "<<z<<" "<<k2<<" "<<z2<<" "<<lo<<" "<<hi<<" "<<count<<"\n";lo=hi;count=0;};
++        int d=U-w.d-w2.d,e=E-w.e-w2.e,q=Q-w.q-w2.q;
++        if(!contains(m,cls[t2])&&maxRank[Bn-2][d][e][q]>=rankOf[k]){
++            const auto& more=getOptions(Bn-2,d,e,q);auto a=lower_bound(more.begin(),more.end(),loBound),b=lower_bound(a,more.end(),hiBound);
++            Mask normalized=normalizeSparse(t2,m);
++            for(auto it=a;it!=b;++it)if(disjoint(normalized,shapes[*it].mask)){++count;if(count==limit)emit(*it+1);}
++        }
++        if(lo<hiBound)emit(hiBound);
++    }
++    require(in.eof()&&!seen.empty()&&bool(out),"third cut input/output");
++}
+ void run(array<int,7> left){
+     if(const char* plan=getenv("BLOCK_PLAN")){blockPlanRun(left,plan);return;}
+     if(const char* plan=getenv("FIRST_PLAN")){planRun(left,plan);return;}
+@@ -663,6 +695,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
++    if(const char* tp=getenv("THIRD_CUT_PLAN")){thirdCut(tp);return 0;}
+     if(const char* tp=getenv("THIRD_PLAN")){thirdPlan(tp);return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
