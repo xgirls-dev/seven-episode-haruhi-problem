@@ -1,0 +1,122 @@
+--- normal54-anchor-list.cpp
++++ normal54-anchor-partition.cpp
+@@ -446,7 +446,10 @@
+                 trace.pop_back();
+             };
+             Mask normalized=reuse?key.first:normalizeSparse(t,mask);
+-            if(opts.size()>=256){
++            if(blockLo>=0&&n==Bn-1){
++                auto lo=lower_bound(opts.begin(),opts.end(),blockLo),hi=lower_bound(lo,opts.end(),blockHi);
++                for(auto it=lo;it!=hi;++it)if(disjoint(normalized,shapes[*it].mask))extend(*it);
++            }else if(opts.size()>=256){
+                 auto [it,inserted]=anchorTrees.try_emplace({n,d,e,q});
+                 auto& nodes=it->second;
+                 if(inserted)buildPrefix(nodes,opts,0,opts.size(),0);
+@@ -489,6 +492,48 @@
+     }
+ }
+ 
++void anchorPartitionRun(array<int,7> left,int pos,int mode,const char* filename){
++    require(0<=pos&&pos<=2&&(mode==1||mode==2)&&(pattern==0||pattern==1),"anchor partition mode");
++    ifstream f(filename);require(bool(f),"anchor partition file");
++    deque<array<int,4>> queue;array<int,4> prev{-1,-1,0,0};
++    int i,z,a=0,b=0,count=pattern==0?304:52;
++    while(f>>i>>z){
++        if(mode==2)require(bool(f>>a>>b)&&0<=a&&a<b&&b<=int(kept.size()),"anchor block range");
++        array<int,4> x{i,z,a,b};
++        require(0<=i&&i<int(roots.size())&&0<=z&&z<count&&prev<x,"anchor partition order");
++        if(mode==2&&prev[0]==i&&prev[1]==z)require(prev[3]<=a,"anchor block overlap");
++        queue.push_back(x);prev=x;
++    }
++    require(f.eof()&&!queue.empty(),"anchor partition empty");
++    while(!queue.empty()){
++        auto [i,z,a,b]=queue.front();queue.pop_front();
++        int k=roots[i];const auto& block=kept[k];const auto& sh=shapes[k];
++        minRank=rankOf[k];anchorRight=sh.end;
++        if(cacheRank!=minRank){anchorOptions.clear();anchorTrees.clear();cacheRank=minRank;}
++        int state=pos?revState[0]:sh.end;
++        vector<pair<int,int>> choices;
++        for(int j=3;j<=6;++j)if(left[j])for(int t:bridge[j][state])choices.push_back({j,t});
++        require(int(choices.size())==count,"anchor target census");
++        tie(firstJ,firstT)=choices[z];blockLo=mode==2?a:-1;blockHi=mode==2?b:-1;
++        fill(begin(visits),end(visits),0);ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);trace={{0,k}};
++        auto emit=[&](string label){
++            cerr<<(mode==2?"anchor-block-":"anchor-shard-")<<label<<" "<<pattern<<" "<<pos<<" "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT;
++            if(mode==2)cerr<<" "<<a<<" "<<b;
++        };
++        emit("start");cerr<<endl;
++        try{
++            if(pos)anchorDfs(state,reversedMask(sh.mask),Bn-1,U-block.d,E-block.e,Q-block.q,left,pos,true);
++            else anchorDfs(state,sh.mask,Bn-1,U-block.d,E-block.e,Q-block.q,left,0,false);
++        }catch(const RootBudget&){
++            trace.clear();emit("skip");cerr<<endl;
++            if(mode==2&&getenv("ADAPTIVE_BLOCK")&&b-a>1){int mid=a+(b-a)/2;queue.push_back({i,z,a,mid});queue.push_back({i,z,mid,b});}
++            continue;
++        }
++        emit("done");for(auto v:visits)cerr<<" "<<v;cerr<<endl;
++        require(visits[0]==1&&visits[Bn-1]==0,"anchor partition visits");
++    }
++}
++
+ void splitRun(array<int,7> left){
+     require(pattern>=0&&high==low+1&&0<=low&&low<int(roots.size()),"one root and pattern required");
+     const int i=low,k=roots[i],state=shapes[k].end;
+@@ -788,6 +833,49 @@
+     }
+     require(ok,"anchor child failed");
+ }
++void anchorPartitionFork(const char* filename){
++    require(anchorMode&&pattern==-1,"anchor partition fork");
++    struct Job{int p,pos,mode,budget;string list,log,out;};
++    vector<Job> jobs;set<tuple<int,int,int,int,int,int>> assigned;set<string> paths;ifstream f(filename);require(bool(f),"anchor partition plan");Job j;
++    while(f>>j.p>>j.pos>>j.mode>>j.budget>>j.list>>j.log>>j.out){
++        require((j.p==0||j.p==1)&&0<=j.pos&&j.pos<=2&&(j.mode==1||j.mode==2)&&j.budget>=0,"anchor partition job");
++        require(paths.insert(j.log).second&&paths.insert(j.out).second,"anchor partition output collision");
++        ifstream list(j.list);require(bool(list),"anchor partition child list");int i,z,a=0,b=0,n=0;
++        while(list>>i>>z){
++            if(j.mode==2)require(bool(list>>a>>b)&&0<=a&&a<b&&b<=int(kept.size()),"anchor child block");
++            require(0<=i&&i<int(roots.size())&&0<=z&&z<(j.p==0?304:52)&&assigned.emplace(j.p,j.pos,i,z,a,b).second,"anchor partition assignment");++n;
++        }
++        require(list.eof()&&n>0,"anchor partition child empty");jobs.push_back(j);
++    }
++    require(f.eof()&&!jobs.empty()&&jobs.size()<=8,"anchor partition plan invalid");
++    for(auto &x:jobs)require(!paths.contains(x.list),"anchor partition path collision");
++    tuple<int,int,int,int> key{-1,-1,-1,-1};int prevHi=0;
++    for(auto [p,pos,i,z,a,b]:assigned){
++        auto k=make_tuple(p,pos,i,z);
++        if(k==key)require(prevHi>0&&b>0&&prevHi<=a,"anchor partition overlap");
++        key=k;prevHi=b;
++    }
++    cout.flush();cerr.flush();vector<pid_t> children;
++    for(auto &x:jobs){
++        pid_t pid=fork();require(pid>=0,"anchor partition fork");
++        if(!pid){
++            require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"anchor partition log");
++            require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"anchor partition output");
++            pattern=x.p;rootSeconds=x.budget;
++            if(pattern==0)anchorPartitionRun({0,0,0,4,0,1,0},x.pos,x.mode,x.list.c_str());
++            else anchorPartitionRun({0,0,0,3,2,0,0},x.pos,x.mode,x.list.c_str());
++            cout.flush();cerr.flush();_exit(0);
++        }
++        children.push_back(pid);
++    }
++    bool ok=true;for(size_t k=0;k<children.size();++k){
++        int status;pid_t r;do{r=waitpid(children[k],&status,0);}while(r<0&&errno==EINTR);
++        require(r==children[k],"anchor partition wait");
++        cout<<"anchor-partition-child "<<k<<" "<<status<<endl;
++        ok=ok&&WIFEXITED(status)&&WEXITSTATUS(status)==0;
++    }
++    require(ok,"anchor partition child failed");
++}
+ }
+ int main(int argc,char** argv){
+     require(argc==4||argc==7,"usage: check bank.tsv weight deficit [pattern low high]");
+@@ -800,7 +888,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
+-    if(anchorMode){if(const char* ap=getenv("ANCHOR_LIST_PLAN")){require(!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorFork(ap,true);return 0;}if(const char* ap=getenv("ANCHOR_PLAN")){anchorFork(ap);return 0;}const char* v=getenv("ANCHOR_POS");require(v&&pattern>=0,"anchor position/pattern");if(pattern==0)anchorRun({0,0,0,4,0,1,0},stoi(v));else anchorRun({0,0,0,3,2,0,0},stoi(v));return 0;}
++    if(anchorMode){if(const char* ap=getenv("ANCHOR_PARTITION_PLAN")){require(!getenv("ANCHOR_LIST_PLAN")&&!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorPartitionFork(ap);return 0;}if(const char* ap=getenv("ANCHOR_LIST_PLAN")){require(!getenv("ANCHOR_PLAN"),"anchor plan exclusive");anchorFork(ap,true);return 0;}if(const char* ap=getenv("ANCHOR_PLAN")){anchorFork(ap);return 0;}const char* v=getenv("ANCHOR_POS");require(v&&pattern>=0,"anchor position/pattern");if(pattern==0)anchorRun({0,0,0,4,0,1,0},stoi(v));else anchorRun({0,0,0,3,2,0,0},stoi(v));return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+     if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
