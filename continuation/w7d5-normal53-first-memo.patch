@@ -1,0 +1,37 @@
+--- normal53splitblock.cpp
++++ normal53firstmemo.cpp
+@@ -202,9 +202,22 @@
+     if(opts.empty())return;
+     for(int j=3;j<=6;++j)if(left[j]&&(!firstJ||n!=Bn-1||j==firstJ)){
+         --left[j];
++        map<Mask,array<uint64_t,MaxBn>> firstMemo;
++        const bool reuse=n==Bn-1&&!firstJ;
+         for(int t:bridge[j][state]){
+             if(firstJ&&n==Bn-1&&t!=firstT)continue;
+             if(contains(mask,cls[t]))continue;
++            Mask key{};array<uint64_t,MaxBn> before{};
++            if(reuse){
++                for(int w=0;w<12;++w)for(uint64_t x=mask[w];x;x&=x-1)
++                    add(key,normalize[t][w*64+countr_zero(x)]);
++                auto it=firstMemo.find(key);
++                if(it!=firstMemo.end()){
++                    for(int z=0;z<MaxBn;++z)visits[z]+=it->second[z];
++                    continue;
++                }
++                copy(begin(visits),end(visits),before.begin());
++            }
+             auto extend=[&](int k){
+                 if(blockLo>=0&&n==Bn-1&&(k<blockLo||k>=blockHi))return;
+                 if(orient&&n==1&&rankOf[k]<minRank)return;
+@@ -252,6 +265,11 @@
+                     }
+                 }
+             }
++            if(reuse){
++                array<uint64_t,MaxBn> delta{};
++                for(int z=0;z<MaxBn;++z)delta[z]=visits[z]-before[z];
++                require(firstMemo.emplace(key,delta).second,"first memo unique");
++            }
+         }
+         ++left[j];
+     }

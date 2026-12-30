@@ -1,3 +1,3 @@
 # U53 progress, 30 December 2026
 
-Verified root counts: S0/P0 1699/5188; S0/P1 2794/5188; S1/P0 1141/1142; S1/P1 1142/1142. All terminal depths zero. Root 393 in S1/P0 completed via all 304 first-target shards; its depth-1 visit is counted once. The only outstanding S1/P0 root is 1123, with 180 of 304 shards completed. S0 censuses remain unchanged. Overall 6776 of 12660 root-pattern pairs complete. No unrestricted bound change.
+All S1 special cases and both S1 rotor patterns are excluded: 1142/1142 roots in each. S0/P0 has 5126/5188 exclusions (62 remain); S0/P1 has 5147/5188 (41 remain). Total 12,557/12,660 ordinary root-pattern pairs; only 103 S0 root-pattern pairs remain, with zero terminal depths in all completed rows. Capped and interrupted rows receive no credit. See the full S1 explanation and exact first-target memo controls. No unrestricted bound change.
