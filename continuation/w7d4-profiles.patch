@@ -1,0 +1,63 @@
+--- corridor-blocks-qcap.cpp
++++ corridor-blocks-profiles.cpp
+@@ -8,6 +8,9 @@
+ int Q[N], B[N], cap, qcap;
+ uint64_t prefixes, retained, marked, repeating;
+ int maxDeficit;
++bool profilesOnly=false, filter=false;
++uint64_t profiles[100][21][21]{}, emitted=0;
++bool eligible[100][21][21]{};
+ ofstream bank;
+ string trace;
+ 
+@@ -41,7 +44,12 @@
+         if (x <= cap) {
+             require(sizeOf(m) == 30 + 11*u - 6*x + 5*q + 35*r, "class count");
+             int closure = A[Right][s] == 0 ? 1 : B[s] == 0 ? 2 : 0;
+-            bank << u << ' ' << x << ' ' << q << ' ' << r << ' ' << closure << ' ' << trace << '\n';
++            require(0<=u&&u<100&&0<=x&&x<=20&&0<=q&&q<=20,"profile range");
++            ++profiles[u][x][q];
++            if(!profilesOnly&&(!filter||eligible[u][x][q])){
++                bank << u << ' ' << x << ' ' << q << ' ' << r << ' ' << closure << ' ' << trace << '\n';
++                ++emitted;
++            }
+             ++retained;
+             if (q || b) ++marked;
+             if (r) ++repeating;
+@@ -57,12 +65,23 @@
+ }
+ 
+ int main(int argc, char** argv) {
+-    if (argc != 4) {
+-        cerr << "usage: blocks excess-limit output.tsv q-limit\n";
++    if (argc != 4 && argc != 5) {
++        cerr << "usage: blocks excess-limit output.tsv q-limit [profiles|eligible-profile-file]\n";
+         return 2;
+     }
+     cap = stoi(argv[1]);
+     qcap=stoi(argv[3]); require(qcap>=0 && qcap<=20,"q limit");
++    if(argc==5){
++        profilesOnly=string(argv[4])=="profiles";
++        if(!profilesOnly){
++            filter=true;ifstream in(argv[4]);require(bool(in),"missing eligible profiles file");
++            int d,e,q;while(in>>d>>e>>q){
++                require(0<=d&&d<100&&0<=e&&e<=cap&&0<=q&&q<=qcap&&!eligible[d][e][q],"bad eligible profile");
++                eligible[d][e][q]=true;
++            }
++            require(in.eof(),"bad eligible profile file");
++        }
++    }
+     require(0 <= cap && cap <= 20, "excess limit");
+     geometry();
+     map<State,int> index;
+@@ -76,6 +95,10 @@
+     bank.open(argv[2], ios::binary);
+     require(bool(bank), "cannot open output");
+     extend(0, 0, Mask{}, 0, 5, 0, 0, 0);
++    if(profilesOnly){
++        for(int d=0;d<100;++d)for(int e=0;e<=cap;++e)for(int q=0;q<=qcap;++q)
++            if(profiles[d][e][q])bank<<d<<" "<<e<<" "<<q<<" "<<profiles[d][e][q]<<"\n";
++    }else cout<<"emitted "<<emitted<<endl;
+     bank.close();
+     require(bool(bank), "could not write bank");
+     cout << "cap prefixes retained marked repeating max-deficit\n"
