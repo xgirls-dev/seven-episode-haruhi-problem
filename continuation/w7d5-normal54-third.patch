@@ -1,0 +1,95 @@
+--- normal54-adaptive.cpp
++++ normal54-third.cpp
+@@ -15,6 +15,7 @@
+ int maxRank[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int low=0,high=-1,pattern=-1,rootSeconds=0,minRank=0;
+ int firstJ=0,firstT=-1,blockLo=-1,blockHi=-1;
++int secondJ=0,secondT=-1,thirdLo=-1,thirdHi=-1;
+ uint64_t ticks=0;
+ chrono::steady_clock::time_point deadline;
+ struct RootBudget{};
+@@ -251,12 +252,13 @@
+     if(orient&&maxRank[n][d][e][q]<minRank)return;
+     const auto& opts=getOptions(n,d,e,q);
+     if(opts.empty())return;
+-    for(int j=3;j<=6;++j)if(left[j]&&(!firstJ||n!=Bn-1||j==firstJ)){
++    for(int j=3;j<=6;++j)if(left[j]&&(!firstJ||n!=Bn-1||j==firstJ)&&(!secondJ||n!=Bn-2||j==secondJ)){
+         --left[j];
+         map<Mask,array<uint64_t,MaxBn>> firstMemo;
+         const bool reuse=n==Bn-1&&!firstJ;
+         for(int t:bridge[j][state]){
+             if(firstJ&&n==Bn-1&&t!=firstT)continue;
++            if(secondJ&&n==Bn-2&&t!=secondT)continue;
+             if(contains(mask,cls[t]))continue;
+             Mask key{};array<uint64_t,MaxBn> before{};
+             if(reuse){
+@@ -280,7 +282,11 @@
+                 dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                 trace.pop_back();
+             };
+-            if(blockLo>=0&&n==Bn-1){
++            if(thirdLo>=0&&n==Bn-2){
++                auto lo=lower_bound(opts.begin(),opts.end(),thirdLo),hi=lower_bound(lo,opts.end(),thirdHi);
++                Mask normalized=normalizeSparse(t,mask);
++                for(auto it=lo;it!=hi;++it)if(disjoint(normalized,shapes[*it].mask))extend(*it);
++            }else if(blockLo>=0&&n==Bn-1){
+                 // Root block interval restricts the ordered kept-bank offsets.
+                 // The original per-candidate mask and extend checks are unchanged.
+                 auto lo=lower_bound(opts.begin(),opts.end(),blockLo);
+@@ -471,6 +477,48 @@
+         cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"block slice visits");
+     }
+ }
++// Third-stage partition: the first appended block is one literal compatible offset.
++// Second long-join index and the next block's kept-offset range are split exactly.
++void thirdPlan(const char* filename){
++    require(pattern>=0&&pattern<=1&&orient,"third partition pattern/orientation");
++    array<int,7> left=pattern?array<int,7>{0,0,0,3,2,0,0}:array<int,7>{0,0,0,4,0,1,0};
++    ifstream in(filename);require(bool(in),"third plan input");
++    deque<array<int,6>> queue;array<int,6> prev{-1,-1,-1,-1,0,0};
++    int i,z,k2,z2,a,b;
++    while(in>>i>>z>>k2>>z2>>a>>b){
++        array<int,6> x{i,z,k2,z2,a,b};
++        require(0<=i&&i<int(roots.size())&&0<=z&&z<(pattern?52:304)&&0<=k2&&k2<int(kept.size())&&z2>=0&&0<=a&&a<b&&b<=int(kept.size())&&prev<x,"third plan row");
++        if(equal(x.begin(),x.begin()+4,prev.begin()))require(prev[5]<=a,"third plan overlap");
++        prev=x;queue.push_back(x);
++    }
++    require(in.eof()&&!queue.empty(),"third plan empty");
++    while(!queue.empty()){
++        auto [i,z,k2,z2,a,b]=queue.front();queue.pop_front();
++        int k=roots[i],state=shapes[k].end;
++        const auto& v=shapes[k];const auto& w=kept[k];
++        vector<pair<int,int>> choices;
++        for(int j=3;j<=6;++j)if(left[j])for(int t:bridge[j][state])choices.push_back({j,t});
++        require(int(choices.size())==(pattern?52:304),"third first target");
++        tie(firstJ,firstT)=choices[z];blockLo=k2;blockHi=k2+1;minRank=rankOf[k];
++        const auto& opts=getOptions(Bn-1,U-w.d,E-w.e,Q-w.q);
++        require(binary_search(opts.begin(),opts.end(),k2),"third first block resource");
++        auto &v2=shapes[k2];
++        require(!contains(v.mask,cls[firstT])&&disjoint(normalizeSparse(firstT,v.mask),v2.mask),"third first block compatible");
++        auto nextEnd=states[v2.end];for(int& c:nextEnd)c=states[firstT][c];
++        const int state2=ids[code(nextEnd)];
++        auto remain=left;--remain[firstJ];choices.clear();
++        for(int j=3;j<=6;++j)if(remain[j])for(int t:bridge[j][state2])choices.push_back({j,t});
++        require(z2<int(choices.size()),"third second target index");
++        tie(secondJ,secondT)=choices[z2];thirdLo=a;thirdHi=b;
++        auto emit=[&](string label){cerr<<"third-"<<label<<" "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT<<" "<<k2<<" "<<z2<<" "<<secondJ<<" "<<secondT<<" "<<choices.size()<<" "<<a<<" "<<b;};
++        fill(begin(visits),end(visits),0);ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);trace={{0,k}};
++        emit("start");cerr<<endl;
++        try{dfs(state,v.mask,Bn-1,U-w.d,E-w.e,Q-w.q,left);}
++        catch(const RootBudget&){trace.clear();emit("skip");cerr<<endl;if(getenv("ADAPTIVE_BLOCK")&&b-a>1){int m=a+(b-a)/2;queue.push_back({i,z,k2,z2,a,m});queue.push_back({i,z,k2,z2,m,b});}continue;}
++        emit("done");for(auto c:visits)cerr<<" "<<c;cerr<<endl;
++        require(visits[0]==1&&visits[1]==1&&visits[Bn-1]==0,"third slice visits");
++    }
++}
+ void run(array<int,7> left){
+     if(const char* plan=getenv("BLOCK_PLAN")){blockPlanRun(left,plan);return;}
+     if(const char* plan=getenv("FIRST_PLAN")){planRun(left,plan);return;}
+@@ -615,6 +663,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
++    if(const char* tp=getenv("THIRD_PLAN")){thirdPlan(tp);return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+     if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
