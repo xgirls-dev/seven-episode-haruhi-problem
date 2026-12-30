@@ -1,0 +1,167 @@
+--- check-paths-stream.cpp
++++ check-paths-orient.cpp
+@@ -1,9 +1,18 @@
+ #include "u24-geometry.hpp"
++#include <chrono>
+ using namespace u24;
+ 
+ namespace {
+ constexpr int MaxU=58,MaxE=13,MaxQ=7,MaxBn=6;
+ int U,E,Bn,Q;
++bool orient=true,census=false;
++vector<int> roots,rankOf;
++int maxRank[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
++int low=0,high=-1,pattern=-1,rootSeconds=0,minRank=0;
++uint64_t ticks=0;
++chrono::steady_clock::time_point deadline;
++struct RootBudget{};
++vector<pair<int,int>> trace;
+ struct Block {int d,e,q; string word;};
+ struct Shape {Mask mask; State end; vector<uint16_t> classes;};
+ struct Variant {Mask mask; int end;};
+@@ -30,6 +39,14 @@
+         bmove[i]=ids[code({s[2],s[3],s[4],s[5],s[1],s[6],s[0]})];
+         require(cls[qmove[i]]==cls[i],"q map");
+     }
++    auto rev=[](int i){auto s=states[i];reverse(s.begin(),s.begin()+6);return ids[code(s)];};
++    for(int s=0;s<N;++s){
++        require(cls[rev(s)]==cls[rev(cls[s])],"reverse classes");
++        require(O[Right][rev(O[Right][s])]==rev(s),"reverse O");
++        require(A[Right][rev(A[Right][s])]==rev(s),"reverse A");
++        require(bmove[rev(bmove[s])]==rev(s),"reverse B");
++        require(qmove[rev(qmove[s])]==rev(s),"reverse q");
++    }
+     for(int j=3;j<=6;++j){
+         vector<State> relative;
+         for(auto t:states){
+@@ -55,6 +72,11 @@
+                 bridge[j][s].push_back(v);
+             }
+         }
++        for(int s=0;s<N;++s)sort(bridge[j][s].begin(),bridge[j][s].end());
++        for(int s=0;s<N;++s)for(int t:bridge[j][s]){
++            const auto& other=bridge[j][rev(t)];
++            require(binary_search(other.begin(),other.end(),rev(s)),"reverse bridge");
++        }
+     }
+ }
+ 
+@@ -84,6 +106,30 @@
+     }
+     require(f.eof()&&secondTotal==total,"second bank pass differs");
+     cout<<"bank "<<kept.size()<<endl;
++    vector<pair<int,array<int,3>>> ranked;
++    for(const auto& [p,ks]:groups)ranked.push_back({int(ks.size()),p});
++    sort(ranked.begin(),ranked.end());
++    rankOf.resize(kept.size());
++    for(int k=0;k<int(ranked.size());++k)
++        for(int i:groups.at(ranked[k].second))rankOf[i]=k+1;
++    for(int n=1;n<=Bn;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q)
++        for(const auto& [p,ks]:groups){
++            auto [a,b,c]=p;
++            if(a>d||b>e||c>q||!reachable[n-1][d-a][e-b][q-c])continue;
++            maxRank[n][d][e][q]=max(maxRank[n][d][e][q],n==1?rankOf[ks.front()]:maxRank[n-1][d-a][e-b][q-c]);
++        }
++    for(int k=0;k<int(kept.size());++k){
++        const auto& b=kept[k];
++        if(!orient||rankOf[k]<=maxRank[Bn-1][U-b.d][E-b.e][Q-b.q])roots.push_back(k);
++    }
++    cout<<"root census "<<kept.size()<<" "<<roots.size()<<endl;
++    if(census){
++        for(int k=0;k<int(roots.size());++k){
++            int i=roots[k];const auto& b=kept[i];
++            cout<<"root "<<k<<" "<<i<<" "<<b.d<<" "<<b.e<<" "<<b.q<<" "<<rankOf[i]<<" "<<b.word<<endl;
++        }
++        return;
++    }
+     for(int n=1;n<=Bn-1;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q){
+         auto& opts=options[n][d][e][q];
+         for(const auto& [p,ks]:groups){
+@@ -131,11 +177,17 @@
+ }
+ 
+ void dfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left){
++    if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
+     ++visits[Bn-1-n];
+     if(!n){
+         require(d==0&&e==0&&sizeOf(mask)==30*Bn+11*U-6*E+5*(Q-q),"terminal resources");
++        cerr<<"complete path";
++        for(auto [t,k]:trace)cerr<<" "<<t<<":"<<kept[k].word;
++        cerr<<endl;
++        require(false,"complete path found");
+         return;
+     }
++    if(orient&&maxRank[n][d][e][q]<minRank)return;
+     const auto& opts=options[n][d][e][q];
+     if(opts.empty())return;
+     for(int j=3;j<=6;++j)if(left[j]){
+@@ -143,11 +195,14 @@
+         for(int t:bridge[j][state]){
+             if(contains(mask,cls[t]))continue;
+             auto extend=[&](int k){
++                if(orient&&n==1&&rankOf[k]<minRank)return;
+                 const auto& sh=shapes[k];Mask next=mask;
+                 for(int c:sh.classes)add(next,invClass[t][c]);
+                 auto end=sh.end;for(int& c:end)c=states[t][c];
+                 const auto& b=kept[k];
++                trace.push_back({t,k});
+                 dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
++                trace.pop_back();
+             };
+             if(opts.size()<=48){
+                 for(int k:opts){
+@@ -182,10 +237,23 @@
+ 
+ void run(array<int,7> left){
+     fill(begin(visits),end(visits),0);
+-    for(int k=0;k<int(kept.size());++k){
+-        const auto& v=shapes[k];
+-        const auto& b=kept[k];
+-        dfs(ids[code(v.end)],v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left);
++    int hi=high<0?int(roots.size()):high;
++    require(0<=low&&low<=hi&&hi<=int(roots.size()),"root range");
++    for(int i=low;i<hi;++i){
++        const int k=roots[i];const auto& v=shapes[k];const auto& b=kept[k];
++        minRank=orient?rankOf[k]:0;
++        uint64_t old[MaxBn];copy(begin(visits),end(visits),old);
++        ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);
++        trace={{0,k}};
++        cerr<<"root-start "<<i<<" "<<k<<endl;
++        try{ dfs(ids[code(v.end)],v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left); }
++        catch(const RootBudget&){
++            copy(begin(old),end(old),begin(visits));trace.clear();
++            cerr<<"root-skip "<<i<<" "<<k<<endl;continue;
++        }
++        cerr<<"root-done "<<i<<" "<<k;
++        for(int z=0;z<Bn;++z)cerr<<" "<<visits[z]-old[z];
++        cerr<<endl;
+     }
+     for(int j=3;j<=6;++j)cout<<left[j]<<" ";
+     for(int i=0;i<Bn;++i)cout<<visits[i]<<" ";
+@@ -194,17 +262,21 @@
+ }
+ }
+ int main(int argc,char** argv){
+-    require(argc==4,"usage: check bank.tsv weight deficit");
++    require(argc==4||argc==7,"usage: check bank.tsv weight deficit [pattern low high]");
++    orient=getenv("NO_ORIENT")==nullptr;
++    census=getenv("CENSUS")!=nullptr;
++    if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
++    if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&pattern>=0,"root budget");}
+     const string w=argv[2];
+     U=stoi(argv[3]);E=U-45;
+     if(w=="7"){require(U>=53&&U<=58,"weight-seven deficit");Bn=5;Q=60-U;}
+     else if(w=="8"){require(U>=53&&U<=54,"weight-eight deficit");Bn=6;Q=54-U;}
+     else require(false,"weight");
+-    init();load(argv[1]);masks();
++    init();load(argv[1]);if(census)return 0;masks();
+     if(w=="7"){
+-        run({0,0,0,3,0,0,1});
+-        run({0,0,0,2,1,1,0});
+-        run({0,0,0,1,3,0,0});
++        if(pattern<0||pattern==0)run({0,0,0,3,0,0,1});
++        if(pattern<0||pattern==1)run({0,0,0,2,1,1,0});
++        if(pattern<0||pattern==2)run({0,0,0,1,3,0,0});
+     }else{
+         run({0,0,0,4,0,0,1});
+         run({0,0,0,3,1,1,0});
