@@ -1,0 +1,19 @@
+--- normal54-cachecap-rank.cpp
++++ normal54-priority.cpp
+@@ -461,6 +461,16 @@
+     require(in.eof()&&!plan.empty(),"empty or invalid block plan");
+     int lastRoot=-1;vector<pair<int,int>> choices;
+     bool adaptive=getenv("ADAPTIVE_BLOCK")!=nullptr;
++    // The input and disjointness census remain in canonical sorted order.
++    // Optional bounded-work scheduling completes smaller target groups first.
++    if(getenv("BLOCK_TARGET_PRIORITY")){
++        map<pair<int,int>,pair<size_t,uint64_t>> cost;
++        for(auto [i,z,a,b]:plan){auto &c=cost[{i,z}];++c.first;c.second+=uint64_t(b-a);}
++        stable_sort(plan.begin(),plan.end(),[&](const auto& a,const auto& b){
++            pair<int,int> ka{a[0],a[1]},kb{b[0],b[1]};
++            return tie(cost.at(ka),ka)<tie(cost.at(kb),kb);
++        });
++    }
+     deque<array<int,4>> queue(plan.begin(),plan.end());
+     while(!queue.empty()){
+         auto [i,z,a,b]=queue.front();queue.pop_front();
