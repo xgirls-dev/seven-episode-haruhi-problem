@@ -1,0 +1,45 @@
+--- normal54-deepmemo.cpp
++++ normal54-deepmemo-bench.cpp
+@@ -579,6 +579,34 @@
+     }
+     require(in.eof()&&!seen.empty()&&bool(out),"cut plan input/output");
+ }
++void benchPlan(const char* filename){
++    ifstream f(filename);require(bool(f),"bench input");
++    int p,i,z,a,b;
++    while(f>>p>>i>>z>>a>>b){
++        require((p==0||p==1)&&i>=0&&i<int(roots.size())&&z>=0&&z<(p?52:304)&&0<=a&&a<b&&b<=int(kept.size()),"bench case");
++        array<int,7> left=p?array<int,7>{0,0,0,3,2,0,0}:array<int,7>{0,0,0,4,0,1,0};
++        int k=roots[i],state=shapes[k].end;
++        const auto& v=shapes[k];const auto& w=kept[k];
++        vector<pair<int,int>> choices;
++        for(int j=3;j<=6;++j)if(left[j])for(int t:bridge[j][state])choices.push_back({j,t});
++        require(int(choices.size())==(p?52:304),"bench target");
++        minRank=orient?rankOf[k]:0;tie(firstJ,firstT)=choices[z];blockLo=a;blockHi=b;
++        array<uint64_t,MaxBn> expected{};
++        for(int trial=0;trial<4;++trial){
++            deepLevel=trial==1||trial==2?2:0;deep.clear();deepHits=deepMisses=0;rootSeconds=0;
++            fill(begin(visits),end(visits),0);trace={{0,k}};
++            auto start=chrono::steady_clock::now();
++            dfs(state,v.mask,Bn-1,U-w.d,E-w.e,Q-w.q,left);
++            double sec=chrono::duration<double>(chrono::steady_clock::now()-start).count();
++            if(trial==0)copy(begin(visits),end(visits),expected.begin());
++            else require(equal(begin(visits),end(visits),expected.begin()),"bench unequal vector");
++            cout<<"test "<<p<<" "<<i<<" "<<z<<" "<<a<<" "<<b<<" trial "<<trial<<" mode "<<deepLevel<<" time "<<sec<<" hits "<<deepHits<<" misses "<<deepMisses;
++            for(auto x:visits)cout<<" "<<x;
++            cout<<endl;
++        }
++    }
++    require(f.eof(),"bench malformed input");
++}
+ void forkRun(const char* filename,int mode=0){
+     require(pattern==-1&&!getenv("ROOT_LIST")&&!getenv("FIRST_SPLIT")&&!getenv("FIRST_PLAN")&&!getenv("BLOCK_PLAN"),"fork plan exclusive");
+     struct Job{int p,kind,budget;string list,log,out;};
+@@ -656,6 +684,7 @@
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     if(const char* dl=getenv("DEEP_MEMO")){deepLevel=stoi(dl);require(deepLevel==2,"deep memo level");}
+     init();load(argv[1]);if(census)return 0;masks();
++    if(const char* bp=getenv("BENCH_PLAN")){benchPlan(bp);return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+     if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
