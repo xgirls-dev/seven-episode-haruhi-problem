@@ -1,0 +1,19 @@
+--- normal54-fork-block.cpp
++++ normal54-fork-block-clip.cpp
+@@ -279,7 +279,15 @@
+                 dfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left);
+                 trace.pop_back();
+             };
+-            if(opts.size()<=48){
++            if(blockLo>=0&&n==Bn-1){
++                // Root block interval restricts the ordered kept-bank offsets.
++                // The original per-candidate mask and extend checks are unchanged.
++                auto lo=lower_bound(opts.begin(),opts.end(),blockLo);
++                auto hi=lower_bound(lo,opts.end(),blockHi);
++                Mask normalized=normalizeSparse(t,mask);
++                for(auto it=lo;it!=hi;++it)
++                    if(disjoint(normalized,shapes[*it].mask))extend(*it);
++            }else if(opts.size()<=48){
+                 for(int k:opts){
+                     bool hit=false;
+                     for(int w=0;w<12&&!hit;++w)for(uint64_t x=shapes[k].mask[w];x;x&=x-1)

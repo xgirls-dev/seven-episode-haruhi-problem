@@ -1,0 +1,74 @@
+--- normal54-fork-shard.cpp
++++ normal54-fork-block.cpp
+@@ -495,10 +495,10 @@
+ // Linux/POSIX accelerator: share the immutable precomputed bank and
+ // literal shapes through copy-on-write after initialization. Each child
+ // owns its search state, options caches, output files and root budget.
+-void forkRun(const char* filename,bool shards=false){
++void forkRun(const char* filename,int mode=0){
+     require(pattern==-1&&!getenv("ROOT_LIST")&&!getenv("FIRST_SPLIT")&&!getenv("FIRST_PLAN")&&!getenv("BLOCK_PLAN"),"fork plan exclusive");
+     struct Job{int p;string list,log,out;};
+-    vector<Job> jobs;set<tuple<int,int,int>> assigned;set<string> paths;
++    vector<Job> jobs;set<tuple<int,int,int,int,int>> assigned;set<string> paths;
+     ifstream plan(filename);require(bool(plan),"fork plan missing");
+     Job j;
+     while(plan>>j.p>>j.list>>j.log>>j.out){
+@@ -506,16 +506,27 @@
+         require(j.list!=j.log&&j.list!=j.out&&j.log!=j.out,"fork plan paths");
+         require(paths.insert(j.log).second&&paths.insert(j.out).second,"duplicate output path");
+         ifstream list(j.list);require(bool(list),"fork root list missing");
+-        int i,z=-1,count=0;pair<int,int> prior{-1,-1};
++        int i,z=-1,lo=0,hi=0,count=0;
++        array<int,4> prior{-1,-1,0,0};
+         while(list>>i){
+-            if(shards)require(bool(list>>z)&&0<=z&&z<(j.p==0?304:52),"fork shard ordinal");
+-            require(0<=i&&i<int(roots.size())&&prior<pair<int,int>{i,z},"fork plan order");
+-            require(assigned.emplace(j.p,i,z).second,"overlapping fork assignment");prior={i,z};++count;
++            if(mode>=1)require(bool(list>>z)&&0<=z&&z<(j.p==0?304:52),"fork shard ordinal");
++            if(mode==2)require(bool(list>>lo>>hi)&&0<=lo&&lo<hi&&hi<=int(kept.size()),"fork block interval");
++            array<int,4> next{i,z,lo,hi};
++            require(0<=i&&i<int(roots.size())&&prior<next,"fork plan order");
++            if(mode==2&&prior[0]==i&&prior[1]==z)require(prior[3]<=lo,"child interval overlap");
++            require(assigned.emplace(j.p,i,z,lo,hi).second,"duplicate fork assignment");prior=next;++count;
+         }
+         require(list.eof()&&count>0,"empty or invalid fork root list");
+         jobs.push_back(j);
+     }
+     require(plan.eof()&&!jobs.empty()&&jobs.size()<=8,"invalid fork plan");
++    if(mode==2){
++        int prevP=-1,prevI=-1,prevZ=-1,prevHi=0;
++        for(auto [p,i,z,a,b]:assigned){
++            if(p==prevP&&i==prevI&&z==prevZ)require(prevHi<=a,"cross-child interval overlap");
++            prevP=p;prevI=i;prevZ=z;prevHi=b;
++        }
++    }
+     for(auto &x:jobs) require(!paths.contains(x.list),"root list collides with output");
+     vector<pid_t> children;
+     cout.flush();cerr.flush();
+@@ -524,7 +535,7 @@
+         if(pid==0){
+             require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"fork log");
+             require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"fork output");
+-            require(setenv(shards?"FIRST_PLAN":"ROOT_LIST",x.list.c_str(),1)==0,"fork child plan setup");
++            require(setenv(mode==2?"BLOCK_PLAN":mode==1?"FIRST_PLAN":"ROOT_LIST",x.list.c_str(),1)==0,"fork child plan setup");
+             pattern=x.p;low=0;high=roots.size();
+             if(pattern==0)run({0,0,0,4,0,1,0});
+             else run({0,0,0,3,2,0,0});
+@@ -548,13 +559,14 @@
+     orient=getenv("NO_ORIENT")==nullptr;
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
+-    if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&(pattern>=0||getenv("FORK_PLAN")||getenv("FORK_SHARD_PLAN")),"root budget");}
++    if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&(pattern>=0||getenv("FORK_PLAN")||getenv("FORK_SHARD_PLAN")||getenv("FORK_BLOCK_PLAN")),"root budget");}
+     U=stoi(argv[2]);int S=stoi(argv[3]);
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
+-    if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+-    if(const char* fp=getenv("FORK_SHARD_PLAN")){forkRun(fp,true);return 0;}
++    if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
++    if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
++    if(const char* fp=getenv("FORK_BLOCK_PLAN")){forkRun(fp,2);return 0;}
+     if(pattern<0||pattern==0)run({0,0,0,4,0,1,0});
+     if(pattern<0||pattern==1)run({0,0,0,3,2,0,0});
+ }
