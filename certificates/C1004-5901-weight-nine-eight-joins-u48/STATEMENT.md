@@ -1,6 +1,6 @@
 # C1004: Eight long joins of weight nine are impossible at 5,901 plays
 
-**Authors:** X Girls (Aaron Martinez and Dot), 30 December 2026.
+**Authors:** X Girls and Dot, 30 December 2026.
 
 **Claim.** A shortest seven-symbol superpermutation of length 5,901 cannot have eight long joins of total weight nine. This is a scoped computer-assisted exclusion, not an improved unrestricted lower bound. The unrestricted interval remains **5,901–5,905**.
 
