@@ -1,0 +1,58 @@
+--- normal53coarse.cpp
++++ normal53split.cpp
+@@ -9,6 +9,7 @@
+ vector<int> roots,rankOf;
+ int maxRank[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int low=0,high=-1,pattern=-1,rootSeconds=0,minRank=0;
++int firstJ=0,firstT=-1;
+ uint64_t ticks=0;
+ chrono::steady_clock::time_point deadline;
+ struct RootBudget{};
+@@ -199,9 +200,10 @@
+     if(orient&&maxRank[n][d][e][q]<minRank)return;
+     const auto& opts=getOptions(n,d,e,q);
+     if(opts.empty())return;
+-    for(int j=3;j<=6;++j)if(left[j]){
++    for(int j=3;j<=6;++j)if(left[j]&&(!firstJ||n!=Bn-1||j==firstJ)){
+         --left[j];
+         for(int t:bridge[j][state]){
++            if(firstJ&&n==Bn-1&&t!=firstT)continue;
+             if(contains(mask,cls[t]))continue;
+             auto extend=[&](int k){
+                 if(orient&&n==1&&rankOf[k]<minRank)return;
+@@ -254,7 +256,35 @@
+     }
+ }
+ 
++void splitRun(array<int,7> left){
++    require(pattern>=0&&high==low+1&&0<=low&&low<int(roots.size()),"one root and pattern required");
++    const int i=low,k=roots[i],state=ids[code(shapes[k].end)];
++    const auto& b=kept[k];const auto& v=shapes[k];
++    minRank=orient?rankOf[k]:0;
++    vector<pair<int,int>> choices;
++    for(int j=3;j<=6;++j)if(left[j])for(int t:bridge[j][state])choices.push_back({j,t});
++    require(choices.size()==size_t(pattern==0?304:52),"first choice count");
++    for(int z=0;z<int(choices.size());++z)cout<<"shard "<<z<<" "<<choices[z].first<<" "<<choices[z].second<<endl;
++    if(getenv("FIRST_CENSUS"))return;
++    int lo=0,hi=choices.size();
++    if(const char*x=getenv("FIRST_FROM"))lo=stoi(x);
++    if(const char*x=getenv("FIRST_TO"))hi=stoi(x);
++    require(0<=lo&&lo<=hi&&hi<=int(choices.size()),"first choice range");
++    for(int z=lo;z<hi;++z){
++        tie(firstJ,firstT)=choices[z];
++        fill(begin(visits),end(visits),0);
++        ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);
++        trace={{0,k}};
++        cerr<<"shard-start "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT<<endl;
++        try{dfs(state,v.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left);}
++        catch(const RootBudget&){trace.clear();cerr<<"shard-skip "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT<<endl;continue;}
++        cerr<<"shard-done "<<i<<" "<<k<<" "<<z<<" "<<firstJ<<" "<<firstT;
++        for(int q=0;q<Bn;++q)cerr<<" "<<visits[q];
++        cerr<<endl;require(visits[0]==1&&visits[Bn-1]==0,"shard visits");
++    }
++}
+ void run(array<int,7> left){
++    if(getenv("FIRST_SPLIT")){splitRun(left);return;}
+     fill(begin(visits),end(visits),0);
+     int hi=high<0?int(roots.size()):high;
+     require(0<=low&&low<=hi&&hi<=int(roots.size()),"root range");

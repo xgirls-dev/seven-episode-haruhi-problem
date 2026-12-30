@@ -1,0 +1,19 @@
+--- normal53split.cpp
++++ normal53splitlist.cpp
+@@ -270,7 +270,15 @@
+     if(const char*x=getenv("FIRST_FROM"))lo=stoi(x);
+     if(const char*x=getenv("FIRST_TO"))hi=stoi(x);
+     require(0<=lo&&lo<=hi&&hi<=int(choices.size()),"first choice range");
+-    for(int z=lo;z<hi;++z){
++    vector<int> selected;
++    if(const char* list=getenv("FIRST_LIST")){
++        ifstream in(list);require(bool(in),"missing shard list");
++        int i,prior=-1;while(in>>i){
++            require(lo<=i&&i<hi&&prior<i,"invalid shard list");selected.push_back(i);prior=i;
++        }
++        require(in.eof()&&!selected.empty(),"empty or invalid shard list");
++    }else for(int z=lo;z<hi;++z)selected.push_back(z);
++    for(int z:selected){
+         tie(firstJ,firstT)=choices[z];
+         fill(begin(visits),end(visits),0);
+         ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);

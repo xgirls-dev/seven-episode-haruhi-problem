@@ -1,0 +1,58 @@
+--- normal53.cpp
++++ normal53lazy.cpp
+@@ -24,6 +24,8 @@
+ vector<int> bridge[7][N];
+ int ids[117649];
+ vector<int> options[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
++bool optionsReady[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
++map<array<int,3>,vector<int>> profileGroups;
+ bool reachable[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ uint64_t visits[MaxBn]{};
+ int qmove[N],bmove[N];
+@@ -96,7 +98,7 @@
+             reachable[n][d][e][q]=true;break;
+         }
+     f.clear();f.seekg(0);
+-    map<array<int,3>,vector<int>> groups;uint64_t secondTotal=0;
++    auto& groups=profileGroups;uint64_t secondTotal=0;
+     while(f>>d>>e>>q>>r>>c>>w){
+         ++secondTotal;
+         if(!r&&d<=U&&e<=E&&q<=Q&&reachable[Bn-1][U-d][E-e][Q-q]){
+@@ -130,15 +132,21 @@
+         }
+         return;
+     }
+-    for(int n=1;n<=Bn-1;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q){
+-        auto& opts=options[n][d][e][q];
+-        for(const auto& [p,ks]:groups){
+-            auto [a,b,c]=p;
+-            if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c])
+-                opts.insert(opts.end(),ks.begin(),ks.end());
++}
++const vector<int>& getOptions(int n,int d,int e,int q){
++    auto& opts=options[n][d][e][q];
++    if(!optionsReady[n][d][e][q]){
++        optionsReady[n][d][e][q]=true;
++        if(reachable[n][d][e][q]){
++            for(const auto& [p,ks]:profileGroups){
++                auto [a,b,c]=p;
++                if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c])
++                    opts.insert(opts.end(),ks.begin(),ks.end());
++            }
++            sort(opts.begin(),opts.end());
+         }
+-        sort(opts.begin(),opts.end());
+     }
++    return opts;
+ }
+ 
+ Variant literal(int s,const Block& b){
+@@ -188,7 +196,7 @@
+         return;
+     }
+     if(orient&&maxRank[n][d][e][q]<minRank)return;
+-    const auto& opts=options[n][d][e][q];
++    const auto& opts=getOptions(n,d,e,q);
+     if(opts.empty())return;
+     for(int j=3;j<=6;++j)if(left[j]){
+         --left[j];

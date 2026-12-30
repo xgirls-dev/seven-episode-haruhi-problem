@@ -1,0 +1,43 @@
+--- normal53lazy.cpp
++++ normal53coarse.cpp
+@@ -20,6 +20,7 @@
+ vector<Shape> shapes;
+ uint16_t invClass[N][C];
+ vector<Mask> common[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
++vector<Mask> coarse[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1];
+ bool ready[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ vector<int> bridge[7][N];
+ int ids[117649];
+@@ -223,6 +224,7 @@
+                 for(int w=0;w<12;++w)for(uint64_t x=mask[w];x;x&=x-1)
+                      add(normalized,normalize[t][w*64+countr_zero(x)]);
+                 auto& groups=common[n][d][e][q];
++                auto& large=coarse[n][d][e][q];
+                 if(!ready[n][d][e][q]){
+                     ready[n][d][e][q]=true;
+                     for(int i=0;i<int(opts.size());i+=16){
+@@ -231,11 +233,20 @@
+                             for(int w=0;w<12;++w)m[w]&=shapes[opts[k]].mask[w];
+                         groups.push_back(m);
+                     }
++                    for(int i=0;i<int(groups.size());i+=16){
++                        Mask m=groups[i];
++                        for(int j=i+1;j<min(int(groups.size()),i+16);++j)
++                            for(int w=0;w<12;++w)m[w]&=groups[j][w];
++                        large.push_back(m);
++                    }
+                 }
+-                for(int i=0;i<int(opts.size());i+=16){
+-                    if(!disjoint(normalized,groups[i/16]))continue;
+-                    for(int k=i;k<min(int(opts.size()),i+16);++k)
+-                        if(disjoint(normalized,shapes[opts[k]].mask))extend(opts[k]);
++                for(int base=0;base<int(opts.size());base+=256){
++                    if(!disjoint(normalized,large[base/256]))continue;
++                    for(int i=base;i<min(int(opts.size()),base+256);i+=16){
++                        if(!disjoint(normalized,groups[i/16]))continue;
++                        for(int k=i;k<min(int(opts.size()),i+16);++k)
++                            if(disjoint(normalized,shapes[opts[k]].mask))extend(opts[k]);
++                    }
+                 }
+             }
+         }
