@@ -1054,3 +1054,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Five long joins at weight seven require deficit at least 51](C1011-5901-weight-seven-five-joins-u46-u50/STATEMENT.md). All resource-surviving cycle/path cases at deficits 46–50 excluded, with full uncapped replay. The unrestricted interval remains 5,901–5,905.
 
 * [Five long joins at weight seven require deficit at least 52](C1012-5901-weight-seven-five-joins-u51/STATEMENT.md). All 3,878 normalized root-pattern pairs at U51 excluded, plus a 13-start literal short-cycle case. The unrestricted interval remains 5,901–5,905.
+
+* [Five long joins at weight seven require deficit at least 53](C1013-5901-weight-seven-five-joins-u52/STATEMENT.md). All 6,996 normalized root-pattern pairs at U52 and all special incidence/closed-cycle cases excluded. The unrestricted interval remains 5,901–5,905.
