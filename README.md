@@ -21,6 +21,8 @@ The six-long-join, weight-eight branch at 5,901 plays is now fully excluded:
 
 [C1009](certificates/C1009-5901-weight-seven-four-joins-u60/STATEMENT.md) excludes the final deficit 60 in the four-long-join, weight-seven family at 5,901 plays. All 7,176 oriented root-pattern pairs are excluded; C1005–C1009 close this family. The packaged verifier passed the independent ledger audit and short exact replay. Other join counts and weights remain.
 
+[C1010](certificates/C1010-5901-weight-seven-five-joins-u44/STATEMENT.md) and [C1011](certificates/C1011-5901-weight-seven-five-joins-u46-u50/STATEMENT.md) reduce the weight-seven five-long-join family at 5,901 to deficits 51–60. The most recent certificate checks both join patterns for every resource-surviving cycle/path case at deficits 46–50, with a full uncapped standalone replay. The unrestricted interval remains 5,901–5,905.
+
 ## Verified work
 
 | Result | Scope | Evidence |
