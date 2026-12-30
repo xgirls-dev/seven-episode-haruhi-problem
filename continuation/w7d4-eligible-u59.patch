@@ -1,0 +1,29 @@
+--- check-paths-list.cpp
++++ check-paths-eligible.cpp
+@@ -3,7 +3,7 @@
+ using namespace u24;
+ 
+ namespace {
+-constexpr int MaxU=58,MaxE=13,MaxQ=7,MaxBn=6;
++constexpr int MaxU=59,MaxE=14,MaxQ=7,MaxBn=6;
+ int U,E,Bn,Q;
+ bool orient=true,census=false;
+ vector<int> roots,rankOf;
+@@ -89,7 +89,7 @@
+         ++total;
+         if(!r&&d<=U&&e<=E&&q<=Q)profiles.insert({d,e,q});
+     }
+-    require(f.eof()&&total==(U==58?28957416:11031549),"bank census");
++    require(f.eof()&&total==(U==59?181547:72773),"bank census");
+     for(q=0;q<=Q;++q)reachable[0][0][0][q]=true;
+     for(int n=1;n<=Bn;++n)for(d=0;d<=U;++d)for(e=0;e<=E;++e)for(q=0;q<=Q;++q)
+         for(auto [a,b,c]:profiles)if(a<=d&&b<=e&&c<=q&&reachable[n-1][d-a][e-b][q-c]){
+@@ -278,7 +278,7 @@
+     if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&pattern>=0,"root budget");}
+     const string w=argv[2];
+     U=stoi(argv[3]);E=U-45;
+-    if(w=="7"){require(U>=53&&U<=58,"weight-seven deficit");Bn=5;Q=60-U;}
++    if(w=="7"){require(U>=58&&U<=59,"weight-seven deficit");Bn=5;Q=60-U;}
+     else if(w=="8"){require(U>=53&&U<=54,"weight-eight deficit");Bn=6;Q=54-U;}
+     else require(false,"weight");
+     init();load(argv[1]);if(census)return 0;masks();
