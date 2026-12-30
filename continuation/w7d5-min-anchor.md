@@ -27,3 +27,13 @@ python3 -B continuation/audit-w7d5-min-anchor.py 55 /tmp/u55/bank55.tsv
 ```
 
 The optional third argument is the separately generated six-line-header C++ anchor census, for exact row-by-row comparison. The complete interior-anchor path checker is still experimental; no anchor-path results have been credited to any public proof ledger. The ordinary U54 continuation remains authoritative.
+
+## Experimental interior-anchor checker: replay controls
+
+The [search patch](w7d5-min-anchor-search.patch) applies after the U54 adaptive fork checker. It computes the largest possible minimum remaining profile rank by exact descending-rank resource convolution, checks that ignoring the threshold recovers the existing resource reachability table, and requires the chosen anchor's rank throughout the path. For each normalized anchor and left length 0, 1 or 2 it exhaustively builds the left extension in reversed class coordinates, then reverses its used mask and restores the original anchor's right endpoint to build the right extension, retaining the exact resource and disjointness checks throughout. It disables first-target mask memoization across the left/right turn because the other endpoint must be preserved. The anchor fork plan specifies `pattern position low high seconds log out`; ranges identify disjoint anchor hypotheses. The [anchor audit](audit-w7d5-anchor-run.py) checks exact completed zero-terminal rows against the ordered census.
+
+The rebuilt U54 fork-census matches the independent ordered 165-anchor census byte for byte. For a previously closed control, the same source was adapted to U53 S0 by replacing only the pinned bank count 2,116,749 with 660,263 and the U=54 requirement with U=53. Both profile computations give 126 normalized minimum-anchor words, 50 profiles, 756 root-position-pattern hypotheses. Two bounded runs completed 542 hypotheses with zero terminal paths; the [control ledger](w7d5-anchor53-control.tsv) has SHA-256 `85a01c066fbb0072604d14a2fc67e1e72a61aa1331919f44132a6339bdc6c215`. The 214 uncompleted hypotheses get no credit. This is an experimental cross-check of C1014, not an independent exhaustive replay yet.
+
+The [literal reversal control](audit-w7d5-anchor-reversal.py) independently checked 1,200 deterministic samples from the U53 bank. A positive three-block toy instance (three full ordinary strands, two T3 joins, left length one) produced an actual path; independent reconstruction checked both literal joins and 18 mutually disjoint rotation classes. This exercises the direction switch on a path that exists, not just zero-result tests.
+
+No new length exclusion is claimed from the interior-anchor scanner. The ordinary U54 ledger remains the proof frontier while validation continues.

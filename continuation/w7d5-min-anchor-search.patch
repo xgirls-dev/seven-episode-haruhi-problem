@@ -1,0 +1,247 @@
+--- normal54-fork-adaptive.cpp
++++ normal54-anchor-fork.cpp
+@@ -10,7 +10,9 @@
+ namespace {
+ constexpr int MaxU=60,MaxE=15,MaxQ=16,MaxBn=6;
+ int U,E,Bn,Q;
+-bool orient=true,census=false;
++bool orient=true,census=false,anchorMode=false;
++uint16_t bestMin[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
++int revState[N],revClass[C],anchorRight=0;
+ vector<int> roots,rankOf;
+ int maxRank[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int low=0,high=-1,pattern=-1,rootSeconds=0,minRank=0;
+@@ -52,7 +54,11 @@
+         require(cls[qmove[i]]==cls[i],"q map");
+     }
+     auto rev=[](int i){auto s=states[i];reverse(s.begin(),s.begin()+6);return ids[code(s)];};
++    for(int s=0;s<N;++s)revState[s]=rev(s);
++    for(int c=0;c<C;++c)revClass[c]=cls[rev(c)];
++    for(int c=0;c<C;++c)require(revClass[revClass[c]]==c,"reverse class involution");
+     for(int s=0;s<N;++s){
++        require(revState[revState[s]]==s,"reverse state involution");
+         require(cls[rev(s)]==cls[rev(cls[s])],"reverse classes");
+         require(O[Right][rev(O[Right][s])]==rev(s),"reverse O");
+         require(A[Right][rev(A[Right][s])]==rev(s),"reverse A");
+@@ -131,9 +137,27 @@
+             if(a>d||b>e||c>q||!reachable[n-1][d-a][e-b][q-c])continue;
+             maxRank[n][d][e][q]=max(maxRank[n][d][e][q],n==1?rankOf[ks.front()]:maxRank[n-1][d-a][e-b][q-c]);
+         }
++    if(anchorMode){
++        uint64_t bits[MaxBn+1][MaxE+1][MaxQ+1]{};bits[0][0][0]=1;
++        bestMin[0][0][0][0]=65535;
++        const uint64_t mask=(uint64_t(1)<<(U+1))-1;
++        for(int rank=int(ranked.size());rank>=1;--rank){
++            auto [a,b,c]=ranked[rank-1].second;
++            for(int n=1;n<=Bn;++n)for(int e=b;e<=E;++e)for(int q=c;q<=Q;++q){
++                uint64_t newbits=(bits[n-1][e-b][q-c]<<a)&mask;
++                uint64_t addbits=newbits&~bits[n][e][q];
++                bits[n][e][q]|=newbits;
++                while(addbits){int d=countr_zero(addbits);bestMin[n][d][e][q]=rank;addbits&=addbits-1;}
++            }
++        }
++        for(int n=0;n<=Bn;++n)for(int d=0;d<=U;++d)for(int e=0;e<=E;++e)for(int q=1;q<=Q;++q)
++            bestMin[n][d][e][q]=max(bestMin[n][d][e][q],bestMin[n][d][e][q-1]);
++        for(int n=0;n<=Bn;++n)for(int d=0;d<=U;++d)for(int e=0;e<=E;++e)for(int q=0;q<=Q;++q)
++            require(bool(bestMin[n][d][e][q])==reachable[n][d][e][q],"rank reachability mismatch");
++    }
+     for(int k=0;k<int(kept.size());++k){
+-        const auto& b=kept[k];
+-        if(!orient||rankOf[k]<=maxRank[Bn-1][U-b.d][E-b.e][Q-b.q])roots.push_back(k);
++        const auto& b=kept[k];int d=U-b.d,e=E-b.e,q=Q-b.q;
++        if(anchorMode?rankOf[k]<=bestMin[Bn-1][d][e][q]:!orient||rankOf[k]<=maxRank[Bn-1][d][e][q])roots.push_back(k);
+     }
+     cout<<"root census "<<kept.size()<<" "<<roots.size()<<endl;
+     if(census){
+@@ -347,6 +371,137 @@
+     }
+ }
+ 
++Mask reversedMask(const Mask& mask){
++    Mask out{};
++    for(int w=0;w<12;++w)for(uint64_t x=mask[w];x;x&=x-1)add(out,revClass[w*64+countr_zero(x)]);
++    require(sizeOf(out)==sizeOf(mask),"reverse mask size");
++    return out;
++}
++void anchorDfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left,int lt,bool turn){
++    if(turn&&lt==0){anchorDfs(anchorRight,reversedMask(mask),n,d,e,q,left,0,false);return;}
++    if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
++    ++visits[Bn-1-n];
++    if(!n){
++        require(d==0&&e==0&&sizeOf(mask)==30*Bn+11*U-6*E+5*(Q-q),"terminal resources");
++        cerr<<"complete path";
++        for(auto [t,k]:trace)cerr<<" "<<t<<":"<<kept[k].word;
++        cerr<<endl;
++        require(false,"complete path found");
++        return;
++    }
++    if(bestMin[n][d][e][q]<minRank)return;
++    const auto& opts=getOptions(n,d,e,q);
++    if(opts.empty())return;
++    for(int j=3;j<=6;++j)if(left[j]&&(!firstJ||n!=Bn-1||j==firstJ)){
++        --left[j];
++        map<Mask,array<uint64_t,MaxBn>> firstMemo;
++        const bool reuse=false;
++        for(int t:bridge[j][state]){
++            if(firstJ&&n==Bn-1&&t!=firstT)continue;
++            if(contains(mask,cls[t]))continue;
++            Mask key{};array<uint64_t,MaxBn> before{};
++            if(reuse){
++                key=normalizeSparse(t,mask);
++                auto it=firstMemo.find(key);
++                if(it!=firstMemo.end()){
++                    for(int z=0;z<MaxBn;++z)visits[z]+=it->second[z];
++                    continue;
++                }
++                copy(begin(visits),end(visits),before.begin());
++            }
++            auto extend=[&](int k){
++                if(blockLo>=0&&n==Bn-1&&(k<blockLo||k>=blockHi))return;
++                const auto& b=kept[k];
++                if(rankOf[k]<minRank||bestMin[n-1][d-b.d][e-b.e][q-b.q]<minRank)return;
++                const auto& sh=shapes[k];Mask next=mask;
++                for(int w=0;w<12;++w)for(uint64_t x=sh.mask[w];x;x&=x-1)
++                    add(next,invClass[t][w*64+countr_zero(x)]);
++                auto end=states[sh.end];for(int& c:end)c=states[t][c];
++                trace.push_back({t,k});
++                anchorDfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left,turn?lt-1:0,turn);
++                trace.pop_back();
++            };
++            if(blockLo>=0&&n==Bn-1){
++                // Root block interval restricts the ordered kept-bank offsets.
++                // The original per-candidate mask and extend checks are unchanged.
++                auto lo=lower_bound(opts.begin(),opts.end(),blockLo);
++                auto hi=lower_bound(lo,opts.end(),blockHi);
++                Mask normalized=normalizeSparse(t,mask);
++                for(auto it=lo;it!=hi;++it)
++                    if(disjoint(normalized,shapes[*it].mask))extend(*it);
++            }else if(opts.size()<=48){
++                for(int k:opts){
++                    bool hit=false;
++                    for(int w=0;w<12&&!hit;++w)for(uint64_t x=shapes[k].mask[w];x;x&=x-1)
++                        if(contains(mask,invClass[t][w*64+countr_zero(x)])){hit=true;break;}
++                    if(!hit)extend(k);
++                }
++            }else{
++                Mask normalized=reuse?key:normalizeSparse(t,mask);
++                if(opts.size()>=512){
++                    auto [it,inserted]=prefixTrees.try_emplace({n,d,e,q});
++                    auto& nodes=it->second;
++                    if(inserted)buildPrefix(nodes,opts,0,opts.size(),0);
++                    for(int z=0;z<int(nodes.size());){
++                        const auto& node=nodes[z];
++                        if(!disjoint(normalized,node.mask)){z=node.after;continue;}
++                        if(node.after==z+1)
++                            for(int i=node.lo;i<node.hi;++i)
++                                if(disjoint(normalized,shapes[opts[i]].mask))extend(opts[i]);
++                        ++z;
++                    }
++                }else{
++                auto& groups=common[n][d][e][q];
++                auto& large=coarse[n][d][e][q];
++                if(!ready[n][d][e][q]){
++                    ready[n][d][e][q]=true;
++                    for(int i=0;i<int(opts.size());i+=16){
++                        Mask m=shapes[opts[i]].mask;
++                        for(int k=i+1;k<min(int(opts.size()),i+16);++k)
++                            for(int w=0;w<12;++w)m[w]&=shapes[opts[k]].mask[w];
++                        groups.push_back(m);
++                    }
++                    for(int i=0;i<int(groups.size());i+=16){
++                        Mask m=groups[i];
++                        for(int j=i+1;j<min(int(groups.size()),i+16);++j)
++                            for(int w=0;w<12;++w)m[w]&=groups[j][w];
++                        large.push_back(m);
++                    }
++                }
++                for(int base=0;base<int(opts.size());base+=256){
++                    if(!disjoint(normalized,large[base/256]))continue;
++                    for(int i=base;i<min(int(opts.size()),base+256);i+=16){
++                        if(!disjoint(normalized,groups[i/16]))continue;
++                        for(int k=i;k<min(int(opts.size()),i+16);++k)
++                            if(disjoint(normalized,shapes[opts[k]].mask))extend(opts[k]);
++                    }
++                }
++                }
++            }
++            if(reuse){
++                array<uint64_t,MaxBn> delta{};
++                for(int z=0;z<MaxBn;++z)delta[z]=visits[z]-before[z];
++                require(firstMemo.emplace(key,delta).second,"first memo unique");
++            }
++        }
++        ++left[j];
++    }
++}
++
++void anchorRun(array<int,7> left,int pos){
++    require(0<=pos&&pos<=2&&0<=low&&low<=high&&high<=int(roots.size()),"anchor range");
++    for(int i=low;i<high;++i){
++        int k=roots[i];const auto& b=kept[k];const auto& sh=shapes[k];minRank=rankOf[k];anchorRight=sh.end;
++        fill(begin(visits),end(visits),0);ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);trace={{0,k}};
++        cerr<<"anchor-start "<<pattern<<" "<<pos<<" "<<i<<" "<<k<<endl;
++        try{
++            if(pos)anchorDfs(revState[0],reversedMask(sh.mask),Bn-1,U-b.d,E-b.e,Q-b.q,left,pos,true);
++            else anchorDfs(sh.end,sh.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left,0,false);
++        }catch(const RootBudget&){trace.clear();cerr<<"anchor-skip "<<pattern<<" "<<pos<<" "<<i<<" "<<k<<endl;continue;}
++        cerr<<"anchor-done "<<pattern<<" "<<pos<<" "<<i<<" "<<k;for(auto v:visits)cerr<<" "<<v;cerr<<endl;
++    }
++}
++
+ void splitRun(array<int,7> left){
+     require(pattern>=0&&high==low+1&&0<=low&&low<int(roots.size()),"one root and pattern required");
+     const int i=low,k=roots[i],state=shapes[k].end;
+@@ -604,10 +759,45 @@
+     }
+     require(ok,"fork child failed");
+ }
++void anchorFork(const char* filename){
++    require(anchorMode&&pattern==-1,"anchor fork mode");
++    struct Job{int p,pos,lo,hi,budget;string log,out;};
++    vector<Job> jobs;set<tuple<int,int,int>> assigned;set<string> paths;
++    ifstream f(filename);require(bool(f),"anchor plan missing");Job j;
++    while(f>>j.p>>j.pos>>j.lo>>j.hi>>j.budget>>j.log>>j.out){
++        require((j.p==0||j.p==1)&&0<=j.pos&&j.pos<=2&&0<=j.lo&&j.lo<j.hi&&j.hi<=int(roots.size())&&j.budget>=0,"anchor plan range");
++        require(paths.insert(j.log).second&&paths.insert(j.out).second,"anchor output collision");
++        for(int i=j.lo;i<j.hi;++i)require(assigned.emplace(j.p,j.pos,i).second,"overlapping anchor hypotheses");
++        jobs.push_back(j);
++    }
++    require(f.eof()&&!jobs.empty()&&jobs.size()<=8,"anchor plan invalid");
++    cout.flush();cerr.flush();vector<pid_t> children;
++    for(auto& x:jobs){
++        pid_t pid=fork();require(pid>=0,"anchor fork failed");
++        if(!pid){
++            require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"anchor log");
++            require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"anchor output");
++            pattern=x.p;low=x.lo;high=x.hi;rootSeconds=x.budget;
++            if(pattern==0)anchorRun({0,0,0,4,0,1,0},x.pos);
++            else anchorRun({0,0,0,3,2,0,0},x.pos);
++            cout.flush();cerr.flush();_exit(0);
++        }
++        children.push_back(pid);
++    }
++    bool ok=true;
++    for(size_t k=0;k<children.size();++k){
++        int status;pid_t r;do{r=waitpid(children[k],&status,0);}while(r<0&&errno==EINTR);
++        require(r==children[k],"anchor wait failed");
++        cout<<"anchor-child "<<k<<" "<<status<<endl;
++        ok=ok&&WIFEXITED(status)&&WEXITSTATUS(status)==0;
++    }
++    require(ok,"anchor child failed");
++}
+ }
+ int main(int argc,char** argv){
+     require(argc==4||argc==7,"usage: check bank.tsv weight deficit [pattern low high]");
+     orient=getenv("NO_ORIENT")==nullptr;
++    anchorMode=getenv("ANCHOR")!=nullptr;require(!anchorMode||orient,"anchor reversal required");
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
+     if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&(pattern>=0||getenv("FORK_PLAN")||getenv("FORK_SHARD_PLAN")||getenv("FORK_BLOCK_PLAN")||getenv("FORK_MIXED_PLAN")),"root budget");}
+@@ -615,6 +805,7 @@
+     require(54<=U&&U<=54&&S>=0&&7*S<=60-U,"weight-seven five-join resources");
+     E=U-40-S;Bn=6;Q=60-U-7*S;
+     init();load(argv[1]);if(census)return 0;masks();
++    if(anchorMode){if(const char* ap=getenv("ANCHOR_PLAN")){anchorFork(ap);return 0;}const char* v=getenv("ANCHOR_POS");require(v&&pattern>=0,"anchor position/pattern");if(pattern==0)anchorRun({0,0,0,4,0,1,0},stoi(v));else anchorRun({0,0,0,3,2,0,0},stoi(v));return 0;}
+     if(const char* cp=getenv("CUT_PLAN")){cutPlan(cp);return 0;}
+     if(const char* fp=getenv("FORK_PLAN")){require(!getenv("FORK_SHARD_PLAN")&&!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp);return 0;}
+     if(const char* fp=getenv("FORK_SHARD_PLAN")){require(!getenv("FORK_BLOCK_PLAN")&&!getenv("FORK_MIXED_PLAN"),"fork modes exclusive");forkRun(fp,1);return 0;}
