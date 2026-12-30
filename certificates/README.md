@@ -1045,3 +1045,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Four joins at weight seven require deficit at least 58](C1006-5901-weight-seven-four-joins-u57/STATEMENT.md). All three U57 join patterns exhausted over 20,222 eligible starts each using normalized class masks checked against literal walks. The unrestricted interval remains 5,901–5,905.
 
 * [Four joins at weight seven require deficit at least 59](C1007-5901-weight-seven-four-joins-u58/STATEMENT.md). All 3,981 oriented root-pattern pairs excluded, with independent ordered census and exact replay controls. The unrestricted interval remains 5,901–5,905.
+
+* [Four joins at weight seven require deficit 60](C1008-5901-weight-seven-four-joins-u59/STATEMENT.md). All 6,279 oriented root-pattern pairs at U59 excluded. The unrestricted interval remains 5,901–5,905.
