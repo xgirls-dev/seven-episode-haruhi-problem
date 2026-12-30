@@ -1,0 +1,61 @@
+--- normal55anchorpartition.cpp
++++ normal55anchorframe.cpp
+@@ -13,6 +13,7 @@
+ bool orient=true,census=false,anchorMode=false;
+ uint16_t bestMin[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int revState[N],revClass[C],anchorRight=0;
++State anchorFrame{0,1,2,3,4,5,6};
+ vector<int> roots,rankOf;
+ int maxRank[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int low=0,high=-1,pattern=-1,rootSeconds=0,minRank=0;
+@@ -433,19 +434,24 @@
+                 }
+                 copy(begin(visits),end(visits),before.begin());
+             }
++            Mask normalized=reuse?key.first:normalizeSparse(t,mask);
++            // The occupied classes are already expressed in target coordinates.
++            // Relabel both the occupied mask and the reserved opposite endpoint.
++            // Reversal is a position operation and commutes with label relabeling.
++            const int nextRight=turn?revState[normalizedState(t,revState[anchorRight])]:anchorRight;
+             auto extend=[&](int k){
+                 if(blockLo>=0&&n==Bn-1&&(k<blockLo||k>=blockHi))return;
+                 const auto& b=kept[k];
+                 if(rankOf[k]<minRank||bestMin[n-1][d-b.d][e-b.e][q-b.q]<minRank)return;
+-                const auto& sh=shapes[k];Mask next=mask;
+-                for(int w=0;w<12;++w)for(uint64_t x=sh.mask[w];x;x&=x-1)
+-                    add(next,invClass[t][w*64+countr_zero(x)]);
+-                auto end=states[sh.end];for(int& c:end)c=states[t][c];
+-                trace.push_back({t,k});
+-                anchorDfs(ids[code(end)],next,n-1,d-b.d,e-b.e,q-b.q,left,turn?lt-1:0,turn);
+-                trace.pop_back();
++                const auto& sh=shapes[k];Mask next=normalized;
++                for(int w=0;w<12;++w)next[w]|=sh.mask[w];
++                const int savedRight=anchorRight; anchorRight=nextRight;
++                const State savedFrame=anchorFrame;
++                for(int j=0;j<7;++j)anchorFrame[j]=savedFrame[states[t][j]];
++                trace.push_back({ids[code(anchorFrame)],k});
++                anchorDfs(sh.end,next,n-1,d-b.d,e-b.e,q-b.q,left,turn?lt-1:0,turn);
++                trace.pop_back(); anchorRight=savedRight; anchorFrame=savedFrame;
+             };
+-            Mask normalized=reuse?key.first:normalizeSparse(t,mask);
+             if(blockLo>=0&&n==Bn-1){
+                 auto lo=lower_bound(opts.begin(),opts.end(),blockLo),hi=lower_bound(lo,opts.end(),blockHi);
+                 for(auto it=lo;it!=hi;++it)if(disjoint(normalized,shapes[*it].mask))extend(*it);
+@@ -480,7 +486,7 @@
+         require(list.eof()&&!chosen.empty(),"invalid anchor list");
+     }else for(int i=low;i<high;++i)chosen.push_back(i);
+     for(int i:chosen){
+-        int k=roots[i];const auto& b=kept[k];const auto& sh=shapes[k];minRank=rankOf[k];anchorRight=sh.end;
++        int k=roots[i];const auto& b=kept[k];const auto& sh=shapes[k];minRank=rankOf[k];anchorRight=sh.end;anchorFrame=State{0,1,2,3,4,5,6};
+         if(cacheRank!=minRank){anchorOptions.clear();anchorTrees.clear();cacheRank=minRank;}
+         fill(begin(visits),end(visits),0);ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);trace={{0,k}};
+         cerr<<"anchor-start "<<pattern<<" "<<pos<<" "<<i<<" "<<k<<endl;
+@@ -508,7 +514,7 @@
+     while(!queue.empty()){
+         auto [i,z,a,b]=queue.front();queue.pop_front();
+         int k=roots[i];const auto& block=kept[k];const auto& sh=shapes[k];
+-        minRank=rankOf[k];anchorRight=sh.end;
++        minRank=rankOf[k];anchorRight=sh.end;anchorFrame=State{0,1,2,3,4,5,6};
+         if(cacheRank!=minRank){anchorOptions.clear();anchorTrees.clear();cacheRank=minRank;}
+         int state=pos?revState[0]:sh.end;
+         vector<pair<int,int>> choices;
