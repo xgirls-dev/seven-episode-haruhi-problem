@@ -1,0 +1,20 @@
+--- check-paths-orient.cpp
++++ check-paths-list.cpp
+@@ -239,7 +239,16 @@
+     fill(begin(visits),end(visits),0);
+     int hi=high<0?int(roots.size()):high;
+     require(0<=low&&low<=hi&&hi<=int(roots.size()),"root range");
+-    for(int i=low;i<hi;++i){
++    vector<int> selected;
++    if(const char* list=getenv("ROOT_LIST")){
++        ifstream in(list);require(bool(in),"missing root list");
++        int i,prior=-1;while(in>>i){
++            require(low<=i&&i<hi&&prior<i,"invalid root list");
++            selected.push_back(i);prior=i;
++        }
++        require(in.eof()&&!selected.empty(),"empty or invalid root list");
++    }else for(int i=low;i<hi;++i)selected.push_back(i);
++    for(int i:selected){
+         const int k=roots[i];const auto& v=shapes[k];const auto& b=kept[k];
+         minRank=orient?rankOf[k]:0;
+         uint64_t old[MaxBn];copy(begin(visits),end(visits),old);
