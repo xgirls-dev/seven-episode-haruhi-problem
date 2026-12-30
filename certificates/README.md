@@ -1047,3 +1047,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Four joins at weight seven require deficit at least 59](C1007-5901-weight-seven-four-joins-u58/STATEMENT.md). All 3,981 oriented root-pattern pairs excluded, with independent ordered census and exact replay controls. The unrestricted interval remains 5,901–5,905.
 
 * [Four joins at weight seven require deficit 60](C1008-5901-weight-seven-four-joins-u59/STATEMENT.md). All 6,279 oriented root-pattern pairs at U59 excluded. The unrestricted interval remains 5,901–5,905.
+
+* [Four long joins at weight seven are excluded](C1009-5901-weight-seven-four-joins-u60/STATEMENT.md). All 7,176 oriented root-pattern pairs at U60 excluded; together with C1005–C1008 this closes the family at 5,901. The unrestricted interval remains 5,901–5,905.
