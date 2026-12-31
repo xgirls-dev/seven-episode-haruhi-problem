@@ -322,3 +322,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1089 excludes five further A=[7,8] B ranks135,154,157,162,213 by full six-block packing, allowing either 3 or 4 A blocks. Independent resource/case audit includes all 27 cases, literal and ordered replay confirms all 57 B words excluded. C1090 certifies original P0 position1 root43, 271 reps exact and uncapped whole-root match. Three reps recovered from 25 exact offset intervals. Original U55 1,122/1,146, 24 remain. Unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1091 certifies B176,237,247 with memory-bounded streamed pair compatibility and complete six-mask packing. All 58 B words and 58 resource tuples audited; independent literal-stream checker confirms pair counts and exclusion statuses. No original closure or unrestricted bound change: 1,122/1,146, range 5,901–5,905.
+
+- 2026-12-31: C1092 certifies eight direct rank-one modes (14,23,4,5,71,74,75,77), 48 independently matched exact vectors, closing 132 parent alternates. Recorded direct1,343 + nested589=1,932/2,244, 312 open. Original U55 remains 1,122/1,146, global interval 5,901–5,905.
