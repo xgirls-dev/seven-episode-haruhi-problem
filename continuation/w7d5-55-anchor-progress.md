@@ -282,3 +282,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1064 certifies 3 more group 2–3 P0 alternates, 857 first-target representatives and independent uncapped whole-root vectors; 1,123/1,128 covered (5 P0 remaining). C1065 excludes A=[7,8], B=[601,863] with 12 exact matched vectors; 2/16 bands certified. Original U55 remains 1,104/1,146; unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1066 excludes A=[7,8], B=[401,600] with 12 exact independently matched vectors; 3/16 bands certified. Original U55 remains 1,104/1,146; unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1067 excludes A=[7,8], B=[79,98] with 12 independently matched vectors; 4/16 bands certified. C1068 certifies group 2–3 P0 position 2 root 109, 285 exact representative vectors matching the uncapped whole-root replay; 1,124/1,128 covered (4 P0 remaining). Original U55 remains 1,104/1,146; unrestricted range 5,901–5,905.
