@@ -19,6 +19,7 @@ a_lo	a_hi	b_lo	b_hi	words	exact_hypotheses	certificate
 7	8	102	102	2	12	C1097-5901-u55-direct-required-rank-bands
 7	8	104	104	2	12	C1097-5901-u55-direct-required-rank-bands
 7	8	105	105	2	12	C1097-5901-u55-direct-required-rank-bands
+7	8	109	109	2	12	C1106-5901-u55-direct-required-rank-bands
 7	8	251	400	2	12	C1073-5901-u55-direct-ranks7-8-band251-400
 7	8	401	600	2	12	C1066-5901-u55-direct-ranks7-8-band401-600
 7	8	601	863	2	12	C1065-5901-u55-direct-ranks7-8-band601-863

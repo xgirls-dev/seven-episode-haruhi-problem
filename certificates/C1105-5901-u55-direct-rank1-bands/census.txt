@@ -1,0 +1,7 @@
+joins 3 8
+joins 4 44
+joins 5 296
+joins 6 2312
+bank 6016133
+root census 6016133 1
+root 0 5784306 0 0 0 1 5A5A5A5A5
