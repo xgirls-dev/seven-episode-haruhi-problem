@@ -1220,3 +1220,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1098](./C1098-5901-u55-original-anchor-subset/STATEMENT.md): Three original anchors, 876 representatives, independent uncapped whole-root match. U55 1,125/1,146.
 - [C1099](./C1099-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Twenty-six rank-one parent alternatives excluded by independent whole-root replay; 286 remain.
 - [C1100](./C1100-5901-u55-hole-aware-exact-cover/STATEMENT.md): Four additional A7–8 required ranks120,128,152,163; all 321 resource tuples and 35 B words independently verified.
+
+- [C1101](./C1101-5901-u55-original-anchor-subset/STATEMENT.md): Two original P0 position2 roots72,103; 575 exact representatives, 48 offset intervals recover six reps. U55 1,127/1,146.
+- [C1102](./C1102-5901-u55-four-outside-mask-packing/STATEMENT.md): Four additional A7–8 required ranks108,113,118,131 using full packing even with one A block; 1,369 resource tuples and 26 B words independently checked.

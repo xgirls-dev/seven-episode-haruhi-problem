@@ -106,9 +106,11 @@ pattern	position	root	kept_offset	certificate
 0	2	59	2640700	C1030-5901-u55-special-ranks51-52
 0	2	60	2752311	C1025-5901-u55-special-ranks18-19
 0	2	63	2917359	C1030-5901-u55-special-ranks51-52
+0	2	72	3453036	C1101-5901-u55-original-anchor-subset
 0	2	73	3514664	C1077-5901-u55-original-anchor-subset
 0	2	77	3728385	C1039-5901-u55-special-rank17
 0	2	82	3925864	C1042-5901-u55-original-anchor-subset
+0	2	103	4518094	C1101-5901-u55-original-anchor-subset
 0	2	110	4563763	C1086-5901-u55-original-anchor-subset
 0	2	112	4677057	C1098-5901-u55-original-anchor-subset
 0	2	125	4973141	C1087-5901-u55-original-anchor-subset
