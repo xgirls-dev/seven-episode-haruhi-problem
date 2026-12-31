@@ -1159,3 +1159,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1064](./C1064-5901-u55-group2-3-alt-subset/STATEMENT.md): 3 exact grouped rank-2–3 alternate roots (857 representative vectors); 1,123/1,128 covered.
 - [C1065](./C1065-5901-u55-direct-ranks7-8-band601-863/STATEMENT.md): Direct minimum ranks 7–8, required band 601–863; all 12 hypotheses excluded. Second of 16 disjoint bands.
+
+- [C1066](./C1066-5901-u55-direct-ranks7-8-band401-600/STATEMENT.md): Direct minimum ranks 7–8, required band 401–600; all 12 hypotheses excluded. Third of 16 disjoint bands.
