@@ -1204,3 +1204,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1089](./C1089-5901-u55-three-extra-block-packing/STATEMENT.md): Full packing with three/four A blocks excludes five additional required-B ranks. Complete 27 resource cases and 57 B words independently reproduced, no caps.
 - [C1090](./C1090-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position1 rank53 root43. 271 exact reps including three recovered from 25 gap-free intervals; original U55 1,122/1,146.
+
+- [C1091](./C1091-5901-u55-streamed-three-extra-packing/STATEMENT.md): Streamed full-six packing excludes required B ranks176,237,247 in A7–8. All 58 resource cases and 58 B words, independent literal-stream replay exact.
