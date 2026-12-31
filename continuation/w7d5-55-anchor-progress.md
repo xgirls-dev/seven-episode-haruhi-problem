@@ -220,3 +220,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Three more grouped [2,3] alternate hypotheses
 
 [C1048](../certificates/C1048-5901-u55-group2-3-alt-subset/STATEMENT.md) closes P1 position-0 roots152 and172, position-1 root66. All 118 representatives match independent uncapped replay exactly. The grouped [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds twenty-two newly verified vectors, yielding 997 direct plus 99 nested, 1,096/1,128 total, [32 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
+
+## Original P0 rank-53 position-0 root74
+
+[C1049](../certificates/C1049-5901-u55-original-anchor-subset/STATEMENT.md) closes root74 from all 298 representative shards, including a complete seven-interval recovery of one stubborn target. The independently replayed whole-root vector matches exactly. Coverage becomes 1,089/1,146 (927 historical direct vectors and 162 certificate closures); [57 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
