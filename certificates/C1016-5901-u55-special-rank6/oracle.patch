@@ -1,0 +1,38 @@
+--- a/normal55special.cpp
++++ b/normal55special.cpp
+@@ -400,13 +400,33 @@
+ map<array<int,5>,vector<int>> anchorOptions;
+ map<array<int,5>,vector<PrefixNode>> anchorTrees;
+ int cacheRank=-1;
++// Independent top-down oracle for exact special-profile resource feasibility.
++map<array<int,6>,bool> specialOracle;
++bool explicitSpecialResources(int n,int d,int e,int q,bool needSpecial){
++    if(!n)return d==0&&e==0&&!needSpecial;
++    array<int,6> key{minRank,n,d,e,q,int(needSpecial)};
++    auto [it,inserted]=specialOracle.try_emplace(key,false);
++    if(!inserted)return it->second;
++    for(const auto& [profile,ks]:profileGroups){
++        auto [a,b,c]=profile;
++        if(a>d||b>e||c>q)continue;
++        bool special=rankOf[ks.front()]==specialRank;
++        if(!special&&rankOf[ks.front()]<minRank)continue;
++        if(explicitSpecialResources(n-1,d-a,e-b,q-c,needSpecial&&!special)){
++            it->second=true;break;
++        }
++    }
++    return it->second;
++}
+ bool anchorFeasible(int n,int d,int e,int q,bool needSpecial){
+     if(!specialAnchorMode)return bestMin[n][d][e][q]>=minRank;
++    bool ans=false;
+     for(int z=int(needSpecial);z<=n;++z){
+         int dd=d-z*specialD,ee=e-z*specialE,qq=q-z*specialQ;
+-        if(dd>=0&&ee>=0&&qq>=0&&bestMin[n-z][dd][ee][qq]>=minRank)return true;
++        if(dd>=0&&ee>=0&&qq>=0&&bestMin[n-z][dd][ee][qq]>=minRank){ans=true;break;}
+     }
+-    return false;
++    if(getenv("SPECIAL_VERIFY"))require(ans==explicitSpecialResources(n,d,e,q,needSpecial),"special profile resource oracle mismatch");
++    return ans;
+ }
+ bool isSpecialBlock(int k){return specialAnchorMode&&rankOf[k]==specialRank;}
+ const vector<int>& getAnchorOptions(int n,int d,int e,int q,bool needSpecial){

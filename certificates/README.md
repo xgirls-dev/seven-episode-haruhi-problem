@@ -1058,3 +1058,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Five long joins at weight seven require deficit at least 53](C1013-5901-weight-seven-five-joins-u52/STATEMENT.md). All 6,996 normalized root-pattern pairs at U52 and all special incidence/closed-cycle cases excluded. The unrestricted interval remains 5,901–5,905.
 
 * [Five long joins at weight seven require deficit at least 54](C1014-5901-weight-seven-five-joins-u53/STATEMENT.md). All 12,660 U53 normalized root-pattern pairs and the special S=1 cases excluded. The unrestricted interval remains 5,901–5,905.
+
+* [Five long joins at weight seven require deficit at least 55](C1015-5901-weight-seven-five-joins-u54/STATEMENT.md). All 17,814 normalized root-pattern pairs at U54 excluded. The unrestricted interval remains 5,901–5,905.
+
+* [Rank-six minimum-profile branch at U55 is excluded](C1016-5901-u55-special-rank6/STATEMENT.md). All 144 special-profile re-anchor hypotheses independently replayed, closing the two previously open rank-six original anchor hypotheses. Run `python3 -B certificates/C1016-5901-u55-special-rank6/verify.py`. The unrestricted interval remains 5,901–5,905.
