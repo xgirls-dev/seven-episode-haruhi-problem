@@ -396,3 +396,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1142 excludes two additional rank-one parent alternatives through exact whole-root vectors and independent zero-block resource verification, bringing parent coverage to 1,343 direct + 820 certificate closures = 2,163/2,244; 81 remain. Original U55 unchanged 1,128/1,146; unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1143 excludes rank-one B53 through all 1,524 exact dual-interval hypotheses and independent oracle. Sixteen capped fast rows were recovered by uncapped retries before credit. Eighteen parent alternatives close, bringing rank-one parent coverage to 1,343 direct + 838 certificate closures = 2,181/2,244; 63 remain. Original U55 remains 1,128/1,146; unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1144 excludes two additional rank-one B28 parent alternatives through exact whole-root vectors and independent zero-block resource feasibility. Rank-one parent coverage 1,343 direct + 840 certificate closures = 2,183/2,244; 61 remain. Original U55 unchanged 1,128/1,146; unrestricted range 5,901–5,905.

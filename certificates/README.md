@@ -1292,3 +1292,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1142](./C1142-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Two further rank-one parent alternatives excluded by independently matched bounded whole-root replay.
 
 - [C1143](./C1143-5901-u55-dual-rank1-53-53/STATEMENT.md): Rank-one B53 excluded via a 254-word dual census and 1,524 independently matched third-anchor hypotheses, including 16 uncapped retries; 18 parent alternatives closed.
+
+- [C1144](./C1144-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Two more rank-one B28 parent alternatives independently excluded; cached zero-block resource oracle and bounded sequential workers.
