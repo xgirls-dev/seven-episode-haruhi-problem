@@ -128,3 +128,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 18–19 complete
 
 [C1025](../certificates/C1025-5901-u55-special-ranks18-19/STATEMENT.md) covers all 444 alternate cases across P0 and P1. The 443 initial exact oracle rows and the single recovered capped row match the independently compiled uncapped replay exactly. This closes 15 original hypotheses (12 P0, three P1). Original U55 coverage is now 1,003 of 1,146 (927 direct and 76 certificate closures); [143 remain](w7d5-55-anchor-frontier.tsv). No change to unrestricted 5,901–5,905 interval.
+
+## Grouped ranks 20–22 complete
+
+[C1026](../certificates/C1026-5901-u55-special-ranks20-22/STATEMENT.md) covers all 162 alternate cases across both join patterns. Every oracle vector exactly matches the separately compiled uncapped replay. This closes six original P1 hypotheses, bringing original U55 coverage to 1,009 of 1,146 (927 direct and 82 certificate closures); [137 remain](w7d5-55-anchor-frontier.tsv). No change to unrestricted 5,901–5,905 interval.
