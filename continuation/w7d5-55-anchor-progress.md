@@ -244,3 +244,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Three additional grouped [2,3] P0 alternatives
 
 [C1054](../certificates/C1054-5901-u55-group2-3-alt-subset/STATEMENT.md) closes P0 position-0 roots149,152,167. All 864 representatives match independent replay, including one reconstructed from four exact intervals covering all kept-bank offsets. The [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds 35 newly verified vectors, giving 1,010 direct plus 99 nested, 1,109/1,128 total and [19 P0 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
+
+## Six further grouped [2,3] P0 alternatives
+
+[C1055](../certificates/C1055-5901-u55-group2-3-alt-subset/STATEMENT.md) closes P0 position-0 root172 and position-1 roots66,109,121,143,149. All 1,720 representatives match independent replay, including one reconstructed from five exact intervals covering all kept-bank offsets. The [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds 41 newly verified vectors, giving 1,016 direct plus 99 nested, 1,115/1,128 total and [13 P0 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
