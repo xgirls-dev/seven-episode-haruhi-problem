@@ -236,3 +236,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped [2,3] P1 complete
 
 [C1052](../certificates/C1052-5901-u55-special-ranks2-3-p1/STATEMENT.md) accounts for all 564 P1 alternate hypotheses: 518 independently replayed direct rows (492 historical and 26 reconstructed from 1,033 exact first-target representatives) and 46 nested exclusions in C1028/C1029/C1031. Six previously open original P1 cases with minimum profile rank 2 or 3 are excluded. U55 coverage becomes 1,099/1,146 (927 historical direct vectors and 172 certificate closures); [47 remain](w7d5-55-anchor-frontier.tsv). Grouped [2,3] effective coverage is 1,106/1,128, with [22 P0 alternatives remaining](w7d5-55-group2-3-frontier.tsv). The unrestricted range is unchanged.
+
+## Original P0 position-0 roots110 and129
+
+[C1053](../certificates/C1053-5901-u55-original-anchor-subset/STATEMENT.md) excludes the rank-55 root110 and rank-65 root129. All 561 representatives match independent uncapped replay exactly. Coverage becomes 1,101/1,146 (927 historical direct vectors and 174 certificate closures); [45 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
