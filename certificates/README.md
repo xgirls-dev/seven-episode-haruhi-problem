@@ -1094,3 +1094,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Dual required intervals ranks 2–3 and 25–27 excluded](C1031-5901-u55-dual-ranks2-3-25-27/STATEMENT.md). All 414 hypotheses independently replayed, closing eleven additional grouped alternate hypotheses. Run `python3 -B certificates/C1031-5901-u55-dual-ranks2-3-25-27/verify.py`. Original U55 coverage remains 1,055/1,146; unrestricted interval 5,901–5,905.
 
 * [Dual required intervals ranks 9–10 and 12–17 excluded for P0](C1032-5901-u55-dual-ranks9-10-12-17-p0/STATEMENT.md). All 327 hypotheses independently replayed, closing thirteen grouped alternate hypotheses. Run `python3 -B certificates/C1032-5901-u55-dual-ranks9-10-12-17-p0/verify.py`. Original U55 coverage remains 1,055/1,146; unrestricted interval 5,901–5,905.
+
+* [Dual required intervals ranks 9–10 and 51–53 excluded for P0](C1033-5901-u55-dual-ranks9-10-51-53-p0/STATEMENT.md). All 312 hypotheses independently replayed, closing thirteen more grouped alternate hypotheses. Run `python3 -B certificates/C1033-5901-u55-dual-ranks9-10-51-53-p0/verify.py`. Original U55 coverage remains 1,055/1,146.

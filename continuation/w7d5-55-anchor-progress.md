@@ -156,3 +156,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 9–10 P0, nested ranks 12–17 exclusion
 
 [C1032](../certificates/C1032-5901-u55-dual-ranks9-10-12-17-p0/STATEMENT.md) covers 327 dual-anchor cases with exact oracle and independent uncapped fast agreement. The parent group P0 has 317 direct independently replayed vectors and 13 nested certificate closures. [Twenty-one alternate hypotheses remain](w7d5-55-group9-10-p0-frontier.tsv) out of 351. No additional original U55 or unrestricted lower bound is claimed.
+
+## Grouped ranks 9–10 P0, nested ranks 51–53 exclusion
+
+[C1033](../certificates/C1033-5901-u55-dual-ranks9-10-51-53-p0/STATEMENT.md) covers 312 dual-anchor hypotheses with exact oracle and uncapped fast agreement, excluding thirteen further grouped P0 alternates. The group has 317 direct vectors and 26 nested certificate closures, leaving [eight of 351 P0 alternatives](w7d5-55-group9-10-p0-frontier.tsv). No additional original or global lower bound.
