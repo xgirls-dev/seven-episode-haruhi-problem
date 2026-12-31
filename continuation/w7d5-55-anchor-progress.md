@@ -108,3 +108,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## P0 nested two-interval proof
 
 [C1020](../certificates/C1020-5901-u55-dual-ranks12-15-51-52-p0/STATEMENT.md) excludes twelve of the remaining forty grouped P0 alternative anchors by a two-required-interval resource predicate and 120 independent exact replay vectors. The grouped effective frontier is 28, but the original effective frontier remains 182, with 964/1,146 covered. No new unrestricted lower bound.
+
+## P0 rank-53 nested proof
+
+[C1021](../certificates/C1021-5901-u55-dual-ranks12-15-53-p0/STATEMENT.md) excludes nine more grouped P0 alternative anchors through 300 independently checked and exactly replayed dual-anchor hypotheses. The grouped effective frontier is 19, but the original effective frontier remains 182, with 964/1,146 covered. No new unrestricted lower bound.

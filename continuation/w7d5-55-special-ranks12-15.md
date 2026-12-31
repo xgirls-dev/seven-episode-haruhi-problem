@@ -47,3 +47,7 @@ The remaining P1 oracle roots were reconciled by exact relabeling representative
 ## P0 nested two-interval exclusion
 
 [C1020](../certificates/C1020-5901-u55-dual-ranks12-15-51-52-p0/STATEMENT.md) requires a minimum profile in [12,15] and a minimum nonspecial profile in [51,52]. All 120 dual-anchor alternatives match the independent uncapped replay exactly. Twelve grouped P0 hypotheses are recorded in [grouped certificate closures](w7d5-55-group12-15-closures.tsv), distinct from the exact direct depth vectors. Effective group coverage is 680/708 (326/354 P0 and 354/354 P1); [28 P0 alternatives remain](w7d5-55-group12-15-frontier.tsv). Group direct ledger stays 668/708. Original U55 coverage remains 964/1,146.
+
+## P0 rank-53 nested exclusion
+
+[C1021](../certificates/C1021-5901-u55-dual-ranks12-15-53-p0/STATEMENT.md) requires a minimum profile in [12,15] and a minimum nonspecial profile of rank 53. All 300 dual-anchor alternatives match the independent uncapped replay exactly. Nine more grouped P0 hypotheses are recorded in [grouped certificate closures](w7d5-55-group12-15-closures.tsv), distinct from exact direct depth vectors. Effective group coverage is 689/708 (335/354 P0 and 354/354 P1); [19 P0 alternatives remain](w7d5-55-group12-15-frontier.tsv). Group direct ledger stays 668/708. Original U55 coverage remains 964/1,146.
