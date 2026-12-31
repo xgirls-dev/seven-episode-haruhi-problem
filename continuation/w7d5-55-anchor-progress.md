@@ -140,3 +140,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 2–3, nested ranks 12–17 exclusion
 
 [C1028](../certificates/C1028-5901-u55-dual-ranks2-3-12-17/STATEMENT.md) covers 738 dual-anchor hypotheses with exact oracle and uncapped fast agreement, excluding 34 grouped alternates whose minimum nonspecial rank is 12–17. The parent group [2,3] has 975 completed direct oracle rows (independent bulk fast replay still pending) and 34 nested certificate closures; [119 alternate hypotheses remain](w7d5-55-group2-3-frontier.tsv). The original U55 frontier remains 121, with 1,025/1,146 covered; no additional original or global lower bound is claimed.
+
+## Grouped ranks 2–3, nested ranks 51–53 exclusion
+
+[C1029](../certificates/C1029-5901-u55-dual-ranks2-3-51-53/STATEMENT.md) covers all 840 dual-anchor paths with exact oracle and uncapped fast agreement, excluding 54 grouped alternates whose minimum nonspecial rank is 51–53. The group now has 975 direct oracle rows and 88 nested certificate closures (C1028 and C1029); [65 alternate hypotheses remain](w7d5-55-group2-3-frontier.tsv). No additional original or global lower bound is claimed: 1,025/1,146 original U55 hypotheses covered.
