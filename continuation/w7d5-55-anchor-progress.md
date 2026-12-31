@@ -124,3 +124,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 12–15 complete for both patterns
 
 [C1024](../certificates/C1024-5901-u55-special-ranks12-15-p0/STATEMENT.md) accounts for all remaining P0 alternatives by 326 exact direct vectors and 28 nested exclusions. All 3,366 representatives of the last twelve direct roots were independently reconstructed, and all 326 direct vectors exactly matched uncapped replay. The complete grouped family (C1019 P1, C1024 P0) excludes 47 previously open original hypotheses. There are now 927 exact original vectors and 61 distinct certificate closures, making 988 of 1,146 original U55 hypotheses covered and [158 remaining](w7d5-55-anchor-frontier.tsv). No change to unrestricted interval 5,901–5,905.
+
+## Grouped ranks 18–19 complete
+
+[C1025](../certificates/C1025-5901-u55-special-ranks18-19/STATEMENT.md) covers all 444 alternate cases across P0 and P1. The 443 initial exact oracle rows and the single recovered capped row match the independently compiled uncapped replay exactly. This closes 15 original hypotheses (12 P0, three P1). Original U55 coverage is now 1,003 of 1,146 (927 direct and 76 certificate closures); [143 remain](w7d5-55-anchor-frontier.tsv). No change to unrestricted 5,901–5,905 interval.

@@ -8,7 +8,11 @@ pattern	position	root	kept_offset	certificate
 0	0	17	704114	C1018-5901-u55-special-rank4
 0	0	25	1112672	C1024-5901-u55-special-ranks12-15-p0
 0	0	53	2318035	C1024-5901-u55-special-ranks12-15-p0
+0	0	60	2752311	C1025-5901-u55-special-ranks18-19
+0	0	163	5632860	C1025-5901-u55-special-ranks18-19
 0	0	175	5784299	C1024-5901-u55-special-ranks12-15-p0
+0	0	177	5824068	C1025-5901-u55-special-ranks18-19
+0	0	181	5915835	C1025-5901-u55-special-ranks18-19
 0	1	1	56030	C1024-5901-u55-special-ranks12-15-p0
 0	1	2	91493	C1024-5901-u55-special-ranks12-15-p0
 0	1	4	205662	C1024-5901-u55-special-ranks12-15-p0
@@ -18,7 +22,11 @@ pattern	position	root	kept_offset	certificate
 0	1	17	704114	C1018-5901-u55-special-rank4
 0	1	25	1112672	C1024-5901-u55-special-ranks12-15-p0
 0	1	53	2318035	C1024-5901-u55-special-ranks12-15-p0
+0	1	60	2752311	C1025-5901-u55-special-ranks18-19
+0	1	163	5632860	C1025-5901-u55-special-ranks18-19
 0	1	175	5784299	C1024-5901-u55-special-ranks12-15-p0
+0	1	177	5824068	C1025-5901-u55-special-ranks18-19
+0	1	181	5915835	C1025-5901-u55-special-ranks18-19
 0	2	0	44775	C1016-5901-u55-special-rank6
 0	2	1	56030	C1024-5901-u55-special-ranks12-15-p0
 0	2	2	91493	C1024-5901-u55-special-ranks12-15-p0
@@ -29,7 +37,11 @@ pattern	position	root	kept_offset	certificate
 0	2	17	704114	C1018-5901-u55-special-rank4
 0	2	25	1112672	C1024-5901-u55-special-ranks12-15-p0
 0	2	53	2318035	C1024-5901-u55-special-ranks12-15-p0
+0	2	60	2752311	C1025-5901-u55-special-ranks18-19
+0	2	163	5632860	C1025-5901-u55-special-ranks18-19
 0	2	175	5784299	C1024-5901-u55-special-ranks12-15-p0
+0	2	177	5824068	C1025-5901-u55-special-ranks18-19
+0	2	181	5915835	C1025-5901-u55-special-ranks18-19
 1	0	0	44775	C1016-5901-u55-special-rank6
 1	0	1	56030	C1019-5901-u55-special-ranks12-15-p1
 1	0	2	91493	C1019-5901-u55-special-ranks12-15-p1
@@ -39,6 +51,7 @@ pattern	position	root	kept_offset	certificate
 1	0	17	704114	C1018-5901-u55-special-rank4
 1	0	25	1112672	C1019-5901-u55-special-ranks12-15-p1
 1	0	53	2318035	C1019-5901-u55-special-ranks12-15-p1
+1	0	163	5632860	C1025-5901-u55-special-ranks18-19
 1	0	175	5784299	C1019-5901-u55-special-ranks12-15-p1
 1	1	1	56030	C1019-5901-u55-special-ranks12-15-p1
 1	1	2	91493	C1019-5901-u55-special-ranks12-15-p1
@@ -59,4 +72,6 @@ pattern	position	root	kept_offset	certificate
 1	2	17	704114	C1018-5901-u55-special-rank4
 1	2	25	1112672	C1019-5901-u55-special-ranks12-15-p1
 1	2	53	2318035	C1019-5901-u55-special-ranks12-15-p1
+1	2	60	2752311	C1025-5901-u55-special-ranks18-19
 1	2	175	5784299	C1019-5901-u55-special-ranks12-15-p1
+1	2	181	5915835	C1025-5901-u55-special-ranks18-19
