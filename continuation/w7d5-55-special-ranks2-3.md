@@ -1,0 +1,5 @@
+# U55 grouped minimum profile ranks 2–3
+
+The grouped re-anchoring method of C1019 gives 61 profiles and 188 oriented words, 1,128 alternate hypotheses across two patterns. The independent ordered census is included in [C1028](../certificates/C1028-5901-u55-dual-ranks2-3-12-17/parent-census.txt). Initial direct search with the independent resource oracle completed 975 exact vectors; 153 capped rows are excluded from the direct ledger. The [oracle ledger](w7d5-55-group2-3-oracle.tsv) is a checkpoint pending independent bulk replay, not a claim of original exclusions.
+
+C1028 completes the dual re-anchor family with the additional requirement that the minimum nonspecial rank lies in [12,17]. All 738 independently replayed vectors are exact; its 34 closures are separately recorded in [certificate closure ledger](w7d5-55-group2-3-closures.tsv). Effective group coverage (direct oracle plus certified nested rows) is 1,009/1,128, leaving 119 alternates. This group remains open; original U55 coverage is 1,025/1,146.
