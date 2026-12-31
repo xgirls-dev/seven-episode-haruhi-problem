@@ -1185,3 +1185,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1078](./C1078-5901-u55-direct-required-rank-bands/STATEMENT.md): Eight disjoint direct required-B modes (114 exact independent replays), including rank-7/8 singleton B30,40,42,56,59; partial higher-rank bands A65/B66–67, A53/B79–98, A28/B79–98.
 
 - [C1079](./C1079-5901-u55-direct-rank1-bands/STATEMENT.md): Fourteen disjoint direct rank-one required-B bands; 84 exact independent vectors exclude 229 previously open parent alternatives. 540 remain of the rank-one parent frontier.
+
+- [C1080](./C1080-5901-u55-direct-rank1-bands/STATEMENT.md): Seven direct rank-one singleton bands, 42 exact vectors, 96 parent alternatives closed (444 remain).
+- [C1081](./C1081-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position 1 rank-53 root 112; 300 exact representatives (one from eight gap-free offset intervals) match uncapped replay. Original U55 1,114/1,146.
