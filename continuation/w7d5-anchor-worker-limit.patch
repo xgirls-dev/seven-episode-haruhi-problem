@@ -1,0 +1,66 @@
+--- normal55anchorframe.cpp
++++ normal55anchorqueue.cpp
+@@ -883,7 +883,7 @@
+         }
+         require(list.eof()&&n>0,"anchor partition child empty");jobs.push_back(j);
+     }
+-    require(f.eof()&&!jobs.empty()&&jobs.size()<=8,"anchor partition plan invalid");
++    require(f.eof()&&!jobs.empty()&&jobs.size()<=(getenv("ANCHOR_MAX_WORKERS")?32:8),"anchor partition plan invalid");
+     for(auto &x:jobs)require(!paths.contains(x.list),"anchor partition path collision");
+     tuple<int,int,int,int> key{-1,-1,-1,-1};int prevHi=0;
+     for(auto [p,pos,i,z,a,b]:assigned){
+@@ -891,26 +891,37 @@
+         if(k==key)require(prevHi>0&&b>0&&prevHi<=a,"anchor partition overlap");
+         key=k;prevHi=b;
+     }
+-    cout.flush();cerr.flush();vector<pid_t> children;
+-    for(auto &x:jobs){
+-        pid_t pid=fork();require(pid>=0,"anchor partition fork");
+-        if(!pid){
+-            require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"anchor partition log");
+-            require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"anchor partition output");
+-            pattern=x.p;rootSeconds=x.budget;
+-            if(pattern==0)anchorPartitionRun({0,0,0,4,0,1,0},x.pos,x.mode,x.list.c_str());
+-            else anchorPartitionRun({0,0,0,3,2,0,0},x.pos,x.mode,x.list.c_str());
+-            cout.flush();cerr.flush();_exit(0);
+-        }
+-        children.push_back(pid);
++    // Reuse the same initialized immutable bank across a larger validated plan,
++    // with a bounded number of live children. All assignment checks precede fork.
++    size_t workers=jobs.size();
++    if(const char* w=getenv("ANCHOR_MAX_WORKERS")){
++        const int count=stoi(w);require(count>0&&count<=8,"anchor worker limit");
++        workers=min<size_t>(count,jobs.size());
+     }
+-    bool ok=true;for(size_t k=0;k<children.size();++k){
+-        int status;pid_t r;do{r=waitpid(children[k],&status,0);}while(r<0&&errno==EINTR);
+-        require(r==children[k],"anchor partition wait");
+-        cout<<"anchor-partition-child "<<k<<" "<<status<<endl;
++    cout.flush();cerr.flush();map<pid_t,size_t> children;
++    size_t next=0;bool ok=true;
++    while(next<jobs.size()||!children.empty()){
++        while(ok&&next<jobs.size()&&children.size()<workers){
++            const size_t k=next++;auto &x=jobs[k];
++            pid_t pid=fork();require(pid>=0,"anchor partition fork");
++            if(!pid){
++                require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"anchor partition log");
++                require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"anchor partition output");
++                pattern=x.p;rootSeconds=x.budget;
++                if(pattern==0)anchorPartitionRun({0,0,0,4,0,1,0},x.pos,x.mode,x.list.c_str());
++                else anchorPartitionRun({0,0,0,3,2,0,0},x.pos,x.mode,x.list.c_str());
++                cout.flush();cerr.flush();_exit(0);
++            }
++            require(children.emplace(pid,k).second,"duplicate child pid");
++        }
++        if(children.empty())break;
++        int status;pid_t r;do{r=waitpid(-1,&status,0);}while(r<0&&errno==EINTR);
++        auto it=children.find(r);require(it!=children.end(),"anchor partition wait");
++        cout<<"anchor-partition-child "<<it->second<<" "<<status<<endl;
++        children.erase(it);
+         ok=ok&&WIFEXITED(status)&&WEXITSTATUS(status)==0;
+     }
+-    require(ok,"anchor partition child failed");
++    require(ok&&next==jobs.size(),"anchor partition child failed");
+ }
+ }
+ int main(int argc,char** argv){
