@@ -1194,3 +1194,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1083](./C1083-5901-u55-pair-resource-r147-r161/STATEMENT.md): Pair-conditioned resource argument excludes required B ranks147,161 for A=[7,8]. All 18 B words and 36 pair censuses checked over 5,040 relative relabelings; residual resource DP impossible.
 
 - [C1084](./C1084-5901-u55-multi-a-packing/STATEMENT.md): Multi-A rotation-class mask packing excludes fourteen B ranks (twelve new); complete 180-word census, independent resource-count recurrence and literal packing replay.
+
+- [C1085](./C1085-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position 2 rank53 root43 excluded; 271 exact reps, two recovered from16 gap-free intervals, uncapped replay matches. Original U55 1,118/1,146.
