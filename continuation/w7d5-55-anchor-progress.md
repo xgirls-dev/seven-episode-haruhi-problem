@@ -176,3 +176,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped rank 27 P0 complete
 
 [C1037](../certificates/C1037-5901-u55-special-rank27-p0/STATEMENT.md) covers all 279 P0 alternatives. The 265 exact direct rows include eight independently reconstructed roots from 2,265 first-target representatives; the 14 nested exclusions come from C1036. Six original P0 hypotheses are now excluded, bringing U55 coverage to 1,069/1,146 (927 direct and 142 certificate closures); [77 remain](w7d5-55-anchor-frontier.tsv). Overall interval stays 5,901–5,905.
+
+## Grouped rank 17, nested ranks 51–53 exclusion
+
+[C1038](../certificates/C1038-5901-u55-dual-rank17-ranks51-53/STATEMENT.md) covers 1,122 dual-anchor hypotheses with exact oracle and independent uncapped fast agreement. The parent group has 1,151 direct independently replayed vectors and fifty-four nested certificate closures. [Forty-three alternate hypotheses remain](w7d5-55-group17-frontier.tsv) out of 1,248. No additional original or unrestricted lower bound is claimed.

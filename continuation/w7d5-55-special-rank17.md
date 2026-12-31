@@ -1,0 +1,3 @@
+# U55 grouped minimum profile rank 17
+
+The independent grouped census gives 54 profiles and 208 oriented words, hence 1,248 alternate hypotheses. The [direct ledger](w7d5-55-group17-pairs.tsv) has 1,151 exact oracle and independently replayed vectors, with 97 capped rows not counted. [C1038](../certificates/C1038-5901-u55-dual-rank17-ranks51-53/STATEMENT.md) independently replays all 1,122 dual-anchor cases requiring minimum nonspecial rank 51–53. Fifty-four grouped alternates close. Effective coverage is 1,205/1,248, and the [frontier](w7d5-55-group17-frontier.tsv) contains 43. Original U55 remains 1,069/1,146.
