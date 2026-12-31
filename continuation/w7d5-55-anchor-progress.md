@@ -252,3 +252,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Original P0 rank-28 position-0 root103
 
 [C1056](../certificates/C1056-5901-u55-original-anchor-subset/STATEMENT.md) excludes root103, with all 269 representative shards matching independent uncapped replay exactly. Coverage becomes 1,102/1,146 (927 historical direct vectors and 175 certificate closures); [44 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+## Rank-one alternate nested interval [44,47]
+
+[C1057](../certificates/C1057-5901-u55-dual-rank1-44-47/STATEMENT.md) establishes the first nested exclusion for the rank-one parent alternate route. The independently audited dual census of 34 words covers all 204 exact alternatives; uncapped replay matches every vector. In the separately audited 374-word parent census, 36 previously open cases have minimum nonspecial rank in [44,47]. The prior recorded direct ledger holds 1,343 rows, [36 nested exclusions](w7d5-55-rank1-alt-closures.tsv) are now certified, and [865 parent alternatives](w7d5-55-rank1-alt-frontier.tsv) remain. No new original exclusion or unrestricted bound.

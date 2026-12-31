@@ -1142,3 +1142,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Six further grouped P0 rank 2–3 U55 alternatives excluded](C1055-5901-u55-group2-3-alt-subset/STATEMENT.md). All 1,720 exact first-target representative shards reconstruct six vectors and match independent uncapped replay; one shard reconstructed from five exact intervals. Group coverage 1,115/1,128, 13 P0 alternatives remain. No new original exclusion or unrestricted bound.
 
 * [Original rank-28 P0 position-0 root103 excluded at U55](C1056-5901-u55-original-anchor-subset/STATEMENT.md). All 269 exact first-target representative shards reconstruct the vector and match independent uncapped replay. Original U55 coverage 1,102/1,146; unrestricted interval remains 5,901–5,905.
+
+* [Rank-one nested ranks 44–47 excluded at U55](C1057-5901-u55-dual-rank1-44-47/STATEMENT.md). All 204 dual alternate vectors match independent uncapped replay, excluding 36 previously open rank-one parent hypotheses. Parent recorded direct coverage 1,343, nested 36, 865 remain; no original exclusion or unrestricted bound.
