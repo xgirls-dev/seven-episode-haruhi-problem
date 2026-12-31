@@ -330,3 +330,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1094 excludes fifteen further A7–8 B ranks141,156,173,188,189,190,195,196,214,231,234,235,236,245,246. All 1,310 resource tuples and 256 B words audited independently; literal-stream replay matches all exclusion statuses and pair counts. Original U55 remains1,122/1,146, global range5,901–5,905.
 
 - 2026-12-31: C1095 uses generic multitype disjoint packing to exclude seven further A7–8 required B ranks72,73,78,115,150,151,168. Complete 396 resource tuples and 50 B words, independent literal-stream replay exact with no caps credited. Original U55 remains 1,122/1,146; unrestricted range5,901–5,905.
+
+- 2026-12-31: C1096 excludes B130 in A7–8 U55 through hole-aware disjoint exact-cover branching. All eight B words, 61 resource tuples audited; literal replay with alternate pivot matches all exclusions. No cap credited. Original U55 remains 1,122/1,146; unrestricted range 5,901–5,905.

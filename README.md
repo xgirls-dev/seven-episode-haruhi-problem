@@ -69,3 +69,5 @@ A shorter construction should include the full word and the command output from 
 The record catalogue is attributed in its [source notice](research/sol/delivery/SOURCE-NOTICE.txt), alongside its [source license](research/sol/delivery/SOURCE-LICENSE.txt). The earlier archives retain their original notices and licenses.
 
 [C1014](certificates/C1014-5901-weight-seven-five-joins-u53/STATEMENT.md) excludes deficit 53 in the five-long-join, weight-seven family. All 12,660 normalized root-pattern pairs and all special S=1 cases are excluded; the final root ledgers reconcile exact first-target and kept-offset partitions. Deficits 54–60 remain in this family. The unrestricted interval remains 5,901–5,905.
+
+[C1096](certificates/C1096-5901-u55-hole-aware-exact-cover/STATEMENT.md) excludes required rank 130 in the U55 A7–8 route by hole-aware exact cover, with all eight B words and 61 resource tuples independently checked. Original U55 remains 1,122/1,146; the unrestricted range is 5,901–5,905.
