@@ -1152,3 +1152,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Two further grouped P0 rank 2–3 U55 alternatives excluded](C1060-5901-u55-group2-3-alt-subset/STATEMENT.md). All 585 exact first-target representative shards match independent uncapped replay. Group coverage 1,120/1,128, eight P0 alternatives remain. No new original exclusion or unrestricted bound.
 
 * [Direct A-anchor exclusion for ranks 7–8, B band 43–50](C1061-5901-u55-direct-ranks7-8-band43-50/STATEMENT.md). New disjoint second-minimum-rank band reduction; all 12 constrained anchor hypotheses match independent uncapped replay. One of 16 B bands excluded, no original-family or unrestricted bound yet.
+
+* [Original rank-55 P0 position-0 root128 excluded at U55](C1062-5901-u55-original-anchor-subset/STATEMENT.md). All 290 exact representative shards reconstruct the original vector and match independent uncapped replay. Original U55 coverage 1,104/1,146; unrestricted interval remains 5,901–5,905.

@@ -272,3 +272,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Direct A-anchor band reduction for minimum ranks 7–8
 
 [C1061](../certificates/C1061-5901-u55-direct-ranks7-8-band43-50/STATEMENT.md) starts an alternative to enumerating the large third-anchor census: fix an A anchor (rank 7 or 8), require at least one B block, allow A, B or ranks greater than B's upper endpoint, and partition the minimum rank outside A into disjoint B bands. The band [43,50] has two independently audited A words; all 12 constrained pattern-position hypotheses match independent uncapped replay. The [band ledger](w7d5-55-ranks7-8-band-coverage.tsv) certifies one of 16 bands, spanning the possible minimum outside A when complete. No original-family exclusion is claimed until all bands are covered. The unrestricted interval remains 5,901–5,905.
+
+## Original P0 rank-55 position-0 root128
+
+[C1062](../certificates/C1062-5901-u55-original-anchor-subset/STATEMENT.md) excludes root128; all 290 representative shards reconstruct the independent uncapped replay vector. Coverage becomes 1,104/1,146 (927 historical direct vectors and 177 certificate closures); [42 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
