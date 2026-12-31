@@ -104,3 +104,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped-profile pattern P1 closed
 
 [C1019](../certificates/C1019-5901-u55-special-ranks12-15-p1/STATEMENT.md) excludes all rank-12–15 hypotheses for P1. All 354 oracle vectors, including nine partitioned roots reconstructed from 389 representative targets and 24 gap-free exact block intervals, matched the independent uncapped cached fast replay byte for byte. The packaged smoke audit passed on the pinned existing bank. This closes 23 distinct original P1 hypotheses. The original direct ledger stays at 927 exact vectors; the [certificate closures](w7d5-55-anchor-closures.tsv) now contain 37 additional distinct hypotheses, for 964 of 1,146 covered and [182 remaining](w7d5-55-anchor-frontier.tsv). Group P0 partial coverage is 314/354, leaving 40 alternate P0 hypotheses. The unrestricted range remains 5,901–5,905.
+
+## P0 nested two-interval proof
+
+[C1020](../certificates/C1020-5901-u55-dual-ranks12-15-51-52-p0/STATEMENT.md) excludes twelve of the remaining forty grouped P0 alternative anchors by a two-required-interval resource predicate and 120 independent exact replay vectors. The grouped effective frontier is 28, but the original effective frontier remains 182, with 964/1,146 covered. No new unrestricted lower bound.
