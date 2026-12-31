@@ -200,3 +200,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Original rank-53 P0 position-0 anchor
 
 [C1043](../certificates/C1043-5901-u55-original-anchor-subset/STATEMENT.md) closes P0 root43 position 0, with all 300 representative shards and independent uncapped replay matching exactly. Coverage becomes 1,087/1,146 (927 historical direct vectors and 160 certificate closures); [59 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+## Original rank-55 P0 position-0 anchor
+
+[C1044](../certificates/C1044-5901-u55-original-anchor-subset/STATEMENT.md) closes P0 root72 position 0, with all 278 representative shards and independent uncapped replay matching exactly. Coverage becomes 1,088/1,146 (927 historical direct vectors and 161 certificate closures); [58 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
