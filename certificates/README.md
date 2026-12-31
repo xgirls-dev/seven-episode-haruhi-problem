@@ -1261,3 +1261,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1125](./C1125-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Five A7–8 required ranks36,64,66,67,77 excluded by 108 independent matched grouped-parent vectors.
 
 - [C1126](./C1126-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Eight further rank-one parent alternatives excluded, including the final required-rank25 cases; 172 remain.
+
+- [C1127](./C1127-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required ranks31,34,38,71,75 excluded by84 independently matched exact grouped-parent vectors.
