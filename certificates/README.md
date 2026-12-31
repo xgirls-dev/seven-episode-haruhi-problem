@@ -1164,3 +1164,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1067](./C1067-5901-u55-direct-ranks7-8-band79-98/STATEMENT.md): Direct minimum ranks 7–8, required band 79–98; all 12 hypotheses excluded. Fourth of 16 disjoint bands.
 - [C1068](./C1068-5901-u55-group2-3-alt-subset/STATEMENT.md): One more grouped rank-2–3 alternate root (285 representatives); 1,124/1,128 covered.
+
+- [C1069](./C1069-5901-u55-group2-3-alt-subset/STATEMENT.md): Group 2–3 P0 position 2 root 149; 278 exact representatives match uncapped replay. 1,125/1,128 alternate hypotheses covered.
