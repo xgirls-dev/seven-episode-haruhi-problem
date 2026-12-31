@@ -256,3 +256,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Rank-one alternate nested interval [44,47]
 
 [C1057](../certificates/C1057-5901-u55-dual-rank1-44-47/STATEMENT.md) establishes the first nested exclusion for the rank-one parent alternate route. The independently audited dual census of 34 words covers all 204 exact alternatives; uncapped replay matches every vector. In the separately audited 374-word parent census, 36 previously open cases have minimum nonspecial rank in [44,47]. The prior recorded direct ledger holds 1,343 rows, [36 nested exclusions](w7d5-55-rank1-alt-closures.tsv) are now certified, and [865 parent alternatives](w7d5-55-rank1-alt-frontier.tsv) remain. No new original exclusion or unrestricted bound.
+
+## Three further grouped [2,3] P0 alternatives
+
+[C1058](../certificates/C1058-5901-u55-group2-3-alt-subset/STATEMENT.md) closes position-1 roots150,152,167. All 869 representative shards match independent replay, including a six-interval recovery of one target covering all kept-bank offsets. The [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds 44 newly verified vectors, giving 1,019 direct plus 99 nested, 1,118/1,128 total and [10 P0 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
