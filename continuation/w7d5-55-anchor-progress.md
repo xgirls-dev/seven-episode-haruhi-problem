@@ -344,3 +344,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1103 closes 21 additional rank-one parent alternatives, 1,343 historic direct +636 certificate closures =1,979/2,244, 265 remain. C1104 excludes A7–8 B165,182,183 by hole-aware exact cover, 272 resource tuples and 40 B words independently audited. Original U55 remains1,127/1,146, unrestricted range5,901–5,905.
 
 - 2026-12-31: C1105 excludes rank-one B63 and B76, 12 independently matched vectors, closing 32 previously open parent alternatives; parent 1,343 direct +668 certificate closures =2,011/2,244, 233 remain. C1106 excludes A7–8 B109 through 12 exact direct-anchor vectors. Original U55 remains1,127/1,146; global range5,901–5,905.
+
+- 2026-12-31: C1107 excludes four further A7–8 B134,137,138,140 (2,073 resource tuples,32 B words). C1108 excludes B114,117,119 with general single-A packing (2,090 resource tuples,18 B words). Both independent geometry replay and resource audit matched, no caps. Original U55 remains 1,127/1,146, range5,901–5,905.

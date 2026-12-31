@@ -1229,3 +1229,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1105](./C1105-5901-u55-direct-rank1-bands/STATEMENT.md): Rank-one external ranks63,76, 12 independently matched vectors exclude 32 parent alternatives; 233 remain.
 - [C1106](./C1106-5901-u55-direct-required-rank-bands/STATEMENT.md): A7–8 required B109 excluded by 12 independently matched full-anchor vectors.
+
+- [C1107](./C1107-5901-u55-hole-aware-exact-cover/STATEMENT.md): Four further A7–8 required B ranks134,137,138,140, 2,073 resource tuples and 32 B words independently verified.
+- [C1108](./C1108-5901-u55-four-outside-mask-packing/STATEMENT.md): Three further A7–8 required B ranks114,117,119, 2,090 exact resource tuples and 18 B words independently verified even with one A block.
