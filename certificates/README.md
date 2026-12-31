@@ -1214,3 +1214,9 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1094](./C1094-5901-u55-streamed-three-extra-packing/STATEMENT.md): Fifteen further required B ranks excluded by streamed full packing, all 1,310 resource cases and 256 B words independently verified with no caps.
 
 - [C1095](./C1095-5901-u55-general-five-mask-packing/STATEMENT.md): General five-mask packing after a fixed B block excludes seven additional ranks72,73,78,115,150,151,168; complete 396 resource cases and 50 B words independently verified.
+
+- [C1096](./C1096-5901-u55-hole-aware-exact-cover/STATEMENT.md): Hole-aware cover excludes B130, 61 resource tuples and eight B words.
+- [C1097](./C1097-5901-u55-direct-required-rank-bands/STATEMENT.md): Twelve A7–8 required-rank singleton modes; 144 exact matched vectors.
+- [C1098](./C1098-5901-u55-original-anchor-subset/STATEMENT.md): Three original anchors, 876 representatives, independent uncapped whole-root match. U55 1,125/1,146.
+- [C1099](./C1099-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Twenty-six rank-one parent alternatives excluded by independent whole-root replay; 286 remain.
+- [C1100](./C1100-5901-u55-hole-aware-exact-cover/STATEMENT.md): Four additional A7–8 required ranks120,128,152,163; all 321 resource tuples and 35 B words independently verified.
