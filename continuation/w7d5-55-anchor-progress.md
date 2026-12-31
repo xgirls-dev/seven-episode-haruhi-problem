@@ -360,3 +360,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1117 closes seven additional rank-one parent alternatives via independent matched whole-root vectors. 1,343 historic direct+705 certificate closures=2,048/2,244,196 remain. Original U55 remains1,128/1,146; global interval5,901–5,905.
 
 - 2026-12-31: C1118 excludes A7–8 B15,16 via24 exact independently matched parent vectors; C1120 excludes B20 via12 vectors. 814/855 required modes excluded,41 remain. C1119 excludes seven more rank1 parent anchors; rank1 B9,10,31 fully covered, parent 1,343 historic direct+712 certificate closures=2,055/2,244,189 remain. Original U55 unchanged1,128/1,146, unrestricted range5,901–5,905.
+
+- 2026-12-31: C1121 excludes A7–8 required B21 and22 via24 exact grouped-parent hypotheses and independent oracle. 816/855 required B modes excluded,39 remain. Original U55 remains1,128/1,146; unrestricted range5,901–5,905.
