@@ -1179,3 +1179,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1075](./C1075-5901-u55-group2-3-alt-subset/STATEMENT.md): Group 2–3 P0 position 1 root 172; 300 exact reps, one recovered from nine intervals, match independent uncapped replay. 1,127/1,128 grouped alternates covered.
 
 - [C1076](./C1076-5901-u55-special-ranks2-3-p0/STATEMENT.md): Full U55 minimum rank-2–3 P0 exclusion: 511 direct vectors including 8,056 representative shards, 53 nested exclusions. Together with C1052, all 1,128 grouped alternatives closed. Six additional original hypotheses excluded; U55 1,111/1,146.
+
+- [C1077](./C1077-5901-u55-original-anchor-subset/STATEMENT.md): Original rank-65 P0 position 2 roots 42 and 73 excluded; 553 exact representatives and uncapped coarse-tree replay match. Original U55 1,113/1,146.

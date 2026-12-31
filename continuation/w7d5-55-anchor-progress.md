@@ -298,3 +298,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1075 certifies group 2–3 P0 position 1 root 172, 300 exact representatives (including one recovered from nine gap-free offsets) matching uncapped whole-root replay. Group coverage 1,127/1,128 (only P0 position 2 root 172 remains). Original U55 remains 1,105/1,146; unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1076 completes the P0 grouped rank-2–3 family: 483 historical direct + 28 fully reconstructed exact roots (8,056 representatives, including 35 gap-free intervals recovering six representatives) + 53 nested = 564/564. Together with C1052 (P1), all 1,128/1,128 grouped alternate hypotheses are excluded, with no overlaps. Six original P0 hypotheses now close, giving 1,111/1,146 original U55 cases covered, 35 remain. Unrestricted range 5,901–5,905. All claims scoped to this U55 family.
+
+- 2026-12-31: C1077 excludes original P0 position 2 roots 42 and 73 (rank 65), 553 exact representatives matching independent uncapped coarse-tree whole-root vectors. Original U55 coverage 1,113/1,146; 33 remain. Unrestricted range 5,901–5,905.
