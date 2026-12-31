@@ -7,3 +7,7 @@ Using the grouped re-anchor theorem of C1019, the independent census gives 36 pr
 ## Dual ranks 51–53 exclusion
 
 [C1033](../certificates/C1033-5901-u55-dual-ranks9-10-51-53-p0/STATEMENT.md) covers 312 exact independently replayed P0 hypotheses, including two recovered capped oracle roots. This adds 13 grouped certificate closures to C1032's 13. Effective coverage is 343/351, with eight remaining. Original U55 coverage remains 1,055/1,146.
+
+## P0 group closed
+
+[C1034](../certificates/C1034-5901-u55-special-ranks9-10-p0/STATEMENT.md) accounts for the eight final P0 direct roots through all 2,256 exact representative shards and an uncapped independent replay. Effective P0 group coverage is 351/351, direct ledger 325 and separate nested closures 26. Six original P0 hypotheses are excluded; original U55 coverage is 1,061/1,146. The unrestricted interval remains 5,901–5,905.
