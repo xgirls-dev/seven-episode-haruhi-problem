@@ -148,3 +148,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 51–52 complete
 
 [C1030](../certificates/C1030-5901-u55-special-ranks51-52/STATEMENT.md) covers all 624 alternate cases across both join patterns. The 580 exact direct roots and 44 reconstructed roots (8,179 exact representative shards, including 56 longer-budget retries) match the uncapped independent replay byte for byte. Eighteen P0 and twelve P1 original hypotheses are now excluded; original U55 coverage is 1,055/1,146 (927 direct and 128 certificate closures), with [91 remaining](w7d5-55-anchor-frontier.tsv). The unrestricted interval remains 5,901–5,905.
+
+## Grouped ranks 2–3, nested ranks 25–27 exclusion
+
+[C1031](../certificates/C1031-5901-u55-dual-ranks2-3-25-27/STATEMENT.md) covers 414 dual-anchor cases; every oracle vector matches the independent uncapped fast replay. In addition, all 975 earlier direct-oracle parent vectors now independently replay exactly. The group has 975 exact direct vectors plus 99 certificate closures (C1028, C1029, C1031), leaving [54 alternate hypotheses](w7d5-55-group2-3-frontier.tsv). The original U55 effective count remains 1,055/1,146.
