@@ -164,3 +164,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 9–10 P0 complete
 
 [C1034](../certificates/C1034-5901-u55-special-ranks9-10-p0/STATEMENT.md) covers all 351 P0 alternatives. The 325 exact direct rows include eight independently reconstructed roots from 2,256 first-target representatives; the 26 nested exclusions come from C1032 and C1033. Six original P0 hypotheses are now excluded, bringing U55 coverage to 1,061/1,146 (927 direct and 134 certificate closures); [85 remain](w7d5-55-anchor-frontier.tsv). Overall interval stays 5,901–5,905.
+
+## Rank 16 P1 complete
+
+[C1035](../certificates/C1035-5901-u55-special-ranks16-16-p1/STATEMENT.md) gives all 63 alternate P1 cases with exact independent oracle and uncapped fast agreement. This closes two remaining original P1 hypotheses of rank 16. Original U55 coverage is now 1,063/1,146 (927 direct and 136 certificate exclusions); [83 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
