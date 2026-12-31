@@ -334,3 +334,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1096 excludes B130 in A7–8 U55 through hole-aware disjoint exact-cover branching. All eight B words, 61 resource tuples audited; literal replay with alternate pivot matches all exclusions. No cap credited. Original U55 remains 1,122/1,146; unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1097 excludes required B29,32,33,35,37,39,41,54,101,102,104,105 in A7–8 through 144 independently matched direct-anchor vectors. Original U55 unchanged at 1,122/1,146; unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1098 closes P0 position1 root74 and P0 position2 roots112,128. All 876 representatives match three uncapped whole-root vectors; 7 representative shards reconstructed from 59 exact intervals covering 42,112,931 offsets. Original U55 now 1,125/1,146, 21 remain; unrestricted range 5,901–5,905.

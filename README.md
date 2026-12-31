@@ -73,3 +73,5 @@ The record catalogue is attributed in its [source notice](research/sol/delivery/
 [C1096](certificates/C1096-5901-u55-hole-aware-exact-cover/STATEMENT.md) excludes required rank 130 in the U55 A7–8 route by hole-aware exact cover, with all eight B words and 61 resource tuples independently checked. Original U55 remains 1,122/1,146; the unrestricted range is 5,901–5,905.
 
 [C1097](certificates/C1097-5901-u55-direct-required-rank-bands/STATEMENT.md) excludes twelve more required-B singleton modes for rank 7–8 at U55, with 144 independently matched direct-anchor vectors. Original U55 remains 1,122/1,146; unrestricted range 5,901–5,905.
+
+[C1098](certificates/C1098-5901-u55-original-anchor-subset/STATEMENT.md) closes three additional original normalized U55 anchors by 876 exact representatives and independent uncapped whole-root replay. Original U55 is now 1,125/1,146, with 21 remaining; unrestricted range 5,901–5,905.
