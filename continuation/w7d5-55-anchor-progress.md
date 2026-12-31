@@ -388,3 +388,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1138 excludes A7–8 B13 via 1,488 exact third-anchor hypotheses and independent resource oracle. 836/855 required B modes excluded, 19 remain. Original U55 remains 1,128/1,146; unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1139 excludes rank-one B52 through 798 exact dual-interval hypotheses and independent oracle. A further 18 parent alternatives are closed, bringing rank-one parent coverage to 1,343 direct + 810 certificate closures = 2,153/2,244; 91 remain. Original U55 remains 1,128/1,146; unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1140 excludes rank-one B2 through all 1,134 exact dual-interval hypotheses and independent oracle. Fifteen capped fast rows were recovered by uncapped retries before credit. Six parent alternatives close, bringing rank-one parent coverage to 1,343 direct + 816 certificate closures = 2,159/2,244; 85 remain. Original U55 remains 1,128/1,146; unrestricted range 5,901–5,905.
