@@ -94,3 +94,8 @@ For the difficult zero-profile anchor, a minimum-rank positive-profile block can
 ## Rank four excluded by special-profile re-anchoring
 
 [C1018](../certificates/C1018-5901-u55-special-rank4/STATEMENT.md) applies the same theorem at special profile (0,3,0), rank four. The independent ordered census has 79 words and 474 pattern/position/word hypotheses. The complete resource-oracle search, including longer retries of the only thirteen capped rows, and uncapped fast replay both completed every row with exactly matching depth vectors and zero terminal paths. All six original root-17 hypotheses are excluded. The direct ledger still contains 927 exact vectors; the [certificate closure ledger](w7d5-55-anchor-closures.tsv) now contains fourteen distinct additional hypotheses from C1016–C1018. The [effective frontier](w7d5-55-anchor-frontier.tsv) contains 205 open original hypotheses. Total coverage is 941 of 1,146. The separate alternate zero-root count is unchanged. The unrestricted range remains 5,901–5,905.
+
+
+## Grouped-profile re-anchoring
+
+The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.md) uses an exact set of attainable special-profile resource sums and a minimum nonspecial anchor, with independent resource-oracle controls. It has 655 of 708 alternate hypotheses excluded, with 53 still open. This covers a separate union of 47 still-open original hypotheses if completed, but does not yet add any certificate closures. The original 941/1,146 coverage and unrestricted 5,901–5,905 range are unchanged.

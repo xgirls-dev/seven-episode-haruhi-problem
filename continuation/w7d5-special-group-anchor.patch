@@ -1,0 +1,97 @@
+--- a/check-paths.cpp
++++ b/check-paths.cpp
+@@ -11,7 +11,8 @@
+ constexpr int MaxU=60,MaxE=15,MaxQ=16,MaxBn=6;
+ int U,E,Bn,Q;
+ bool orient=true,census=false,anchorMode=false,specialAnchorMode=false;
+-int specialRank=1,specialD=0,specialE=0,specialQ=0;
++int specialLo=1,specialHi=1;
++array<vector<array<int,3>>,MaxBn+1> specialSums;
+ uint16_t bestMin[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int revState[N],revClass[C],anchorRight=0;
+ State anchorFrame{0,1,2,3,4,5,6};
+@@ -100,6 +101,12 @@
+     }
+ }
+ 
++bool specialCan(int n,int d,int e,int q,bool needSpecial,int threshold){
++    for(int z=int(needSpecial);z<=n;++z)
++        for(auto [sd,se,sq]:specialSums[z])
++            if(sd<=d&&se<=e&&sq<=q&&bestMin[n-z][d-sd][e-se][q-sq]>=threshold)return true;
++    return false;
++}
+ void load(const char* filename){
+     ifstream f(filename);
+     require(bool(f),"cannot open bank");
+@@ -131,10 +138,19 @@
+     for(const auto& [p,ks]:groups)ranked.push_back({int(ks.size()),p});
+     sort(ranked.begin(),ranked.end());
+     if(specialAnchorMode){
+-        require(specialRank>=1&&specialRank<=int(ranked.size()),"special rank");
+-        tie(specialD,specialE,specialQ)=tuple{ranked[specialRank-1].second[0],ranked[specialRank-1].second[1],ranked[specialRank-1].second[2]};
+-        require(Bn*specialD!=U||Bn*specialE!=E||Bn*specialQ>Q,"all-special paths require a separate case");
+-        if(specialRank==1)require(ranked.front().first==1&&ranked.front().second==array<int,3>{0,0,0},"unique rank-one zero block");
++        require(specialLo>=1&&specialLo<=specialHi&&specialHi<=int(ranked.size()),"special rank interval");
++        specialSums[0].push_back({0,0,0});
++        for(int z=1;z<=Bn;++z){
++            set<array<int,3>> sums;
++            for(auto [d,e,q]:specialSums[z-1])
++                for(int r=specialLo;r<=specialHi;++r){
++                    auto [a,b,c]=ranked[r-1].second;
++                    if(d+a<=U&&e+b<=E&&q+c<=Q)sums.insert({d+a,e+b,q+c});
++                }
++            specialSums[z].assign(sums.begin(),sums.end());
++        }
++        for(auto [d,e,q]:specialSums[Bn])require(d!=U||e!=E,"all-special paths require a separate case");
++        if(specialLo==1&&specialHi==1)require(ranked.front().first==1&&ranked.front().second==array<int,3>{0,0,0},"unique rank-one zero block");
+     }
+     rankOf.resize(kept.size());
+     for(int k=0;k<int(ranked.size());++k)
+@@ -166,16 +182,7 @@
+     for(int k=0;k<int(kept.size());++k){
+         const auto& b=kept[k];int d=U-b.d,e=E-b.e,q=Q-b.q;
+         if(specialAnchorMode){
+-            // One or more special-profile blocks must occur elsewhere.
+-            // For a minimum-rank nonspecial anchor, remove the exact resources
+-            // of the required special blocks before using bestMin.
+-            if(rankOf[k]>specialRank)
+-                for(int z=1;z<Bn;++z){
+-                    int dd=d-z*specialD,ee=e-z*specialE,qq=q-z*specialQ;
+-                    if(dd>=0&&ee>=0&&qq>=0&&rankOf[k]<=bestMin[Bn-1-z][dd][ee][qq]){
+-                        roots.push_back(k);break;
+-                    }
+-                }
++            if(rankOf[k]>specialHi&&specialCan(Bn-1,d,e,q,true,rankOf[k]))roots.push_back(k);
+         }else if(anchorMode?rankOf[k]<=bestMin[Bn-1][d][e][q]:!orient||rankOf[k]<=maxRank[Bn-1][d][e][q])roots.push_back(k);
+     }
+     cout<<"root census "<<kept.size()<<" "<<roots.size()<<endl;
+@@ -402,13 +409,9 @@
+ int cacheRank=-1;
+ bool anchorFeasible(int n,int d,int e,int q,bool needSpecial){
+     if(!specialAnchorMode)return bestMin[n][d][e][q]>=minRank;
+-    for(int z=int(needSpecial);z<=n;++z){
+-        int dd=d-z*specialD,ee=e-z*specialE,qq=q-z*specialQ;
+-        if(dd>=0&&ee>=0&&qq>=0&&bestMin[n-z][dd][ee][qq]>=minRank)return true;
+-    }
+-    return false;
++    return specialCan(n,d,e,q,needSpecial,minRank);
+ }
+-bool isSpecialBlock(int k){return specialAnchorMode&&rankOf[k]==specialRank;}
++bool isSpecialBlock(int k){return specialAnchorMode&&specialLo<=rankOf[k]&&rankOf[k]<=specialHi;}
+ const vector<int>& getAnchorOptions(int n,int d,int e,int q,bool needSpecial){
+     auto key=array<int,5>{n,d,e,q,int(needSpecial)};
+     auto [it,inserted]=anchorOptions.try_emplace(key);
+@@ -936,8 +939,11 @@
+     require(argc==4||argc==7,"usage: check bank.tsv weight deficit [pattern low high]");
+     orient=getenv("NO_ORIENT")==nullptr;
+     anchorMode=getenv("ANCHOR")!=nullptr;require(!anchorMode||orient,"anchor reversal required");
+-    specialAnchorMode=getenv("ZERO_ANCHOR")!=nullptr||getenv("SPECIAL_RANK")!=nullptr;
+-    if(const char* sp=getenv("SPECIAL_RANK"))specialRank=stoi(sp);
++    const char* lo=getenv("SPECIAL_LO");const char* hi=getenv("SPECIAL_HI");const char* sp=getenv("SPECIAL_RANK");
++    require(bool(lo)==bool(hi)&&!(sp&&lo),"choose a special rank or a closed interval");
++    specialAnchorMode=getenv("ZERO_ANCHOR")!=nullptr||sp||lo;
++    if(sp)specialLo=specialHi=stoi(sp);
++    if(lo){specialLo=stoi(lo);specialHi=stoi(hi);}
+     require(!specialAnchorMode||anchorMode,"special-anchor mode requires anchor mode");
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}

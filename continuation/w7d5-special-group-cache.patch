@@ -1,0 +1,29 @@
+--- a/check-paths.cpp
++++ b/check-paths.cpp
+@@ -1,3 +1,4 @@
++#include <cstring>
+ #include "u24-geometry.hpp"
+ #include <chrono>
+ #include <unistd.h>
+@@ -407,9 +408,20 @@
+ map<array<int,5>,vector<int>> anchorOptions;
+ map<array<int,5>,vector<PrefixNode>> anchorTrees;
+ int cacheRank=-1;
++// Pure resource feasibility cache, invalidated whenever anchor rank changes.
++uint8_t feasibleCache[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1][2]{};
++int feasibleRank=-1;
+ bool anchorFeasible(int n,int d,int e,int q,bool needSpecial){
+     if(!specialAnchorMode)return bestMin[n][d][e][q]>=minRank;
+-    return specialCan(n,d,e,q,needSpecial,minRank);
++    if(feasibleRank!=minRank){
++        std::memset(feasibleCache,0,sizeof(feasibleCache));
++        feasibleRank=minRank;
++    }
++    auto& hit=feasibleCache[n][d][e][q][int(needSpecial)];
++    if(hit)return hit==2;
++    const bool ans=specialCan(n,d,e,q,needSpecial,minRank);
++    hit=ans?2:1;
++    return ans;
+ }
+ bool isSpecialBlock(int k){return specialAnchorMode&&specialLo<=rankOf[k]&&rankOf[k]<=specialHi;}
+ const vector<int>& getAnchorOptions(int n,int d,int e,int q,bool needSpecial){
