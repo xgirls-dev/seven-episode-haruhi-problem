@@ -1234,3 +1234,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1108](./C1108-5901-u55-four-outside-mask-packing/STATEMENT.md): Three further A7–8 required B ranks114,117,119, 2,090 exact resource tuples and 18 B words independently verified even with one A block.
 
 - [C1109](./C1109-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Eleven further rank-one parent hypotheses excluded by independent whole-root replay; 222 remain.
+
+- [C1110](./C1110-5901-u55-hole-aware-exact-cover/STATEMENT.md): Five further A7–8 B ranks169,170,181,184,186, all 1,507 resource tuples and 65 B words independently checked; all remaining minimum-two-A modes are covered by the cumulative certificates.

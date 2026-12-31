@@ -348,3 +348,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1107 excludes four further A7–8 B134,137,138,140 (2,073 resource tuples,32 B words). C1108 excludes B114,117,119 with general single-A packing (2,090 resource tuples,18 B words). Both independent geometry replay and resource audit matched, no caps. Original U55 remains 1,127/1,146, range5,901–5,905.
 
 - 2026-12-31: C1109 closes 11 rank-one parent alternatives via independent matched whole-root vectors. 1,343 historic direct +679 certificate closures =2,022/2,244, 222 remain. Original U55 1,127/1,146, global interval5,901–5,905.
+
+- 2026-12-31: C1110 excludes required B169,170,181,184,186 in A7–8 through 1,507 resource tuples and 65 exact B-word exclusions. Independent pair census and literal replay match. Together with the preceding certificates, all required-B modes with minimum A multiplicity at least two are excluded. Original U55 remains1,127/1,146; global range5,901–5,905.
