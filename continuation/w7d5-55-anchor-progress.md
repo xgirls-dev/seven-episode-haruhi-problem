@@ -112,3 +112,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## P0 rank-53 nested proof
 
 [C1021](../certificates/C1021-5901-u55-dual-ranks12-15-53-p0/STATEMENT.md) excludes nine more grouped P0 alternative anchors through 300 independently checked and exactly replayed dual-anchor hypotheses. The grouped effective frontier is 19, but the original effective frontier remains 182, with 964/1,146 covered. No new unrestricted lower bound.
+
+## P0 rank-17 nested proof
+
+[C1022](../certificates/C1022-5901-u55-dual-ranks12-15-17-p0/STATEMENT.md) excludes six more grouped P0 alternative anchors through 303 independently checked and exactly replayed dual-anchor hypotheses. The grouped effective frontier is 13, but the original effective frontier remains 182, with 964/1,146 covered. No new unrestricted lower bound.
