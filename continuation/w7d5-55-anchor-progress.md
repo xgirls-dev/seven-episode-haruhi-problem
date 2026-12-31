@@ -380,3 +380,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1132 excludes A7–8 B14 by complete dual-interval third-anchor re-anchoring. All654 exact normalized hypotheses across109 words independently match. 832/855 required ranks excluded,23 remain. Original U55 remains1,128/1,146; global range5,901–5,905.
 
 - 2026-12-31: C1133 excludes A7–8 B111 and116 through72 exact grouped-parent hypotheses and independent oracle. 834/855 modes excluded,21 remain. Original U55 remains1,128/1,146; unrestricted range5,901–5,905.
+
+- 2026-12-31: C1134 and C1135 exclude complete rank1 B3 and B51 through dual-interval re-anchoring,636 and564 exact hypotheses respectively;24 parent alternatives closed. Rank1 parent now1,343 direct+780 certificate closures=2,123/2,244,121 remain. C1136 excludes A7–8 B125 via42 exact matched parent vectors,835/855 modes excluded,20 remain. Original U55 unchanged1,128/1,146; global range5,901–5,905.

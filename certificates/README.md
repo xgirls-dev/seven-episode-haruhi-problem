@@ -1274,3 +1274,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1132](./C1132-5901-u55-ranks7-8-dual-b14/STATEMENT.md): A7–8 required rank14 excluded via109-word dual-interval census, all654 third-anchor hypotheses exactly matched by both search implementations.
 
 - [C1133](./C1133-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required ranks111 and116 excluded via72 independently matched exact grouped-parent vectors.
+
+- [C1134](./C1134-5901-u55-dual-rank1-3-3/STATEMENT.md): Rank-one B3 excluded through 106-word dual census and 636 independently matched third-anchor hypotheses; six parent alternatives closed.
+- [C1135](./C1135-5901-u55-dual-rank1-51-51/STATEMENT.md): Rank-one B51 excluded through94-word dual census and564 exact third-anchor hypotheses;18 parent alternatives closed.
+- [C1136](./C1136-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required B125 excluded by42 independently matched grouped-parent vectors.
