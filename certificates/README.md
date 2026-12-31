@@ -1238,3 +1238,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1110](./C1110-5901-u55-hole-aware-exact-cover/STATEMENT.md): Five further A7–8 B ranks169,170,181,184,186, all 1,507 resource tuples and 65 B words independently checked; all remaining minimum-two-A modes are covered by the cumulative certificates.
 
 - [C1111](./C1111-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Fourteen more rank-one parent hypotheses excluded by independent whole-root replay; 208 remain.
+
+- [C1112](./C1112-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Re-anchor on minimum non-A block; required rank9 excluded by six independent exact vectors and full 30,015-word grouped census.
+- [C1113](./C1113-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Required rank11 excluded via the same complete parent census and six matched independent vectors.
