@@ -1241,3 +1241,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1112](./C1112-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Re-anchor on minimum non-A block; required rank9 excluded by six independent exact vectors and full 30,015-word grouped census.
 - [C1113](./C1113-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Required rank11 excluded via the same complete parent census and six matched independent vectors.
+
+- [C1114](./C1114-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Required B10 excluded by six independent matched grouped-parent vectors, including all three P0 retries.
+- [C1115](./C1115-5901-u55-original-anchor-subset/STATEMENT.md): Final high-profile original U55 anchor, P0 position2 root74. All 298 representatives, four recovered from 34 disjoint offset intervals, match independent whole-root replay. Original U55 1,128/1,146; only rank1 and ranks7–8 remain.
+- [C1116](./C1116-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Five more rank-one parent alternatives excluded by separate whole-root replay, 203 remain.
