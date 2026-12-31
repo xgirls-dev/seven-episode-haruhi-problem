@@ -1173,3 +1173,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1072](./C1072-5901-u55-direct-ranks7-8-band18-19/STATEMENT.md): Direct minimum ranks 7–8, required band 18–19; all 12 hypotheses excluded.
 - [C1073](./C1073-5901-u55-direct-ranks7-8-band251-400/STATEMENT.md): Direct minimum ranks 7–8, required band 251–400; all 12 hypotheses excluded. Six of 16 disjoint bands certified.
+
+- [C1074](./C1074-5901-u55-ranks7-8-resource-exclusions/STATEMENT.md): A=[7,8] resource-only all-rank census, 1,710 exact cases; 581 impossible B ranks, including 62 not in prior complete bands, independently verified by required-B flag DP.
