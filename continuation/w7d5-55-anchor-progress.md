@@ -99,3 +99,8 @@ For the difficult zero-profile anchor, a minimum-rank positive-profile block can
 ## Grouped-profile re-anchoring
 
 The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.md) uses an exact set of attainable special-profile resource sums and a minimum nonspecial anchor, with independent resource-oracle controls. It has 655 of 708 alternate hypotheses excluded, with 53 still open. This covers a separate union of 47 still-open original hypotheses if completed, but does not yet add any certificate closures. The original 941/1,146 coverage and unrestricted 5,901–5,905 range are unchanged.
+
+
+## Grouped-profile pattern P1 closed
+
+[C1019](../certificates/C1019-5901-u55-special-ranks12-15-p1/STATEMENT.md) excludes all rank-12–15 hypotheses for P1. All 354 oracle vectors, including nine partitioned roots reconstructed from 389 representative targets and 24 gap-free exact block intervals, matched the independent uncapped cached fast replay byte for byte. The packaged smoke audit passed on the pinned existing bank. This closes 23 distinct original P1 hypotheses. The original direct ledger stays at 927 exact vectors; the [certificate closures](w7d5-55-anchor-closures.tsv) now contain 37 additional distinct hypotheses, for 964 of 1,146 covered and [182 remaining](w7d5-55-anchor-frontier.tsv). Group P0 partial coverage is 314/354, leaving 40 alternate P0 hypotheses. The unrestricted range remains 5,901–5,905.
