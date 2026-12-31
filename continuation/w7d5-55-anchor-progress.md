@@ -302,3 +302,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1077 excludes original P0 position 2 roots 42 and 73 (rank 65), 553 exact representatives matching independent uncapped coarse-tree whole-root vectors. Original U55 coverage 1,113/1,146; 33 remain. Unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1078 certifies eight direct required-B resource modes, 114 vectors matching the independent oracle exactly. Rank-7/8 cumulative B coverage gains five singleton ranks (30,40,42,56,59), with six original bands still fully certified and 62 additional resource-only ranks from C1074. Three higher-rank partial modes also excluded. Original U55 remains 1,113/1,146; unrestricted interval 5,901–5,905.
+
+- 2026-12-31: C1079 certifies fourteen direct rank-one B modes with 84 exact vectors matching the independent resource oracle, closing 229 additional rank-one parent alternatives. Recorded coverage 1,343 direct +361 nested =1,704/2,244, 540 remain. Original U55 remains 1,113/1,146; unrestricted range 5,901–5,905.

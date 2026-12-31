@@ -1183,3 +1183,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1077](./C1077-5901-u55-original-anchor-subset/STATEMENT.md): Original rank-65 P0 position 2 roots 42 and 73 excluded; 553 exact representatives and uncapped coarse-tree replay match. Original U55 1,113/1,146.
 
 - [C1078](./C1078-5901-u55-direct-required-rank-bands/STATEMENT.md): Eight disjoint direct required-B modes (114 exact independent replays), including rank-7/8 singleton B30,40,42,56,59; partial higher-rank bands A65/B66–67, A53/B79–98, A28/B79–98.
+
+- [C1079](./C1079-5901-u55-direct-rank1-bands/STATEMENT.md): Fourteen disjoint direct rank-one required-B bands; 84 exact independent vectors exclude 229 previously open parent alternatives. 540 remain of the rank-one parent frontier.
