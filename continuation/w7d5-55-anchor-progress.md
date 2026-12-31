@@ -228,3 +228,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Four further original U55 anchors
 
 [C1050](../certificates/C1050-5901-u55-original-anchor-subset/STATEMENT.md) excludes P0 position-0 root111 and position-1 roots103,110,125. All 1,142 representatives reconstruct the independent uncapped replay vectors exactly. Coverage becomes 1,093/1,146 (927 historical direct vectors and 166 certificate closures); [53 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+## Nine more grouped [2,3] alternate hypotheses
+
+[C1051](../certificates/C1051-5901-u55-group2-3-alt-subset/STATEMENT.md) closes six P0 position-0 roots (66,109,121,123,140,143), P1 position-1 roots152,172 and position-2 root152. All 1,821 representatives match independent replay exactly. The grouped [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds 31 newly verified vectors, yielding 1,006 direct plus 99 nested, 1,105/1,128 total, [23 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
