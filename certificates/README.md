@@ -1154,3 +1154,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Direct A-anchor exclusion for ranks 7–8, B band 43–50](C1061-5901-u55-direct-ranks7-8-band43-50/STATEMENT.md). New disjoint second-minimum-rank band reduction; all 12 constrained anchor hypotheses match independent uncapped replay. One of 16 B bands excluded, no original-family or unrestricted bound yet.
 
 * [Original rank-55 P0 position-0 root128 excluded at U55](C1062-5901-u55-original-anchor-subset/STATEMENT.md). All 290 exact representative shards reconstruct the original vector and match independent uncapped replay. Original U55 coverage 1,104/1,146; unrestricted interval remains 5,901–5,905.
+
+- [C1063](./C1063-5901-u55-dual-rank1-35-42/STATEMENT.md): U55 rank-one alternate hypotheses, second required profile interval 35–42; 864 independent exact replays exclude 96 parent alternatives (769 remain). No new original-anchor exclusion.

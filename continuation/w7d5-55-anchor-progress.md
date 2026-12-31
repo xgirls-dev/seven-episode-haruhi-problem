@@ -276,3 +276,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Original P0 rank-55 position-0 root128
 
 [C1062](../certificates/C1062-5901-u55-original-anchor-subset/STATEMENT.md) excludes root128; all 290 representative shards reconstruct the independent uncapped replay vector. Coverage becomes 1,104/1,146 (927 historical direct vectors and 177 certificate closures); [42 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+- 2026-12-31: C1063 independently excludes 864 dual alternatives at rank-one / ranks 35–42, closing 96 parent alternatives. Rank-one parent frontier: 1,343 recorded direct + 132 nested = 1,475/2,244, 769 open. Original U55 remains 1,104/1,146, 42 open; unrestricted range 5,901–5,905.
