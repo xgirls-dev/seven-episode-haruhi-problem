@@ -144,3 +144,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 2–3, nested ranks 51–53 exclusion
 
 [C1029](../certificates/C1029-5901-u55-dual-ranks2-3-51-53/STATEMENT.md) covers all 840 dual-anchor paths with exact oracle and uncapped fast agreement, excluding 54 grouped alternates whose minimum nonspecial rank is 51–53. The group now has 975 direct oracle rows and 88 nested certificate closures (C1028 and C1029); [65 alternate hypotheses remain](w7d5-55-group2-3-frontier.tsv). No additional original or global lower bound is claimed: 1,025/1,146 original U55 hypotheses covered.
+
+## Grouped ranks 51–52 complete
+
+[C1030](../certificates/C1030-5901-u55-special-ranks51-52/STATEMENT.md) covers all 624 alternate cases across both join patterns. The 580 exact direct roots and 44 reconstructed roots (8,179 exact representative shards, including 56 longer-budget retries) match the uncapped independent replay byte for byte. Eighteen P0 and twelve P1 original hypotheses are now excluded; original U55 coverage is 1,055/1,146 (927 direct and 128 certificate closures), with [91 remaining](w7d5-55-anchor-frontier.tsv). The unrestricted interval remains 5,901–5,905.
