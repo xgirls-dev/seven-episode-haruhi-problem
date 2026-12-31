@@ -1286,3 +1286,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1139](./C1139-5901-u55-dual-rank1-52-52/STATEMENT.md): Rank-one B52 excluded via 133-word dual census and 798 independently matched third-anchor hypotheses; 18 parent alternatives closed.
 
 - [C1140](./C1140-5901-u55-dual-rank1-2-2/STATEMENT.md): Rank-one B2 excluded via 189-word dual census and 1,134 independently matched third-anchor hypotheses including 15 uncapped retries; six parent alternatives closed.
+
+- [C1141](./C1141-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Two more rank-one parent alternatives independently excluded, matched whole-root vectors; bounded intersection-tree cache and worker limit for reproducibility.
