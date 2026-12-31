@@ -184,3 +184,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped rank 17 complete
 
 [C1039](../certificates/C1039-5901-u55-special-rank17/STATEMENT.md) covers all 1,248 alternate cases for both patterns. The 1,194 independently replayed direct rows include 43 reconstructed roots from 10,050 exact first-target representatives; 54 nested exclusions proved by C1038 are separate from direct vectors. Twelve original hypotheses (six P0 and six P1) are excluded, bringing U55 to 1,081/1,146 (927 direct original vectors and 154 certificate closures); [65 remain](w7d5-55-anchor-frontier.tsv). The unrestricted interval remains 5,901–5,905.
+
+## Two original rank-65 anchors
+
+[C1040](../certificates/C1040-5901-u55-rank65-two-original-anchors/STATEMENT.md) closes P0 root42 positions 0 and 1 (kept-bank offset 2,045,582). All 558 exact representative vectors, including three longer-budget retries, reconstruct the original vectors, which match independent uncapped replay. These two are in a separate original certificate rather than added to the historical 927 direct-vector ledger, so coverage is 1,083/1,146 (927 direct and 156 certificate closures); [63 remain](w7d5-55-anchor-frontier.tsv). No claim about position 2 or other rank-65 anchors. No new unrestricted bound.
