@@ -212,3 +212,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Seven more grouped [2,3] alternate hypotheses
 
 [C1046](../certificates/C1046-5901-u55-group2-3-alt-subset/STATEMENT.md) closes seven more P1 grouped roots: position 0 root167, position 1 roots15,38,109,143,149,150. All 293 representatives match independent uncapped replay exactly. The grouped [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds thirteen newly verified vectors, yielding 988 direct plus 99 nested, 1,087/1,128 total, [41 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
+
+## Six more grouped [2,3] alternate hypotheses
+
+[C1047](../certificates/C1047-5901-u55-group2-3-alt-subset/STATEMENT.md) closes P1 position-0 root109 and position-2 roots66,109,143,149,150. All 228 representatives match independent uncapped replay exactly. The grouped [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds nineteen newly verified vectors, yielding 994 direct plus 99 nested, 1,093/1,128 total, [35 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
