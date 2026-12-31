@@ -1247,3 +1247,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1116](./C1116-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Five more rank-one parent alternatives excluded by separate whole-root replay, 203 remain.
 
 - [C1117](./C1117-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Seven further rank-one parent alternatives matched independent whole-root replay; 196 remain.
+
+- [C1118](./C1118-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required ranks15 and16 excluded via 24 independently matched whole grouped-parent vectors.
+- [C1119](./C1119-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Seven further rank-one parent alternatives excluded; required ranks9,10,31 now have no remaining normalized alternatives. 189 remain.
+- [C1120](./C1120-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required rank20 excluded by 12 exact grouped-parent vectors.

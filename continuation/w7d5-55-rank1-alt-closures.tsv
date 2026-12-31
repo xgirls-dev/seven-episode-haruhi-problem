@@ -86,6 +86,7 @@ pattern	position	root	kept_offset	certificate
 0	0	316	5294001	C1079-5901-u55-direct-rank1-bands
 0	0	317	5294011	C1079-5901-u55-direct-rank1-bands
 0	0	319	5297247	C1079-5901-u55-direct-rank1-bands
+0	0	321	5297415	C1119-5901-u55-rank1-selected-parent-anchors
 0	0	323	5300227	C1079-5901-u55-direct-rank1-bands
 0	0	335	5592310	C1079-5901-u55-direct-rank1-bands
 0	0	336	5592329	C1080-5901-u55-direct-rank1-bands
@@ -102,6 +103,7 @@ pattern	position	root	kept_offset	certificate
 0	0	354	5719047	C1080-5901-u55-direct-rank1-bands
 0	0	355	5719095	C1080-5901-u55-direct-rank1-bands
 0	0	356	5719467	C1079-5901-u55-direct-rank1-bands
+0	0	357	5719468	C1119-5901-u55-rank1-selected-parent-anchors
 0	0	358	5719810	C1079-5901-u55-direct-rank1-bands
 0	0	362	5823461	C1079-5901-u55-direct-rank1-bands
 0	0	363	5824068	C1079-5901-u55-direct-rank1-bands
@@ -148,6 +150,7 @@ pattern	position	root	kept_offset	certificate
 0	1	140	3880253	C1063-5901-u55-dual-rank1-35-42
 0	1	145	3925864	C1105-5901-u55-direct-rank1-bands
 0	1	147	4011830	C1092-5901-u55-direct-rank1-bands
+0	1	148	4012238	C1119-5901-u55-rank1-selected-parent-anchors
 0	1	149	4012688	C1063-5901-u55-dual-rank1-35-42
 0	1	151	4063148	C1079-5901-u55-direct-rank1-bands
 0	1	155	4213431	C1079-5901-u55-direct-rank1-bands
@@ -161,6 +164,7 @@ pattern	position	root	kept_offset	certificate
 0	1	203	4507979	C1092-5901-u55-direct-rank1-bands
 0	1	213	4535672	C1105-5901-u55-direct-rank1-bands
 0	1	215	4542008	C1092-5901-u55-direct-rank1-bands
+0	1	216	4544628	C1119-5901-u55-rank1-selected-parent-anchors
 0	1	217	4546949	C1063-5901-u55-dual-rank1-35-42
 0	1	219	4550951	C1092-5901-u55-direct-rank1-bands
 0	1	222	4552053	C1063-5901-u55-dual-rank1-35-42
@@ -193,6 +197,7 @@ pattern	position	root	kept_offset	certificate
 0	1	316	5294001	C1079-5901-u55-direct-rank1-bands
 0	1	317	5294011	C1079-5901-u55-direct-rank1-bands
 0	1	319	5297247	C1079-5901-u55-direct-rank1-bands
+0	1	321	5297415	C1119-5901-u55-rank1-selected-parent-anchors
 0	1	323	5300227	C1079-5901-u55-direct-rank1-bands
 0	1	335	5592310	C1079-5901-u55-direct-rank1-bands
 0	1	336	5592329	C1080-5901-u55-direct-rank1-bands
@@ -209,6 +214,7 @@ pattern	position	root	kept_offset	certificate
 0	1	354	5719047	C1080-5901-u55-direct-rank1-bands
 0	1	355	5719095	C1080-5901-u55-direct-rank1-bands
 0	1	356	5719467	C1079-5901-u55-direct-rank1-bands
+0	1	357	5719468	C1119-5901-u55-rank1-selected-parent-anchors
 0	1	358	5719810	C1079-5901-u55-direct-rank1-bands
 0	1	362	5823461	C1079-5901-u55-direct-rank1-bands
 0	1	363	5824068	C1079-5901-u55-direct-rank1-bands
@@ -320,6 +326,7 @@ pattern	position	root	kept_offset	certificate
 0	2	354	5719047	C1080-5901-u55-direct-rank1-bands
 0	2	355	5719095	C1080-5901-u55-direct-rank1-bands
 0	2	356	5719467	C1079-5901-u55-direct-rank1-bands
+0	2	357	5719468	C1119-5901-u55-rank1-selected-parent-anchors
 0	2	358	5719810	C1079-5901-u55-direct-rank1-bands
 0	2	362	5823461	C1079-5901-u55-direct-rank1-bands
 0	2	363	5824068	C1079-5901-u55-direct-rank1-bands
