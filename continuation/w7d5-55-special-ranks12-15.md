@@ -59,3 +59,7 @@ The remaining P1 oracle roots were reconciled by exact relabeling representative
 ## P0 rank-27 nested exclusion
 
 [C1023](../certificates/C1023-5901-u55-dual-ranks12-15-27-p0/STATEMENT.md) requires a minimum profile in [12,15] and a minimum nonspecial profile of rank 27. All 153 dual-anchor alternatives match the independent uncapped replay exactly. One more grouped P0 hypothesis is recorded in [grouped certificate closures](w7d5-55-group12-15-closures.tsv), distinct from exact direct depth vectors. Effective group coverage is 696/708 (342/354 P0 and 354/354 P1); [12 P0 alternatives remain](w7d5-55-group12-15-frontier.tsv). Group direct ledger stays 668/708. Original U55 coverage remains 964/1,146.
+
+## Complete grouped proof
+
+[C1024](../certificates/C1024-5901-u55-special-ranks12-15-p0/STATEMENT.md) closes all twelve remaining P0 alternatives directly. All 3,366 legal first-target representatives are exact, including seven 30-second retries, and the uncapped replay matches all 326 direct P0 vectors. With C1020–C1023 covering 28 additional P0 alternatives and C1019 covering 354 P1 alternatives, the group is fully excluded (708/708). The direct ledger contains 680 vectors, its 28-row direct-open list corresponds exactly to the separate certificate closures, and the effective frontier is empty. The original frontier shrinks by 24 to 158 (988/1,146 total covered). The unrestricted range remains 5,901–5,905.

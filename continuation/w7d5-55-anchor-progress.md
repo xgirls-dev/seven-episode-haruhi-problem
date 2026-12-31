@@ -120,3 +120,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## P0 rank-27 nested proof
 
 [C1023](../certificates/C1023-5901-u55-dual-ranks12-15-27-p0/STATEMENT.md) excludes one more grouped P0 alternative anchor through 153 independently checked and exactly replayed dual-anchor hypotheses. The grouped effective frontier is 12, but the original effective frontier remains 182, with 964/1,146 covered. No new unrestricted lower bound.
+
+## Grouped ranks 12–15 complete for both patterns
+
+[C1024](../certificates/C1024-5901-u55-special-ranks12-15-p0/STATEMENT.md) accounts for all remaining P0 alternatives by 326 exact direct vectors and 28 nested exclusions. All 3,366 representatives of the last twelve direct roots were independently reconstructed, and all 326 direct vectors exactly matched uncapped replay. The complete grouped family (C1019 P1, C1024 P0) excludes 47 previously open original hypotheses. There are now 927 exact original vectors and 61 distinct certificate closures, making 988 of 1,146 original U55 hypotheses covered and [158 remaining](w7d5-55-anchor-frontier.tsv). No change to unrestricted interval 5,901–5,905.
