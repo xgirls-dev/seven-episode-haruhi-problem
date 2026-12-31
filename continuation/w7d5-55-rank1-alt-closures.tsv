@@ -50,8 +50,10 @@ pattern	position	root	kept_offset	certificate
 0	0	203	4507979	C1092-5901-u55-direct-rank1-bands
 0	0	213	4535672	C1105-5901-u55-direct-rank1-bands
 0	0	215	4542008	C1092-5901-u55-direct-rank1-bands
+0	0	216	4544628	C1117-5901-u55-rank1-selected-parent-anchors
 0	0	217	4546949	C1063-5901-u55-dual-rank1-35-42
 0	0	219	4550951	C1092-5901-u55-direct-rank1-bands
+0	0	221	4551683	C1117-5901-u55-rank1-selected-parent-anchors
 0	0	222	4552053	C1063-5901-u55-dual-rank1-35-42
 0	0	223	4552132	C1063-5901-u55-dual-rank1-35-42
 0	0	224	4552152	C1063-5901-u55-dual-rank1-35-42
@@ -65,7 +67,9 @@ pattern	position	root	kept_offset	certificate
 0	0	264	4957703	C1063-5901-u55-dual-rank1-35-42
 0	0	265	4958475	C1057-5901-u55-dual-rank1-44-47
 0	0	269	4964203	C1092-5901-u55-direct-rank1-bands
+0	0	270	4965912	C1117-5901-u55-rank1-selected-parent-anchors
 0	0	276	4986282	C1105-5901-u55-direct-rank1-bands
+0	0	280	5000183	C1117-5901-u55-rank1-selected-parent-anchors
 0	0	282	5001832	C1092-5901-u55-direct-rank1-bands
 0	0	284	5009338	C1105-5901-u55-direct-rank1-bands
 0	0	288	5059366	C1063-5901-u55-dual-rank1-35-42
@@ -252,6 +256,7 @@ pattern	position	root	kept_offset	certificate
 0	2	140	3880253	C1063-5901-u55-dual-rank1-35-42
 0	2	145	3925864	C1105-5901-u55-direct-rank1-bands
 0	2	147	4011830	C1092-5901-u55-direct-rank1-bands
+0	2	148	4012238	C1117-5901-u55-rank1-selected-parent-anchors
 0	2	149	4012688	C1063-5901-u55-dual-rank1-35-42
 0	2	151	4063148	C1079-5901-u55-direct-rank1-bands
 0	2	155	4213431	C1079-5901-u55-direct-rank1-bands
@@ -265,6 +270,7 @@ pattern	position	root	kept_offset	certificate
 0	2	203	4507979	C1092-5901-u55-direct-rank1-bands
 0	2	213	4535672	C1105-5901-u55-direct-rank1-bands
 0	2	215	4542008	C1092-5901-u55-direct-rank1-bands
+0	2	216	4544628	C1117-5901-u55-rank1-selected-parent-anchors
 0	2	217	4546949	C1063-5901-u55-dual-rank1-35-42
 0	2	219	4550951	C1092-5901-u55-direct-rank1-bands
 0	2	222	4552053	C1063-5901-u55-dual-rank1-35-42
@@ -297,6 +303,7 @@ pattern	position	root	kept_offset	certificate
 0	2	316	5294001	C1079-5901-u55-direct-rank1-bands
 0	2	317	5294011	C1079-5901-u55-direct-rank1-bands
 0	2	319	5297247	C1079-5901-u55-direct-rank1-bands
+0	2	321	5297415	C1117-5901-u55-rank1-selected-parent-anchors
 0	2	323	5300227	C1079-5901-u55-direct-rank1-bands
 0	2	335	5592310	C1079-5901-u55-direct-rank1-bands
 0	2	336	5592329	C1080-5901-u55-direct-rank1-bands
