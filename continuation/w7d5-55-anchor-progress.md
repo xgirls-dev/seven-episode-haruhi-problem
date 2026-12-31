@@ -6,16 +6,16 @@ An exact hypothesis is indexed by join pattern, anchor position (number of block
 
 | Pattern | Position | Exact | Total | Depth 2 | Depth 3 | Depth 4 | Depth 5 | Complete paths |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 0 | 136 | 191 | 1,450,827 | 2,813,319 | 108,631 | 23 | 0 |
-| 0 | 1 | 136 | 191 | 1,450,827 | 2,474,852 | 84,636 | 17 | 0 |
-| 0 | 2 | 134 | 191 | 1,247,745 | 2,096,999 | 64,475 | 20 | 0 |
-| 1 | 0 | 149 | 191 | 1,301,771 | 21,054,811 | 5,469,177 | 2,687 | 0 |
-| 1 | 1 | 128 | 191 | 1,553,634 | 13,897,962 | 3,579,768 | 887 | 0 |
-| 1 | 2 | 115 | 191 | 1,681,139 | 29,258,545 | 4,855,821 | 1,413 | 0 |
+| 0 | 0 | 141 | 191 | 2,568,278 | 6,639,153 | 204,389 | 228 | 0 |
+| 0 | 1 | 140 | 191 | 2,227,205 | 5,331,885 | 153,449 | 46 | 0 |
+| 0 | 2 | 142 | 191 | 2,744,296 | 7,884,168 | 222,855 | 80 | 0 |
+| 1 | 0 | 153 | 191 | 1,734,026 | 28,147,167 | 6,772,620 | 2,890 | 0 |
+| 1 | 1 | 129 | 191 | 1,808,527 | 20,186,879 | 4,790,803 | 1,344 | 0 |
+| 1 | 2 | 119 | 191 | 1,681,678 | 29,259,101 | 4,855,821 | 1,413 | 0 |
 
-798 exact hypotheses of 1,146; [348 remain](w7d5-55-anchor-open.tsv). Timed-out or interrupted hypotheses receive no credit. No complete paths were found. The unrestricted interval is still 5,901–5,905.
+824 exact hypotheses of 1,146; [322 remain](w7d5-55-anchor-open.tsv). Timed-out or interrupted hypotheses receive no credit. No complete paths were found. The unrestricted interval is still 5,901–5,905.
 
-SHA-256 of ledger: `2ad866d0280f25f47f28d422cac653f209a0dd9c445e530929776f09b70a0253`. Bank and ordered anchor census digests are in the [target bank](w7d5-target-prefix.md) and [anchor census](w7d5-min-anchor.md).
+SHA-256 of ledger: `d08cbed7545e5fdf91b5f3b8c99ca2a189c31b9f11c946d7f46edd899af82c81`. Bank and ordered anchor census digests are in the [target bank](w7d5-target-prefix.md) and [anchor census](w7d5-min-anchor.md).
 
 The optimized checker source is constructed from the portable U54 source and the documented fork, clip, cut, mixed, adaptive, anchor and optimized-anchor patches, followed by [the U55 constants patch](w7d5-anchor55-opt.patch). The optimized U53 controls exactly reproduced six nontrivial known vectors; the previous literal reversal and positive toy tests also passed. The [anchor-run auditor](audit-w7d5-anchor-run.py) validates every completed row against its assigned range and ordered census. Use ANCHOR=1 CENSUS=1 to rebuild the census, then ANCHOR=1 ANCHOR_PLAN=plan.txt with rows `pattern position low high seconds log out`. For targeted retries the verified optional list patch accepts noncontiguous anchor indices. Whole hypotheses are complete only if their search exits normally with zero terminal depth.
 
@@ -55,4 +55,6 @@ All six existing high-work interval controls (two at each anchor position) match
 
 The bounded interval work closed P1 position-0 roots 10 and 42 and position-2 root 112. The accumulated ledger now has 336 exact intervals covering 246,661,453 of 246,661,453 slots across 41 representative targets, with no gap. Selected root77 intervals were also completed, while selected root77 as a whole remains open. The fresh normalized-frame first-target run completed 313 of 328 assigned representatives; five whole anchors were reconstructed, all independently replayed as above. Net gain: eight whole hypotheses. That pass ended with 2,260 of 2,313 exact representative rows, closing 58 of 64 selected hypotheses, with 53 targets open. All terminal counts are zero; U55 remains open. The preceding commit preserves those exact ledgers and block intervals.
 
-The next local-frame pass added 18 selected P1 anchors via two fresh first-target batches (347/410 and 278/328 representatives completed). Targeted retries completed 14/15, 15/16, and 4/4 previously capped representatives; all four singleton gaps at roots 72, 129, 128 and 133 closed. The combined representative ledger has 2,918 of 3,051 exact rows, with 73 of 82 selected hypotheses closed. Fifteen further whole hypotheses are excluded, none with a terminal path. There are [133 open representatives](w7d5-55-anchor-missing-reps.txt) across nine selected anchors, and 348 whole hypotheses remain. The prior block interval ledger is unchanged. Current representative SHA-256 `81bd7daca7ffce5c7c96b1ad46a30e330599652c3372c769769f06b04862d7f6`; open list `270281a0e2e7de2521d3e9b3fa15668c9621186e8650b3bceb1c4aa011d970d7`.
+The next local-frame pass added 18 selected P1 anchors via two fresh first-target batches (347/410 and 278/328 representatives completed). Targeted retries completed 14/15, 15/16, and 4/4 previously capped representatives; all four singleton gaps at roots 72, 129, 128 and 133 closed. The combined representative ledger has 2,918 of 3,051 exact rows, with 73 of 82 selected hypotheses closed. Fifteen further whole hypotheses are excluded, none with a terminal path. That pass ended with 133 open representatives across nine selected anchors and 348 whole hypotheses open. The prior block interval ledger is unchanged. The preceding commit retains those exact ledgers.
+
+The following local-frame pass completed 16/18 capped representative retries and then both singleton gaps, closing two selected P1 anchors. The fresh first-target batch completed 301/328 representatives (six additional complete anchors), and the three newly created singleton gaps closed in a longer-budget retry. Two direct P0 batches at previously capped high-rank anchors completed 10/16 and 7/10 whole hypotheses, independently audited against the same ordered census. The net gain is 26 exact whole hypotheses. The selected representative ledger has 3,240 of 3,379 rows, 82 of 90 selected anchors complete, and [139 open representatives](w7d5-55-anchor-missing-reps.txt) across eight selected anchors. All terminal counts are zero. Prior exact block intervals unchanged. Updated representative ledger SHA-256 `9cc26e567732a08c672e6d79b62d0868fd9e96f64360767e5667be2befbe0401`; open hypotheses `41c5f93bc3cee9534289c3e32b224a488e39882f895519a8aebb44f3c8844147`.
