@@ -1156,3 +1156,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Original rank-55 P0 position-0 root128 excluded at U55](C1062-5901-u55-original-anchor-subset/STATEMENT.md). All 290 exact representative shards reconstruct the original vector and match independent uncapped replay. Original U55 coverage 1,104/1,146; unrestricted interval remains 5,901–5,905.
 
 - [C1063](./C1063-5901-u55-dual-rank1-35-42/STATEMENT.md): U55 rank-one alternate hypotheses, second required profile interval 35–42; 864 independent exact replays exclude 96 parent alternatives (769 remain). No new original-anchor exclusion.
+
+- [C1064](./C1064-5901-u55-group2-3-alt-subset/STATEMENT.md): 3 exact grouped rank-2–3 alternate roots (857 representative vectors); 1,123/1,128 covered.
+- [C1065](./C1065-5901-u55-direct-ranks7-8-band601-863/STATEMENT.md): Direct minimum ranks 7–8, required band 601–863; all 12 hypotheses excluded. Second of 16 disjoint bands.
