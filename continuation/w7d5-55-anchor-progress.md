@@ -290,3 +290,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1070 certifies original P0 position 0 root 125 (rank 28), 285 exact representatives matching uncapped whole-root replay. Original U55 coverage 1,105/1,146; 41 remain. Unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1071 certifies group 2–3 P0 position 2 root 152, 300 exact representative vectors (including one recovered from six gap-free intervals) matching uncapped coarse-tree whole-root replay. Group coverage 1,126/1,128 (two P0 remaining). Original U55 remains 1,105/1,146; unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1072 and C1073 exclude A=[7,8], B=[18,19] and [251,400] respectively, with 12 independently matched exact vectors per band; 6/16 bands certified. Original U55 remains 1,105/1,146; unrestricted range 5,901–5,905.

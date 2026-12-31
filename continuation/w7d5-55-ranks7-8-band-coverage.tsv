@@ -1,5 +1,7 @@
 a_lo	a_hi	b_lo	b_hi	words	exact_hypotheses	certificate
+7	8	18	19	2	12	C1072-5901-u55-direct-ranks7-8-band18-19
 7	8	43	50	2	12	C1061-5901-u55-direct-ranks7-8-band43-50
 7	8	79	98	2	12	C1067-5901-u55-direct-ranks7-8-band79-98
+7	8	251	400	2	12	C1073-5901-u55-direct-ranks7-8-band251-400
 7	8	401	600	2	12	C1066-5901-u55-direct-ranks7-8-band401-600
 7	8	601	863	2	12	C1065-5901-u55-direct-ranks7-8-band601-863
