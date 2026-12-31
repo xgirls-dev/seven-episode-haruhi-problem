@@ -1,0 +1,149 @@
+--- a/normal55anchorqueue.cpp
++++ b/normal55anchorqueue.cpp
+@@ -10,7 +10,7 @@
+ namespace {
+ constexpr int MaxU=60,MaxE=15,MaxQ=16,MaxBn=6;
+ int U,E,Bn,Q;
+-bool orient=true,census=false,anchorMode=false;
++bool orient=true,census=false,anchorMode=false,zeroAnchorMode=false;
+ uint16_t bestMin[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1]{};
+ int revState[N],revClass[C],anchorRight=0;
+ State anchorFrame{0,1,2,3,4,5,6};
+@@ -129,6 +129,7 @@
+     vector<pair<int,array<int,3>>> ranked;
+     for(const auto& [p,ks]:groups)ranked.push_back({int(ks.size()),p});
+     sort(ranked.begin(),ranked.end());
++    if(zeroAnchorMode)require(ranked.front().first==1&&ranked.front().second==array<int,3>{0,0,0},"unique rank-one zero block");
+     rankOf.resize(kept.size());
+     for(int k=0;k<int(ranked.size());++k)
+         for(int i:groups.at(ranked[k].second))rankOf[i]=k+1;
+@@ -158,7 +159,15 @@
+     }
+     for(int k=0;k<int(kept.size());++k){
+         const auto& b=kept[k];int d=U-b.d,e=E-b.e,q=Q-b.q;
+-        if(anchorMode?rankOf[k]<=bestMin[Bn-1][d][e][q]:!orient||rankOf[k]<=maxRank[Bn-1][d][e][q])roots.push_back(k);
++        if(zeroAnchorMode){
++            // One or more zero-profile blocks must occur elsewhere.
++            // For a positive minimum-rank anchor, bestMin at a shorter
++            // positive-block count exactly decides resource reachability.
++            if(rankOf[k]>1)
++                for(int m=0;m<Bn-1;++m)if(rankOf[k]<=bestMin[m][d][e][q]){
++                    roots.push_back(k);break;
++                }
++        }else if(anchorMode?rankOf[k]<=bestMin[Bn-1][d][e][q]:!orient||rankOf[k]<=maxRank[Bn-1][d][e][q])roots.push_back(k);
+     }
+     cout<<"root census "<<kept.size()<<" "<<roots.size()<<endl;
+     if(census){
+@@ -379,17 +388,25 @@
+     return out;
+ }
+ // Exact rank-threshold resource filtering before the geometric scan.
+-map<array<int,4>,vector<int>> anchorOptions;
+-map<array<int,4>,vector<PrefixNode>> anchorTrees;
++map<array<int,5>,vector<int>> anchorOptions;
++map<array<int,5>,vector<PrefixNode>> anchorTrees;
+ int cacheRank=-1;
+-const vector<int>& getAnchorOptions(int n,int d,int e,int q){
+-    auto key=array<int,4>{n,d,e,q};
++bool anchorFeasible(int n,int d,int e,int q,bool needZero){
++    if(!zeroAnchorMode)return bestMin[n][d][e][q]>=minRank;
++    for(int m=0;m<=n-int(needZero);++m)
++        if(bestMin[m][d][e][q]>=minRank)return true;
++    return false;
++}
++bool isZeroBlock(int k){return zeroAnchorMode&&rankOf[k]==1;}
++const vector<int>& getAnchorOptions(int n,int d,int e,int q,bool needZero){
++    auto key=array<int,5>{n,d,e,q,int(needZero)};
+     auto [it,inserted]=anchorOptions.try_emplace(key);
+     if(inserted){
+         auto& opts=it->second;
+         for(const auto& [p,ks]:profileGroups){
+             auto [a,b,c]=p;
+-            if(a<=d&&b<=e&&c<=q&&rankOf[ks.front()]>=minRank&&bestMin[n-1][d-a][e-b][q-c]>=minRank)
++            const bool zero=isZeroBlock(ks.front());
++            if(a<=d&&b<=e&&c<=q&&(zero||rankOf[ks.front()]>=minRank)&&anchorFeasible(n-1,d-a,e-b,q-c,needZero&&!zero))
+                 opts.insert(opts.end(),ks.begin(),ks.end());
+         }
+         sort(opts.begin(),opts.end());
+@@ -402,11 +419,12 @@
+     for(int& x:p)x=inv[x];
+     int j=ids[code(p)];require(states[j]==p,"normalized endpoint");return j;
+ }
+-void anchorDfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left,int lt,bool turn){
+-    if(turn&&lt==0){anchorDfs(anchorRight,reversedMask(mask),n,d,e,q,left,0,false);return;}
++void anchorDfs(int state,const Mask& mask,int n,int d,int e,int q,array<int,7> left,int lt,bool turn,bool needZero){
++    if(turn&&lt==0){anchorDfs(anchorRight,reversedMask(mask),n,d,e,q,left,0,false,needZero);return;}
+     if(rootSeconds&&((++ticks&4095)==0)&&chrono::steady_clock::now()>=deadline)throw RootBudget{};
+     ++visits[Bn-1-n];
+     if(!n){
++        require(!needZero,"zero anchor terminal requirement");
+         require(d==0&&e==0&&sizeOf(mask)==30*Bn+11*U-6*E+5*(Q-q),"terminal resources");
+         cerr<<"complete path";
+         for(auto [t,k]:trace)cerr<<" "<<t<<":"<<kept[k].word;
+@@ -414,8 +432,8 @@
+         require(false,"complete path found");
+         return;
+     }
+-    if(bestMin[n][d][e][q]<minRank)return;
+-    const auto& opts=getAnchorOptions(n,d,e,q);
++    if(!anchorFeasible(n,d,e,q,needZero))return;
++    const auto& opts=getAnchorOptions(n,d,e,q,needZero);
+     if(opts.empty())return;
+     for(int j=3;j<=6;++j)if(left[j]&&(!firstJ||n!=Bn-1||j==firstJ)){
+         --left[j];
+@@ -442,21 +460,22 @@
+             auto extend=[&](int k){
+                 if(blockLo>=0&&n==Bn-1&&(k<blockLo||k>=blockHi))return;
+                 const auto& b=kept[k];
+-                if(rankOf[k]<minRank||bestMin[n-1][d-b.d][e-b.e][q-b.q]<minRank)return;
++                const bool zero=isZeroBlock(k);
++                if((!zero&&rankOf[k]<minRank)||!anchorFeasible(n-1,d-b.d,e-b.e,q-b.q,needZero&&!zero))return;
+                 const auto& sh=shapes[k];Mask next=normalized;
+                 for(int w=0;w<12;++w)next[w]|=sh.mask[w];
+                 const int savedRight=anchorRight; anchorRight=nextRight;
+                 const State savedFrame=anchorFrame;
+                 for(int j=0;j<7;++j)anchorFrame[j]=savedFrame[states[t][j]];
+                 trace.push_back({ids[code(anchorFrame)],k});
+-                anchorDfs(sh.end,next,n-1,d-b.d,e-b.e,q-b.q,left,turn?lt-1:0,turn);
++                anchorDfs(sh.end,next,n-1,d-b.d,e-b.e,q-b.q,left,turn?lt-1:0,turn,needZero&&!zero);
+                 trace.pop_back(); anchorRight=savedRight; anchorFrame=savedFrame;
+             };
+             if(blockLo>=0&&n==Bn-1){
+                 auto lo=lower_bound(opts.begin(),opts.end(),blockLo),hi=lower_bound(lo,opts.end(),blockHi);
+                 for(auto it=lo;it!=hi;++it)if(disjoint(normalized,shapes[*it].mask))extend(*it);
+             }else if(opts.size()>=256){
+-                auto [it,inserted]=anchorTrees.try_emplace({n,d,e,q});
++                auto [it,inserted]=anchorTrees.try_emplace({n,d,e,q,int(needZero)});
+                 auto& nodes=it->second;
+                 if(inserted)buildPrefix(nodes,opts,0,opts.size(),0);
+                 for(int z=0;z<int(nodes.size());){
+@@ -491,8 +510,8 @@
+         fill(begin(visits),end(visits),0);ticks=0;deadline=chrono::steady_clock::now()+chrono::seconds(rootSeconds);trace={{0,k}};
+         cerr<<"anchor-start "<<pattern<<" "<<pos<<" "<<i<<" "<<k<<endl;
+         try{
+-            if(pos)anchorDfs(revState[0],reversedMask(sh.mask),Bn-1,U-b.d,E-b.e,Q-b.q,left,pos,true);
+-            else anchorDfs(sh.end,sh.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left,0,false);
++            if(pos)anchorDfs(revState[0],reversedMask(sh.mask),Bn-1,U-b.d,E-b.e,Q-b.q,left,pos,true,zeroAnchorMode);
++            else anchorDfs(sh.end,sh.mask,Bn-1,U-b.d,E-b.e,Q-b.q,left,0,false,zeroAnchorMode);
+         }catch(const RootBudget&){trace.clear();cerr<<"anchor-skip "<<pattern<<" "<<pos<<" "<<i<<" "<<k<<endl;continue;}
+         cerr<<"anchor-done "<<pattern<<" "<<pos<<" "<<i<<" "<<k;for(auto v:visits)cerr<<" "<<v;cerr<<endl;
+     }
+@@ -528,8 +547,8 @@
+         };
+         emit("start");cerr<<endl;
+         try{
+-            if(pos)anchorDfs(state,reversedMask(sh.mask),Bn-1,U-block.d,E-block.e,Q-block.q,left,pos,true);
+-            else anchorDfs(state,sh.mask,Bn-1,U-block.d,E-block.e,Q-block.q,left,0,false);
++            if(pos)anchorDfs(state,reversedMask(sh.mask),Bn-1,U-block.d,E-block.e,Q-block.q,left,pos,true,zeroAnchorMode);
++            else anchorDfs(state,sh.mask,Bn-1,U-block.d,E-block.e,Q-block.q,left,0,false,zeroAnchorMode);
+         }catch(const RootBudget&){
+             trace.clear();emit("skip");cerr<<endl;
+             if(mode==2&&getenv("ADAPTIVE_BLOCK")&&b-a>1){int mid=a+(b-a)/2;queue.push_back({i,z,a,mid});queue.push_back({i,z,mid,b});}
+@@ -898,6 +917,7 @@
+     require(argc==4||argc==7,"usage: check bank.tsv weight deficit [pattern low high]");
+     orient=getenv("NO_ORIENT")==nullptr;
+     anchorMode=getenv("ANCHOR")!=nullptr;require(!anchorMode||orient,"anchor reversal required");
++    zeroAnchorMode=getenv("ZERO_ANCHOR")!=nullptr;require(!zeroAnchorMode||anchorMode,"zero-anchor mode requires anchor mode");
+     census=getenv("CENSUS")!=nullptr;
+     if(argc==7){pattern=stoi(argv[4]);low=stoi(argv[5]);high=stoi(argv[6]);require(0<=pattern&&pattern<=2,"pattern");}
+     if(const char* x=getenv("ROOT_SECONDS")){rootSeconds=stoi(x);require(rootSeconds>0&&(pattern>=0||getenv("FORK_PLAN")||getenv("FORK_SHARD_PLAN")||getenv("FORK_BLOCK_PLAN")||getenv("FORK_MIXED_PLAN")),"root budget");}

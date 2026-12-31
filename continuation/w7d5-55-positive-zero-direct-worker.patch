@@ -1,0 +1,60 @@
+--- a/normal55zero.cpp
++++ b/normal55zero.cpp
+@@ -834,29 +834,37 @@
+         jobs.push_back(j);
+     }
+     if(listmode)for(auto& x:jobs)require(!paths.contains(x.list),"anchor list/output collision");
+-    require(f.eof()&&!jobs.empty()&&jobs.size()<=8,"anchor plan invalid");
+-    cout.flush();cerr.flush();vector<pid_t> children;
+-    for(auto& x:jobs){
+-        pid_t pid=fork();require(pid>=0,"anchor fork failed");
+-        if(!pid){
+-            require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"anchor log");
+-            require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"anchor output");
+-            pattern=x.p;low=x.lo;high=x.hi;rootSeconds=x.budget;
+-            if(listmode)require(setenv("ANCHOR_ROOT_LIST",x.list.c_str(),1)==0,"anchor child list setup");
+-            if(pattern==0)anchorRun({0,0,0,4,0,1,0},x.pos);
+-            else anchorRun({0,0,0,3,2,0,0},x.pos);
+-            cout.flush();cerr.flush();_exit(0);
+-        }
+-        children.push_back(pid);
++    require(f.eof()&&!jobs.empty()&&jobs.size()<=(getenv("ANCHOR_MAX_WORKERS")?32:8),"anchor plan invalid");
++    size_t workers=jobs.size();
++    if(const char* w=getenv("ANCHOR_MAX_WORKERS")){
++        const int count=stoi(w);require(count>0&&count<=8,"anchor worker limit");
++        workers=min<size_t>(count,jobs.size());
+     }
+-    bool ok=true;
+-    for(size_t k=0;k<children.size();++k){
+-        int status;pid_t r;do{r=waitpid(children[k],&status,0);}while(r<0&&errno==EINTR);
+-        require(r==children[k],"anchor wait failed");
+-        cout<<"anchor-child "<<k<<" "<<status<<endl;
++    cout.flush();cerr.flush();map<pid_t,size_t> children;
++    size_t next=0;bool ok=true;
++    while(next<jobs.size()||!children.empty()){
++        while(ok&&next<jobs.size()&&children.size()<workers){
++            const size_t k=next++;auto &x=jobs[k];
++            pid_t pid=fork();require(pid>=0,"anchor fork failed");
++            if(!pid){
++                require(freopen(x.log.c_str(),"w",stderr)!=nullptr,"anchor log");
++                require(freopen(x.out.c_str(),"w",stdout)!=nullptr,"anchor output");
++                pattern=x.p;low=x.lo;high=x.hi;rootSeconds=x.budget;
++                if(listmode)require(setenv("ANCHOR_ROOT_LIST",x.list.c_str(),1)==0,"anchor child list setup");
++                if(pattern==0)anchorRun({0,0,0,4,0,1,0},x.pos);
++                else anchorRun({0,0,0,3,2,0,0},x.pos);
++                cout.flush();cerr.flush();_exit(0);
++            }
++            require(children.emplace(pid,k).second,"duplicate child pid");
++        }
++        if(children.empty())break;
++        int status;pid_t r;do{r=waitpid(-1,&status,0);}while(r<0&&errno==EINTR);
++        auto it=children.find(r);require(it!=children.end(),"anchor wait failed");
++        cout<<"anchor-child "<<it->second<<" "<<status<<endl;
++        children.erase(it);
+         ok=ok&&WIFEXITED(status)&&WEXITSTATUS(status)==0;
+     }
+-    require(ok,"anchor child failed");
++    require(ok&&next==jobs.size(),"anchor child failed");
+ }
+ void anchorPartitionFork(const char* filename){
+     require(anchorMode&&pattern==-1,"anchor partition fork");
