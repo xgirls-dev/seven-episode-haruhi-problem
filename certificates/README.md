@@ -1223,3 +1223,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1101](./C1101-5901-u55-original-anchor-subset/STATEMENT.md): Two original P0 position2 roots72,103; 575 exact representatives, 48 offset intervals recover six reps. U55 1,127/1,146.
 - [C1102](./C1102-5901-u55-four-outside-mask-packing/STATEMENT.md): Four additional A7–8 required ranks108,113,118,131 using full packing even with one A block; 1,369 resource tuples and 26 B words independently checked.
+
+- [C1103](./C1103-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): 21 more rank-one parent hypotheses, independently matched whole-root vectors; 265 remain.
+- [C1104](./C1104-5901-u55-hole-aware-exact-cover/STATEMENT.md): Three more A7–8 required B ranks165,182,183, 272 resource tuples and 40 B words independently excluded.
