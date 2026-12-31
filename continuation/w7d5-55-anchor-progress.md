@@ -268,3 +268,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Two more grouped [2,3] P0 alternatives
 
 [C1060](../certificates/C1060-5901-u55-group2-3-alt-subset/STATEMENT.md) closes P0 position-2 roots69 and150. All 585 representatives match independent replay exactly. The [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds 46 newly verified vectors, giving 1,021 direct plus 99 nested, 1,120/1,128 total and [eight P0 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
+
+## Direct A-anchor band reduction for minimum ranks 7–8
+
+[C1061](../certificates/C1061-5901-u55-direct-ranks7-8-band43-50/STATEMENT.md) starts an alternative to enumerating the large third-anchor census: fix an A anchor (rank 7 or 8), require at least one B block, allow A, B or ranks greater than B's upper endpoint, and partition the minimum rank outside A into disjoint B bands. The band [43,50] has two independently audited A words; all 12 constrained pattern-position hypotheses match independent uncapped replay. The [band ledger](w7d5-55-ranks7-8-band-coverage.tsv) certifies one of 16 bands, spanning the possible minimum outside A when complete. No original-family exclusion is claimed until all bands are covered. The unrestricted interval remains 5,901–5,905.
