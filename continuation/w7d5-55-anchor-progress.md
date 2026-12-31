@@ -192,3 +192,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Original rank-53 P1 position-1 anchor
 
 [C1041](../certificates/C1041-5901-u55-original-anchor-subset/STATEMENT.md) closes P1 root43 position 1 (kept-bank offset 2,104,547). The 49 exact representative shards, including a recovered capped target, match independent whole-root replay. This is one additional original certificate closure, bringing U55 coverage to 1,084/1,146 (927 historical direct vectors and 157 certificates); [62 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted lower bound.
+
+## Two more original U55 anchors
+
+[C1042](../certificates/C1042-5901-u55-original-anchor-subset/STATEMENT.md) closes P0 root82 position 2 (rank 63) and P1 root43 position 2 (rank 53). All 343 first-target representative shards reconstruct the two original vectors, matching independent uncapped whole-root replay. Coverage becomes 1,086/1,146 (927 historical direct vectors and 159 certificate closures); [60 remain](w7d5-55-anchor-frontier.tsv). The unrestricted interval remains 5,901–5,905.
