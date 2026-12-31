@@ -314,3 +314,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1084 excludes fourteen required B ranks (twelve beyond C1083) in A=[7,8] by exact feasible A multiplicity counts and disjoint set packing, ignoring bridge constraints. All 180 B words rejected; independent literal-mask fixed-order packing matches all statuses and placement counts, and independent resource DP verifies all count pairs. No original count or unrestricted bound change: U55 1,117/1,146, range 5,901–5,905.
 
 - 2026-12-31: C1085 certifies original rank53 P0 position2 root43, 271 representative vectors exact including two from 16 gap-free intervals covering 12,032,266 slots, independent whole-root replay matches. Original U55 coverage 1,118/1,146, 28 remain. Unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1086 certifies original rank55 P0 position2 root110, 298 exact representative vectors matching independent whole-root replay. Original U55 coverage 1,119/1,146, 27 remain. Unrestricted range 5,901–5,905.
