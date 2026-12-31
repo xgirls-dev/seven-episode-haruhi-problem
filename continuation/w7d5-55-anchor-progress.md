@@ -152,3 +152,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped ranks 2–3, nested ranks 25–27 exclusion
 
 [C1031](../certificates/C1031-5901-u55-dual-ranks2-3-25-27/STATEMENT.md) covers 414 dual-anchor cases; every oracle vector matches the independent uncapped fast replay. In addition, all 975 earlier direct-oracle parent vectors now independently replay exactly. The group has 975 exact direct vectors plus 99 certificate closures (C1028, C1029, C1031), leaving [54 alternate hypotheses](w7d5-55-group2-3-frontier.tsv). The original U55 effective count remains 1,055/1,146.
+
+## Grouped ranks 9–10 P0, nested ranks 12–17 exclusion
+
+[C1032](../certificates/C1032-5901-u55-dual-ranks9-10-12-17-p0/STATEMENT.md) covers 327 dual-anchor cases with exact oracle and independent uncapped fast agreement. The parent group P0 has 317 direct independently replayed vectors and 13 nested certificate closures. [Twenty-one alternate hypotheses remain](w7d5-55-group9-10-p0-frontier.tsv) out of 351. No additional original U55 or unrestricted lower bound is claimed.
