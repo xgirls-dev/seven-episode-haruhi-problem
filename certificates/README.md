@@ -1188,3 +1188,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1080](./C1080-5901-u55-direct-rank1-bands/STATEMENT.md): Seven direct rank-one singleton bands, 42 exact vectors, 96 parent alternatives closed (444 remain).
 - [C1081](./C1081-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position 1 rank-53 root 112; 300 exact representatives (one from eight gap-free offset intervals) match uncapped replay. Original U55 1,114/1,146.
+
+- [C1082](./C1082-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position 1 roots 72,128,129 excluded; 863 exact representatives, four recovered from 32 offset intervals. Original U55 1,117/1,146.

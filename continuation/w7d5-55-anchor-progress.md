@@ -306,3 +306,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1079 certifies fourteen direct rank-one B modes with 84 exact vectors matching the independent resource oracle, closing 229 additional rank-one parent alternatives. Recorded coverage 1,343 direct +361 nested =1,704/2,244, 540 remain. Original U55 remains 1,113/1,146; unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1080 closes 96 rank-one parent alternatives by seven direct singleton B bands, 42 independently matched vectors. Recorded direct 1,343 + nested457=1,800/2,244 (444 remain). C1081 closes original P0 position 1 root112 (rank53), 300 exact representatives, one from eight exact kept-bank intervals; complete vector matches independent replay. Original U55 coverage 1,114/1,146, 32 remain. Unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1082 certifies three original P0 position 1 roots72,128,129 (ranks55,55,65), 863 exact reps and independent uncapped whole-root vectors. Four reps recovered from 32 gap-free intervals. Original U55 coverage 1,117/1,146, 29 remain; unrestricted range 5,901–5,905.
