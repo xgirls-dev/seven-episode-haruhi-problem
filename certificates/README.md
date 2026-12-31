@@ -1168,3 +1168,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1069](./C1069-5901-u55-group2-3-alt-subset/STATEMENT.md): Group 2–3 P0 position 2 root 149; 278 exact representatives match uncapped replay. 1,125/1,128 alternate hypotheses covered.
 
 - [C1070](./C1070-5901-u55-original-anchor-subset/STATEMENT.md): Original rank-28 P0 position 0 root 125; 285 exact representatives match independent uncapped replay. U55 1,105/1,146 original hypotheses covered.
+
+- [C1071](./C1071-5901-u55-group2-3-alt-subset/STATEMENT.md): Group 2–3 P0 position 2 root 152; 300 exact representatives (one reconstructed by six intervals) match uncapped coarse-tree replay. 1,126/1,128 alternate hypotheses covered.
