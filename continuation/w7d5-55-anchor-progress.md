@@ -264,3 +264,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Original P0 rank-53 position-0 root112
 
 [C1059](../certificates/C1059-5901-u55-original-anchor-subset/STATEMENT.md) excludes root112; all 271 representative shards reconstruct the independent uncapped replay vector. Coverage becomes 1,103/1,146 (927 historical direct vectors and 176 certificate closures); [43 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+## Two more grouped [2,3] P0 alternatives
+
+[C1060](../certificates/C1060-5901-u55-group2-3-alt-subset/STATEMENT.md) closes P0 position-2 roots69 and150. All 585 representatives match independent replay exactly. The [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) now holds 46 newly verified vectors, giving 1,021 direct plus 99 nested, 1,120/1,128 total and [eight P0 remaining](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
