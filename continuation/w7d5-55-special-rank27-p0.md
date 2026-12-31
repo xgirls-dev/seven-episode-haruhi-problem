@@ -1,0 +1,3 @@
+# U55 grouped minimum profile rank 27, P0
+
+Using C1019's grouped re-anchor theorem, the independent census gives 24 profiles and 93 words, 279 P0 alternatives. The [direct ledger](w7d5-55-group27-p0-pairs.tsv) has 257 independently replayed exact oracle vectors, with 22 capped rows not counted. [C1036](../certificates/C1036-5901-u55-dual-rank27-ranks51-53-p0/STATEMENT.md) independently replays all 312 dual-anchor alternatives requiring minimum nonspecial rank 51–53. Fourteen additional grouped hypotheses are excluded; the [effective frontier](w7d5-55-group27-p0-frontier.tsv) contains eight hypotheses. Original U55 remains 1,063/1,146.

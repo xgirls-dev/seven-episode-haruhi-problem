@@ -168,3 +168,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Rank 16 P1 complete
 
 [C1035](../certificates/C1035-5901-u55-special-ranks16-16-p1/STATEMENT.md) gives all 63 alternate P1 cases with exact independent oracle and uncapped fast agreement. This closes two remaining original P1 hypotheses of rank 16. Original U55 coverage is now 1,063/1,146 (927 direct and 136 certificate exclusions); [83 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+## Grouped rank 27 P0, nested ranks 51–53 exclusion
+
+[C1036](../certificates/C1036-5901-u55-dual-rank27-ranks51-53-p0/STATEMENT.md) covers 312 dual-anchor cases with exact oracle and uncapped fast agreement. The parent group P0 has 257 direct independently replayed vectors and fourteen nested certificate closures. [Eight alternate hypotheses remain](w7d5-55-group27-p0-frontier.tsv) out of 279. No additional original U55 or unrestricted lower bound is claimed.
