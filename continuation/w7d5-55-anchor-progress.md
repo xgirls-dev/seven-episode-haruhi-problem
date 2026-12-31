@@ -224,3 +224,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Original P0 rank-53 position-0 root74
 
 [C1049](../certificates/C1049-5901-u55-original-anchor-subset/STATEMENT.md) closes root74 from all 298 representative shards, including a complete seven-interval recovery of one stubborn target. The independently replayed whole-root vector matches exactly. Coverage becomes 1,089/1,146 (927 historical direct vectors and 162 certificate closures); [57 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+## Four further original U55 anchors
+
+[C1050](../certificates/C1050-5901-u55-original-anchor-subset/STATEMENT.md) excludes P0 position-0 root111 and position-1 roots103,110,125. All 1,142 representatives reconstruct the independent uncapped replay vectors exactly. Coverage becomes 1,093/1,146 (927 historical direct vectors and 166 certificate closures); [53 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
