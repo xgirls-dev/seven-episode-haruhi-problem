@@ -1210,3 +1210,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1092](./C1092-5901-u55-direct-rank1-bands/STATEMENT.md): Eight disjoint direct rank-one singleton bands; 48 exact vectors exclude 132 parent alternatives. 312 remain.
 
 - [C1093](./C1093-5901-u55-streamed-three-extra-packing/STATEMENT.md): Three further B ranks139,142,197 excluded by complete streamed packing; independent 83-case resource audit and 32-word literal-stream replay exact.
+
+- [C1094](./C1094-5901-u55-streamed-three-extra-packing/STATEMENT.md): Fifteen further required B ranks excluded by streamed full packing, all 1,310 resource cases and 256 B words independently verified with no caps.

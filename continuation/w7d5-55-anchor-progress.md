@@ -326,3 +326,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1092 certifies eight direct rank-one modes (14,23,4,5,71,74,75,77), 48 independently matched exact vectors, closing 132 parent alternates. Recorded direct1,343 + nested589=1,932/2,244, 312 open. Original U55 remains 1,122/1,146, global interval 5,901–5,905.
 
 - 2026-12-31: C1093 excludes three more A7–8 B ranks139,142,197 using streamed three-outside-A packing, all 83 resource cases and 32 words independently checked. Original U55 remains1,122/1,146; unrestricted interval 5,901–5,905.
+
+- 2026-12-31: C1094 excludes fifteen further A7–8 B ranks141,156,173,188,189,190,195,196,214,231,234,235,236,245,246. All 1,310 resource tuples and 256 B words audited independently; literal-stream replay matches all exclusion statuses and pair counts. Original U55 remains1,122/1,146, global range5,901–5,905.
