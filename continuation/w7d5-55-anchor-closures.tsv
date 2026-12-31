@@ -1,9 +1,15 @@
 pattern	position	root	kept_offset	certificate
 0	0	14	569502	C1017-5901-u55-special-rank5
+0	0	17	704114	C1018-5901-u55-special-rank4
 0	1	14	569502	C1017-5901-u55-special-rank5
+0	1	17	704114	C1018-5901-u55-special-rank4
 0	2	0	44775	C1016-5901-u55-special-rank6
 0	2	14	569502	C1017-5901-u55-special-rank5
+0	2	17	704114	C1018-5901-u55-special-rank4
 1	0	0	44775	C1016-5901-u55-special-rank6
 1	0	14	569502	C1017-5901-u55-special-rank5
+1	0	17	704114	C1018-5901-u55-special-rank4
 1	1	14	569502	C1017-5901-u55-special-rank5
+1	1	17	704114	C1018-5901-u55-special-rank4
 1	2	14	569502	C1017-5901-u55-special-rank5
+1	2	17	704114	C1018-5901-u55-special-rank4

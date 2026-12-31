@@ -1064,3 +1064,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 * [Rank-six minimum-profile branch at U55 is excluded](C1016-5901-u55-special-rank6/STATEMENT.md). All 144 special-profile re-anchor hypotheses independently replayed, closing the two previously open rank-six original anchor hypotheses. Run `python3 -B certificates/C1016-5901-u55-special-rank6/verify.py`. The unrestricted interval remains 5,901–5,905.
 
 * [Rank-five minimum-profile branch at U55 is excluded](C1017-5901-u55-special-rank5/STATEMENT.md). All 312 special-profile re-anchor hypotheses independently replayed, closing all six original rank-five anchor hypotheses. Reuses the C1016 checker; run `python3 -B certificates/C1017-5901-u55-special-rank5/verify.py`. The unrestricted interval remains 5,901–5,905.
+
+* [Rank-four minimum-profile branch at U55 is excluded](C1018-5901-u55-special-rank4/STATEMENT.md). All 474 special-profile re-anchor hypotheses independently replayed, closing all six original rank-four anchor hypotheses. Reuses the C1016 checker; run `python3 -B certificates/C1018-5901-u55-special-rank4/verify.py`. The unrestricted interval remains 5,901–5,905.
