@@ -372,3 +372,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1127 excludes A7–8 required B31,34,38,71,75 via84 exact grouped-parent hypotheses and independent resource oracle. 828/855 modes excluded,27 remain. Original U55 remains1,128/1,146; unrestricted range5,901–5,905.
 
 - 2026-12-31: C1128 closes six more rank-one parent alternatives, including the last B27 and B58 hypotheses; 1,343 historic direct+735 certificate closures=2,078/2,244,166 remain. Original U55 unchanged1,128/1,146, unrestricted range5,901–5,905.
+
+- 2026-12-31: C1129 excludes nine rank1 parent alternatives,1,343 direct+744 certificate closures=2,087/2,244,157 remain. C1130 excludes A7–8 required B60,74,76 via72 exact independently matched vectors,831/855 modes excluded,24 remain. Original U55 unchanged1,128/1,146; global range5,901–5,905.
