@@ -204,3 +204,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Original rank-55 P0 position-0 anchor
 
 [C1044](../certificates/C1044-5901-u55-original-anchor-subset/STATEMENT.md) closes P0 root72 position 0, with all 278 representative shards and independent uncapped replay matching exactly. Coverage becomes 1,088/1,146 (927 historical direct vectors and 161 certificate closures); [58 remain](w7d5-55-anchor-frontier.tsv). No new unrestricted bound.
+
+## Six further grouped [2,3] alternate hypotheses
+
+[C1045](../certificates/C1045-5901-u55-group2-3-alt-subset/STATEMENT.md) closes six P1 position-0 grouped roots (15,38,66,140,143,149). All 230 representatives and independent uncapped replay agree exactly. The grouped [partial direct ledger](w7d5-55-group2-3-direct-partial.tsv) adds six to the historical 975 direct vectors; 99 nested closures remain unchanged. Grouped effective coverage is 1,080/1,128, leaving [48 alternate hypotheses](w7d5-55-group2-3-frontier.tsv). No new original closure or unrestricted bound.
