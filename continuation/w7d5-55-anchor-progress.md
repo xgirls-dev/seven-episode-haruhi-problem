@@ -180,3 +180,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 ## Grouped rank 17, nested ranks 51–53 exclusion
 
 [C1038](../certificates/C1038-5901-u55-dual-rank17-ranks51-53/STATEMENT.md) covers 1,122 dual-anchor hypotheses with exact oracle and independent uncapped fast agreement. The parent group has 1,151 direct independently replayed vectors and fifty-four nested certificate closures. [Forty-three alternate hypotheses remain](w7d5-55-group17-frontier.tsv) out of 1,248. No additional original or unrestricted lower bound is claimed.
+
+## Grouped rank 17 complete
+
+[C1039](../certificates/C1039-5901-u55-special-rank17/STATEMENT.md) covers all 1,248 alternate cases for both patterns. The 1,194 independently replayed direct rows include 43 reconstructed roots from 10,050 exact first-target representatives; 54 nested exclusions proved by C1038 are separate from direct vectors. Twelve original hypotheses (six P0 and six P1) are excluded, bringing U55 to 1,081/1,146 (927 direct original vectors and 154 certificate closures); [65 remain](w7d5-55-anchor-frontier.tsv). The unrestricted interval remains 5,901–5,905.
