@@ -1198,3 +1198,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1085](./C1085-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position 2 rank53 root43 excluded; 271 exact reps, two recovered from16 gap-free intervals, uncapped replay matches. Original U55 1,118/1,146.
 
 - [C1086](./C1086-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position2 rank55 root110 excluded; 298 exact representatives and independent uncapped replay. Original U55 1,119/1,146.
+
+- [C1087](./C1087-5901-u55-original-anchor-subset/STATEMENT.md): Original P0 position2 roots125 and129 excluded, 564 exact reps and independent whole-root replay. Original U55 1,121/1,146.
+- [C1088](./C1088-5901-u55-six-block-packing/STATEMENT.md): Full six-block disjoint packing excludes 14 additional A7–8 required B ranks; 117 resource cases and 208 words independently audited, no caps.

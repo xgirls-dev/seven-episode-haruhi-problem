@@ -316,3 +316,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2026-12-31: C1085 certifies original rank53 P0 position2 root43, 271 representative vectors exact including two from 16 gap-free intervals covering 12,032,266 slots, independent whole-root replay matches. Original U55 coverage 1,118/1,146, 28 remain. Unrestricted range 5,901–5,905.
 
 - 2026-12-31: C1086 certifies original rank55 P0 position2 root110, 298 exact representative vectors matching independent whole-root replay. Original U55 coverage 1,119/1,146, 27 remain. Unrestricted range 5,901–5,905.
+
+- 2026-12-31: C1087 certifies original P0 position2 roots125 (rank28),129 (rank65), 564 exact representative vectors matching independent uncapped whole-root replays. All original rank65 hypotheses are now excluded. Original U55 1,121/1,146, 25 remain. C1088 excludes 14 further required B ranks for A=[7,8] via full six-mask packing, independent literal/checker and exact resource case audit; all 208 B words rejected, 117 resource cases, no cap. Scoped results only. Unrestricted interval 5,901–5,905.
