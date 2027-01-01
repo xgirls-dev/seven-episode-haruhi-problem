@@ -1810,3 +1810,11 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1416](./C1416-5901-u56-rank-quint-checkpoint/STATEMENT.md): 64 further exact U56 rank-quintuple incompatibilities, removing 61 additional minimum-rank-16 resource cases.
 
 - [C1417](./C1417-5901-u56-rank-quint-checkpoint/STATEMENT.md): 350 further exact U56 rank-quintuple incompatibilities, removing 350 minimum-rank-15 resource cases. No original closure.
+
+- [C1418](./C1418-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 17 further exact U56 minimum-rank-16 full resource exclusions.
+
+- [C1419](./C1419-5901-u56-rank-quint-checkpoint/STATEMENT.md): 28 further independently checked U56 quintuple incompatibilities, removing 9 additional minimum-rank-16 resource cases.
+
+- [C1420](./C1420-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 136 further independent exact U56 minimum-rank-56 six-mask resource exclusions.
+
+- [C1421](./C1421-5901-u56-rank-quint-checkpoint/STATEMENT.md): 3 additional exact U56 quintuple incompatibilities, removing 4 further complete resource cases (3 at minimum rank 56). No original closure.
