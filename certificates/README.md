@@ -2340,3 +2340,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - **C1718 (2027-01-01):** A further 1,171 independently matched full six-mask exclusions leave 38 minimum-rank-64 cases (SHA-256 `3b59617d87bea9e05c91e467f6c946688bd5a39182881b7f856a1c0819f48969`). Three-rank resource residual 35,321. U56 remains 1,356/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
 
 - **C1719 (2027-01-01):** The last 38 minimum-rank-64 resource cases are excluded by independent full six-mask checks. Rank-64 residual is empty; three-rank resource residual 35,283 (SHA-256 `7357f511f23ef17f099ce8a0b2fbbaa3634359cee1c6d4aebdb0efb3ac659999`). Original coverage awaits the complete census closure audit. Unrestricted interval remains 5,901–5,905.
+
+- **C1720 (2027-01-01):** The complete independently reconstructed minimum-rank-64 census and descending recurrence agree on 21,379 resource multisets; 99 pinned dependency contributions exhaust the census. The three root words (86, 129, 167) close 18 original hypotheses. Direct coverage 1,185, group coverage 192, overlap three; distinct 1,374/1,548, frontier 174. The remaining two-rank resource residual is 35,283. Unrestricted interval remains 5,901–5,905.
+
+- [C1720](./C1720-5901-u56-minimum-rank64-complete/STATEMENT.md): Complete minimum-rank-64 resource exclusion; 21,379 resource cases and 18 original hypotheses. No unrestricted bound change.
