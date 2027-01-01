@@ -586,3 +586,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1333](../certificates/C1333-5901-u55-rank-quad-197/STATEMENT.md) independently excludes 197 rank quadruples. The multiplicity-aware filter removes 1,785 additional multisets after C1332, leaving 49,670 (SHA-256 `6aaad70e3471cbf83ce25c5815f2c366eedfeec24b3d13d945c63897456d1b1a`). No original anchor or required-mode closure.
 
 - 2027-01-01 UTC: [C1339](../certificates/C1339-5901-u55-six-mask-packing-1000/STATEMENT.md) independently excludes 1,000 full six-mask packings. Accounting for overlap with the prior quadruple filter leaves 861 distinct additional exclusions and a resource frontier of 48,809 (SHA-256 `a730b059826c235947e8ddac088aa735b60d35601bdfd0093d24913e80278a4c`). No original closure.
+
+- 2027-01-01 UTC: [C1342](../certificates/C1342-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 338 new rank quintuples. After overlap-aware filtering, 1,120 distinct additional U55 resource multisets are excluded and 47,689 remain (SHA-256 `235b0e7da3c3aeacebd10939060a6c29dbd808a4079ba3131990a1fdd63e444f`). No original closure.

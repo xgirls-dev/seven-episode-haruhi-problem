@@ -1664,3 +1664,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1339](./C1339-5901-u55-six-mask-packing-1000/STATEMENT.md): 1,000 exact U55 six-mask packing exclusions; 861 distinct additional cases remain after overlaps.
 
 - [C1340](./C1340-5901-u56-rank-quint-910/STATEMENT.md): 910 additional independently verified U56 rank quintuples, excluding 2,372 more complete resource multisets. None closes an original anchor.
+
+- [C1341](./C1341-5901-u56-rank56-quint-checkpoint/STATEMENT.md): 532 independently excluded U56 rank quintuples, removing 1,391 additional exact resource multisets at minimum rank 56.
+
+- [C1342](./C1342-5901-u55-rank-quint-checkpoint/STATEMENT.md): 338 independently excluded U55 rank quintuples, removing 1,120 additional complete resource multisets. Neither closes an original anchor.
