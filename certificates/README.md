@@ -2761,3 +2761,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1943](../certificates/C1943-5901-u56-rank-quad-crossrank-checkpoint): 569 further exact four-block incompatibilities. Independent multiplicity-posting coverage confirms 6,228 remaining six-rank resources removed: minimum ranks 18 (349), 31 (2,402), 2 (1,345), 1 (1,029), 7 (635), and 9 (468). No original hypothesis closure.
 
 - [C1944](../certificates/C1944-5901-u56-rank-six-mask-checkpoint): 179 more paired exact rank-18 exclusions, including cache8 controls and retries; 40,800 remain. [C1945](../certificates/C1945-5901-u56-rank-six-mask-checkpoint): 319 more paired exact rank-31 exclusions; 82,203 remain. No original hypothesis closure.
+
+- [C1946](../certificates/C1946-5901-u56-rank-six-mask-checkpoint): 663 more paired exact rank-2 exclusions; 91,240 remain. No original hypothesis closure.
