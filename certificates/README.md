@@ -2715,3 +2715,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1908](../certificates/C1908-5901-u56-rank-six-mask-checkpoint): all last four rank-62 resource multisets independently excluded, empty residual.
 - [C1909](../certificates/C1909-5901-u56-minimum-rank62-complete/STATEMENT.md): all 72,021 exact resource multisets independently covered by pinned exclusions; closes eighteen original anchors from roots 90, 148, 176. U56 distinct 1,494/1,548, frontier 54. Unrestricted range unchanged.
+
+- [C1910](../certificates/C1910-5901-u56-rank-six-mask-checkpoint): 204 more rank-3 paired exact exclusions; 94 remain. [C1911](../certificates/C1911-5901-u56-rank-six-mask-checkpoint): 1,136 more rank-18 paired exact exclusions; 48,948 remain. Scoped checkpoints, not original anchor closures.
