@@ -731,3 +731,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1840: [2,019 additional minimum-rank-62 packing exclusions](../certificates/C1840-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 14,547 resources remain. U56 original coverage 1,476/1,548; unrestricted range 5,901–5,905.
 
 - C1841: [1,690 further minimum-rank-62 packing exclusions](../certificates/C1841-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 12,857 remain. No original closure; unrestricted range 5,901–5,905.
+
+- C1842: [14,643 exact minimum-rank-18 exclusions by complete geometric mask containment](../certificates/C1842-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 231 complete relations and 63 pinned unordered packing dependencies. Independent literal mask checks include composed relabelings. Within the scoped census the residual is 60,507 after prior filter coverage; full prior-dependency coverage audit is not yet complete. No original closure.
