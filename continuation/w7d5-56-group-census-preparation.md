@@ -932,3 +932,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1972](../certificates/C1972-5901-u56-rank-pair-triple-filters): 800 exact three-block incompatibilities from 975 independently paired recorded rows. Independent multiplicity-posting coverage removes **82,722** remaining six-block resources: 18 (1,202), 31 (1,737), 2 (8,215), 1 (26,843), 7 (23,192), and 9 (21,533). No original hypothesis closure.
 
 - [C1973](../certificates/C1973-5901-u56-rank-six-mask-checkpoint) and [C1974](../certificates/C1974-5901-u56-rank-six-mask-checkpoint): exactly 13,703 further resource exclusions by complete geometric containment matching against pinned triple incompatibilities. Rank 18: 45; rank 31: 364; rank 2: 1,589; rank 1: 8,678; rank 7: 1,992; rank 9: 1,035. No original hypothesis closure.
+
+- [C1975](../certificates/C1975-5901-u56-rank-pair-triple-filters): 1,135 additional exact three-block incompatibilities. Independent multiplicity-posting coverage removes **106,826** currently residual six-block resources: ranks 18 (2,095), 31 (1,284), 2 (10,043), 1 (32,150), 7 (30,691), and 9 (30,563). No original hypothesis closure.
