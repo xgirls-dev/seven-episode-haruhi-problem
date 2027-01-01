@@ -1654,3 +1654,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1317](./C1317-5901-u56-a7-mixed-three-18-branches/STATEMENT.md): 18 additional A7 three-singleton branches independently excluded across 1,480 exact resource tuples; lower multiplicities remain open. No new alternate-word or original closure.
 
 - [C1335](./C1335-5901-u56-rank-quint-158/STATEMENT.md): 158 U56 rank quintuples independently fail five-mask packing, a necessary filter excluding 248 additional six-block resource multisets. No original closure.
+
+- [C1333](./C1333-5901-u55-rank-quad-197/STATEMENT.md): 197 further U55 rank-quadruple incompatibilities independently verified by complete four-mask disjointness. The exact resource filter removes 1,785 distinct additional multisets. No original closure.
