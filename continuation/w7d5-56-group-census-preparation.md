@@ -681,3 +681,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1815: [122 minimum-rank-62 exclusions by disjoint subword splitting](../certificates/C1815-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); two disjoint contained blocks replace a required block, using independent rotation-class traces and six pinned unordered dependencies. Rank62 remaining 30,425; no original closure.
 
 - C1816: [440 additional exact minimum-rank-60 resource exclusions](../certificates/C1816-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 65,364/66,585 covered, 1,221 remain. No original closure; unrestricted range 5,901–5,905.
+
+- C1817: [464 further rank-60 resource exclusions](../certificates/C1817-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 65,828/66,585 covered, 757 remain. No original-anchor closure.
