@@ -1322,3 +1322,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1157](./C1157-5901-u55-ranks7-8-dual-b99/STATEMENT.md): A7–8 required B99 excluded by 1,682-word dual census and 10,092 independently matched third-anchor hypotheses.
 
 - [C1158](./C1158-5901-u55-ranks7-8-dual-b51/STATEMENT.md): A7–8 required B51 excluded by 736-word dual census and 4,416 independently matched third-anchor hypotheses, including 16 uncapped retries.
+
+- [C1159](./C1159-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required B136 and B153 excluded through all 108 independently matched exact grouped-parent vectors.
