@@ -133,3 +133,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1283](../certificates/C1283-5901-u56-a7-mixed-three-further-branches/STATEMENT.md) excludes 28 additional A7 three-singleton branches (1,506 resource tuples). Lower multiplicities remain open; no new original or alternate-word closure.
 
 [C1302](../certificates/C1302-5901-u56-a9-final-mixed-one-two/STATEMENT.md) excludes the last six A9 mixed-one/two alternate words in ranks 17,22,25. A9 now 1,089. No original closure.
+
+[C1300](../certificates/C1300-5901-u56-a9-mixed-245-277/STATEMENT.md) excludes 58 distinct A9 mixed-three/four alternate words at ranks 245 and 277. A9 now 1,031. No original closure.
