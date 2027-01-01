@@ -1844,3 +1844,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1434](./C1434-5901-u56-rank-quint-checkpoint/STATEMENT.md): 91 more exact U56 quintuples, removing 91 minimum-rank-15 resource cases.
 
 - [C1436](./C1436-5901-u56-rank-quint-checkpoint/STATEMENT.md): First minimum-rank-5 study, 291 exact quintuple incompatibilities removing 291 complete resource cases. No original closure.
+
+- [C1435](./C1435-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 66 further exact U56 minimum-rank-56 six-mask resource cases excluded.
+
+- [C1437](./C1437-5901-u56-rank-quint-checkpoint/STATEMENT.md): 109 more exact U56 quintuples, removing 109 minimum-rank-5 resource cases. No original closure.
