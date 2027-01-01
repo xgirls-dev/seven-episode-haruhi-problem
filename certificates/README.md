@@ -1548,3 +1548,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1274](./C1274-5901-u56-a9-final-forced-four-modes/STATEMENT.md): Final six forced-four A9 outside ranks, 1,123 distinct alternate words excluded at U56. No original closure.
 - [C1280](./C1280-5901-u55-a78-two-singleton-200-triples/STATEMENT.md): 200 further U55 two-singleton resource tuples excluded by exact five-block packing. No original closure.
+
+- [C1281](./C1281-5901-u55-one-singleton-four-outside-packing/STATEMENT.md): 62 U55 one-singleton resource tuples excluded by exact five-block packing; two unknown tuples uncredited. No original closure.
