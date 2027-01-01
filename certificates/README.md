@@ -2628,3 +2628,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1859: [475 further minimum-rank-62 packing exclusions](../certificates/C1859-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 1,381 remain. No original closure; unrestricted range 5,901–5,905.
 
 - C1860: [76 further minimum-rank-62 packing exclusions](../certificates/C1860-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 1,305 resources remain. No original closure; unrestricted range 5,901–5,905.
+
+- [C1861](../certificates/C1861-5901-u56-rank-six-mask-checkpoint): 86 more rank-62 resource multisets excluded by paired exact searches; 1,219 remain. Scoped checkpoint, not an original anchor closure.
