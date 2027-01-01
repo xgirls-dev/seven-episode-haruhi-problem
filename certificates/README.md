@@ -1454,3 +1454,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1229](./C1229-5901-u56-selected-minimum-rank-multiplicity-packing/STATEMENT.md): Exact necessary packing excludes 53 of 2,784 alternate words across 25 selected minimum-rank scopes, including ten complete required outside-rank modes.
 
 - [C1230](./C1230-5901-u56-a7-mixed-three-four-modes/STATEMENT.md): Twelve mixed multiplicity-three/four A7 outside ranks fully excluded, 118 additional B words by exact B/rank and full B/C packing.
+
+- [C1231](./C1231-5901-u56-a9-next-mixed-three-four-modes/STATEMENT.md): Four further mixed multiplicity-three/four A9 outside ranks (252,290,305,312), independently eliminating all 154 alternate words.
