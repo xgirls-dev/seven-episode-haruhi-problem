@@ -2548,3 +2548,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1819: [991 further minimum-rank-3 resource exclusions by disjoint subword splitting](../certificates/C1819-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 149 complete relations and 31 pinned packing dependencies. Rank3 has 20,734 residual resources, with no original-anchor closure.
 
 - C1820: [308 further rank-60 resource exclusions](../certificates/C1820-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 66,136/66,585 covered, 449 remain. No original-anchor closure.
+
+- C1821: [833 exact minimum-rank-62 resource exclusions from paired searches](../certificates/C1821-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 29,592 residual resources. No original-anchor closure; unrestricted range 5,901–5,905.
