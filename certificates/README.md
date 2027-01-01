@@ -1588,3 +1588,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1293](./C1293-5901-u56-a9-mixed-271-307/STATEMENT.md): A9 mixed-three/four modes at B271 and B307, excluding 76 distinct alternate words. No original closure.
 
 - [C1301](./C1301-5901-u55-rank-triple-143/STATEMENT.md): 143 U55 profile-rank triples independently proved incompatible. A new exact necessary packing filter; no original closure.
+
+- [C1304](./C1304-5901-u55-rank-quad-40/STATEMENT.md): 40 U55 rank quadruples independently proved incompatible through complete four-way disjoint-mask testing. No original closure.
