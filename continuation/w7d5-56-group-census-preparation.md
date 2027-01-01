@@ -485,3 +485,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1720 (2027-01-01):** The complete independently reconstructed minimum-rank-64 census and descending recurrence agree on 21,379 resource multisets; 99 pinned dependency contributions exhaust the census. The three root words (86, 129, 167) close 18 original hypotheses. Direct coverage 1,185, group coverage 192, overlap three; distinct 1,374/1,548, frontier 174. The remaining two-rank resource residual is 35,283. Unrestricted interval remains 5,901–5,905.
 
 [C1720](../certificates/C1720-5901-u56-minimum-rank64-complete/STATEMENT.md) verifies the complete minimum-rank-64 resource census and its exact original frontier coverage.
+
+- **C1721 (2027-01-01):** The independent minimum-rank-59 census contains 20,637 resource multisets; 8,769 previous pinned exclusions were independently verified. A further 496 matched full six-mask exclusions leave 11,372 rank-59 cases (SHA-256 `418fa641466afdab196be8106c4b2be5e7b554f36d6c564515904e5ba2889e73`). Two-rank resource residual 34,787. U56 remains 1,374/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
