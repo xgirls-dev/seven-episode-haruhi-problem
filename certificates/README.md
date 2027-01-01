@@ -2743,3 +2743,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1931](../certificates/C1931-5901-u56-rank-six-mask-checkpoint): 112 additional rank-31 resource exclusions confirmed by paired exact checks, including 94 strong-anchor retries; 88,219 remain. No original hypothesis closure.
 
 - [C1932](../certificates/C1932-5901-u56-rank-six-mask-checkpoint): 375 additional rank-2 resource exclusions confirmed by paired exact checks. No original hypothesis closure.
+
+- [C1933](../certificates/C1933-5901-u56-rank-six-mask-checkpoint): 569 more exact paired rank-18 resource exclusions; 41,861 remain. No original hypothesis closure.
