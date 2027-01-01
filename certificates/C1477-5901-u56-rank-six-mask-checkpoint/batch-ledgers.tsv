@@ -1,0 +1,9 @@
+batch	r0	r1	r2	r3	r4	r5	mask_tests	nodes	status
+u56-min56-cache-next4-part2-tail1-v15	56	62	72	103	137	630	42234627	3040	excluded
+u56-min56-cache-next4-part2-tail1-v15	56	62	103	103	103	629	12106765	1019	excluded
+u56-min56-cache-next4-part2-tail1-v15	56	62	103	103	103	638	12106933	1019	excluded
+u56-min56-cache-next4-part2-tail1-v15	56	62	103	103	127	577	47242962	4612	excluded
+u56-min56-cache-next4-part2-tail1-v15	56	64	72	72	129	628	40550139	3448	excluded
+u56-min56-cache-next4-part2-tail1-v15	56	64	72	72	158	577	40527093	2601	excluded
+u56-min56-cache-next4-part2-tail1-v15	56	64	72	103	128	630	29978407	2248	excluded
+u56-min56-cache-next4-part2-tail1-v15	56	72	72	103	103	628	47286284	5097	excluded

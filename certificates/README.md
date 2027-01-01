@@ -1920,3 +1920,17 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1472](./C1472-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): One further exact U56 minimum-rank-56 resource exclusion.
 
 - [C1473](./C1473-5901-u55-rank-quint-checkpoint/STATEMENT.md): 16 further exact U55 quintuples removing 21 complete resource cases. No original closure.
+
+- [C1474](./C1474-5901-u56-rank-quint-checkpoint/STATEMENT.md): 111 more exact U56 quintuples excluding 111 minimum-rank-5 cases.
+
+- [C1475](./C1475-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 59 exact full resource exclusions in the new minimum-rank-20 study.
+
+- [C1476](./C1476-5901-u55-rank-quint-checkpoint/STATEMENT.md): 79 further exact U55 quintuples removing 83 full resource cases.
+
+- [C1477](./C1477-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): Eight further exact U56 minimum-rank-56 full resource exclusions using the final-complement variant.
+
+- [C1478](./C1478-5901-u56-rank-quint-checkpoint/STATEMENT.md): 89 more exact U56 quintuples excluding 89 minimum-rank-5 cases.
+
+- [C1479](./C1479-5901-u55-rank-quint-checkpoint/STATEMENT.md): 24 further exact U55 quintuples removing 24 resource cases.
+
+- [C1480](./C1480-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 41 more exact U56 minimum-rank-20 full resource exclusions. No original closure.
