@@ -95,3 +95,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1260](../certificates/C1260-5901-u56-a7-ranks141-142-final-mixed-two/STATEMENT.md) eliminates the final eight A7 outside words in modes whose minimum singleton multiplicity is two. A7 now 341 alternate words, all in mixed minimum-one modes; no original closure.
 
 [C1261](../certificates/C1261-5901-u56-a9-six-forced-four-modes/STATEMENT.md) eliminates 464 more A9 forced-four outside words; A9 now 5,548 alternate words; no original closure.
+
+[C1262](../certificates/C1262-5901-u56-minimum-anchor-subset/STATEMENT.md) independently excludes sixteen further original keys; combined canonical frontier 354.
