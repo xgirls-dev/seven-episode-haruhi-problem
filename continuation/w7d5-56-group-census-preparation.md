@@ -159,3 +159,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1328](../certificates/C1328-5901-u56-min70-full-packing-250/STATEMENT.md) rules out 250 minimum-rank-70 resource packings by independent exact geometry; 3,650 remain at that rank. No original closure.
 
 [C1330](../certificates/C1330-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md) independently excludes 887 more minimum-rank-70 resources in eight exact paired batches; 2,763 remain. No original closure.
+
+[C1329](../certificates/C1329-5901-u56-min70-full-packing-500/STATEMENT.md) independently excludes 500 additional resource packings at minimum rank 70; after C1330 2,263 remain. No original closure.
