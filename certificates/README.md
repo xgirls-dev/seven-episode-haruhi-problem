@@ -2328,3 +2328,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1712](./C1712-5901-u56-minimum-rank10-complete/STATEMENT.md): Complete minimum-rank-10 resource exclusion; 21,116 resource cases, six original hypotheses. No unrestricted bound change.
 
 - **C1713 (2027-01-01):** The independently reconstructed minimum-rank-64 census contains 21,379 resource multisets; 9,600 previously certified exclusions were confirmed by sequential pinned contributions. A further 1,959 independently matched full six-mask exclusions leave 9,820 rank-64 cases (SHA-256 `75520d9877b92d26586c1793faaf7a2b9c25c33ab12b2d5af3f900d3d0213e4f`). The three-rank resource residual is 45,103; original U56 coverage remains 1,356/1,548. Unrestricted interval remains 5,901–5,905.
+
+- **C1714 (2027-01-01):** A further 2,239 independently matched full six-mask exclusions leave 7,581 minimum-rank-64 cases (SHA-256 `646597a12027412cb12d20463be290f89f23fe0b39dbab870e9cd652f393718b`). Three-rank resource residual 42,864. U56 remains 1,356/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
