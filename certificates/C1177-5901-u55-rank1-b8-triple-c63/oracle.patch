@@ -1,0 +1,35 @@
+--- recovery/C1177-5901-u55-rank1-b8-triple-c63/check-paths.cpp	2026-12-31 19:54:23.682381287 -0600
++++ recovery/triple-a1-b8-c63/portable-oracle.cpp	2026-12-31 19:54:23.952057244 -0600
+@@ -421,6 +421,24 @@
+ map<array<int,5>,vector<int>> anchorOptions;
+ map<array<int,5>,vector<PrefixNode>> anchorTrees;
+ int cacheRank=-1;
++// Independent top-down oracle for exact special-profile resource feasibility.
++map<array<int,6>,bool> specialOracle;
++bool explicitSpecialResources(int n,int d,int e,int q,int needSpecial){
++    if(!n)return d==0&&e==0&&!needSpecial;
++    array<int,6> key{minRank,n,d,e,q,int(needSpecial)};
++    auto [it,inserted]=specialOracle.try_emplace(key,false);
++    if(!inserted)return it->second;
++    for(const auto& [profile,ks]:profileGroups){
++        auto [a,b,c]=profile;
++        if(a>d||b>e||c>q)continue;
++        int special=specialTag(rankOf[ks.front()]);
++        if(!special&&rankOf[ks.front()]<minRank)continue;
++        if(explicitSpecialResources(n-1,d-a,e-b,q-c,needSpecial&~special)){
++            it->second=true;break;
++        }
++    }
++    return it->second;
++}
+ // Pure resource feasibility cache, invalidated whenever anchor rank changes.
+ uint8_t feasibleCache[MaxBn+1][MaxU+1][MaxE+1][MaxQ+1][8]{};
+ int feasibleRank=-1;
+@@ -433,6 +451,7 @@
+     auto& hit=feasibleCache[n][d][e][q][int(needSpecial)];
+     if(hit)return hit==2;
+     const bool ans=specialCan(n,d,e,q,needSpecial,minRank);
++    if(getenv("SPECIAL_VERIFY"))require(ans==explicitSpecialResources(n,d,e,q,needSpecial),"special profile resource oracle mismatch");
+     hit=ans?2:1;
+     return ans;
+ }
