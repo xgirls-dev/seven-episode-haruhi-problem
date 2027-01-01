@@ -1658,3 +1658,9 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1336 — complete minimum-profile rank 70 exclusion at U56](./C1336-5901-u56-minimum-rank70-complete/STATEMENT.md): All 5,270 exact resource multisets excluded by pinned dependencies and ten recorded independent paired geometry batches covering the remaining 608. Complete independent bank/rank census, ascending and descending resource counts, dependency overlap and original frontier audit pass. Twenty-four original rank-70 hypotheses excluded; distinct U56 coverage is 1,248/1,548. No unrestricted lower-bound closure.
 
 - [C1337](./C1337-5901-u56-rank-quint-484/STATEMENT.md): 484 more independently verified U56 rank-quintuple incompatibilities eliminate 1,541 complete resource multisets. No original closure.
+
+- [C1338](./C1338-5901-u56-six-mask-packing-1000/STATEMENT.md): 1,000 exact U56 six-mask packing exclusions; overlaps removed leave 722 new minimum-rank-56 cases.
+
+- [C1339](./C1339-5901-u55-six-mask-packing-1000/STATEMENT.md): 1,000 exact U55 six-mask packing exclusions; 861 distinct additional cases remain after overlaps.
+
+- [C1340](./C1340-5901-u56-rank-quint-910/STATEMENT.md): 910 additional independently verified U56 rank quintuples, excluding 2,372 more complete resource multisets. None closes an original anchor.
