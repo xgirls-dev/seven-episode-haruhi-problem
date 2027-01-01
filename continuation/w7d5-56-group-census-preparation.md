@@ -910,3 +910,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1948](../certificates/C1948-5901-u56-rank-six-mask-checkpoint), [C1949](../certificates/C1949-5901-u56-rank-six-mask-checkpoint), and [C1950](../certificates/C1950-5901-u56-rank-six-mask-checkpoint): respectively 835, 774, and 715 more exact paired exclusions in ranks 18, 31, and 2. Their residual counts are 38,696, 81,429, and 90,063. No original hypothesis closure.
 
 - [C1951](../certificates/C1951-5901-u56-rank-quad-crossrank-checkpoint): 441 more exact four-block incompatibilities. Independent multiplicity-posting coverage removes 12,104 remaining six-block resources: ranks 18 (683), 31 (8), 2 (700), 1 (1,454), 7 (2,258), and 9 (7,001). No original hypothesis closure.
+
+- [C1952](../certificates/C1952-5901-u56-rank-quint-crossrank-checkpoint): 85 new five-block incompatibilities, removing 50 currently remaining rank-2 resource multisets after earlier four-block filters; no other active rank changes. No original hypothesis closure.
