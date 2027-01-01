@@ -1522,3 +1522,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1264](./C1264-5901-u55-ranks7-8-b63/STATEMENT.md): Required outside rank B63 fully excluded in U55 A7–8 after 4,005 independently matching literal shard representatives reconstructed 24 exact zero-terminal root hypotheses. 853 of 855 required modes now excluded.
 
 - [C1266](./C1266-5901-u56-a9-six-more-forced-four-modes/STATEMENT.md): 567 additional distinct A9 forced-four alternate words in six outside ranks excluded by complete independent packing.
+
+- [C1267](./C1267-5901-u56-a9-six-heavy-forced-four-modes/STATEMENT.md): 907 additional distinct A9 forced-four alternate words in six heavier outside ranks excluded by complete paired packing.
