@@ -81,3 +81,5 @@
 - 2027-01-01 UTC: C1261 independently excludes 464 distinct A9 alternate words in forced-four ranks 404,444,466,473,477,548. A9 now 5,548 alternate words; original frontier remains 370.
 
 - 2027-01-01 UTC: C1262 closes sixteen further original minimum-anchor keys by independent exact paired replay, completing minimum rank 103. Direct coverage 1,185/1,548; distinct combined coverage 1,194/1,548, frontier 354. Overall range 5,901–5,905.
+
+- 2027-01-01 UTC: C1266 independently excludes 567 further A9 alternate words in forced-four ranks 373,394,425,460,509,534. A9 now 4,981 alternate words; original frontier 354.

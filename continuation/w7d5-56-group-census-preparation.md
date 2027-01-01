@@ -97,3 +97,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1261](../certificates/C1261-5901-u56-a9-six-forced-four-modes/STATEMENT.md) eliminates 464 more A9 forced-four outside words; A9 now 5,548 alternate words; no original closure.
 
 [C1262](../certificates/C1262-5901-u56-minimum-anchor-subset/STATEMENT.md) independently excludes sixteen further original keys; combined canonical frontier 354.
+
+[C1266](../certificates/C1266-5901-u56-a9-six-more-forced-four-modes/STATEMENT.md) eliminates 567 additional A9 forced-four outside words; A9 now 4,981. No original closure.
