@@ -1582,3 +1582,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1297](./C1297-5901-u55-rank-pair-94/STATEMENT.md): 94 additional U55 profile-rank pairs independently proved incompatible. No original closure.
 
 - [C1298](./C1298-5901-u55-rank-pair-65/STATEMENT.md): 65 additional U55 profile-rank pairs independently proved incompatible. No original closure.
+
+- [C1299](./C1299-5901-u55-rank-pair-47/STATEMENT.md): 47 additional U55 profile-rank pairs independently proved incompatible. No original closure.
