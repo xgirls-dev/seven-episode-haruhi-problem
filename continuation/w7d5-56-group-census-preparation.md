@@ -35,3 +35,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 ```
 
 [C1219](../certificates/C1219-5901-u56-rank9-heavy-outside-packing/STATEMENT.md) eliminates 65,893 of the 82,309 A9 outside-anchor words (five required outside ranks), because the union of all available singleton A9 masks never reaches the 370 classes required for five copies. The remaining 16,416 A9 outside-anchor words are not ruled out by this certificate.
+
+[C1220](../certificates/C1220-5901-u56-ranks7-9-multiplicity-packing/STATEMENT.md) reduces A7 from 1,950 words to 1,670 and the residual A9 from 16,416 words to 6,992 by exact necessary disjoint singleton packing. These are surviving alternate words, not feasible paths.

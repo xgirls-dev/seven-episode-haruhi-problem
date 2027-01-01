@@ -1,0 +1,11 @@
+# C1220: Necessary singleton multiplicity packing for U56 ranks 7 and 9
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+In the 5,901-play weight-seven/five-long-join ordinary S=0 six-block family at U=56, E=16, Q<=4, fix the minimum rank a=7 or a=9. Each is a singleton profile, respectively (2,0,0) and (4,0,0), occupying 52 and 74 rotation classes. All-A paths are resource-impossible. If b is the least outside rank, fix one occurrence of a B word at rank b. The five other blocks have rank a or rank >= b, and at least one A must occur.
+
+Compute every feasible multiplicity m=1..5 of A by exact resource recurrences. The first fixes one B then fills the remaining 5-m slots with ranks >=b. The second explicitly enumerates the positive multiplicity of B and fills all other slots with ranks strictly greater than b. Both agree for every b and m, as well as with the complete required-rank table. Let m_min be the least feasible A count. The path requires at least m_min pairwise disjoint relabelings of the singleton A, also disjoint from B normalized to identity. Independently enumerate all literal/relabelled placements and exhaust exact disjoint packing in two opposite candidate orders. The union-cardinality pruning condition is necessary, and no capped row is credited.
+
+We check every alternate B word at a=7 (1,950) and every remaining word at a=9 (16,416), omitting only the five heavy ranks already proved impossible by C1219. The two projected complete ledgers match for all words: exact placement counts, union sizes and exclusion/possible marks. At a=7, 280 words are excluded, including all words in 16 complete B ranks (150 words). At a=9, 9,424 additional words are excluded, including all words in 92 complete B ranks (5,020 words). No search was capped. The 1,670 and 6,992 respective words marked possible merely pass this necessary packing test; they are not geometric path witnesses. This is a scoped alternate-word result; it adds no original minimum-anchor closure.
+
+The verifier rebuilds the literal bank index and ordered grouped censuses, verifies the singleton profiles, recomputes the two resource multiplicity recurrences, independently regenerates both complete selected word lists, reruns both packing implementations, then checks the projected ledgers and per-rank summaries.

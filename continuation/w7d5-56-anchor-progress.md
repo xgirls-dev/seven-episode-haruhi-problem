@@ -15,3 +15,5 @@
 - 2027-01-01 UTC: C1217 closes both singleton minimum-rank families 6 and 8, from 204 independently matched alternate hypotheses. C1218 adds 172 independent exact ordinary root vectors. The [direct paired ledger](w7d5-56-anchor-pairs.tsv) covers 1,037 cases, the [group closure ledger](w7d5-56-anchor-group-closures.tsv) covers 12, and they intersect in three keys: the distinct union covers 1,046/1,548. The [combined frontier](w7d5-56-anchor-frontier.tsv) has 502 keys. Overall range remains 5,901–5,905.
 
 - 2027-01-01 UTC: C1219 eliminates five A9 required outside ranks from the alternative route: 65,893 B words independently checked in both packing implementations, leaving 16,416 A9 alternative words. No new original anchor closure; the distinct canonical frontier remains 502.
+
+- 2027-01-01 UTC: C1220 further excludes 280 A7 and 9,424 A9 alternate words via two exact multiplicity recurrences and independently matched disjoint packing. Remaining alternate-word counts: A7 1,670 and A9 6,992. No new original U56 anchor closure.
