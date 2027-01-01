@@ -2108,3 +2108,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1567](./C1567-5901-u56-rank-quint-checkpoint/STATEMENT.md): 400 exact U56 quintuple incompatibilities removing 371 minimum-rank-14 cases.
 
 - [C1568](./C1568-5901-u55-rank-quint-checkpoint/STATEMENT.md): 50 further exact U55 quintuple incompatibilities removing 59 full resource cases.
+
+- [C1569](./C1569-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 exact U56 quintuple incompatibilities removing 91 minimum-rank-14 cases.
+
+- [C1570](./C1570-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 exact U56 quintuple incompatibilities removing 99 minimum-rank-24 cases and 16 earlier-rank cases.
