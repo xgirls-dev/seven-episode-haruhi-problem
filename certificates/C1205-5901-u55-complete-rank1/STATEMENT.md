@@ -1,0 +1,9 @@
+# C1205: Complete exclusion of the rank-one original U55 anchor
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+In the 5,901-play, weight-seven, five-long-join, S=0 open-path family at deficit U=55, no path can contain the unique rank-one block with profile (0,0,0). If such a path existed, its positive deficit would require a positive-profile block. Choose the least-ranked positive block, relabel its starting state to the identity, and reverse the whole path if necessary to put it among the first three positions. The remaining blocks are required to include the rank-one block, and every other positive block has rank at least the selected block's rank. The proof and normalization are described in continuation/w7d5-55-zero-anchor.md. They cover the union of all six original root-176 hypotheses.
+
+The independent ordered positive-anchor census contains 374 oriented words and 2,244 pattern-position hypotheses. Exactly 1,343 direct depth vectors now match an independent top-down resource-oracle replay byte for byte; every terminal count is zero. The other 901 hypotheses are disjointly covered by 36 published certificates pinned by manifest and checked against their precise parent-closure files. The combined complement is empty. The independent minimum-profile census verifies the six original root-176 keys, all of which are now excluded.
+
+The smoke checker rebuilds both censuses from the pinned bank, checks the direct replay ledger and exact disjoint closure scope, and checks each pinned dependency's closure file. The full checker replays the direct rows with both portable implementations, then invokes every referenced certificate verifier. This is a scoped computer-assisted exclusion of the six rank-one original hypotheses. It is not a complete U55 exclusion, a global lower bound, or a kernel-checked Lean proof.

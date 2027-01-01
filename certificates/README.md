@@ -1406,3 +1406,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1198](./C1198-5901-u55-rank1-b7-combined-dual/STATEMENT.md): Complete rank-one B7 excluded by all 3,240 normalized hypotheses, 3,078 independently matched direct vectors and 162 disjoint nested exclusions; six rank-one parent alternatives closed.
 
 - [C1201](./C1201-5901-u55-rank1-b8-combined-dual/STATEMENT.md): Complete rank-one B8 excluded by all 19,374 normalized hypotheses, 19,140 independently matched direct vectors and 234 disjoint nested exclusions; the last six rank-one parent alternatives close.
+
+- [C1205](./C1205-5901-u55-complete-rank1/STATEMENT.md): Complete zero-profile alternative coverage: 1,343 independently replayed historical direct vectors and 901 exact manifest-pinned certificate closures account for all 2,244 positive-anchor hypotheses. Six original rank-one U55 hypotheses excluded.
