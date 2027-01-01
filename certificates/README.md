@@ -2208,3 +2208,11 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1617](./C1617-5901-u56-rank-quint-largeanchor-checkpoint/STATEMENT.md): 254 exact U56 larger-anchor quintuples removing 248 minimum-rank-19 resource cases.
 
 - [C1618](./C1618-5901-u55-rank-quad-largeanchor-checkpoint/STATEMENT.md): 32 fresh exact U55 quadruples removing 62 full resource cases.
+
+- [C1619](./C1619-5901-u56-rank-quad-largeanchor-checkpoint/STATEMENT.md): 169 exact U56 quadruples removing 290 earlier-rank and 166 minimum-rank-19 resource cases.
+
+- [C1620](./C1620-5901-u56-rank-quint-checkpoint/STATEMENT.md): 365 exact U56 quintuples removing 9 earlier-rank and 312 minimum-rank-19 resource cases.
+
+- [C1621](./C1621-5901-u56-rank-quint-largeanchor-checkpoint/STATEMENT.md): 388 exact U56 larger-anchor quintuples removing 40 earlier-rank and 365 minimum-rank-19 resource cases.
+
+- [C1622](./C1622-5901-u55-rank-quad-largeanchor-checkpoint/STATEMENT.md): 45 fresh exact U55 quadruples removing 101 full resource cases.
