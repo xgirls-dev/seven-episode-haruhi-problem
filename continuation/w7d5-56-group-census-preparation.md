@@ -243,3 +243,7 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1412](../certificates/C1412-5901-u56-rank-quint-checkpoint/STATEMENT.md) independently excludes another 186 rank quintuples, removing 113 additional minimum-rank-16 resource cases. The residual is 258 of 795 (SHA-256 `ae1808098d5004c3d6757a17ee303ef4ddd2b3c2dda73b8413531c0a4f9c5d70`). These new quintuples do not remove any further cases from the separate four-rank frontier.
 
 [C1414](../certificates/C1414-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 104 rank-56 full six-mask resource cases, leaving 1,204. No original closure.
+
+[C1416](../certificates/C1416-5901-u56-rank-quint-checkpoint/STATEMENT.md) independently excludes 64 additional rank quintuples and removes 61 more minimum-rank-16 resource cases. The audited independent original census of 795 is now 598 excluded with 197 remaining (SHA-256 `f32f910a110a91183ae4df96a8795bca23a9e657137160bc5ab1f26726878883`).
+
+**Separate minimum-rank-15 family.** Independent ascending and descending resource census yields 3,177 multisets. C1305 pair/triple exclusions remove 336 and 94; C1313 removes 12 and C1326 removes one, leaving 2,734. [C1417](../certificates/C1417-5901-u56-rank-quint-checkpoint/STATEMENT.md) excludes 350 further rank quintuples, each removing one resource case. The residual is 2,384 (SHA-256 `696dae7c42a93c2686e5bea70a1ff78628fca33a0214a5c7dd2b3a34086a2eb8`). No original closure in either family.
