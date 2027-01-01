@@ -8,24 +8,18 @@ Jakub Halfar's notes through 25 November 2026 separate the lower bounds by how t
 
 ## Current search
 
-The six-long-join, weight-eight branch at 5,901 plays is now fully excluded:
+**Status on 1 January 2027:** the unrestricted minimum remains between 5,901 and 5,905 plays. The following are scoped, computer-assisted exclusions at length 5,901; they do not yet exclude every 5,901-play candidate.
 
-- [Deficit 53](certificates/C1001-5901-weight-eight-six-joins-u53/STATEMENT.md): all 11,770 normalized starts excluded in the fresh exact replay ledger, with the final root covered by audited exact splits and symmetry.
-- [Deficit 54](continuation/weight-eight-six-joins-u54.md): 13,022 of 13,022 normalized starts excluded. The complete per-root ledger matches the independent ordered census, with zero terminal paths and an empty frontier.
+| Family | Verified scope | Current evidence |
+| --- | --- | --- |
+| Weight eight, six long joins | All possible deficits 52–54 excluded. | [C999](certificates/C999-5901-weight-eight-six-joins-u52/STATEMENT.md), [C1000](certificates/C1000-5901-weight-eight-six-joins-u54/STATEMENT.md), [C1001](certificates/C1001-5901-weight-eight-six-joins-u53/STATEMENT.md) |
+| Weight nine, eight long joins | Full family excluded, including deficits 46–48. | [C1002](certificates/C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md), [C1003](certificates/C1003-5901-weight-nine-eight-joins-u47/STATEMENT.md), [C1004](certificates/C1004-5901-weight-nine-eight-joins-u48/STATEMENT.md) |
+| Weight seven, four long joins | Full family excluded through deficit 60. | [C1009](certificates/C1009-5901-weight-seven-four-joins-u60/STATEMENT.md) |
+| Weight seven, five long joins | Deficits through 54 excluded within this family and its stated cycle/path cases; deficits 55–60 remain. | [C1010–C1015 in the certificate index](certificates/README.md) |
+| Weight seven, five long joins, U55 | 1,134 of 1,146 original normalized hypotheses excluded. The six rank-one original cases are closed; only twelve rank-7/8 cases remain. Their 855 required-mode reduction has 852 exclusions and three open modes (53, 55, 63). | [C1205](certificates/C1205-5901-u55-complete-rank1/STATEMENT.md), [C1209](certificates/C1209-5901-u55-rank1-explicit-oracle-replay/STATEMENT.md), [C1200](certificates/C1200-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md), [U55 progress](continuation/w7d5-55-anchor-progress.md) |
+| Weight seven, five long joins, U56 | 505 of 1,548 minimum-profile anchor hypotheses independently matched with zero terminal depth; 1,043 remain. | [C1210](certificates/C1210-5901-u56-minimum-anchor-subset/STATEMENT.md), [C1211](certificates/C1211-5901-u56-minimum-anchor-subset/STATEMENT.md), [C1212](certificates/C1212-5901-u56-minimum-anchor-subset/STATEMENT.md), [U56 progress](continuation/w7d5-56-anchor-progress.md) |
 
-[C999](certificates/C999-5901-weight-eight-six-joins-u52/STATEMENT.md), [C1000](certificates/C1000-5901-weight-eight-six-joins-u54/STATEMENT.md) and [C1001](certificates/C1001-5901-weight-eight-six-joins-u53/STATEMENT.md) together exclude every possible deficit in this family. Both U53 and U54 have tested standalone verifiers (clean bank/census audit and short exact replay, not a fresh full direct run). These are scoped computer-assisted exclusions, not new unrestricted lower bounds. The minimum remains between 5,901 and 5,905 plays.
-
-[C1002](certificates/C1002-5901-weight-nine-eight-joins-u46/STATEMENT.md) excludes deficit 46 in the weight-nine, eight-long-join family at 5,901 plays (all 4,673 normalized starts). [C1003](certificates/C1003-5901-weight-nine-eight-joins-u47/STATEMENT.md) excludes deficit 47 (all 9,444 normalized starts). Both use audited exact partitions and checked symmetry, with clean bank/census and full-ledger audits and bounded direct controls.
-
-[C1004](certificates/C1004-5901-weight-nine-eight-joins-u48/STATEMENT.md) excludes deficit 48 in all 7,233 normalized starts. Together with C987–C990 and C1002–C1003, this closes the weight-nine eight-long-join family at 5,901 plays. The full restricted ledger matches both ordered censuses; the packaged verifier passed its literal control and exact replay of roots [0,2). Other join counts and weights remain, and the unrestricted minimum is still between 5,901 and 5,905.
-
-[C1009](certificates/C1009-5901-weight-seven-four-joins-u60/STATEMENT.md) excludes the final deficit 60 in the four-long-join, weight-seven family at 5,901 plays. All 7,176 oriented root-pattern pairs are excluded; C1005–C1009 close this family. The packaged verifier passed the independent ledger audit and short exact replay. Other join counts and weights remain.
-
-[C1010](certificates/C1010-5901-weight-seven-five-joins-u44/STATEMENT.md) and [C1011](certificates/C1011-5901-weight-seven-five-joins-u46-u50/STATEMENT.md) reduce the weight-seven five-long-join family at 5,901 to deficits 51–60. The most recent certificate checks both join patterns for every resource-surviving cycle/path case at deficits 46–50, with a full uncapped standalone replay. The unrestricted interval remains 5,901–5,905.
-
-[C1012](certificates/C1012-5901-weight-seven-five-joins-u51/STATEMENT.md) excludes deficit 51 in the same five-long-join family. All 3,878 normalized root-pattern pairs are complete, and the additional short-cycle case is excluded by literal replay. Deficits 52–60 remain for this family.
-
-[C1013](certificates/C1013-5901-weight-seven-five-joins-u52/STATEMENT.md) excludes deficit 52, including the additional one-repeat and split long-cycle cases. All 6,996 normalized root-pattern pairs are complete, and the special cases passed exact literal replays. Deficits 53–60 remain in the five-long-join family.
+The [certificate index](certificates/README.md) records individual results and their exact hypotheses. The [U55](continuation/w7d5-55-anchor-frontier.tsv) and [U56](continuation/w7d5-56-anchor-frontier.tsv) frontiers exclude only certified complete cases; capped and unfinished cases receive no credit.
 
 ## Verified work
 
@@ -67,11 +61,3 @@ Checkable claims, each with a verifier that recomputes rather than rereads a log
 A shorter construction should include the full word and the command output from the independent playlist checker. An exclusion should include the precise family it covers, a verifier we can rerun, and a record of any capped or unfinished runs.
 
 The record catalogue is attributed in its [source notice](research/sol/delivery/SOURCE-NOTICE.txt), alongside its [source license](research/sol/delivery/SOURCE-LICENSE.txt). The earlier archives retain their original notices and licenses.
-
-[C1014](certificates/C1014-5901-weight-seven-five-joins-u53/STATEMENT.md) excludes deficit 53 in the five-long-join, weight-seven family. All 12,660 normalized root-pattern pairs and all special S=1 cases are excluded; the final root ledgers reconcile exact first-target and kept-offset partitions. Deficits 54–60 remain in this family. The unrestricted interval remains 5,901–5,905.
-
-[C1096](certificates/C1096-5901-u55-hole-aware-exact-cover/STATEMENT.md) excludes required rank 130 in the U55 A7–8 route by hole-aware exact cover, with all eight B words and 61 resource tuples independently checked. Original U55 remains 1,122/1,146; the unrestricted range is 5,901–5,905.
-
-[C1097](certificates/C1097-5901-u55-direct-required-rank-bands/STATEMENT.md) excludes twelve more required-B singleton modes for rank 7–8 at U55, with 144 independently matched direct-anchor vectors. Original U55 remains 1,122/1,146; unrestricted range 5,901–5,905.
-
-[C1098](certificates/C1098-5901-u55-original-anchor-subset/STATEMENT.md) closes three additional original normalized U55 anchors by 876 exact representatives and independent uncapped whole-root replay. Original U55 is now 1,125/1,146, with 21 remaining; unrestricted range 5,901–5,905.
