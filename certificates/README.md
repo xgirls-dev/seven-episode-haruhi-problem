@@ -1304,3 +1304,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1148](./C1148-5901-u55-dual-rank1-65-65/STATEMENT.md): Rank-one B65 excluded by 1,044-word dual census and 6,264 independently matched third-anchor hypotheses; 19 parent alternatives closed.
 
 - [C1149](./C1149-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required B58 excluded by 18 independently matched grouped-parent vectors including six uncapped retries.
+
+- [C1150](./C1150-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required B126 excluded by 42 independently matched grouped-parent vectors, including all ten previously uncompleted fast hypotheses.
