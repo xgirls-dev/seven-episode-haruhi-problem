@@ -2120,3 +2120,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1573](./C1573-5901-u56-rank-quint-checkpoint/STATEMENT.md): 500 exact U56 quintuples removing 454 minimum-rank-14 cases.
 
 - [C1574](./C1574-5901-u56-rank-quint-checkpoint/STATEMENT.md): 400 exact U56 quintuples removing 368 minimum-rank-24 cases and 54 earlier-rank cases.
+
+- [C1575](./C1575-5901-u56-rank-quint-checkpoint/STATEMENT.md): 200 exact U56 quintuples removing 147 minimum-rank-24 cases and 28 earlier-rank cases.
+
+- [C1576](./C1576-5901-u55-rank-quint-checkpoint/STATEMENT.md): 26 further exact U55 quintuples removing 30 full resource cases.
