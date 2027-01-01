@@ -2729,3 +2729,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1920](../certificates/C1920-5901-u56-rank-six-mask-checkpoint): 3 more rank-3 paired exact exclusions; 20 remain. [C1921](../certificates/C1921-5901-u56-rank-six-mask-checkpoint): 535 more rank-18 paired exact exclusions; 46,206 remain. Scoped checkpoints, not original anchor closures.
 
 - [C1922](../certificates/C1922-5901-u56-rank-six-mask-checkpoint): one rank-3 resource excluded by exact containment matching. [C1923](../certificates/C1923-5901-u56-rank-six-mask-checkpoint): five more paired exact rank-3 exclusions, including the first strong-anchor pilot; 14 remain. Scoped checkpoints, not an original anchor closure.
+
+- [C1924](../certificates/C1924-5901-u56-rank-six-mask-checkpoint): 6 more rank-3 paired exact exclusions, including five strong-anchor cases; 8 remain. [C1925](../certificates/C1925-5901-u56-rank-six-mask-checkpoint): 681 more rank-18 paired exact exclusions; 45,525 remain. Scoped checkpoints, not original anchor closures.
