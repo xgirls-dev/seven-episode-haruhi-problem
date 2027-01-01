@@ -685,3 +685,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1817: [464 further rank-60 resource exclusions](../certificates/C1817-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 65,828/66,585 covered, 757 remain. No original-anchor closure.
 
 - C1818: [5,679 minimum-rank-3 resource exclusions by complete subword containment](../certificates/C1818-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 204 relations, 73 unordered dependencies. Of the independent census of 62,430, 35,026 prior plus these 5,679 leave 21,725. No original-anchor closure; unrestricted range 5,901–5,905.
+
+- C1819: [991 further minimum-rank-3 resource exclusions by disjoint subword splitting](../certificates/C1819-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 149 complete relations and 31 pinned packing dependencies. Rank3 has 20,734 residual resources, with no original-anchor closure.

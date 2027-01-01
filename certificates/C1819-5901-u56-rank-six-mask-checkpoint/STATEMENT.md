@@ -1,0 +1,9 @@
+# C1819: 991 U56 exact rank-3 resource exclusions by disjoint subword splitting
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+A required rank r may contain two disjoint placed masks of ranks s and t. For every word in its complete rank bank, the witness supplies two contiguous expanded elementary-move subsequences equal to words of ranks s and t, respectively. The verifier traces the rotation classes of every selected r word directly from the identity permutation and proves that the two listed position intervals visit disjoint class sets. By symbol relabeling and deterministic position moves, starting each contained word at the appropriate intermediate state gives exactly the contained class set for any placement of r.
+
+If a six-rank disjoint packing existed, replace one required r mask by these two disjoint contained masks. The resulting seven-mask family is still disjoint. If any previously proven incompatible unordered resource subset of size at most six lies in this seven-mask family, the original packing is impossible. The replacement does not need to satisfy the original resource equations. Only unordered packing dependencies are used, not directed seams.
+
+For all 991 listed distinct minimum-rank-3 resource multisets, the verifier independently recounts all 18,150,641 bank words and reconstructs the complete selected ranks. It checks both disjoint subword witnesses for all words of each used r rank, checks the multiset inclusion of the dependency, and pins each of the 31 exact unordered packing dependency files and their manifests. There are 149 distinct wordwise containment relations. No timed-out case receives credit; the result is scoped to these resources, not an original-anchor or unrestricted-bound closure. The optional dependency replay reruns the underlying geometry verifiers.
