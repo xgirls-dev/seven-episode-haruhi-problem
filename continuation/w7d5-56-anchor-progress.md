@@ -135,3 +135,5 @@
 - 2027-01-01 UTC: [C1320](../certificates/C1320-5901-u56-min102-full-packing-242/STATEMENT.md) independently exhausts 242 further minimum-rank-102 resource multisets. The verified resource frontier is 898 at that rank and 88,603 across the six scoped ranks (SHA-256 `64e5aa08d43ab997d342069d9b392e81584f2279ef019e6fbf74b272824c642b`). No original closure.
 
 - 2027-01-01 UTC: [C1322](../certificates/C1322-5901-u56-min102-full-packing-hard21/STATEMENT.md) independently exhausts 21 formerly capped minimum-rank-102 resource multisets. The exact residual frontier has 877 at that rank and 88,582 across the six scoped ranks (SHA-256 `16a293e9d80b847ac66008d678f8ecb0ef8cfa3c8b2e1f714bc26eca91d72af2`). No original closure.
+
+- 2027-01-01 UTC: [C1326](../certificates/C1326-5901-u56-rank-quad-19/STATEMENT.md) independently excludes 19 additional rank quadruples. They remove 156 distinct resource multisets across the six scoped ranks, including 110 from minimum rank 70. The new total is 88,426 (SHA-256 `8a63f7e9c6341ef3272c9059c04f2badd578da01bf291db91d954c289a665002`); minimum rank 102 is unchanged at 877. No original closure.

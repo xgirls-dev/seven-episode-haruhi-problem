@@ -151,3 +151,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1320](../certificates/C1320-5901-u56-min102-full-packing-242/STATEMENT.md) excludes a further 242 exact minimum-rank-102 six-mask packings; 898 resource multisets remain. No original closure.
 
 [C1322](../certificates/C1322-5901-u56-min102-full-packing-hard21/STATEMENT.md) excludes 21 formerly capped minimum-rank-102 resource packings; 877 remain. No original closure.
+
+[C1326](../certificates/C1326-5901-u56-rank-quad-19/STATEMENT.md) excludes 19 additional rank quadruples, removing 156 distinct scoped resource multisets, including 110 from minimum rank 70. No original closure.

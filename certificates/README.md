@@ -1630,3 +1630,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1321](./C1321-5901-u55-rank-quad-125/STATEMENT.md): 125 additional U55 rank quadruples independently prove incompatible, excluding 2,887 new resource multisets. No original closure.
 
 - [C1322](./C1322-5901-u56-min102-full-packing-hard21/STATEMENT.md): 21 formerly capped U56 minimum-rank-102 resource multisets independently exclude all six-mask packings. No original closure.
+
+- [C1326](./C1326-5901-u56-rank-quad-19/STATEMENT.md): 19 further U56 rank quadruples independently proved incompatible, excluding 156 distinct resource multisets. No original closure.
