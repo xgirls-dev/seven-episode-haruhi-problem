@@ -1754,3 +1754,11 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1384](./C1384-5901-u55-rank-quint-checkpoint/STATEMENT.md): 372 additional independently checked U55 quintuple incompatibilities; 992 further complete resource multisets excluded. No original closure.
 
 - [C1385](./C1385-5901-u56-rank-quint-checkpoint/STATEMENT.md): 29 additional independent exact U56 quintuple incompatibilities; 38 further resource multisets excluded (29 at minimum rank 56). No original closure.
+
+- [C1386](./C1386-5901-u56-fractional-packing-obstruction/STATEMENT.md): exact fractional-packing witness for an already integrally excluded U56 resource multiset at one fixed anchor. It demonstrates a limitation of additive class-weight inequalities, not a new exclusion or playlist.
+
+- [C1387](./C1387-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 304 further independent exact U56 six-mask resource exclusions. No original closure.
+
+- [C1388](./C1388-5901-u55-rank-quint-checkpoint/STATEMENT.md): 42 additional independently checked U55 quintuple incompatibilities; 118 further complete resource multisets excluded. No original closure.
+
+- [C1389](./C1389-5901-u56-rank-quint-checkpoint/STATEMENT.md): 63 additional independent exact U56 quintuple incompatibilities; 75 further resource multisets excluded (63 at minimum rank 56). No original closure.
