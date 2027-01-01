@@ -1566,3 +1566,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1292](./C1292-5901-u55-word-rank-pair-incompatibility/STATEMENT.md): 39 U55 profile-rank pairs proved disjoint-packing incompatible. Reusable resource filter; no original closure.
 
 - [C1290](./C1290-5901-u55-one-singleton-further-middle-100/STATEMENT.md): 100 further U55 one-singleton resource tuples excluded by exact five-block packing. No original closure.
+
+- [C1288](./C1288-5901-u55-a78-two-singleton-middle-200/STATEMENT.md): 200 further U55 two-singleton resource tuples excluded by exact five-block packing. No original closure.

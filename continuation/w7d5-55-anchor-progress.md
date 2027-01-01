@@ -542,3 +542,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1292](../certificates/C1292-5901-u55-word-rank-pair-incompatibility/STATEMENT.md) independently excludes 39 profile-rank pairs by exact relative mask placement, regardless of all other ranks. Every rank tuple containing an excluded pair is impossible. A separate local resource-ledger census removes 323 previously unresolved tuples across B53/B55 after C1285 and C1289; the certificate's standalone verifier proves the pair incompatibility itself, not a complete original-mode closure.
 
 - 2027-01-01 UTC: [C1290](../certificates/C1290-5901-u55-one-singleton-further-middle-100/STATEMENT.md) independently excludes 100 further one-singleton resource tuples across B53/B55 (306 exact word/rank checks). No original or entire-mode closure.
+
+- 2027-01-01 UTC: [C1288](../certificates/C1288-5901-u55-a78-two-singleton-middle-200/STATEMENT.md) independently excludes 200 further two-singleton resource tuples across B53/B55 (777 exact word/rank checks). No original or entire-mode closure.
