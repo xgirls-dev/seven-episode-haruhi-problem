@@ -1616,3 +1616,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1314](./C1314-5901-u55-rank-quad-128/STATEMENT.md): 128 additional U55 rank quadruples independently proved incompatible. No original closure.
 
 - [C1313](./C1313-5901-u56-rank-quad-57/STATEMENT.md): 57 U56 rank quadruples independently proved incompatible, a reusable four-block necessary packing filter. No original closure.
+
+- [C1318](./C1318-5901-u55-rank-quad-142/STATEMENT.md): 142 further U55 rank quadruples independently proved incompatible, targeting remaining B53 resource combinations. No original closure.
