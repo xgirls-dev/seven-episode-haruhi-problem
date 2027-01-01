@@ -1652,3 +1652,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1311](./C1311-5901-u56-a9-mixed-256-258/STATEMENT.md): both remaining A9 mixed-three/four modes at B256 and B258 excluded. The original paired exact replays and independently reconstructed complete input census match; 51 distinct additional alternate words excluded. No original closure.
 
 - [C1317](./C1317-5901-u56-a7-mixed-three-18-branches/STATEMENT.md): 18 additional A7 three-singleton branches independently excluded across 1,480 exact resource tuples; lower multiplicities remain open. No new alternate-word or original closure.
+
+- [C1335](./C1335-5901-u56-rank-quint-158/STATEMENT.md): 158 U56 rank quintuples independently fail five-mask packing, a necessary filter excluding 248 additional six-block resource multisets. No original closure.
