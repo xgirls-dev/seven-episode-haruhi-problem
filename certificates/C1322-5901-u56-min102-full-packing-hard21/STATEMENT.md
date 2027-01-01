@@ -1,0 +1,5 @@
+# C1322: 21 formerly capped U56 minimum-rank-102 resource multisets fail full packing
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+For the pinned U56 bank with exact d=56, e=16 and q<=4, the 21 specified nondecreasing six-rank multisets have minimum rank 102. Fix each word of the smallest-count one of the six ranks at identity under simultaneous symbol relabeling. Independently build the complete deduplicated mask placement lists of every other rank by normalized relabeling and literal traversal. At each search node, incompatible masks are removed only by exact intersection testing. If the union of available masks for any subset of pending slots has cardinality less than their summed required mask sizes, disjoint placement is impossible. Otherwise branch exhaustively on every placement in the smallest remaining slot; update each other slot by exact disjointness. Repeated ranks remain separate slots. Both independent constructions and exact searches exhaust all 21 cases, with no cap/unknown credit. This excludes only the specified resource multisets, not the entire minimum rank, original anchors, or unrestricted lower bound.
