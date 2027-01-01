@@ -277,3 +277,5 @@
 - 2027-01-01 UTC: [C1483](../certificates/C1483-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) and [C1486](../certificates/C1486-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently exclude 16 and two further minimum-rank-56 full resource cases, leaving 22 and 66,672 across four earlier scoped ranks. No original closure.
 
 - 2027-01-01 UTC: [C1492](../certificates/C1492-5901-u56-minimum-rank5-complete/STATEMENT.md) closes least profile rank 5. All 7,179 resource multisets are excluded by pinned dependencies and independently reconstructed exact coverage. All six original pattern-position hypotheses for root 21 were present in the prior frontier and are excluded. Direct coverage remains 1,185, group coverage 96, overlap three; distinct union **1,278/1,548**, frontier 270. The unrestricted range remains 5,901–5,905.
+
+- 2027-01-01 UTC: [C1493–C1499](../certificates/C1499-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) exclude another 20 minimum-rank-56 full resource cases, leaving two at that rank and 66,652 across four earlier scoped ranks (SHA-256 `f8f7b0d318de57614c85c1a39101c03e7fe28753c5dfc657e8d3d592b4082d58`). No original closure.

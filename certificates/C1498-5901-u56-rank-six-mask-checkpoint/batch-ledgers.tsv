@@ -1,0 +1,3 @@
+batch	r0	r1	r2	r3	r4	r5	mask_tests	nodes	status
+u56-min56-cache-next4-final-single2-v17	56	62	62	72	137	669	47720896	5510	excluded
+u56-min56-cache-next4-final-single3-v17	56	62	64	72	128	669	42237352	4430	excluded
