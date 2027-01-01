@@ -1,0 +1,11 @@
+batch	r0	r1	r2	r3	r4	mask_tests	nodes	status
+u56-min5-quint-deferred8-1	7	7	31	64	272	2271863	1627	excluded
+u56-min5-quint-deferred8-1	7	7	64	64	398	490497	171	excluded
+u56-min5-quint-deferred8-1	7	7	64	65	322	474039	73	excluded
+u56-min5-quint-deferred8-1	7	7	64	103	240	1708381	1087	excluded
+u56-min5-quint-deferred8-1	7	7	65	65	256	153735	1	excluded
+u56-min5-quint-deferred8-1	7	7	65	103	192	981547	376	excluded
+u56-min5-quint-deferred8-1	7	9	31	31	329	5782268	2994	excluded
+u56-min5-quint-deferred8-1	7	9	31	64	452	4260901	1177	excluded
+u56-min5-quint-deferred8-1	7	9	31	65	398	1299853	498	excluded
+u56-min5-quint-deferred8-1	7	9	31	103	272	5456809	3723	excluded
