@@ -1438,3 +1438,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1221](./C1221-5901-u56-four-a-two-outside-packing/STATEMENT.md): Complete four-singleton plus two-outside packing excludes 463 additional A7 and 158 additional A9 words. All 25 forced-four A7 ranks and eight selected A9 ranks are fully excluded when combined with C1220.
 
 - [C1222](./C1222-5901-u56-minimum-anchor-subset/STATEMENT.md): 28 further independently matched exact original U56 anchors, disjoint from both prior direct and grouped closures. Combined distinct coverage 1,074/1,548.
+
+- [C1223](./C1223-5901-u56-a9-seven-four-singleton-modes/STATEMENT.md): Seven more forced-four A9 modes, 220 additional words excluded via exact full six-block packing.
+
+- [C1224](./C1224-5901-u56-forced-three-singleton-pairs/STATEMENT.md): Forced-three singleton pair compatibility eliminates 64 A7 and 16 A9 alternate words; four complete outside-rank modes excluded, no original anchor closure.
