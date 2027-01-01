@@ -47,3 +47,5 @@
 - 2027-01-01 UTC: C1236 closes every remaining forced-two A7 outside rank (45 distinct words); A7 now 605 alternate words. Original frontier remains 454.
 
 - 2027-01-01 UTC: C1238 eliminates 128 distinct A9 alternate words in outside ranks 289,306,311. A9 now 6,149 alternate words; original frontier remains 454.
+
+- 2027-01-01 UTC: C1239 excludes 32 additional A7 alternate words in eight mixed-two/three/four modes, closing five full ranks. A7 now 573 alternate words; original frontier remains 454.
