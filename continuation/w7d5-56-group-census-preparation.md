@@ -735,3 +735,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1842: [14,643 exact minimum-rank-18 exclusions by complete geometric mask containment](../certificates/C1842-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 231 complete relations and 63 pinned unordered packing dependencies. Independent literal mask checks include composed relabelings. Within the scoped census the residual is 60,507 after prior filter coverage; full prior-dependency coverage audit is not yet complete. No original closure.
 
 - C1843: [1,379 further minimum-rank-62 packing exclusions](../certificates/C1843-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 11,478 remain. No original closure; unrestricted range 5,901–5,905.
+
+- C1844: [14,209 exact minimum-rank-31 exclusions by complete geometric mask containment](../certificates/C1844-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 147 complete rank relations and 150 pinned packing dependencies. The scoped census residual after prior filter coverage is 111,278, with full prior-dependency coverage audit still pending. No original closure; unrestricted range 5,901–5,905.
