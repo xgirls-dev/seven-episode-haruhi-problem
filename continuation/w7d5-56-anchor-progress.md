@@ -89,3 +89,5 @@
 - 2027-01-01 UTC: C1268 independently excludes 177 four-singleton A7 branches in mixed minimum-one modes through full six-block packing. This is not a distinct word exclusion; A7 remains 341 alternate words and original frontier 354.
 
 - 2027-01-01 UTC: C1263 independently excludes ten distinct A7 alternate words in ranks 16,66,71, completing the three mixed-one/two modes. A7 now 331 alternate words; original frontier remains 354.
+
+- 2027-01-01 UTC: C1269 independently excludes 691 further A9 alternate words in forced-four ranks 375,378,440,446,502,601. A9 now 3,383 alternate words; original frontier remains 354.

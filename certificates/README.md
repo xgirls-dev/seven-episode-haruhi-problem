@@ -1530,3 +1530,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1265](./C1265-5901-u55-a78-three-singleton-small/STATEMENT.md): Exact paired packing excludes 735 low-cost three-singleton U55 rank tuples (2,396 B-word/rank cases) for A7/A8; B63 is included as a control, not new mode credit.
 
 - [C1263](./C1263-5901-u56-a7-three-mixed-one-two/STATEMENT.md): All ten A7 mixed-one/two alternate words in three further outside ranks excluded by exact independent complete packing.
+
+- [C1269](./C1269-5901-u56-a9-next-six-forced-four-modes/STATEMENT.md): Six further forced-four A9 outside ranks, excluding 691 alternate words at U56 by independent six-block packing. No original closure.
