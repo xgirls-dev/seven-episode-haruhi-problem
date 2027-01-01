@@ -928,3 +928,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1968](../certificates/C1968-5901-u56-rank-pair-triple-filters): all 300 selected three-block multisets fail exact disjoint mask packing. The new deferred triple checker matches ten independently known exclusions, and the independent coverage audit removes 2,206 six-block resources across six minimum-rank families. No original hypothesis closure.
 
 - [C1969](../certificates/C1969-5901-u56-rank-six-mask-checkpoint), [C1970](../certificates/C1970-5901-u56-rank-six-mask-checkpoint), and [C1971](../certificates/C1971-5901-u56-rank-six-mask-checkpoint): respectively 1,827, 3,003 and 4,548 further paired exact resource exclusions in ranks 18, 31 and 2; 34,167, 74,877 and 71,551 remain. No original hypothesis closure.
+
+- [C1972](../certificates/C1972-5901-u56-rank-pair-triple-filters): 800 exact three-block incompatibilities from 975 independently paired recorded rows. Independent multiplicity-posting coverage removes **82,722** remaining six-block resources: 18 (1,202), 31 (1,737), 2 (8,215), 1 (26,843), 7 (23,192), and 9 (21,533). No original hypothesis closure.
