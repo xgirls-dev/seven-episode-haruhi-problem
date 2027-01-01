@@ -511,3 +511,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1732 (2027-01-01):** A further 579 independently matched exact six-mask exclusions leave 3,179 minimum-rank-59 resource cases (SHA-256 `7b322ef071ba7fac1231358642c682b56d3b6cad7d13ff1674772126448523c9`). Rank-30 residual remains 23,102; two-rank resource residual 26,281. U56 remains 1,374/1,548; unrestricted interval 5,901–5,905.
 
 - **C1733 (2027-01-01):** A further 153 independently matched exact six-mask exclusions leave 22,949 minimum-rank-30 resource cases (SHA-256 `47a05cc9a596e1a976eebf878e23837360ab7d6e145f729a30a4df57430abad2`). Rank-59 residual 3,179; two-rank resource residual 26,128. U56 remains 1,374/1,548; unrestricted interval 5,901–5,905.
+
+- **C1734 (2027-01-01):** A further 1,244 independently matched exact six-mask exclusions leave 1,935 minimum-rank-59 resource cases (SHA-256 `3909b8c6d2b5ebf6f7de7ef3702eedb871b861314196a34739e7a4ff12c8631f`). Rank-30 residual remains 22,949; two-rank resource residual 24,884. U56 remains 1,374/1,548; unrestricted interval 5,901–5,905.
