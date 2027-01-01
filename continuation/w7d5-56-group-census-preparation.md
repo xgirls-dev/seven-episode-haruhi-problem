@@ -896,3 +896,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1939](../certificates/C1939-5901-u56-rank-quad-crossrank-checkpoint): 183 new four-block incompatibilities from a cross-family greedy selection. Exact subset coverage, independently checked by multiplicity postings, removes 2,673 remaining resource multisets across minimum ranks 18 (123), 31 (1,237), 2 (644), 1 (352), 7 (187), and 9 (130). No original hypothesis closure.
 
 - [C1940](../certificates/C1940-5901-u56-rank-six-mask-checkpoint): 1,085 more paired exact rank-31 exclusions; 84,924 remain. [C1941](../certificates/C1941-5901-u56-rank-six-mask-checkpoint): 1,970 more paired exact rank-2 exclusions; 93,248 remain after cross-family filtering. No original hypothesis closure.
+
+- [C1942](../certificates/C1942-5901-u56-rank-six-mask-checkpoint): 134 more paired exact rank-18 exclusions; 41,328 remain. No original hypothesis closure.
