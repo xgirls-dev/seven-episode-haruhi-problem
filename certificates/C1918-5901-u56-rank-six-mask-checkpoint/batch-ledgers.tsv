@@ -1,0 +1,17 @@
+batch	r0	r1	r2	r3	r4	r5	mask_tests	nodes	status
+u56-min3-six-allrank71712	3	9	31	62	129	711	137449	1141	excluded
+u56-min3-six-allrank71712	3	9	31	72	103	711	542289	2234	excluded
+u56-min3-six-allrank71712	3	9	31	103	215	232	144	16	excluded
+u56-min3-six-allrank71712	3	9	62	62	103	711	320836	1663	excluded
+u56-min3-six-allrank71713	3	9	72	103	103	671	466248	1434	excluded
+u56-min3-six-allrank71713	3	9	129	232	232	232	426533	155	excluded
+u56-min3-six-allrank71713	3	9	158	158	232	232	348392	178	excluded
+u56-min3-six-allrank71714	3	31	31	129	129	683	9191412	612	excluded
+u56-min3-six-allrank71714	3	31	31	129	129	703	15942452	612	excluded
+u56-min3-six-allrank71714	3	31	31	129	188	420	5126440	1696	excluded
+u56-min3-six-allrank71714	3	31	31	129	188	514	8939340	1696	excluded
+u56-min3-six-allrank71901	3	7	31	31	62	761	30305	208	excluded
+u56-min3-six-allrank71902	3	7	31	31	103	539	3755	12	excluded
+u56-min3-six-allrank71903	3	7	31	31	112	596	21645	128	excluded
+u56-min3-six-balanced71803	3	31	31	31	128	784	102954124	582	excluded
+u56-min3-six-balanced71803	3	31	31	31	129	390	291431	310	excluded
