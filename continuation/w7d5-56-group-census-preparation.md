@@ -545,3 +545,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1748 (2027-01-01):** A further 1,637 independently matched exact full six-mask exclusions leave 5,477 minimum-rank-30 resource cases (SHA-256 `7d3eb84a1d1009e79fffcf060637871295d6907366e648cd55edf6443dc793f3`). The bounded work queue contributes only completed matching paired rows. U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
 
 - **C1749 (2027-01-01):** A further 1,882 independently matched exact full six-mask exclusions leave 3,595 minimum-rank-30 resource cases (SHA-256 `4ef3cc5fd05bb9fe41e798fcfe0a6717a6142a5d2cf7e3c9c151c0e7abd72c3b`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
+
+- **C1750 (2027-01-01):** A further 2,383 independently matched exact full six-mask exclusions leave 1,212 minimum-rank-30 resource cases (SHA-256 `e2f2887a0d5972f3c52345fab5e71afb98b563923e21fa92e30f327db13e1045`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
