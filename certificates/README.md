@@ -1648,3 +1648,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1332](./C1332-5901-u55-six-mask-packing-500/STATEMENT.md): 500 exact U55 six-block resource multisets independently fail disjoint packing; original paired geometry and full recounted rank-word/ledger audit agree. No original closure.
 
 - [C1334](./C1334-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md): 665 further exact minimum-rank-70 resource multisets independently excluded. Paired original geometry and complete bank/selected rank census audit match. No original closure.
+
+- [C1311](./C1311-5901-u56-a9-mixed-256-258/STATEMENT.md): both remaining A9 mixed-three/four modes at B256 and B258 excluded. The original paired exact replays and independently reconstructed complete input census match; 51 distinct additional alternate words excluded. No original closure.
+
+- [C1317](./C1317-5901-u56-a7-mixed-three-18-branches/STATEMENT.md): 18 additional A7 three-singleton branches independently excluded across 1,480 exact resource tuples; lower multiplicities remain open. No new alternate-word or original closure.
