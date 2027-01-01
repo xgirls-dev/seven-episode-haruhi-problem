@@ -1578,3 +1578,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1295](./C1295-5901-u55-rank-pair-117/STATEMENT.md): 117 additional U55 profile-rank incompatibilities exhaustively checked with two traversals. Reusable partial resource filter; no original closure.
 
 - [C1296](./C1296-5901-u55-rank-pair-84/STATEMENT.md): 84 additional profile-rank pairs independently proved incompatible. No original closure.
+
+- [C1297](./C1297-5901-u55-rank-pair-94/STATEMENT.md): 94 additional U55 profile-rank pairs independently proved incompatible. No original closure.
