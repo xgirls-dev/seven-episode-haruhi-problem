@@ -2767,3 +2767,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1947](../certificates/C1947-5901-u56-rank-quad-crossrank-checkpoint): 255 further exactly excluded four-block multisets from targeted rank-18 and low-rank sampling. Independent subset coverage removes 6,069 six-block resources (18: 1,269; 2: 462; 1: 705; 7: 931; 9: 2,702), no new rank-31 resources. No original hypothesis closure.
 
 - [C1948](../certificates/C1948-5901-u56-rank-six-mask-checkpoint), [C1949](../certificates/C1949-5901-u56-rank-six-mask-checkpoint), and [C1950](../certificates/C1950-5901-u56-rank-six-mask-checkpoint): respectively 835, 774, and 715 more exact paired exclusions in ranks 18, 31, and 2. Their residual counts are 38,696, 81,429, and 90,063. No original hypothesis closure.
+
+- [C1951](../certificates/C1951-5901-u56-rank-quad-crossrank-checkpoint): 441 more exact four-block incompatibilities. Independent multiplicity-posting coverage removes 12,104 remaining six-block resources: ranks 18 (683), 31 (8), 2 (700), 1 (1,454), 7 (2,258), and 9 (7,001). No original hypothesis closure.
