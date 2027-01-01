@@ -2622,3 +2622,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1856: [103 further minimum-rank-62 complete geometric containment matching exclusions](../certificates/C1856-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), nine complete relations and two pinned packing dependencies. Rank62 2,213 remain; unrestricted interval 5,901–5,905.
 
 - C1857: [357 further minimum-rank-62 exact packing exclusions](../certificates/C1857-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 1,856 remain. Includes the independently paired large-deferred early-complement variant, which avoids constructing the largest domain until exact complement checks. No original closure.
+
+- C1858: [1,909 additional rank-18 complete geometric containment matching exclusions](../certificates/C1858-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 242 direct verified complete-rank relations and 18 pinned packing dependencies. Rank18 has 50,392 scoped resources left; no original closure.
