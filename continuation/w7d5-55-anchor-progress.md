@@ -522,3 +522,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: C1258 independently excludes the final seven four-singleton rank tuples among B53/B55/B63 (21 B-word/rank cases, >4,500 B/C assignments). C1253/55/57/58 now exclude all 47/47 four-singleton tuples. Lower multiplicities still open, three overall modes and twelve original keys remain; coverage unchanged 1,134/1,146.
 
 - 2027-01-01 UTC: C1264 closes the full B63 required outside rank mode of A7–8. All 4,005 first-target shard representatives independently matched exactly; their literal geometry weights reconstruct 24/24 normalized root hypotheses with zero terminal visits. Required modes now 853/855 excluded; B53 and B55 remain. Original coverage unchanged at 1,134/1,146; overall range 5,901–5,905.
+
+- 2027-01-01 UTC: C1265 independently excludes 735 three-singleton rank tuples among B53/B55/B63 at cost <=1,000 B/C/D assignments per tuple, covering all 2,396 selected B-word/rank cases. B63 is included as a control after C1264. B53/B55 still open and original coverage unchanged at 1,134/1,146.
