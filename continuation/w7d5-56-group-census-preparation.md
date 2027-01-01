@@ -45,3 +45,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1225](../certificates/C1225-5901-u56-forced-three-complete/STATEMENT.md) completes the remaining forced-three modes via C/D and three-A packing alone. A7 now 1,105 alternate words; A9 6,579. No original-anchor closure.
 
 [C1227](../certificates/C1227-5901-u56-a9-mixed-three-four-modes/STATEMENT.md) eliminates the four A9 mixed-three/four modes 195, 224, 270, 300, reducing A9 to 6,471 alternative words. [C1228](../certificates/C1228-5901-u56-high-minimum-rank-resource-modes/STATEMENT.md) gives a complete high-rank resource table for 25 minimum ranks. Its feasible-mode summaries guide small alternate-anchor enumerations; no original closure is implied.
+
+[C1229](../certificates/C1229-5901-u56-selected-minimum-rank-multiplicity-packing/STATEMENT.md) supplies independently matched per-word necessary packing exclusions for selected low and high minimum-rank scopes: 53 words, including ten complete outside-rank modes. These are alternate exclusions; no original minimum-anchor coverage is credited.

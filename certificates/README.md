@@ -1450,3 +1450,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1228](./C1228-5901-u56-high-minimum-rank-resource-modes/STATEMENT.md): Exact complementary recurrences exclude 22,124 of 23,066 required-outside-rank resource modes for 25 high minimum ranks. Feasible modes remain to be tested geometrically.
 
 - [C1226](./C1226-5901-u56-minimum-anchor-subset/STATEMENT.md): 20 further paired exact original U56 anchors; three complete C1222's pass and seventeen form the next subset. Combined distinct coverage 1,094/1,548.
+
+- [C1229](./C1229-5901-u56-selected-minimum-rank-multiplicity-packing/STATEMENT.md): Exact necessary packing excludes 53 of 2,784 alternate words across 25 selected minimum-rank scopes, including ten complete required outside-rank modes.

@@ -1,0 +1,7 @@
+# C1229: Additional selected minimum-rank necessary packing at U56
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+In the six-block ordinary S=0 weight-seven/five-long-join U56 path family at length 5,901, consider the 25 minimum profile ranks listed in expected.tsv. These include eight low singleton ranks and seventeen high profile ranks with relatively small alternate B censuses. All-A paths are resource-impossible. Both exact multiplicity recurrences determine the minimum number of A copies/blocks required for each least outside rank b. Select every B word from every resource-feasible b rank, and all words in the A profile. Normalize B to identity and determine whether at least the required number of disjoint A word masks can be placed in its complement, ignoring path joins. The first implementation normalizes literal A masks and the second literally traverses each A word from every state with reverse enumeration. Both agree on each complete projected ledger; no caps are credited.
+
+The 53 additional excluded alternate words include ten complete B rank modes (nine high and one low), and further individual exclusions. They are not implied to be original minimum-anchor exclusions. The verifier pins the complete bank, independently reconstructs profile indices and both exact resource recurrences, verifies every selected input census and both exact packing projections against complete hashes. It does not require any new assumption beyond the prior resource and disjointness reductions.
