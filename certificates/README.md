@@ -2737,3 +2737,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1928](../certificates/C1928-5901-u56-minimum-rank3-complete/STATEMENT.md) closes least profile rank 3: all 62,430 resource multisets independently covered by pinned exact dependencies, excluding all six original pattern-position hypotheses for root 40. Direct coverage 1,185; group coverage 318; three overlaps; distinct union **1,500/1,548**, frontier 48. The unrestricted range remains 5,901–5,905.
 
 - [C1929](../certificates/C1929-5901-u56-rank-six-mask-checkpoint): 1,559 more paired exact rank-18 resource exclusions; 43,966 remain. No original hypothesis closure.
+
+- [C1930](../certificates/C1930-5901-u56-rank-six-mask-checkpoint): 1,536 more paired exact rank-18 resource exclusions; 42,430 remain. No original hypothesis closure.
