@@ -404,3 +404,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: C1146 excludes rank-one B17 through all 1,350 exact dual-interval hypotheses and independent oracle. Twenty-four capped fast rows recovered uncapped; resumed oracle ledger independently reconciled. Twelve parent alternatives close, bringing rank-one parent coverage to 1,343 direct + 852 certificate closures = 2,195/2,244; 49 remain. Original U55 remains 1,128/1,146; unrestricted range 5,901–5,905.
 
 - 2027-01-01 UTC: C1147 independently excludes the final three rank-one B28 parent alternatives and one B55 alternative. Rank-one parent coverage 1,343 direct + 856 certificate closures = 2,199/2,244; 45 remain. Original U55 unchanged at 1,128/1,146; unrestricted range 5,901–5,905.
+
+- 2027-01-01 UTC: C1148 excludes all rank-one required B65 via 6,264 exact independently matched dual-interval third-anchor hypotheses. Nineteen rank-one parent alternatives close, bringing parent coverage to 1,343 direct + 875 certificate closures = 2,218/2,244; 26 remain. Original U55 remains 1,128/1,146; unrestricted range 5,901–5,905.
