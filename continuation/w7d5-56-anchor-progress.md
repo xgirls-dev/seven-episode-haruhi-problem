@@ -19,3 +19,5 @@
 - 2027-01-01 UTC: C1220 further excludes 280 A7 and 9,424 A9 alternate words via two exact multiplicity recurrences and independently matched disjoint packing. Remaining alternate-word counts: A7 1,670 and A9 6,992. No new original U56 anchor closure.
 
 - 2027-01-01 UTC: C1221 independently replays exact full six-block mask packing, eliminating 463 further A7 and 158 further A9 alternate words. Combined surviving counts A7 1,207 and A9 6,834; no original minimum-anchor closure.
+
+- 2027-01-01 UTC: C1222 excludes 28 further original minimum-anchor hypotheses with byte-identical direct paired vectors. Three unfinished rows of the new pass remain uncredited. Direct coverage 1,065/1,548; distinct union with C1217 1,074/1,548. Combined frontier 474. Overall range 5,901–5,905.

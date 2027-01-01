@@ -1436,3 +1436,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1220](./C1220-5901-u56-ranks7-9-multiplicity-packing/STATEMENT.md): Generalized minimum singleton-multiplicity packing excludes 280 A7 words and 9,424 additional A9 words, including 16 and 92 complete outside-rank modes. Independent recurrences and reversed literal packing agree; no original anchor closure.
 
 - [C1221](./C1221-5901-u56-four-a-two-outside-packing/STATEMENT.md): Complete four-singleton plus two-outside packing excludes 463 additional A7 and 158 additional A9 words. All 25 forced-four A7 ranks and eight selected A9 ranks are fully excluded when combined with C1220.
+
+- [C1222](./C1222-5901-u56-minimum-anchor-subset/STATEMENT.md): 28 further independently matched exact original U56 anchors, disjoint from both prior direct and grouped closures. Combined distinct coverage 1,074/1,548.
