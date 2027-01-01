@@ -2356,3 +2356,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - **C1725 (2027-01-01):** A further 515 matched exact six-mask exclusions using the early-domain geometry leave 9,160 minimum-rank-59 resources (SHA-256 `b9a0de37c2e3d76ce45b965fab32a52b55efa9541e18cb5fb7c2092f348e76f8`); two-rank resource residual 32,575. U56 remains 1,374/1,548, unrestricted interval 5,901–5,905.
 
 - **C1726 (2027-01-01):** A further 1,670 matched exact six-mask exclusions using the early-domain geometry leave 7,490 minimum-rank-59 resources (SHA-256 `dab73be69a9d382e7af527a4b9856f51e1f311023e18a5f6f90cd81a26a73a99`); two-rank resource residual 30,905. U56 remains 1,374/1,548, unrestricted interval 5,901–5,905.
+
+- **C1727 (2027-01-01):** A further 645 matched exact full six-mask exclusions, including complete paired subset-diagnostic scopes without crediting any smaller-rank claim, leave 6,845 minimum-rank-59 resources (SHA-256 `2c6764ba16a3afa9e42fc1064d2af21b734128c16ba82b484d609899defa0c2b`); two-rank resource residual 30,260. U56 remains 1,374/1,548; unrestricted interval 5,901–5,905.
