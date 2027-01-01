@@ -673,3 +673,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1811: [1,981 additional exact minimum-rank-60 resource exclusions](../certificates/C1811-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 62,946/66,585 covered, 3,639 remain. U56 original coverage unchanged at 1,458/1,548; unrestricted range 5,901–5,905.
 
 - C1812: [1,200 additional exact rank-60 resource exclusions](../certificates/C1812-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 64,146/66,585 covered, 2,439 remain. No original-anchor closure; unrestricted range 5,901–5,905.
+
+- C1813: [778 additional exact rank-60 resource exclusions](../certificates/C1813-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 64,924/66,585 covered, 1,661 remain. No original-anchor closure; unrestricted range 5,901–5,905.
