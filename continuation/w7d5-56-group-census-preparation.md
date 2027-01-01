@@ -551,3 +551,7 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1751 (2027-01-01):** A further 1,114 independently matched exact six-mask exclusions leave 98 minimum-rank-30 resource cases (SHA-256 `bef09644c9a08072fb818c2d786f45dfaf72ebfd83678716d70dd25a6ef3127a`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
 
 - **C1752 (2027-01-01):** The last 98 minimum-rank-30 resource cases are excluded by matched exact full six-mask checks. The rank-30 residual is empty; original coverage awaits the complete census closure audit. Unrestricted interval remains 5,901–5,905.
+
+- **C1753 (2027-01-01):** The complete independently reconstructed minimum-rank-30 census and descending recurrence agree on 30,315 resource multisets; 91 pinned dependency contributions exhaust the census. Two root words (183, 204) close 12 original hypotheses. Direct coverage 1,185, group coverage 222, overlap three; distinct 1,404/1,548, frontier 144. The scoped rank-30 resource residual is empty. Unrestricted interval remains 5,901–5,905.
+
+[C1753](../certificates/C1753-5901-u56-minimum-rank30-complete/STATEMENT.md) verifies the complete minimum-rank-30 resource census and its exact original frontier coverage.
