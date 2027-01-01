@@ -169,3 +169,5 @@
 - 2027-01-01 UTC: [C1346](../certificates/C1346-5901-u56-rank-quint-checkpoint/STATEMENT.md) independently excludes 541 additional rank quintuples. The overlap-aware filter removes 435 further resource multisets; 7,178 remain at minimum rank 56, 73,932 in the four scoped ranks (SHA-256 `b8b36457922227d4c12128fcb35cb929bde9b919f9ac219ad02fe1ede6dcd227`). No original closure.
 
 - 2027-01-01 UTC: [C1348](../certificates/C1348-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes 608 distinct remaining six-mask resource cases. The residual at minimum rank 56 is 6,570; across the four scoped ranks 73,324 remain (SHA-256 `71f9504b05e7a889485f18b3482862b65ca49ebcd45ebb21ee12ad615c0aebb7`). No original closure.
+
+- 2027-01-01 UTC: [C1349](../certificates/C1349-5901-u56-rank-quint-checkpoint/STATEMENT.md) independently excludes 524 more rank quintuples. Overlap-aware filtering removes 522 distinct resource multisets, 505 at minimum rank 56; 6,065 remain at that rank and 72,802 across the four scoped ranks (SHA-256 `11ccc36f80fd067e2d7e7977234735986e77127f258f8ed8edcb1a907d994031`). No original closure.
