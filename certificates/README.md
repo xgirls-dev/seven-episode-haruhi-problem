@@ -1468,3 +1468,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1237](./C1237-5901-u56-a9-b88-b120-two-singletons/STATEMENT.md): Six further A9 alternate words excluded, closing minimum outside ranks 88 and 120 by independently matched higher and two-singleton packing.
 
 - [C1236](./C1236-5901-u56-a7-forced-two-complete/STATEMENT.md): All five remaining forced-two A7 outside modes, independently excluding all 45 words by exact resource triples and B/outside pair and triple packing.
+
+- [C1238](./C1238-5901-u56-a9-three-higher-mixed-three-four-modes/STATEMENT.md): Three additional higher A9 outside-rank mixed three/four modes excluded, all 128 B words independently checked by complete packing.
