@@ -1,0 +1,89 @@
+#include "u24-geometry.hpp"
+#include <functional>
+using namespace u24;
+struct Word{int rank,off,d,e,q;string w;};
+array<int,N> qm,bm;
+Mask literal(const Word&r,int s){int p=s;Mask m{};add(m,cls[p]);auto put=[&](){require(!contains(m,cls[p]),"repeat");add(m,cls[p]);};for(char c:r.w){if(c=='A'){p=A[Right][p];put();}else if(c=='B'){p=bm[p];put();}else if(c=='q'){p=qm[p];require(contains(m,cls[p]),"q merge");}else{require(c>='0'&&c<='5',"alphabet");for(int j=0;j<c-'0';++j){p=O[Right][p];put();}}}require(sizeOf(m)==30+11*r.d-6*r.e+5*r.q,"size");return m;}
+vector<Mask> place(const Word&r){
+ vector<Mask> out;out.reserve(N);
+#ifdef LITERAL_ORACLE
+ for(int s=0;s<N;++s)out.push_back(literal(r,s));
+#else
+ auto m=literal(r,0);vector<int> classes;for(int c=0;c<C;++c)if(contains(m,c))classes.push_back(c);for(int s=0;s<N;++s){Mask v{};for(int c:classes)add(v,normalize[s][c]);out.push_back(v);}
+#endif
+ sort(out.begin(),out.end());out.erase(unique(out.begin(),out.end()),out.end());return out;
+}
+
+int main(int argc,char**argv){
+ require(argc==3,"words six-rank tuples");geometry();array<int,117649> ids{};for(int i=0;i<N;++i)ids[code(states[i])]=i;
+ for(int i=0;i<N;++i){auto s=states[i];qm[i]=ids[code({s[1],s[2],s[3],s[4],s[5],s[6],s[0]})];bm[i]=ids[code({s[2],s[3],s[4],s[5],s[1],s[6],s[0]})];}
+ map<int,vector<Word>> words;map<int,int> sz;
+ {ifstream f(argv[1]);string h;getline(f,h);Word r;while(f>>r.rank>>r.off>>r.d>>r.e>>r.q>>r.w){words[r.rank].push_back(r);int z=sizeOf(literal(r,0));require(!sz.count(r.rank)||sz[r.rank]==z,"rank size");sz[r.rank]=z;}require(f.eof(),"words");}
+ vector<array<int,6>> triples;{ifstream f(argv[2]);string h;getline(f,h);array<int,6> r;while(f>>r[0]>>r[1]>>r[2]>>r[3]>>r[4]>>r[5]){require(is_sorted(r.begin(),r.end()),"rank order");triples.push_back(r);}require(f.eof(),"triples");}
+ cout<<"r0\tr1\tr2\tr3\tr4\tr5\tmask_tests\tnodes\tstatus"<<endl;
+ const uint64_t limit=5000000000ull;
+ struct Slot {int rank; vector<const Mask*> masks; Mask uni{};};
+ require(words.count(56) && words.at(56).size()==3,"three rank-56 words");
+ vector<Mask> anchors; for(auto &w:words.at(56)) anchors.push_back(literal(w,0));
+ struct Group {array<vector<Mask>,3> g;};
+ map<int,shared_ptr<Group>> cache;
+ uint64_t cachedBytes=0;
+ auto filtered=[&](int z){
+   auto it=cache.find(z); if(it!=cache.end()) return it->second;
+   auto v=make_shared<Group>();
+   auto emit=[&](const Mask&m,int alive){for(int a=0;a<3;++a)if(alive>>a&1)v->g[a].push_back(m);};
+   auto putClass=[&](Mask&m,int&alive,int c){
+     for(int a=0;a<3;++a)if((alive>>a&1)&&contains(anchors[a],c))alive&=~(1<<a);
+     if(alive)add(m,c);
+   };
+   for(auto&w:words.at(z)){
+#ifdef LITERAL_ORACLE
+    for(int st=0;st<N;++st){Mask m{};int alive=7,p=st;putClass(m,alive,cls[p]);
+     for(char c:w.w){
+      if(!alive)break;
+      if(c=='A'){p=A[Right][p];putClass(m,alive,cls[p]);}
+      else if(c=='B'){p=bm[p];putClass(m,alive,cls[p]);}
+      else if(c=='q'){p=qm[p];require(contains(m,cls[p]),"q merge");}
+      else{require(c>='0'&&c<='5',"alphabet");for(int j=0;j<c-'0'&&alive;++j){p=O[Right][p];putClass(m,alive,cls[p]);}}
+     }
+     if(alive){require(sizeOf(m)==sz.at(z),"size");emit(m,alive);}
+    }
+#else
+    auto m=literal(w,0);vector<int> cs;for(int c=0;c<C;++c)if(contains(m,c))cs.push_back(c);
+    for(int st=0;st<N;++st){Mask a{};int alive=7;for(int c:cs){putClass(a,alive,normalize[st][c]);if(!alive)break;}if(alive)emit(a,alive);}
+#endif
+   }
+   uint64_t bytes=0;for(auto&g:v->g){sort(g.begin(),g.end());g.erase(unique(g.begin(),g.end()),g.end());g.shrink_to_fit();bytes+=g.capacity()*sizeof(Mask);}
+   if(bytes<=256ull*1024*1024){
+    if(cachedBytes+bytes>256ull*1024*1024){cache.clear();cachedBytes=0;}
+    cache.emplace(z,v);cachedBytes+=bytes;
+   }
+   return v;
+ };
+ for(auto t:triples){
+  require(t[0]==56,"rank 56 only");
+  array<int,6> r=t;stable_sort(r.begin()+1,r.end(),[&](int a,int b){return sz.at(a)>sz.at(b);});
+  vector<shared_ptr<Group>> groups;for(int i=1;i<6;++i)groups.push_back(filtered(r[i]));
+  uint64_t tests=0,nodes=0;bool cap=false;
+  auto compatible=[&](const Mask&a,const Mask&b){if(++tests>limit){cap=true;return false;}return disjoint(a,b);};
+  function<bool(vector<Slot>&)> search=[&](vector<Slot>& slots){
+   if(++nodes>20000000||cap){cap=true;return false;}if(slots.empty())return true;
+   int n=slots.size();vector<Mask> unions(n);
+   for(int i=0;i<n;++i){if(slots[i].masks.empty())return false;unions[i]=slots[i].uni;}
+   for(int bits=1;bits<(1<<n);++bits){Mask u{};int need=0;for(int i=0;i<n;++i)if(bits>>i&1){u=mergeMasks(u,unions[i]);need+=sz.at(slots[i].rank);}if(sizeOf(u)<need)return false;}
+   if(n==1)return true;
+   int choose=min_element(slots.begin(),slots.end(),[](auto&a,auto&b){return a.masks.size()<b.masks.size();})-slots.begin();
+   for(auto m:slots[choose].masks){vector<Slot> next;bool fail=false;
+    for(int j=0;j<n;++j)if(j!=choose){Slot v{slots[j].rank,{}};for(auto z:slots[j].masks){if(slots[j].rank==slots[choose].rank && !(*m<*z))continue;if(compatible(*m,*z)){v.masks.push_back(z);v.uni=mergeMasks(v.uni,*z);}if(cap)break;}if(v.masks.empty()||cap){fail=true;break;}next.push_back(move(v));}
+    if(cap)return false;if(!fail&&search(next))return true;if(cap)return false;
+   }return false;
+  };
+  bool possible=false;
+  for(int a=0;a<3;++a){vector<Slot> slots;bool fail=false;
+    for(int i=0;i<5;++i){Slot v{r[i+1],{}};for(const auto&m:groups[i]->g[a]){v.masks.push_back(&m);v.uni=mergeMasks(v.uni,m);}
+    if(v.masks.empty()){fail=true;break;}slots.push_back(move(v));}
+    if(!fail&&search(slots)){possible=true;break;}if(cap)break;
+  }
+  for(int x:t)cout<<x<<'\t';cout<<tests<<'\t'<<nodes<<'\t'<<(possible?"possible":cap?"unknown":"excluded")<<endl;
+ }
+}
