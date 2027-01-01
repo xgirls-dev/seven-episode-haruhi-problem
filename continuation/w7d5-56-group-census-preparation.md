@@ -854,4 +854,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 
 - [C1907](../certificates/C1907-5901-u56-rank-six-mask-checkpoint): 4 more rank-62 resource multisets excluded by paired all-rank adaptive searches; 4 remain. Scoped checkpoint, not an original anchor closure.
 
-- [C1908](../certificates/C1908-5901-u56-rank-six-mask-checkpoint): all last four rank-62 resource multisets independently excluded, empty residual. Full original-anchor coverage verification is pending.
+- [C1908](../certificates/C1908-5901-u56-rank-six-mask-checkpoint): all last four rank-62 resource multisets independently excluded, empty residual.
+- [C1909](../certificates/C1909-5901-u56-minimum-rank62-complete/STATEMENT.md): all 72,021 exact resource multisets independently covered by pinned exclusions; closes eighteen original anchors from roots 90, 148, 176. U56 distinct 1,494/1,548, frontier 54. Unrestricted range unchanged.
