@@ -2442,3 +2442,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - **C1766 (U56 minimum rank 72):** 659 additional exact six-mask packing exclusions, independently matched and audited. Remaining resources: 5,426 of 18,982; no original-anchor closure. U56 coverage stays 1,404/1,548, unrestricted interval 5,901–5,905.
 
 - **C1767 (U56 minimum rank 72):** 384 additional exact six-mask packing exclusions, independently matched and audited. Remaining resources: 5,042 of 18,982; no original-anchor closure. U56 coverage stays 1,404/1,548, unrestricted interval 5,901–5,905.
+
+- **C1768 (U56 minimum rank 72):** 888 additional exact six-mask packing exclusions, independently matched and audited. Remaining resources: 4,154 of 18,982; no original-anchor closure. U56 coverage stays 1,404/1,548, unrestricted interval 5,901–5,905.
