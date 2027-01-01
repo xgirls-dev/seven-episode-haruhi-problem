@@ -1,0 +1,6 @@
+r0	r1	r2	r3	r4	r5	replacements	certificate	resource_file	incompatible
+62	62	72	127	263	381	263:409	C1863-5901-u56-rank-six-mask-checkpoint	excluded.tsv	62,62,72,127,381,409
+62	62	72	127	312	411	312:422	C1863-5901-u56-rank-six-mask-checkpoint	excluded.tsv	62,62,72,127,411,422
+62	62	72	127	334	352	334:432	C1867-5901-u56-rank-six-mask-checkpoint	excluded.tsv	62,62,72,127,352,432
+62	62	102	128	197	381	197:257	C1865-5901-u56-rank-six-mask-checkpoint	excluded.tsv	62,62,102,128,257,381
+62	72	72	128	334	352	334:432	C1867-5901-u56-rank-six-mask-checkpoint	excluded.tsv	62,72,72,128,352,432
