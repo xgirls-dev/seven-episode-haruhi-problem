@@ -555,3 +555,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1753 (2027-01-01):** The complete independently reconstructed minimum-rank-30 census and descending recurrence agree on 30,315 resource multisets; 91 pinned dependency contributions exhaust the census. Two root words (183, 204) close 12 original hypotheses. Direct coverage 1,185, group coverage 222, overlap three; distinct 1,404/1,548, frontier 144. The scoped rank-30 resource residual is empty. Unrestricted interval remains 5,901–5,905.
 
 [C1753](../certificates/C1753-5901-u56-minimum-rank30-complete/STATEMENT.md) verifies the complete minimum-rank-30 resource census and its exact original frontier coverage.
+
+- **C1754 (U56 minimum rank 72, six-block resources):** 866 further exact packing exclusions, paired all-explicit geometry and audited recorded replay. The separate census contains 18,982 resources; 3,077 were already covered by pinned certificates; 15,039 remain after this checkpoint. No original-anchor closure; U56 remains 1,404/1,548 covered, and the unrestricted range remains 5,901–5,905.
