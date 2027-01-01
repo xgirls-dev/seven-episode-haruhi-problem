@@ -1422,3 +1422,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1213](./C1213-5901-u56-minimum-anchor-subset/STATEMENT.md): 180 further paired exact U56 hypotheses, with independent explicit resource-oracle replay. Total paired coverage 685/1,548.
 
 - [C1214](./C1214-5901-u56-low-band-resource-modes/STATEMENT.md): Seven low minimum-rank bands at U56; two resource recurrences agree on all 6,859 required outside-rank modes, excluding 6,133 resource-impossible modes. Separate grouped census preparation, no additional original anchor closure.
+
+- [C1215](./C1215-5901-u56-minimum-anchor-subset/STATEMENT.md): 180 further disjoint paired exact U56 minimum-profile hypotheses; total paired coverage 865/1,548.
+
+- [C1216](./C1216-5901-u56-split-ranks6-9-resource-modes/STATEMENT.md): Refines C1214's A6–9 band into singleton required-rank modes. Both resource recurrences exclude 3,428 of 3,946 modes. Overlapping refinement, not additional original anchor exclusions.

@@ -1,0 +1,5 @@
+A 6 6 required B modes 988 resource-only excluded 979 feasible 9
+A 7 7 required B modes 987 resource-only excluded 802 feasible 185
+A 8 8 required B modes 986 resource-only excluded 980 feasible 6
+A 9 9 required B modes 985 resource-only excluded 667 feasible 318
+All four singleton-mode tables independently matched; scoped necessary resource conditions only.
