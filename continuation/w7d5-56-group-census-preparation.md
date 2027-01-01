@@ -944,3 +944,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1981](../certificates/C1981-5901-u56-rank-six-mask-checkpoint), [C1982](../certificates/C1982-5901-u56-rank-six-mask-checkpoint), and [C1983](../certificates/C1983-5901-u56-rank-six-mask-checkpoint): respectively 1,434, 3,464 and 1,984 further paired exact resource exclusions in ranks 18, 31 and 2; 27,355, 65,581 and 41,445 remain. No original hypothesis closure.
 
 - [C1984](../certificates/C1984-5901-u56-rank-pair-triple-filters): 460 further exact two-block incompatibilities removing 17,796 residual six-block resources across the six rank families. No original hypothesis closure.
+
+- [C1985](../certificates/C1985-5901-u56-rank-six-mask-checkpoint): 3,442 further exact resource exclusions by complete geometric containment matching against two pinned pair incompatibility certificates. Independent literal validation of all wordwise relations. No original hypothesis closure.
