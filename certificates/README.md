@@ -2690,3 +2690,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1893](../certificates/C1893-5901-u56-rank-six-mask-checkpoint): 345 more rank-3 resource multisets excluded by paired exact searches, including 20 adaptive-anchor exclusions from prior timeout scopes; 448 remain. Scoped checkpoint, not an original anchor closure.
 
 - [C1894](../certificates/C1894-5901-u56-rank-six-mask-checkpoint): 21 more rank-3 resource multisets excluded by paired exact searches; 427 remain. Scoped checkpoint, not an original anchor closure.
+
+- [C1895](../certificates/C1895-5901-u56-rank-six-mask-checkpoint): 3 more rank-3 resources excluded by exact geometric matching; 424 remain. [C1896](../certificates/C1896-5901-u56-rank-six-mask-checkpoint): 3 more rank-62 exact paired orbit-anchor exclusions; 91 remain. Scoped checkpoints, not an original anchor closure.
