@@ -1332,3 +1332,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1162](./C1162-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required B127 excluded through all 42 independently matched exact grouped-parent vectors, including recovered coarse-tree searches.
 
 - [C1163](./C1163-5901-u55-rank1-b8-triple-c12/STATEMENT.md): Rank-one B8 third-profile rank 12 excluded by a 155-word triple-interval fourth-anchor census and all 930 independently matched exact hypotheses.
+
+- [C1164](./C1164-5901-u55-rank1-b8-triple-c52/STATEMENT.md): Rank-one B8 third-profile rank 52 excluded by a 248-word triple-interval fourth-anchor census and all 1,488 independently matched exact hypotheses.
