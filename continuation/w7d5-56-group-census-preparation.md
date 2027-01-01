@@ -635,3 +635,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1792 (U56 minimum rank 11):** 2,687 additional exact six-mask packing exclusions, independently matched and audited. Remaining resources: 11,161 of 35,846. No new original-anchor closure; U56 coverage remains 1,452/1,548, unrestricted interval 5,901–5,905.
 
 - **C1793 (U56 minimum rank 11):** 4,393 additional exact six-mask packing exclusions, independently matched and audited. Remaining resources: 6,768 of 35,846. No new original-anchor closure; U56 coverage remains 1,452/1,548, unrestricted interval 5,901–5,905.
+
+- **C1794 (U56 minimum rank 11):** 4,427 additional exact six-mask packing exclusions, independently matched and audited. Remaining resources: 2,341 of 35,846. No new original-anchor closure; U56 coverage remains 1,452/1,548, unrestricted interval 5,901–5,905.
