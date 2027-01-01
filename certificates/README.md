@@ -1400,3 +1400,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1196](./C1196-5901-u55-rank1-b7-triple-c13/STATEMENT.md): Rank-one B7 third-profile rank 13 excluded by all 156 independently matched exact hypotheses (26 fourth-anchor words).
 
 - [C1197](./C1197-5901-u55-rank1-b7-triple-c8/STATEMENT.md): Rank-one B7 third-profile rank 8 excluded by all 8,892 independently matched exact hypotheses (1,482 fourth-anchor words).
+
+- [C1199](./C1199-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Complete A7–8 required B27 excluded by all 12 independently matched exact parent vectors, with 1,890 literal representatives per implementation and 41 fast/46 oracle gap-free adaptive intervals.
