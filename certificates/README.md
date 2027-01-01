@@ -2807,3 +2807,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1985](../certificates/C1985-5901-u56-rank-six-mask-checkpoint): 3,442 further exact resource exclusions by complete geometric containment matching against two pinned pair incompatibility certificates. Independent literal validation of all wordwise relations. No original hypothesis closure.
 
 - [C1986](../certificates/C1986-5901-u56-rank-pair-triple-filters): 1,326 further exact two-block incompatibilities, removing 14,726 residual six-block multisets (rank 2: 399; 1: 6,473; 7: 5,652; 9: 2,202). No original hypothesis closure.
+
+- [C1987](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1987-5901-u56-rank-six-mask-checkpoint): 17 exact rank-18 resource exclusions, 27,306 remain.
+- [C1988](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1988-5901-u56-rank-six-mask-checkpoint): 3,276 exact rank-31 resource exclusions, 62,303 remain.
+- [C1989](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1989-5901-u56-rank-six-mask-checkpoint): 1,180 exact rank-2 resource exclusions, 39,288 remain. All scoped; no original anchor closure or global bound change.
