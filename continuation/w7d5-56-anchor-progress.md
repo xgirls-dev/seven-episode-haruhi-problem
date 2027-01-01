@@ -51,3 +51,5 @@
 - 2027-01-01 UTC: C1239 excludes 32 additional A7 alternate words in eight mixed-two/three/four modes, closing five full ranks. A7 now 573 alternate words; original frontier remains 454.
 
 - 2027-01-01 UTC: C1240 closes all remaining forced-one A7 modes (34 words), leaving 539 A7 alternate words. C1241 independently verifies three further original keys, including the CPU-time pilot's completed roots. Canonical direct coverage 1,088/1,548; distinct union with C1217 1,097/1,548, frontier 451. Overall range 5,901–5,905.
+
+- 2027-01-01 UTC: C1242 excludes 44 further distinct A7 alternate words after independent complete singleton, pair and residual triple tests at all feasible multiplicities. A7 now 495 alternate words. Original frontier remains 451.

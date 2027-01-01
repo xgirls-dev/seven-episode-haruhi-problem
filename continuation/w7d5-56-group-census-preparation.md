@@ -67,3 +67,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1239](../certificates/C1239-5901-u56-a7-eight-mixed-two-three-four/STATEMENT.md) excludes 32 A7 alternate words in eight mixed-two/three/four modes. It closes ranks 84–88 and partially narrows 120,160,174. A7 now 573 alternate words; no original closure.
 
 [C1240](../certificates/C1240-5901-u56-a7-forced-one-complete/STATEMENT.md) excludes all 34 words in the eleven forced-one A7 outside-rank modes. A7 now 539 alternate words. Separately, [C1241](../certificates/C1241-5901-u56-minimum-anchor-subset/STATEMENT.md) closes three original direct keys; the canonical combined frontier is 451.
+
+[C1242](../certificates/C1242-5901-u56-a7-mixed-two-last-modes/STATEMENT.md) eliminates all 44 explicitly selected remaining mixed A7 words. A7 now 495 alternate words; no original closure.
