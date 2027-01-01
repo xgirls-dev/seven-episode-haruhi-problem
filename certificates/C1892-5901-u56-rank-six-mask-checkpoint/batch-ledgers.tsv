@@ -1,0 +1,10 @@
+batch	r0	r1	r2	r3	r4	r5	mask_tests	nodes	status
+u56-min62-six-orbitanchor70408	62	62	72	72	186	654	21337522	11484	excluded
+u56-min62-six-orbitanchor70408	62	62	72	72	186	698	34827384	11484	excluded
+u56-min62-six-orbitanchor70601	62	62	62	72	184	735	48092255	4918	excluded
+u56-min62-six-orbitanchor70601	62	62	62	72	185	739	18695255	2665	excluded
+u56-min62-six-orbitanchor70602	62	62	62	72	186	697	3233564	1786	excluded
+u56-min62-six-orbitanchor70602	62	62	62	72	352	365	1062417	386	excluded
+u56-min62-six-orbitanchor70604	62	62	72	72	161	167	1016	1	excluded
+u56-min62-six-orbitanchor70605	62	62	72	72	184	266	16453489	30239	excluded
+u56-min62-six-orbitanchor70605	62	62	127	128	186	531	31554556	17268	excluded
