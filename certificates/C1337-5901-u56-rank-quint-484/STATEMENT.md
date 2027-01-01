@@ -1,0 +1,5 @@
+# C1337: 484 U56 rank quintuples fail exact packing
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+For the pinned ordinary U56 bank, independently construct complete disjoint rotation-class mask placements for each specified nondecreasing quintuple. Fix a smallest-count word at identity, and search every remaining slot using exact intersection and union-cardinality pruning; interchangeably repeated unanchored ranks may use lexicographically increasing masks. Normalized and literal traversals independently agree on all 500 recorded cases, including 484 exact exclusions. No capped or possible result receives credit. Any six-block resource multiset containing an excluded quintuple is impossible, irrespective of its sixth rank or path joins. The verifier independently recounts the entire bank and selected word sets, matches original recorded scopes and paired ledger hashes, and by default reruns both geometries. Audit-recorded mode validates the earlier independent paired results without recomputing them. Partial resource exclusion, not an original-anchor closure.

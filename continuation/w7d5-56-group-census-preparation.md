@@ -171,3 +171,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1335](../certificates/C1335-5901-u56-rank-quint-158/STATEMENT.md) independently excludes 158 rank quintuples, removing 248 resource multisets and leaving 608 at rank 70. No original closure.
 
 [C1336](../certificates/C1336-5901-u56-minimum-rank70-complete/STATEMENT.md) closes least profile rank 70: all 5,270 resource multisets excluded, and four original rank-70 words mapped to 24 previously open hypotheses. Distinct original U56 coverage 1,248/1,548; 300 remain. This does not establish an unrestricted lower bound.
+
+[C1337](../certificates/C1337-5901-u56-rank-quint-484/STATEMENT.md) excludes 484 additional rank quintuples, removing 1,541 complete minimum-rank-56 resource multisets. 15,331 remain at that rank; no original closure.
