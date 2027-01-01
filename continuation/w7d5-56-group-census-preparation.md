@@ -157,3 +157,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1325](../certificates/C1325-5901-u56-minimum-rank102-complete/STATEMENT.md) closes minimum rank 102 completely: 1,739/1,739 resource multisets excluded and the five original rank-102 words mapped to thirty previously open pattern-position hypotheses. The distinct original U56 coverage is now 1,224/1,548, with 324 remaining. This is an original minimum-rank closure, not an unrestricted lower-bound closure.
 
 [C1328](../certificates/C1328-5901-u56-min70-full-packing-250/STATEMENT.md) rules out 250 minimum-rank-70 resource packings by independent exact geometry; 3,650 remain at that rank. No original closure.
+
+[C1330](../certificates/C1330-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md) independently excludes 887 more minimum-rank-70 resources in eight exact paired batches; 2,763 remain. No original closure.

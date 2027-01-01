@@ -1638,3 +1638,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1327](./C1327-5901-u55-rank-quad-157/STATEMENT.md): 157 further U55 rank quadruples proved incompatible by independent exact four-mask packing. The multiplicity-aware filter excludes 2,192 more distinct resource multisets. No original closure.
 
 - [C1328](./C1328-5901-u56-min70-full-packing-250/STATEMENT.md): 250 U56 minimum-rank-70 resource multisets independently fail full six-mask packing, with exact symmetry pruning of interchangeable unanchored copies. No original closure.
+
+- [C1330](./C1330-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md): 887 independent exact minimum-rank-70 six-mask packing exclusions from eight recorded paired batches. The standalone recorded-evidence audit independently recounts the complete bank and selected rank words; default verifier replays both geometries. No original closure.
