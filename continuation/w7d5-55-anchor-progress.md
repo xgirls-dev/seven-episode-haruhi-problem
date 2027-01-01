@@ -590,3 +590,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1342](../certificates/C1342-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 338 new rank quintuples. After overlap-aware filtering, 1,120 distinct additional U55 resource multisets are excluded and 47,689 remain (SHA-256 `235b0e7da3c3aeacebd10939060a6c29dbd808a4079ba3131990a1fdd63e444f`). No original closure.
 
 - 2027-01-01 UTC: [C1344](../certificates/C1344-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 579 new rank quintuples. The overlap-aware filter removes 2,017 complete resource multisets; 45,672 remain (SHA-256 `d3f3a3c2a569f20d75f7dd384e95c50ea11c703cf217258d60667916e4b7d36c`). No original closure.
+
+- 2027-01-01 UTC: [C1347](../certificates/C1347-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 174 additional rank quintuples, removing 480 complete resource cases after prior filters. The remaining resource frontier is 45,192 (SHA-256 `3de1073b4c753fe4dbad8f388b7e119728024e04fe65db3afb49a3149d167386`). No original closure.
