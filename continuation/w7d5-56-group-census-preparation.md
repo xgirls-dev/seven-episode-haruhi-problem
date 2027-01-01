@@ -898,3 +898,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1940](../certificates/C1940-5901-u56-rank-six-mask-checkpoint): 1,085 more paired exact rank-31 exclusions; 84,924 remain. [C1941](../certificates/C1941-5901-u56-rank-six-mask-checkpoint): 1,970 more paired exact rank-2 exclusions; 93,248 remain after cross-family filtering. No original hypothesis closure.
 
 - [C1942](../certificates/C1942-5901-u56-rank-six-mask-checkpoint): 134 more paired exact rank-18 exclusions; 41,328 remain. No original hypothesis closure.
+
+- [C1943](../certificates/C1943-5901-u56-rank-quad-crossrank-checkpoint): 569 further exact four-block incompatibilities. Independent multiplicity-posting coverage confirms 6,228 remaining six-rank resources removed: minimum ranks 18 (349), 31 (2,402), 2 (1,345), 1 (1,029), 7 (635), and 9 (468). No original hypothesis closure.
