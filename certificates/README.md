@@ -2578,3 +2578,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1834: [3,317 further minimum-rank-62 exact packing exclusions](../certificates/C1834-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 20,527 resources remain. No original closure; unrestricted interval 5,901–5,905.
 
 - C1835: [1,868 further minimum-rank-62 packing exclusions](../certificates/C1835-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 18,659 resources remain. No original closure, U56 original coverage 1,476/1,548; unrestricted range 5,901–5,905.
+
+- C1836: [370 further rank-62 exclusions by two simultaneous geometric containments from expanded rank selection](../certificates/C1836-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 71 complete relations and 11 pinned packing dependencies. Rank62 18,289 remain. No original closure.
