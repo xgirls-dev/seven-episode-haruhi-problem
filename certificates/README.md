@@ -2162,3 +2162,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1594](./C1594-5901-u56-rank-quint-mixedanchor-checkpoint/STATEMENT.md): 347 exact U56 quintuples removing 294 full resource cases.
 
 - [C1595](./C1595-5901-u56-rank-quad-largeanchor-checkpoint/STATEMENT.md): 192 exact U56 quadruples removing 487 full resource cases.
+
+- [C1596](./C1596-5901-u56-rank-quint-mixedanchor-checkpoint/STATEMENT.md): 996 exact U56 quintuples removing 885 full resource cases across scoped ranks.
