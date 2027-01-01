@@ -2026,3 +2026,9 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1526](./C1526-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 exact U56 quintuples removing 102 minimum-rank-24 cases and 40 earlier-rank cases.
 
 - [C1527](./C1527-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 100 further exact U56 minimum-rank-20 resource exclusions.
+
+- [C1528](./C1528-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 400 further exact U56 minimum-rank-20 resource exclusions.
+
+- [C1529](./C1529-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 exact U56 quintuples removing 100 minimum-rank-14 cases.
+
+- [C1530](./C1530-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 exact U56 quintuples removing 108 minimum-rank-24 cases and 32 earlier-rank cases.
