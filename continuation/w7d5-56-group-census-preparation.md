@@ -25,3 +25,11 @@ python3 -B continuation/build-w7d5-56-group-censuses.py /tmp/u56-group --existin
 ```
 
 No geometric path exclusion is claimed by this preparation. A6–9 is a particularly large alternative, so a further disjoint subdivision can be preferable before starting its full search.
+
+### Singleton refinement of A6–9
+
+C1216 independently evaluates resource modes for A6, A7, A8 and A9. The [split census summary](w7d5-56-split-census-summary.tsv) records all four ordered censuses, byte-identical in the independent indexed and both compiled checks. They replace, not add to, the parent band scope. [C1217](../certificates/C1217-5901-u56-ranks6-8-grouped/STATEMENT.md) verifies exact exclusions for A6 and A8; A7 and A9 remain open by this route.
+
+```sh
+python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existing-bank /tmp/u56/bank56.tsv
+```

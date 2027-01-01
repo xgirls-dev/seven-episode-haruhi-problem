@@ -1426,3 +1426,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1215](./C1215-5901-u56-minimum-anchor-subset/STATEMENT.md): 180 further disjoint paired exact U56 minimum-profile hypotheses; total paired coverage 865/1,548.
 
 - [C1216](./C1216-5901-u56-split-ranks6-9-resource-modes/STATEMENT.md): Refines C1214's A6–9 band into singleton required-rank modes. Both resource recurrences exclude 3,428 of 3,946 modes. Overlapping refinement, not additional original anchor exclusions.
+
+- [C1217](./C1217-5901-u56-ranks6-8-grouped/STATEMENT.md): All 204 alternate hypotheses for fixed minimum rank six or eight matched by independent exact replay, closing the twelve original normalized orientations of both rank families.
+
+- [C1218](./C1218-5901-u56-minimum-anchor-subset/STATEMENT.md): 172 further directly matched exact U56 hypotheses. Direct coverage is 1,037/1,548; three keys overlap C1217. The distinct combined U56 coverage is 1,046/1,548.
