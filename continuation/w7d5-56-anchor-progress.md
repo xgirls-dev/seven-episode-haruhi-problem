@@ -105,3 +105,5 @@
 - 2027-01-01 UTC: C1274 independently excludes all 1,123 remaining A9 forced-four alternate words in ranks 389,411,443,464,499,531. A9 now 1,371 alternate words; original frontier remains 354.
 
 - 2027-01-01 UTC: C1279 independently excludes 72 A9 mixed-three/four alternate words in ranks 247,263,292. A9 now 1,299 alternate words; original frontier remains 354.
+
+- 2027-01-01 UTC: C1271 independently excludes nine A7 alternate words in mixed-one/two ranks 61 and 104. A7 now 322 alternate words; original frontier remains 354.
