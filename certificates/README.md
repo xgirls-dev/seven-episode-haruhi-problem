@@ -1614,3 +1614,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1310](./C1310-5901-u56-min102-full-packing-100/STATEMENT.md): 100 further U56 minimum-rank-102 resource multisets independently fail six-mask packing. No original closure.
 
 - [C1314](./C1314-5901-u55-rank-quad-128/STATEMENT.md): 128 additional U55 rank quadruples independently proved incompatible. No original closure.
+
+- [C1313](./C1313-5901-u56-rank-quad-57/STATEMENT.md): 57 U56 rank quadruples independently proved incompatible, a reusable four-block necessary packing filter. No original closure.

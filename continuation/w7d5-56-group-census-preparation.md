@@ -141,3 +141,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1307](../certificates/C1307-5901-u56-min102-full-packing-30/STATEMENT.md) excludes 30 remaining resource multisets of minimum rank 102 by six-mask packing; 1,508 remain for that rank. No original closure.
 
 [C1310](../certificates/C1310-5901-u56-min102-full-packing-100/STATEMENT.md) proves 100 further minimum-rank-102 resource multisets fail exact six-mask packing. The rank's residual resource scope is 1,408. No original closure.
+
+[C1313](../certificates/C1313-5901-u56-rank-quad-57/STATEMENT.md) excludes 939 additional resource multisets in six scoped minimum ranks, including 84 at rank 102. The latter resource frontier is now 1,324. No original closure.
