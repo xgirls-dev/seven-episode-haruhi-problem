@@ -1655,4 +1655,4 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1335](./C1335-5901-u56-rank-quint-158/STATEMENT.md): 158 U56 rank quintuples independently fail five-mask packing, a necessary filter excluding 248 additional six-block resource multisets. No original closure.
 
-- [C1333](./C1333-5901-u55-rank-quad-197/STATEMENT.md): 197 further U55 rank-quadruple incompatibilities independently verified by complete four-mask disjointness. The exact resource filter removes 1,785 distinct additional multisets. No original closure.
+- [C1336 — complete minimum-profile rank 70 exclusion at U56](./C1336-5901-u56-minimum-rank70-complete/STATEMENT.md): All 5,270 exact resource multisets excluded by pinned dependencies and ten recorded independent paired geometry batches covering the remaining 608. Complete independent bank/rank census, ascending and descending resource counts, dependency overlap and original frontier audit pass. Twenty-four original rank-70 hypotheses excluded; distinct U56 coverage is 1,248/1,548. No unrestricted lower-bound closure.

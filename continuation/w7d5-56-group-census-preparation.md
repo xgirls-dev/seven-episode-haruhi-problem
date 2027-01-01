@@ -169,3 +169,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1311](../certificates/C1311-5901-u56-a9-mixed-256-258/STATEMENT.md) excludes 51 more distinct A9 alternate words at B256 and B258, leaving 980. [C1317](../certificates/C1317-5901-u56-a7-mixed-three-18-branches/STATEMENT.md) excludes 18 A7 mixed three-copy branches, with 1,480 exact resource cases; no new alternate-word or original closure.
 
 [C1335](../certificates/C1335-5901-u56-rank-quint-158/STATEMENT.md) independently excludes 158 rank quintuples, removing 248 resource multisets and leaving 608 at rank 70. No original closure.
+
+[C1336](../certificates/C1336-5901-u56-minimum-rank70-complete/STATEMENT.md) closes least profile rank 70: all 5,270 resource multisets excluded, and four original rank-70 words mapped to 24 previously open hypotheses. Distinct original U56 coverage 1,248/1,548; 300 remain. This does not establish an unrestricted lower bound.

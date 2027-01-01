@@ -1,0 +1,11 @@
+certificate	resource_file	manifest_sha256
+C1305-5901-u56-rank-pair-triple-filters	pairs.tsv	44aaf8ad0ac04edb74851c638602e0e2ea2de000d05f1cdd2e9b041f3582bc87
+C1305-5901-u56-rank-pair-triple-filters	triples.tsv	44aaf8ad0ac04edb74851c638602e0e2ea2de000d05f1cdd2e9b041f3582bc87
+C1313-5901-u56-rank-quad-57	quads.tsv	098e29822582012bb094fa39825ec980f4f58c5b83e10a0429666b45b0b5c71c
+C1326-5901-u56-rank-quad-19	tuples.tsv	2b67409e756e7ad1497f4e05aa3745ff5f2a972c1175836ccccf52453bf5bc49
+C1328-5901-u56-min70-full-packing-250	tuples.tsv	9cb0e68adb416868ef9e9ce161b6b6b6c36f4c5d5d1fa5f7810b694a5da01a6c
+C1329-5901-u56-min70-full-packing-500	tuples.tsv	a93d02119c917832b6f7c18294dcd7bcb62461f314a1d9a2c71c68a128ba62ed
+C1330-5901-u56-min70-paired-resource-checkpoint	excluded.tsv	ece59606bce7d032a4d0af6ec2e27f917c3c420fa17417a36b8992bcba58a6ac
+C1331-5901-u56-min70-paired-resource-checkpoint	excluded.tsv	586d1ca234821472b853ad3dbf1fce3b86def1f60f421d5c2fed0db3f3e5beb2
+C1334-5901-u56-min70-paired-resource-checkpoint	excluded.tsv	1dbda344c8f14250f929449d4e3531c0386c726ac0aad9268f54140b1cc75923
+C1335-5901-u56-rank-quint-158	excluded.tsv	ef5c8625f137d41b242b57a33edbfe82ded55c0bcc91d0db9ff86facce562283
