@@ -1514,3 +1514,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1259](./C1259-5901-u56-minimum-anchor-subset/STATEMENT.md): Twenty-two further original paired U56 minimum-anchor hypotheses excluded (last unresolved keys at ranks 127,128); combined distinct coverage 1,178/1,548.
 
 - [C1260](./C1260-5901-u56-a7-ranks141-142-final-mixed-two/STATEMENT.md): Final eight A7 alternate words in mixed-minimum-two outside ranks 141 and 142 excluded by complete paired singleton, pair and triple packing.
+
+- [C1261](./C1261-5901-u56-a9-six-forced-four-modes/STATEMENT.md): 464 further distinct A9 forced-four alternate words in six outside ranks excluded by exhaustive paired full packing.
