@@ -2795,3 +2795,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1975](../certificates/C1975-5901-u56-rank-pair-triple-filters): 1,135 additional exact three-block incompatibilities. Independent multiplicity-posting coverage removes **106,826** currently residual six-block resources: ranks 18 (2,095), 31 (1,284), 2 (10,043), 1 (32,150), 7 (30,691), and 9 (30,563). No original hypothesis closure.
 
 - [C1976](../certificates/C1976-5901-u56-rank-pair-triple-filters): 550 exact two-block incompatibilities, independently replayed by the new deferred-pair geometry. They exclude 27,737 residual six-block multisets (18: 244; 31: 30; 2: 1,602; 1: 16,591; 7: 8,229; 9: 1,041), confirmed by independent multiplicity postings. No original hypothesis closure.
+
+- [C1977](../certificates/C1977-5901-u56-rank-pair-triple-filters): 316 more exact three-block incompatibilities from a selection targeting minimum ranks 18 and 31. They remove 26,281 residual resources across six families, including 1,270 rank-18 and 1,881 rank-31 resources. No original hypothesis closure.
