@@ -123,3 +123,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1279](../certificates/C1279-5901-u56-a9-mixed-247-263-292/STATEMENT.md) excludes all 72 surviving words in A9 outside modes 247,263,292; A9 now 1,299. No original closure.
 
 [C1271](../certificates/C1271-5901-u56-a7-ranks61-104-complete/STATEMENT.md) excludes nine distinct A7 words in mixed-one/two modes 61 and 104; A7 now 322. No original closure.
+
+[C1284](../certificates/C1284-5901-u56-a9-mixed-308-333/STATEMENT.md) excludes all 98 words in A9 outside modes 308 and 333; A9 now 1,201. No original closure.
