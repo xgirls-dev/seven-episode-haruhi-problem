@@ -2174,3 +2174,9 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1600](./C1600-5901-u56-rank-quint-mixedanchor-checkpoint/STATEMENT.md): 1,268 exact U56 quintuples removing the final 1,203 minimum-rank-14 resource cases.
 
 - [C1601](./C1601-5901-u56-minimum-rank14-complete/STATEMENT.md): Complete minimum-rank-14 exclusion: all 11,020 resource multisets and twelve previously open original hypotheses. No unrestricted bound change.
+
+- [C1602](./C1602-5901-u55-rank-quad-largeanchor-checkpoint/STATEMENT.md): 200 exact U55 quadruples removing 487 full resource cases.
+
+- [C1603](./C1603-5901-u56-rank-quad-largeanchor-checkpoint/STATEMENT.md): 400 exact U56 quadruples removing 78 earlier-rank and 449 remaining minimum-rank-19 resource cases after the quintuple exclusions.
+
+- [C1604](./C1604-5901-u56-rank-quint-checkpoint/STATEMENT.md): 800 exact U56 quintuples removing 811 minimum-rank-19 and 111 earlier-rank resource cases after the quadruple exclusions.
