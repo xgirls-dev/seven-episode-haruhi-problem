@@ -532,3 +532,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1280](../certificates/C1280-5901-u55-a78-two-singleton-200-triples/STATEMENT.md) excludes 200 further two-singleton resource tuples (703 word/rank checks) across B53/B55 by exact five-block packing, ignoring the original outside anchor. No original or entire-mode closure.
 
 - 2027-01-01 UTC: [C1281](../certificates/C1281-5901-u55-one-singleton-four-outside-packing/STATEMENT.md) independently excludes 62 selected one-singleton resource tuples across B53/B55, ignoring the original outside anchor (186 exact word/rank checks). Two unknown tuples are uncredited. No original or entire-mode closure.
+
+- 2027-01-01 UTC: [C1282](../certificates/C1282-5901-u55-a78-two-singleton-further-200/STATEMENT.md) independently excludes 200 additional two-singleton resource tuples across B53/B55 (714 word/rank checks). No original or entire-mode closure.

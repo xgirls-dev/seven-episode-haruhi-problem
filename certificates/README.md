@@ -1550,3 +1550,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1280](./C1280-5901-u55-a78-two-singleton-200-triples/STATEMENT.md): 200 further U55 two-singleton resource tuples excluded by exact five-block packing. No original closure.
 
 - [C1281](./C1281-5901-u55-one-singleton-four-outside-packing/STATEMENT.md): 62 U55 one-singleton resource tuples excluded by exact five-block packing; two unknown tuples uncredited. No original closure.
+
+- [C1282](./C1282-5901-u55-a78-two-singleton-further-200/STATEMENT.md): 200 additional U55 two-singleton resource tuples excluded by exact five-block packing. No original closure.
