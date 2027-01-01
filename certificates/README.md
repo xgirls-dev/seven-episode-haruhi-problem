@@ -1848,3 +1848,15 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1435](./C1435-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 66 further exact U56 minimum-rank-56 six-mask resource cases excluded.
 
 - [C1437](./C1437-5901-u56-rank-quint-checkpoint/STATEMENT.md): 109 more exact U56 quintuples, removing 109 minimum-rank-5 resource cases. No original closure.
+
+- [C1438](./C1438-5901-u56-rank-quint-checkpoint/STATEMENT.md): 494 further exact U56 quintuples, removing 494 minimum-rank-15 resource cases.
+
+- [C1439](./C1439-5901-u56-rank-quint-checkpoint/STATEMENT.md): 400 further exact U56 quintuples, removing 400 minimum-rank-5 resource cases.
+
+- [C1440](./C1440-5901-u55-rank-quint-checkpoint/STATEMENT.md): 74 further exact U55 quintuples, removing 82 complete resource cases.
+
+- [C1441](./C1441-5901-u56-rank-quint-checkpoint/STATEMENT.md): 142 further exact U56 quintuples, removing 142 minimum-rank-15 resource cases.
+
+- [C1442](./C1442-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 66 further exact U56 minimum-rank-56 full resource cases excluded.
+
+- [C1443](./C1443-5901-u56-rank-quint-checkpoint/STATEMENT.md): 73 further exact U56 quintuples, removing 73 minimum-rank-15 resource cases. No original closure.
