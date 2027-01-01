@@ -707,3 +707,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1828: [955 further minimum-rank-3 exclusions by geometric mask containment](../certificates/C1828-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 23 complete relations, 51 pinned unpackable resource dependencies. Rank3 has 19,779 remaining; no original closure.
 
 - C1829: [1,719 additional minimum-rank-62 packing exclusions](../certificates/C1829-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 25,554 remain. No original closure; unrestricted range 5,901–5,905.
+
+- C1830: [447 further minimum-rank-62 exclusions by two simultaneous geometric containments](../certificates/C1830-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 65 complete geometric relations and 15 pinned packing dependencies. Rank62 25,107 remain, no original closure.
