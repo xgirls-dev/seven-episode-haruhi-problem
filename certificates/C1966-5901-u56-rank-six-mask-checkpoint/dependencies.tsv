@@ -1,0 +1,5 @@
+certificate	resource_file	manifest_sha256
+C1953-5901-u56-rank-quad-crossrank-checkpoint	excluded.tsv	dbed5612375a1398a4c386b652a1afc6cd9c5b4a9132df4105b264926150781b
+C1954-5901-u56-rank-quint-crossrank-checkpoint	excluded.tsv	7344ae59d28083a843ba666a9fc1b22e3426104301cfd88b19d90862bb899a7f
+C1962-5901-u56-rank-quad-crossrank-checkpoint	excluded.tsv	28eb9b6b5709d1f489fb312464cdf2fcbebb360e635df9b7f802655e0c47eb5b
+C1963-5901-u56-rank-quad-crossrank-checkpoint	excluded.tsv	6eaa80649d1ea0034e72584b52e501973f3c982b1e69f84ffcd0befa948401d4
