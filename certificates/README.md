@@ -1456,3 +1456,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1230](./C1230-5901-u56-a7-mixed-three-four-modes/STATEMENT.md): Twelve mixed multiplicity-three/four A7 outside ranks fully excluded, 118 additional B words by exact B/rank and full B/C packing.
 
 - [C1231](./C1231-5901-u56-a9-next-mixed-three-four-modes/STATEMENT.md): Four further mixed multiplicity-three/four A9 outside ranks (252,290,305,312), independently eliminating all 154 alternate words.
+
+- [C1234](./C1234-5901-u56-low-multiplicity-refinement/STATEMENT.md): Independent exact packing excludes 274 higher-multiplicity cases for otherwise surviving A7/A9 words. These are multiplicity-branch exclusions, not distinct word or original anchor closures.
