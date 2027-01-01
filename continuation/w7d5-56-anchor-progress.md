@@ -57,3 +57,5 @@
 - 2027-01-01 UTC: C1244 closes three further original minimum-anchor keys by independent exact paired replay. Direct coverage 1,091/1,548; distinct combined coverage 1,100/1,548, frontier 448. Overall range 5,901–5,905.
 
 - 2027-01-01 UTC: C1243 excludes 76 distinct A9 alternate words in ranks 198,216,236,238. A9 now 6,073 alternate words; original frontier 448.
+
+- 2027-01-01 UTC: C1246 closes fifteen further original minimum-anchor keys by independent exact paired replay. Direct coverage 1,106/1,548; distinct combined coverage 1,115/1,548, frontier 433. Overall range 5,901–5,905.

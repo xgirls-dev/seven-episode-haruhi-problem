@@ -73,3 +73,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1244](../certificates/C1244-5901-u56-minimum-anchor-subset/STATEMENT.md) independently excludes three further original keys; combined canonical frontier 448.
 
 [C1243](../certificates/C1243-5901-u56-a9-four-further-mixed-three-four/STATEMENT.md) closes four A9 mixed-three/four outside ranks, 76 distinct words; A9 remains 6,073 alternate words. No original closure.
+
+[C1246](../certificates/C1246-5901-u56-minimum-anchor-subset/STATEMENT.md) independently excludes fifteen further original keys; combined canonical frontier 433.
