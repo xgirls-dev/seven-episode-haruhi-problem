@@ -1,0 +1,16 @@
+batch	r0	r1	r2	r3	r4	mask_tests	nodes	status
+u56-cross-quint-prefixfilter73906	7	9	9	34	90	1102814	2543	excluded
+u56-cross-quint-prefixfilter73906	7	9	9	39	238	52504	59	excluded
+u56-cross-quint-prefixfilter73906	7	9	9	65	330	3129810	2395	excluded
+u56-cross-quint-prefixfilter73906	7	9	9	85	256	44208	61	excluded
+u56-cross-quint-prefixfilter73906	7	9	9	119	175	276568	461	excluded
+u56-cross-quint-prefixfilter73906	7	9	11	81	256	0	0	excluded
+u56-cross-quint-prefixfilter73906	7	9	11	116	174	22958	45	excluded
+u56-cross-quint-prefixfilter73906	7	9	28	81	119	52723	7	excluded
+u56-cross-quint-prefixfilter73906	7	9	28	83	116	27928	3	excluded
+u56-cross-quint-prefixfilter73906	7	9	31	43	257	688	1	excluded
+u56-cross-quint-prefixfilter73906	7	9	39	75	112	7956	1	excluded
+u56-cross-quint-prefixfilter73906	7	31	31	34	115	624052	73	excluded
+u56-cross-quint-prefixfilter73906	7	31	31	39	110	66176	1	excluded
+u56-cross-quint-prefixfilter73906	7	31	31	40	109	75200	1	excluded
+u56-cross-quint-prefixfilter73906	9	9	9	9	221	9300902	13643	excluded

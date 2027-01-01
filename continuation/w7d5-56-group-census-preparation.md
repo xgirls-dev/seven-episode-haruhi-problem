@@ -912,3 +912,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1951](../certificates/C1951-5901-u56-rank-quad-crossrank-checkpoint): 441 more exact four-block incompatibilities. Independent multiplicity-posting coverage removes 12,104 remaining six-block resources: ranks 18 (683), 31 (8), 2 (700), 1 (1,454), 7 (2,258), and 9 (7,001). No original hypothesis closure.
 
 - [C1952](../certificates/C1952-5901-u56-rank-quint-crossrank-checkpoint): 85 new five-block incompatibilities, removing 50 currently remaining rank-2 resource multisets after earlier four-block filters; no other active rank changes. No original hypothesis closure.
+
+- [C1953](../certificates/C1953-5901-u56-rank-quad-crossrank-checkpoint): 353 further four-block incompatibilities removing 5,558 remaining six-block resources (18: 729; 31: 21; 2: 467; 1: 954; 7: 1,278; 9: 2,109). [C1954](../certificates/C1954-5901-u56-rank-quint-crossrank-checkpoint): 15 more five-block incompatibilities removing eight residual rank-2 resources. No original hypothesis closure.
