@@ -1,0 +1,5 @@
+r0	r1	r2	r3	r4	r5	replacements	certificate	resource_file	incompatible
+3	9	31	103	215	232	215:420	C1910-5901-u56-rank-six-mask-checkpoint	excluded.tsv	3,9,31,103,232,420
+3	31	60	64	138	499	138:232	C1910-5901-u56-rank-six-mask-checkpoint	excluded.tsv	3,31,60,64,232,499
+3	31	60	64	157	308	157:271	C1910-5901-u56-rank-six-mask-checkpoint	excluded.tsv	3,31,60,64,271,308
+3	31	60	64	157	358	157:271	C1910-5901-u56-rank-six-mask-checkpoint	excluded.tsv	3,31,60,64,271,358
