@@ -1320,3 +1320,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1156](./C1156-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Three independently matched exact whole-root vectors close the final rank-one B55 parent alternatives.
 
 - [C1157](./C1157-5901-u55-ranks7-8-dual-b99/STATEMENT.md): A7–8 required B99 excluded by 1,682-word dual census and 10,092 independently matched third-anchor hypotheses.
+
+- [C1158](./C1158-5901-u55-ranks7-8-dual-b51/STATEMENT.md): A7–8 required B51 excluded by 736-word dual census and 4,416 independently matched third-anchor hypotheses, including 16 uncapped retries.
