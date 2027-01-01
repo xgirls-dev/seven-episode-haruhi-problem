@@ -1736,3 +1736,9 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1375](./C1375-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 218 further independent exact U56 six-mask resource exclusions. No original closure.
 
 - [C1376](./C1376-5901-u56-rank-quint-checkpoint/STATEMENT.md): 32 additional independent exact U56 quintuple incompatibilities; 36 further resource multisets excluded (32 at minimum rank 56). No original closure.
+
+- [C1377](./C1377-5901-u55-rank-quint-checkpoint/STATEMENT.md): 215 additional independently checked U55 quintuple incompatibilities; 559 further complete resource multisets excluded. No original closure.
+
+- [C1378](./C1378-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 206 further independent exact U56 six-mask resource exclusions. No original closure.
+
+- [C1379](./C1379-5901-u56-rank-quint-checkpoint/STATEMENT.md): 29 additional independent exact U56 quintuple incompatibilities; 33 further resource multisets excluded (29 at minimum rank 56). No original closure.
