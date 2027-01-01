@@ -55,3 +55,5 @@
 - 2027-01-01 UTC: C1242 excludes 44 further distinct A7 alternate words after independent complete singleton, pair and residual triple tests at all feasible multiplicities. A7 now 495 alternate words. Original frontier remains 451.
 
 - 2027-01-01 UTC: C1244 closes three further original minimum-anchor keys by independent exact paired replay. Direct coverage 1,091/1,548; distinct combined coverage 1,100/1,548, frontier 448. Overall range 5,901–5,905.
+
+- 2027-01-01 UTC: C1243 excludes 76 distinct A9 alternate words in ranks 198,216,236,238. A9 now 6,073 alternate words; original frontier 448.
