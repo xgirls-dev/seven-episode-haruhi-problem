@@ -1556,3 +1556,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1279](./C1279-5901-u56-a9-mixed-247-263-292/STATEMENT.md): Three more A9 mixed-three/four outside modes at U56, 72 distinct surviving alternate words excluded. No original closure.
 
 - [C1271](./C1271-5901-u56-a7-ranks61-104-complete/STATEMENT.md): Nine distinct A7 alternate words excluded across mixed-one/two modes 61 and 104 at U56. No original closure.
+
+- [C1289](./C1289-5901-u55-one-singleton-middle-100/STATEMENT.md): 100 further U55 one-singleton resource tuples excluded by exact five-block packing. No original closure.
