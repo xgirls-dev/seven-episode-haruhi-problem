@@ -1416,3 +1416,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1209](./C1209-5901-u55-rank1-explicit-oracle-replay/STATEMENT.md): Supplemental replay of C1205's 1,343 historical direct vectors with the explicit top-down zero-profile resource assertion enabled; all independently reproduced exactly. C1205 scope unchanged.
 
 - [C1211](./C1211-5901-u56-minimum-anchor-subset/STATEMENT.md): 250 additional independently matched exact U56 hypotheses, sixteen prior controls independently reproduced without duplicate credit. Total paired exact coverage 371/1,548.
+
+- [C1212](./C1212-5901-u56-minimum-anchor-subset/STATEMENT.md): 134 further independently matched exact U56 hypotheses with the explicit top-down ordinary-resource assertion enabled. Sixteen prior controls matched without duplicate credit. Total paired exact coverage 505/1,548.
