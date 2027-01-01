@@ -1396,3 +1396,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1176](./C1176-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required B65 excluded by all 24 independently matched exact grouped-parent vectors, with 3,933 literal representatives per implementation and gap-free adaptive second-block interval evidence for the stubborn shards.
 
 - [C1195](./C1195-5901-u55-ranks7-8-b17-combined-dual/STATEMENT.md): Complete A7–8 required B17 excluded by a disjoint union of 15,240 independently matched exact direct vectors and 114 manifest-pinned nested triple exclusions, all 15,354 normalized hypotheses covered. Includes independently audited recovered first-target partitions.
+
+- [C1196](./C1196-5901-u55-rank1-b7-triple-c13/STATEMENT.md): Rank-one B7 third-profile rank 13 excluded by all 156 independently matched exact hypotheses (26 fourth-anchor words).
+
+- [C1197](./C1197-5901-u55-rank1-b7-triple-c8/STATEMENT.md): Rank-one B7 third-profile rank 8 excluded by all 8,892 independently matched exact hypotheses (1,482 fourth-anchor words).
