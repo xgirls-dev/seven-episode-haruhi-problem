@@ -2570,3 +2570,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1830: [447 further minimum-rank-62 exclusions by two simultaneous geometric containments](../certificates/C1830-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 65 complete geometric relations and 15 pinned packing dependencies. Rank62 25,107 remain, no original closure.
 
 - C1831: [2,646 minimum-rank-3 exclusions by two simultaneous geometric containments](../certificates/C1831-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 275 complete geometric relations and 40 pinned packing dependencies. Rank3 17,133 remain. No original closure; unrestricted interval 5,901–5,905.
+
+- C1832: [1,263 minimum-rank-62 exclusions by expanded geometric mask containment](../certificates/C1832-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 52 complete geometric relations and 21 pinned packing dependencies. Rank62 has 23,844 residual resources, no original closure.

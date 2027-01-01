@@ -1,0 +1,9 @@
+# C1832: 1263 U56 exact rank-62 resource exclusions by geometric mask containment
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+A required rank r may contain a geometrically placed mask of rank s even when their expanded move words are not contiguous substrings. For every word of the complete r bank, the witness supplies an s-bank word and a symbol relabeling (a permutation of the seven labels). The verifier independently traces the literal rotation-class sets from the identity permutation, relabels the s mask by that permutation, and checks exact containment in the r mask. All permitted label permutations commute with the deterministic position moves and preserve rotation equivalence, so the containment holds under every placement of r.
+
+If a disjoint packing existed, replace the chosen r block by its contained s block. Disjointness persists, including multiplicities. If the resulting multiset contains a previously certified incompatible unordered resource subset, the original packing is impossible. The replacement does not need to satisfy the original resource equations; the dependency is an exact unordered packing exclusion, not a directed-seam filter.
+
+For all 1263 listed distinct minimum-rank-62 resource multisets, the verifier independently recounts all 18,150,641 bank words and reconstructs the complete selected ranks. It checks every independent relabeled mask witness for all words of each used r rank, checks the multiset inclusion of the dependency, and pins each of the 21 exact unordered packing dependency files and their manifests. There are 52 distinct complete-rank geometric containment relations. No timed-out case receives credit; the result is scoped to these resources, not an original-anchor or unrestricted-bound closure. The optional dependency replay reruns the underlying geometry verifiers.
