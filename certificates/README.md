@@ -1570,3 +1570,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1288](./C1288-5901-u55-a78-two-singleton-middle-200/STATEMENT.md): 200 further U55 two-singleton resource tuples excluded by exact five-block packing. No original closure.
 
 - [C1287](./C1287-5901-u56-a9-seven-mixed-one-two/STATEMENT.md): Seven A9 mixed-one/two outside modes, excluding 30 distinct alternate words at U56. No original closure.
+
+- [C1291 — U55 two-singleton middle-cost rank tuples](C1291-5901-u55-a78-two-singleton-middle-next-200/STATEMENT.md): 200 resource-feasible tuples independently excluded (809 exact word/rank cases); partial coverage only.
+
+- [C1294 — U55 368 rank-pair incompatibilities](C1294-5901-u55-rank-pair-368/STATEMENT.md): every word pair and all 5,040 relative placements independently checked; 368 additional pairs cannot coexist. Partial coverage only.

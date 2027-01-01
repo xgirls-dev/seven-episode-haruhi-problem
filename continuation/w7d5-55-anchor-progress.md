@@ -544,3 +544,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1290](../certificates/C1290-5901-u55-one-singleton-further-middle-100/STATEMENT.md) independently excludes 100 further one-singleton resource tuples across B53/B55 (306 exact word/rank checks). No original or entire-mode closure.
 
 - 2027-01-01 UTC: [C1288](../certificates/C1288-5901-u55-a78-two-singleton-middle-200/STATEMENT.md) independently excludes 200 further two-singleton resource tuples across B53/B55 (777 exact word/rank checks). No original or entire-mode closure.
+
+- 2027-01-01 UTC: C1294 independently excludes 368 further profile-rank pairs. Against the previous 93,220 resource rank-tuple complement, this excludes 1,098 distinct tuples (924 anchored at B53, 174 at B55); C1291 then excludes 110 further distinct tuples of its 200 scoped cases after overlap. The resulting complement is 92,012 tuples (SHA-256 `bfad0537ef3ee0e18c62be816a89092672cd99cfdca758764b38f94c44f0ca34`). Original U55 remains 1,134/1,146 and required A7–8 modes 853/855; no global lower-bound change.
