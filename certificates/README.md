@@ -1392,3 +1392,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1193](./C1193-5901-u55-ranks7-8-b17-triple-c65/STATEMENT.md): A7–8 required B17 third-profile rank 65 excluded by a 2,249-word triple-interval fourth-anchor census and all 13,494 independently matched exact hypotheses.
 
 - [C1194](./C1194-5901-u55-rank1-b7-triple-c65/STATEMENT.md): Rank-one B7 third-profile rank 65 excluded by a 743-word triple-interval fourth-anchor census and all 4,458 independently matched exact hypotheses.
+
+- [C1176](./C1176-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): A7–8 required B65 excluded by all 24 independently matched exact grouped-parent vectors, with 3,933 literal representatives per implementation and gap-free adaptive second-block interval evidence for the stubborn shards.
