@@ -699,3 +699,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1824: [the final 42 minimum-rank-60 packing exclusions](../certificates/C1824-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); all 66,585 scoped resources are now covered, pending original-anchor coverage audit.
 
 - 2027-01-01 UTC: [C1825](../certificates/C1825-5901-u56-minimum-rank60-complete/STATEMENT.md) closes least profile rank 60. All 66,585 resource multisets are excluded by pinned dependencies and independently reconstructed exact coverage. All eighteen original pattern-position hypotheses for roots 58, 94 and 151 were present in the prior frontier and are excluded. Direct coverage remains 1,185, group coverage 294, overlap three; distinct union **1,476/1,548**, frontier 72. The unrestricted range remains 5,901–5,905.
+
+- C1826: [2,050 additional minimum-rank-62 packing exclusions](../certificates/C1826-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 27,542 resources remain. U56 original coverage is unchanged at 1,476/1,548; unrestricted range 5,901–5,905.
