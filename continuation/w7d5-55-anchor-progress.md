@@ -624,3 +624,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1392](../certificates/C1392-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 52 rank quintuples, removing 58 further resource multisets. The resource frontier contains 34,183 multisets (SHA-256 `a358e9317d9703fb95f706aeddff26003c290163943f96414e41e068f6ca15a6`). No original closure.
 
 - 2027-01-01 UTC: [C1395](../certificates/C1395-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 184 rank quintuples, removing 345 further resource multisets. The resource frontier contains 33,838 multisets (SHA-256 `011b4ff4fa235905c901b32dab272ad8c260ca31b6662d73387230a44b540f57`). No original closure.
+
+- 2027-01-01 UTC: [C1398](../certificates/C1398-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 108 rank quintuples, removing 210 further resource multisets. The resource frontier contains 33,628 multisets (SHA-256 `563b11318ecc0fd051137ff8c31cdd5965644a06d7ed2cfe1f35074b7adcc9fc`). No original closure.
