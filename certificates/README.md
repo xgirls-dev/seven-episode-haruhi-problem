@@ -1490,3 +1490,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1247](./C1247-5901-u56-a7-mixed-two-three-triple/STATEMENT.md): 71 additional distinct A7 mixed-two/three/four alternate words excluded by complete paired singleton, pair and triple packing.
 
 - [C1248](./C1248-5901-u56-a7-mixed-two-full-packing/STATEMENT.md): Final 15 selected A7 mixed-mode alternate words excluded by complete independent four-outside/two-singleton packing, complementing C1247.
+
+- [C1249](./C1249-5901-u56-minimum-anchor-subset/STATEMENT.md): Sixteen further original paired U56 minimum-anchor hypotheses excluded (last unresolved keys at ranks 17,21,34,37); combined distinct coverage 1,131/1,548.
