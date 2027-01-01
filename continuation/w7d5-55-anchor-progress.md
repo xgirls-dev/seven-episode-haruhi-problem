@@ -664,3 +664,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1537](../certificates/C1537-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 96 further rank quintuples, removing 115 full resource cases and leaving 32,254 (SHA-256 `cf52141c19fbba4888de44e922685e112c4b98da21cec3621304bf913225badb`). No original closure.
 
 - 2027-01-01 UTC: [C1545](../certificates/C1545-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 59 further rank quintuples, removing 68 full resource cases and leaving 32,186 (SHA-256 `572814a9d7fdc282c8ec5de4881b8a67bc60e13fdf041c30bc7587e87cdb6bb3`). No original closure.
+
+- 2027-01-01 UTC: [C1551](../certificates/C1551-5901-u55-rank-quint-checkpoint/STATEMENT.md) independently excludes 45 further rank quintuples, removing 45 full resource cases and leaving 32,141 (SHA-256 `ba2bafa3563faf5f7a15ebcc838409a228b05e3ffb34eb00a5a95d5564d3ae1a`). No original closure.

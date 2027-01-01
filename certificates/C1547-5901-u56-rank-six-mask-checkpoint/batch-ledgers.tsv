@@ -1,0 +1,12 @@
+batch	r0	r1	r2	r3	r4	r5	mask_tests	nodes	status
+u56-min20-largeanchor-next12-replay1-sub1	20	31	31	60	117	186	584	2	excluded
+u56-min20-largeanchor-next12-replay1-sub1	20	31	31	60	119	185	292	2	excluded
+u56-min20-largeanchor-next12-replay1-sub1	20	31	31	60	127	160	9235500	41774	excluded
+u56-min20-largeanchor-next12-replay7-sub1	20	31	60	72	112	119	6595468	27660	excluded
+u56-min20-largeanchor-next12-replay7-sub1	20	31	60	72	117	158	2480	2	excluded
+u56-min20-largeanchor-next12-replay7-sub1	20	31	60	72	129	160	6846248	29204	excluded
+u56-min20-largeanchor-next12-split1-sub1	20	31	62	70	78	112	3476	2	excluded
+u56-min20-largeanchor-next12-split1-sub1	20	31	62	70	119	128	632	2	excluded
+u56-min20-largeanchor-next12-split1-sub1	20	31	62	70	139	139	87392	60	excluded
+u56-min20-largeanchor-next12-split1-sub1	20	31	62	72	127	160	7436501	31642	excluded
+u56-min20-largeanchor-next12-split1-sub1	20	31	62	78	102	158	3476	2	excluded
