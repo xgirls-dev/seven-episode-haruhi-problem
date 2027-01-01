@@ -1632,3 +1632,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1322](./C1322-5901-u56-min102-full-packing-hard21/STATEMENT.md): 21 formerly capped U56 minimum-rank-102 resource multisets independently exclude all six-mask packings. No original closure.
 
 - [C1326](./C1326-5901-u56-rank-quad-19/STATEMENT.md): 19 further U56 rank quadruples independently proved incompatible, excluding 156 distinct resource multisets. No original closure.
+
+- [C1325 — complete minimum-profile rank 102 exclusion at U56](./C1325-5901-u56-minimum-rank102-complete/STATEMENT.md): All 1,739 exact resource multisets are excluded by pinned dependencies and the eleven recorded independently matched geometric batches covering the remaining 877 multisets. Independent bank recount, ascending resource enumeration, descending resource count, and original frontier audit pass. All 30 original rank-102 hypotheses are excluded; distinct original U56 coverage is 1,224/1,548. Full verifier replays both constructions; audit-recorded mode checks the evidence without rerunning geometry. No global lower-bound closure.
