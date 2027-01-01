@@ -841,3 +841,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1899](../certificates/C1899-5901-u56-rank-six-mask-checkpoint): 44 more rank-3 resource multisets excluded by paired exact searches; 328 remain. Scoped checkpoint, not an original anchor closure.
 
 - [C1900](../certificates/C1900-5901-u56-rank-six-mask-checkpoint): 8 more rank-62 resource multisets excluded by paired all-rank adaptive searches; 77 remain. Scoped checkpoint, not an original anchor closure.
+
+- [C1901](../certificates/C1901-5901-u56-rank-six-mask-checkpoint): 28 more rank-62 resource multisets excluded by paired all-rank adaptive searches; 49 remain. Scoped checkpoint, not an original anchor closure.
