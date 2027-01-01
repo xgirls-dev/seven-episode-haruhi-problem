@@ -1574,3 +1574,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1291 — U55 two-singleton middle-cost rank tuples](C1291-5901-u55-a78-two-singleton-middle-next-200/STATEMENT.md): 200 resource-feasible tuples independently excluded (809 exact word/rank cases); partial coverage only.
 
 - [C1294 — U55 368 rank-pair incompatibilities](C1294-5901-u55-rank-pair-368/STATEMENT.md): every word pair and all 5,040 relative placements independently checked; 368 additional pairs cannot coexist. Partial coverage only.
+
+- [C1295](./C1295-5901-u55-rank-pair-117/STATEMENT.md): 117 additional U55 profile-rank incompatibilities exhaustively checked with two traversals. Reusable partial resource filter; no original closure.
