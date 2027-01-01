@@ -1610,3 +1610,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1308](./C1308-5901-u55-rank-triple-224/STATEMENT.md): 224 additional incompatible rank triples, independently verified. No original closure.
 
 - [C1312](./C1312-5901-u55-rank-quad-97/STATEMENT.md): 97 additional incompatible rank quadruples, independently verified. No original closure.
+
+- [C1310](./C1310-5901-u56-min102-full-packing-100/STATEMENT.md): 100 further U56 minimum-rank-102 resource multisets independently fail six-mask packing. No original closure.
