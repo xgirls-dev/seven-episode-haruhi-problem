@@ -512,3 +512,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: C1200 excludes the complete A7–8 required B28 band with all 12 independently matched exact grouped-parent vectors. Each implementation independently audited all 1,869 literal first-target representatives; 161 fast and 164 oracle gap-free exact intervals recover 53/49 stubborn representatives respectively. A7–8 required modes 852/855 excluded, three remain (53,55,63). Original U55 remains 1,134/1,146; unrestricted range 5,901–5,905.
 
 - 2027-01-01 UTC: C1250 completes the independent replay of all 927 historical direct U55 hypotheses, with byte-identical depth vectors and zero terminals. Original coverage is unchanged at 1,134/1,146; only 12 rank-7/8 hypotheses remain, equivalent to three required modes. Overall range 5,901–5,905.
+
+- 2027-01-01 UTC: C1253 independently excludes 22 high-multiplicity rank tuples among B53/B55/B63, covering 71 B-word/rank cases (all selected with four singleton blocks and at most 200 B/C word assignments). The three whole required modes and twelve original keys remain open. Original coverage unchanged at 1,134/1,146.
