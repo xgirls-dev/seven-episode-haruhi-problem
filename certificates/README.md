@@ -2002,3 +2002,13 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1514](./C1514-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 400 further exact U56 minimum-rank-20 full resource exclusions using the larger identity anchor.
 
 - [C1515](./C1515-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 further exact U56 quintuples removing 100 minimum-rank-14 resource cases.
+
+- [C1516](./C1516-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 200 further exact U56 minimum-rank-20 resource exclusions.
+
+- [C1517](./C1517-5901-u56-rank-quint-checkpoint/STATEMENT.md): 300 further exact U56 quintuples removing 300 minimum-rank-14 cases.
+
+- [C1518](./C1518-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 400 further exact U56 minimum-rank-20 resource exclusions.
+
+- [C1519](./C1519-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 further exact U56 quintuples removing 100 minimum-rank-14 cases.
+
+- [C1520](./C1520-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 further exact U56 quintuples removing 100 minimum-rank-14 cases.
