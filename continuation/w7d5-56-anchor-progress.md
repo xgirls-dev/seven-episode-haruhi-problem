@@ -37,3 +37,5 @@
 - 2027-01-01 UTC: C1231 closes four additional mixed-three/four A9 outside ranks. The remaining A9 alternative-word count is 6,317. Original U56 frontier remains 454; overall range 5,901–5,905.
 
 - 2027-01-01 UTC: C1234 excludes 36 higher singleton multiplicity cases at A7 and 238 at A9. These refine viable multiplicities of individual words, without changing the distinct alternate-word or original frontier counts.
+
+- 2027-01-01 UTC: C1232 closes all remaining mixed-three/four A7 outside ranks (333 words); C1235 closes two additional modes (four words). The A7 alternate count is now 650; the original frontier remains 454, with overall range 5,901–5,905.
