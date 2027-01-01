@@ -1502,3 +1502,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1251](./C1251-5901-u56-a7-ranks172-232-complete/STATEMENT.md): 33 distinct A7 alternate words excluded in ranks 172 and 232 by complete paired singleton, pair and triple packing.
 
 - [C1255](./C1255-5901-u55-a78-high-multiplicity-mid/STATEMENT.md): 10 further four-singleton resource rank tuples excluded within U55's three residual A7/A8 required modes, using exhaustive independent mixed packing.
+
+- [C1257](./C1257-5901-u55-a78-high-multiplicity-large/STATEMENT.md): Eight further four-singleton resource rank tuples excluded in U55's three residual A7/A8 modes (26 B-word/rank cases).
