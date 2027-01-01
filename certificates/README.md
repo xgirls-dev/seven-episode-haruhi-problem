@@ -2260,3 +2260,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1643](./C1643-5901-u56-rank-quint-checkpoint/STATEMENT.md): 615 exact U56 quintuples removing 562 minimum-rank-4 resource cases.
 
 - **C1644–C1645 (2027-01-01):** paired exact packing checks exclude 124 quadruples and 1,214 quintuples. In minimum-rank-4 U56, these remove 134 and 1,143 remaining six-block resource multisets respectively, leaving 5,704 of the exact 22,090 census (SHA-256 `c34a40ad08dde389c1f1cdb2bd2001a09f6b26ac54a9d8f1c99d4c434eae18fd`). No original anchor closure; U56 remains 1,344/1,548 covered and the global interval remains 5,901–5,905.
+
+- **C1646–C1647 (2027-01-01):** 349 quadruple and 906 quintuple incompatibilities independently checked, removing 301 and 838 minimum-rank-4 six-block choices. Exact rank-4 residual 4,565 of 22,090 (SHA-256 `9c4c017d3c803c7ade0d9ad3939719c9be1eb926ce94251921b2fe0c7e465964`). No original anchor closure; U56 remains 1,344/1,548 covered; global interval 5,901–5,905.
