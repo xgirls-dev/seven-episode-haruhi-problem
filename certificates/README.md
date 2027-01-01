@@ -1298,3 +1298,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1145](./C1145-5901-u55-ranks7-8-dual-b12/STATEMENT.md): A7–8 required B12 excluded via 603-word dual-interval census and all 3,618 independently matched third-anchor vectors, including 24 uncapped retries.
 
 - [C1146](./C1146-5901-u55-dual-rank1-17-17/STATEMENT.md): Rank-one B17 excluded via 225-word dual census and 1,350 independently matched third-anchor hypotheses, including 24 uncapped retries; 12 parent alternatives closed.
+
+- [C1147](./C1147-5901-u55-rank1-selected-parent-anchors/STATEMENT.md): Four matched exact rank-one parent vectors, completing B28 and closing one B55 alternative; resource-checked bounded oracle.
