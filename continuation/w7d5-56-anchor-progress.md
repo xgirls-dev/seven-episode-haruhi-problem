@@ -119,3 +119,5 @@
 - 2027-01-01 UTC: C1302 independently excludes the last six A9 mixed-one/two alternate words in ranks 17,22,25. A9 now 1,089 alternate words; original frontier remains 354.
 
 - 2027-01-01 UTC: C1300 independently excludes 58 A9 mixed-three/four alternate words at ranks 245 and 277. A9 now 1,031 alternate words; original frontier remains 354.
+
+- 2027-01-01 UTC: [C1305](../certificates/C1305-5901-u56-rank-pair-triple-filters/STATEMENT.md) independently reconstructs all 99,995 resource multisets of six minimum ranks 30,56,59,64,70,102. Complete incompatible rank-pair and rank-triple tests eliminate 9,897 distinct multisets; 90,098 remain (SHA-256 `2d901f48fd6d25aa6a554f912d7ec75b68a07781313c1b8ac69aeb1c8bfe630d`). This is partial resource coverage only; no original minimum-anchor or lower-bound closure.

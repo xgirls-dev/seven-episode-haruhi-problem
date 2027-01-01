@@ -135,3 +135,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1302](../certificates/C1302-5901-u56-a9-final-mixed-one-two/STATEMENT.md) excludes the last six A9 mixed-one/two alternate words in ranks 17,22,25. A9 now 1,089. No original closure.
 
 [C1300](../certificates/C1300-5901-u56-a9-mixed-245-277/STATEMENT.md) excludes 58 distinct A9 mixed-three/four alternate words at ranks 245 and 277. A9 now 1,031. No original closure.
+
+[C1305](../certificates/C1305-5901-u56-rank-pair-triple-filters/STATEMENT.md) reconstructs 99,995 resource multisets of minimum ranks 30,56,59,64,70,102 independently, and excludes 9,897 distinct multisets by incompatible rank pairs/triples. This is a separate resource filter, not an original or alternate-word closure.
