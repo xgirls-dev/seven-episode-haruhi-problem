@@ -2384,3 +2384,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1738](./C1738-5901-u56-minimum-rank59-complete/STATEMENT.md): Complete minimum-rank-59 resource exclusion; 20,637 resource cases and 18 original hypotheses. No unrestricted bound change.
 
 - **C1739 (2027-01-01):** A further 1,515 independently matched exact early-domain six-mask exclusions leave 21,434 minimum-rank-30 resource cases (SHA-256 `8923f70ec119b8717d71734bdabf195fda4417f9928a2df06f50af7e143052c5`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
+
+- **C1740 (2027-01-01):** A further 1,257 independently matched exact six-mask exclusions leave 20,177 minimum-rank-30 resource cases (SHA-256 `634fdeb55a7dd2678d6ff7c0844eb9699869ec37e013bf0e85d1129ad1a38c94`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
