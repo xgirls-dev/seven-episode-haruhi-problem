@@ -2536,3 +2536,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1813: [778 additional exact rank-60 resource exclusions](../certificates/C1813-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 64,924/66,585 covered, 1,661 remain. No original-anchor closure; unrestricted range 5,901–5,905.
 
 - C1814: [1,521 additional minimum-rank-62 resource exclusions by the expanded complete-rank subword containment census](../certificates/C1814-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 32 complete relations and five pinned dependencies. Rank62 has 30,547 residual resources, no original closure.
+
+- C1815: [122 minimum-rank-62 exclusions by disjoint subword splitting](../certificates/C1815-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); two disjoint contained blocks replace a required block, using independent rotation-class traces and six pinned unordered dependencies. Rank62 remaining 30,425; no original closure.
