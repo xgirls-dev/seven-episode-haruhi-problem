@@ -1668,3 +1668,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1341](./C1341-5901-u56-rank56-quint-checkpoint/STATEMENT.md): 532 independently excluded U56 rank quintuples, removing 1,391 additional exact resource multisets at minimum rank 56.
 
 - [C1342](./C1342-5901-u55-rank-quint-checkpoint/STATEMENT.md): 338 independently excluded U55 rank quintuples, removing 1,120 additional complete resource multisets. Neither closes an original anchor.
+
+- [C1343](./C1343-5901-u56-rank-quint-checkpoint/STATEMENT.md): 957 new independently excluded U56 rank quintuples, removing 2,542 distinct additional resource multisets at minimum rank 56.
+
+- [C1344](./C1344-5901-u55-rank-quint-checkpoint/STATEMENT.md): 579 new independently excluded U55 quintuples, removing 2,017 further resource multisets. No original closure.

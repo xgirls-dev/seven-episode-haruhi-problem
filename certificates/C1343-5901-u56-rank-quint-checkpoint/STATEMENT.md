@@ -1,0 +1,5 @@
+# C1343: 957 further U56 exact quintuple incompatibilities
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+For the pinned ordinary U56 bank, independently construct all disjoint rotation-class mask placements for each specified nondecreasing quintuple, fixing a smallest-count profile word at identity. Interchangeable unanchored slots of the same rank may be restricted to increasing distinct masks without excluding a valid unordered packing. The normalized and literal traversals independently match all 1858 recorded original-prefix rows. Only exact excluded rows are credited; possible or capped results receive no proof credit. The listed 957 new exact incompatible quintuples are distinct from the previous checkpoint. Any six-block resource multiset containing one of them is impossible. The verifier independently recounts the complete bank and selected word sets, checks recorded scopes and input hashes, and by default replays both original geometry searches; audit-recorded mode checks the earlier independently performed exact evidence without repeating geometry. Partial resource exclusion, not an original-anchor or required-mode closure.
