@@ -876,3 +876,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1926](../certificates/C1926-5901-u56-rank-six-mask-checkpoint) and [C1927](../certificates/C1927-5901-u56-rank-six-mask-checkpoint): eight final rank-3 resources independently excluded by paired strong-anchor search. Resource residual is empty; original hypothesis closure requires the complete coverage audit.
 
 - [C1928](../certificates/C1928-5901-u56-minimum-rank3-complete/STATEMENT.md) closes least profile rank 3: all 62,430 resource multisets independently covered by pinned exact dependencies, excluding all six original pattern-position hypotheses for root 40. Direct coverage 1,185; group coverage 318; three overlaps; distinct union **1,500/1,548**, frontier 48. The unrestricted range remains 5,901–5,905.
+
+- [C1929](../certificates/C1929-5901-u56-rank-six-mask-checkpoint): 1,559 more paired exact rank-18 resource exclusions; 43,966 remain. No original hypothesis closure.
