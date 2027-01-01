@@ -239,3 +239,7 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1407](../certificates/C1407-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 85 rank-56 full six-mask resource cases, leaving 1,308. No original closure.
 
 [C1410](../certificates/C1410-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) excludes another 89 complete rank-16 resource cases, leaving 514; [C1411](../certificates/C1411-5901-u56-rank-quint-checkpoint/STATEMENT.md) excludes 174 additional quintuples, removing 143 further cases. Independent census and overlap audit now cover 424 of 795 original resource multisets, leaving 371 (SHA-256 `69e6054fbdaf92b3e87fa0ad07d6ee9b66539487a7c741ac8e0c611c53affb9d`). No original-anchor or lower-bound closure.
+
+[C1412](../certificates/C1412-5901-u56-rank-quint-checkpoint/STATEMENT.md) independently excludes another 186 rank quintuples, removing 113 additional minimum-rank-16 resource cases. The residual is 258 of 795 (SHA-256 `ae1808098d5004c3d6757a17ee303ef4ddd2b3c2dda73b8413531c0a4f9c5d70`). These new quintuples do not remove any further cases from the separate four-rank frontier.
+
+[C1414](../certificates/C1414-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 104 rank-56 full six-mask resource cases, leaving 1,204. No original closure.
