@@ -243,3 +243,5 @@
 - 2027-01-01 UTC: [C1420](../certificates/C1420-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes 136 further minimum-rank-56 full resource cases. The residual at that rank is 1,068; across four scoped ranks 67,719 remain (SHA-256 `cef720bf6f52b5e3cd2f7088adb1521e386194009cd48182c84d7239b781c029`).
 
 - 2027-01-01 UTC: [C1421](../certificates/C1421-5901-u56-rank-quint-checkpoint/STATEMENT.md) independently excludes 3 rank quintuples, removing 4 further resource cases (3 at minimum rank 56). The residual is 1,065 at that rank and 67,715 across four scoped ranks (SHA-256 `0597a22208b2008d4fda0c836565256001de50a6e2485da14df8829fe1f5fdd0`). No original closure.
+
+- 2027-01-01 UTC: [C1428](../certificates/C1428-5901-u56-minimum-rank16-complete/STATEMENT.md) closes least profile rank 16. The independently reconstructed resource census contains 795 multisets, all excluded by pinned dependencies; all twelve prior open original pattern-position hypotheses for roots 5 and 26 are excluded. Direct coverage remains 1,185, group coverage 78, overlap three, distinct union **1,260/1,548**, frontier 288. The unrestricted range remains 5,901–5,905.
