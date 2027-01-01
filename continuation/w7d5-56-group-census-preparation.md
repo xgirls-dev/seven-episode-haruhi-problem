@@ -705,3 +705,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1827: [269 further minimum-rank-62 exclusions by complete geometric mask containment](../certificates/C1827-5901-u56-rank-six-mask-checkpoint/STATEMENT.md). An independent literal class-trace verifier checks the relabeled contained masks for every word of each required rank, without requiring contiguous move substrings. Ten relations, 20 pinned packing dependencies; 27,273 rank-62 resources remain. No original closure.
 
 - C1828: [955 further minimum-rank-3 exclusions by geometric mask containment](../certificates/C1828-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 23 complete relations, 51 pinned unpackable resource dependencies. Rank3 has 19,779 remaining; no original closure.
+
+- C1829: [1,719 additional minimum-rank-62 packing exclusions](../certificates/C1829-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 25,554 remain. No original closure; unrestricted range 5,901–5,905.
