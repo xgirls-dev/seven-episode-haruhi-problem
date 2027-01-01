@@ -1448,3 +1448,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1227](./C1227-5901-u56-a9-mixed-three-four-modes/STATEMENT.md): Four mixed multiplicity-three/four A9 outside-rank modes, all 108 B words excluded by independently matched necessary full-mask packing.
 
 - [C1228](./C1228-5901-u56-high-minimum-rank-resource-modes/STATEMENT.md): Exact complementary recurrences exclude 22,124 of 23,066 required-outside-rank resource modes for 25 high minimum ranks. Feasible modes remain to be tested geometrically.
+
+- [C1226](./C1226-5901-u56-minimum-anchor-subset/STATEMENT.md): 20 further paired exact original U56 anchors; three complete C1222's pass and seventeen form the next subset. Combined distinct coverage 1,094/1,548.

@@ -27,3 +27,5 @@
 - 2027-01-01 UTC: C1225 eliminates all 38 A7 and 19 A9 residual forced-three words, closing those multiplicity scopes. No new original closure; frontier remains 474.
 
 - 2027-01-01 UTC: C1227 excludes all 108 B words in four A9 mixed-three/four modes, leaving 6,471 A9 alternate words. C1228 independently rules out 22,124 of 23,066 required-outside-rank modes across 25 high minimum ranks; these are resource-mode exclusions, not new original closures.
+
+- 2027-01-01 UTC: C1226 excludes 20 further directly matched original U56 minimum-anchor hypotheses, including the remaining three from C1222's pass. Combined direct coverage 1,085/1,548, distinct union with C1217 1,094/1,548, frontier 454. The overall range is unchanged: 5,901–5,905.
