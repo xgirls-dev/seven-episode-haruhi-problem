@@ -1992,3 +1992,13 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1509](./C1509-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): The final minimum-rank-56 resource case independently excluded by a larger identity anchor and deferred geometry.
 
 - [C1510](./C1510-5901-u56-minimum-rank56-complete/STATEMENT.md): Complete minimum-rank-56 exclusion, covering all 20,655 resource multisets and eighteen previously open original hypotheses. No unrestricted bound change.
+
+- [C1511](./C1511-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 200 further exact U56 minimum-rank-20 full resource exclusions.
+
+- [C1512](./C1512-5901-u55-rank-quint-checkpoint/STATEMENT.md): 101 further exact U55 quintuples removing 120 full resource cases.
+
+- [C1513](./C1513-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 further exact U56 quintuples removing 100 minimum-rank-14 resource cases.
+
+- [C1514](./C1514-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 400 further exact U56 minimum-rank-20 full resource exclusions using the larger identity anchor.
+
+- [C1515](./C1515-5901-u56-rank-quint-checkpoint/STATEMENT.md): 100 further exact U56 quintuples removing 100 minimum-rank-14 resource cases.
