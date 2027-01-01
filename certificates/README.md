@@ -2254,3 +2254,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1640](./C1640-5901-u56-rank-quint-checkpoint/STATEMENT.md): 800 exact U56 quintuples removing 800 minimum-rank-4 resource cases.
 
 - [C1641](./C1641-5901-u56-rank-quint-checkpoint/STATEMENT.md): 515 exact U56 quintuples removing 515 minimum-rank-4 resource cases.
+
+- [C1642](./C1642-5901-u56-rank-quad-largeanchor-checkpoint/STATEMENT.md): 400 exact U56 quadruples removing 420 minimum-rank-4 resource cases.
+
+- [C1643](./C1643-5901-u56-rank-quint-checkpoint/STATEMENT.md): 615 exact U56 quintuples removing 562 minimum-rank-4 resource cases.
