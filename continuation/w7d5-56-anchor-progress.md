@@ -233,3 +233,5 @@
 - 2027-01-01 UTC: [C1399](../certificates/C1399-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes 67 further minimum-rank-56 full resource cases. The residual at that rank is 1,497; across four scoped ranks 68,148 remain (SHA-256 `867b0929e02d9a136a4447d36729fc59edaba298301aa55e26a15e53381e66dc`).
 
 - 2027-01-01 UTC: [C1401](../certificates/C1401-5901-u56-rank-quint-checkpoint/STATEMENT.md) independently excludes one further rank quintuple, removing one minimum-rank-56 resource case. The residual is 1,496 at that rank and 68,147 across four scoped ranks (SHA-256 `d88932d0fa36e71b9d31efe1ffd93fcc46af08040f2233c24ff11d9e44460609`). No original closure.
+
+- 2027-01-01 UTC: [C1402](../certificates/C1402-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes 103 further minimum-rank-56 full resource cases. The residual at that rank is 1,393; across four scoped ranks 68,044 remain (SHA-256 `a7cce10827f386738ae67cab70b596f9a80a4951adf7d4095803a8af597bd5ba`). No original closure.
