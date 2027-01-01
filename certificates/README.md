@@ -1472,3 +1472,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1238](./C1238-5901-u56-a9-three-higher-mixed-three-four-modes/STATEMENT.md): Three additional higher A9 outside-rank mixed three/four modes excluded, all 128 B words independently checked by complete packing.
 
 - [C1239](./C1239-5901-u56-a7-eight-mixed-two-three-four/STATEMENT.md): 32 more distinct A7 alternate words excluded; five complete and three partial outside ranks narrowed by full two/three/four-singleton resource and geometric checks.
+
+- [C1240](./C1240-5901-u56-a7-forced-one-complete/STATEMENT.md): All eleven forced-one A7 outside ranks, all 34 words excluded by exact resource tuples and independently matched pair, triple, quadruple and final complete packing.
+
+- [C1241](./C1241-5901-u56-minimum-anchor-subset/STATEMENT.md): Three further original U56 minimum-anchor hypotheses independently matched with zero terminal counts; combined distinct coverage 1,097/1,548.
