@@ -2156,3 +2156,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1591](./C1591-5901-u56-rank-quad-largeanchor-checkpoint/STATEMENT.md): 99 exact U56 quadruples removing 175 full resource cases across five scoped ranks.
 
 - [C1592](./C1592-5901-u56-rank-quint-mixedanchor-checkpoint/STATEMENT.md): 248 exact U56 quintuple incompatibilities removing 270 remaining resource cases.
+
+- [C1593](./C1593-5901-u56-rank-quad-largeanchor-checkpoint/STATEMENT.md): 200 exact U56 quadruple incompatibilities removing 115 full resource cases.
