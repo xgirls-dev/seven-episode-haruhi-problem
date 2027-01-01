@@ -473,3 +473,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1714 (2027-01-01):** A further 2,239 independently matched full six-mask exclusions leave 7,581 minimum-rank-64 cases (SHA-256 `646597a12027412cb12d20463be290f89f23fe0b39dbab870e9cd652f393718b`). Three-rank resource residual 42,864. U56 remains 1,356/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
 
 - **C1715 (2027-01-01):** A further 4,086 independently matched full six-mask exclusions leave 3,495 minimum-rank-64 cases (SHA-256 `0e6b9b986d6d41f3903c3333a3e3aec186d4de376b2de37be2320e8698b46b92`). Three-rank resource residual 38,778. U56 remains 1,356/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
+
+- **C1716 (2027-01-01):** A further 923 independently matched full six-mask exclusions leave 2,572 minimum-rank-64 cases (SHA-256 `8dcf7171e2d0193a0a2e52c48f784893aa157df28b6b4eb7d885414a2c77a49a`). Three-rank resource residual 37,855. U56 remains 1,356/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
