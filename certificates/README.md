@@ -1494,3 +1494,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1249](./C1249-5901-u56-minimum-anchor-subset/STATEMENT.md): Sixteen further original paired U56 minimum-anchor hypotheses excluded (last unresolved keys at ranks 17,21,34,37); combined distinct coverage 1,131/1,548.
 
 - [C1250](./C1250-5901-u55-historical-direct-replay/STATEMENT.md): Reproducibility supplement for all 927 historical original U55 direct search vectors; independent replay matches canonical ledger exactly, not new exclusions.
+
+- [C1252](./C1252-5901-u56-minimum-anchor-subset/STATEMENT.md): Eighteen further original paired U56 minimum-anchor hypotheses excluded (last unresolved keys at ranks 61,65); combined distinct coverage 1,149/1,548.

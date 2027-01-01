@@ -83,3 +83,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1248](../certificates/C1248-5901-u56-a7-mixed-two-full-packing/STATEMENT.md) eliminates the final 15 B words in the C1247/C1248 selection by exact full packing. A7 now 409 alternate words. No original closure.
 
 [C1249](../certificates/C1249-5901-u56-minimum-anchor-subset/STATEMENT.md) independently excludes sixteen further original keys; combined canonical frontier 417.
+
+[C1252](../certificates/C1252-5901-u56-minimum-anchor-subset/STATEMENT.md) independently excludes eighteen further original keys; combined canonical frontier 399.
