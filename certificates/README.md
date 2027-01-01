@@ -1532,3 +1532,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1263](./C1263-5901-u56-a7-three-mixed-one-two/STATEMENT.md): All ten A7 mixed-one/two alternate words in three further outside ranks excluded by exact independent complete packing.
 
 - [C1269](./C1269-5901-u56-a9-next-six-forced-four-modes/STATEMENT.md): Six further forced-four A9 outside ranks, excluding 691 alternate words at U56 by independent six-block packing. No original closure.
+
+- [C1270](./C1270-5901-u56-a7-mixed-three-branches/STATEMENT.md): 83 three-singleton A7 branches in mixed minimum-one U56 modes, all 770 resource tuples independently excluded. No original or distinct alternate-word closure.
