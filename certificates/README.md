@@ -1946,3 +1946,13 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1485](./C1485-5901-u56-rank-quint-checkpoint/STATEMENT.md): 285 further exact U56 quintuples excluding 285 minimum-rank-5 cases.
 
 - [C1486](./C1486-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): Two further exact U56 minimum-rank-56 full resource exclusions. No original closure.
+
+- [C1488](./C1488-5901-u56-rank-quint-checkpoint/STATEMENT.md): 35 further exact U56 quintuples excluding 35 minimum-rank-5 resource cases.
+
+- [C1489](./C1489-5901-u56-rank-quint-checkpoint/STATEMENT.md): 205 further exact U56 quintuples excluding 205 minimum-rank-5 resource cases.
+
+- [C1490](./C1490-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 200 further exact U56 minimum-rank-20 full resource exclusions.
+
+- [C1491](./C1491-5901-u56-rank-quint-checkpoint/STATEMENT.md): 176 further exact U56 quintuples excluding the final 176 minimum-rank-5 resource cases.
+
+- [C1492](./C1492-5901-u56-minimum-rank5-complete/STATEMENT.md): Complete minimum-rank-5 exclusion, covering all 7,179 resource multisets and six prior open original pattern-position hypotheses. No unrestricted bound change.
