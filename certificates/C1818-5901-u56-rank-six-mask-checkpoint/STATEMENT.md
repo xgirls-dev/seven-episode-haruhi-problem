@@ -1,0 +1,9 @@
+# C1818: 5679 U56 exact rank-3 resource exclusions by subword containment
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+A new reusable necessary-condition reduction. For a required rank r, if every word in its complete bank contains the expanded elementary move sequence of at least one word of rank s as a contiguous substring, every placement of an r mask contains a placement of an s mask. Start the s word at the permutation reached by the prefix of the r word; identical deterministic O/A/B/q moves then visit precisely those rotation classes already visited within the r word. Expanding a digit into its indicated number of ordinary O moves preserves this path. q may revisit a class but adds no extra classes outside the path. This is containment, not an equality of resource profiles.
+
+If a disjoint packing of a six-rank resource multiset existed, replace the chosen r block by its contained s block. Disjointness persists, even with multiplicities. If the replacement multiset contains a previously certified incompatible unordered resource subset, this is a contradiction. The replacement need not satisfy the original resource equations: the dependency is a pure packing incompatibility, not a theorem conditioned on the resource totals. This argument uses no directed seam filter.
+
+For all 5679 listed distinct minimum-rank-3 resource multisets, the verifier independently recounts all 18,150,641 bank words and reconstructs the complete selected ranks. It checks every subword witness for all words of each used r rank, checks the multiset inclusion of the dependency, and pins each of the 73 exact unordered packing dependency files and their manifests. There are 204 distinct wordwise containment relations. No timed-out case receives credit; the result is scoped to these resources, not an original-anchor or unrestricted-bound closure. The optional dependency replay reruns the underlying geometry verifiers.
