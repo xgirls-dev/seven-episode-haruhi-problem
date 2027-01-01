@@ -1590,3 +1590,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1301](./C1301-5901-u55-rank-triple-143/STATEMENT.md): 143 U55 profile-rank triples independently proved incompatible. A new exact necessary packing filter; no original closure.
 
 - [C1304](./C1304-5901-u55-rank-quad-40/STATEMENT.md): 40 U55 rank quadruples independently proved incompatible through complete four-way disjoint-mask testing. No original closure.
+
+- [C1283](./C1283-5901-u56-a7-mixed-three-further-branches/STATEMENT.md): 28 further A7 three-singleton branches independently excluded across 1,506 resource tuples. No distinct word or original closure.
