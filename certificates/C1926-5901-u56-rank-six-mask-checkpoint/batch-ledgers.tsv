@@ -1,0 +1,7 @@
+batch	r0	r1	r2	r3	r4	r5	mask_tests	nodes	status
+u56-min3-six-balanced71806	3	31	31	128	158	577	40059432	1438	excluded
+u56-min3-six-strong72405	3	31	60	64	128	601	21249966	427	excluded
+u56-min3-six-strong72501	3	31	31	128	129	669	536250	1686	excluded
+u56-min3-six-strong72501	3	31	31	128	158	577	40059432	1438	excluded
+u56-min3-six-strong72502	3	31	31	128	188	531	162693	455	excluded
+u56-min3-six-strong72502	3	31	60	62	103	671	670323	1762	excluded
