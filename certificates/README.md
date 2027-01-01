@@ -1478,3 +1478,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1241](./C1241-5901-u56-minimum-anchor-subset/STATEMENT.md): Three further original U56 minimum-anchor hypotheses independently matched with zero terminal counts; combined distinct coverage 1,097/1,548.
 
 - [C1242](./C1242-5901-u56-a7-mixed-two-last-modes/STATEMENT.md): 44 further distinct A7 mixed two/three/four alternate words excluded by complete independent singleton, pair and residual triple packing.
+
+- [C1244](./C1244-5901-u56-minimum-anchor-subset/STATEMENT.md): Three further original paired U56 minimum-anchor hypotheses excluded; combined distinct coverage 1,100/1,548.
