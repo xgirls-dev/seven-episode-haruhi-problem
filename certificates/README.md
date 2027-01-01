@@ -2390,3 +2390,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - **C1741 (2027-01-01):** A further 2,124 independently matched exact six-mask exclusions using both early-domain and largest-rank-deferred geometries leave 18,053 minimum-rank-30 resource cases (SHA-256 `040a0a7911bc35b5e4ba3062d06b3838e149ccb35ceabe3d9d903a8dd4e2af4a`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
 
 - **C1742 (2027-01-01):** A further 2,530 independently matched exact six-mask exclusions leave 15,523 minimum-rank-30 resource cases (SHA-256 `eca50a503f5e01c987148dc2b2d4a9ba3ea228bce6b7868021f73add59f2e313`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
+
+- **C1743 (2027-01-01):** A further 3,288 independently matched exact six-mask exclusions leave 12,235 minimum-rank-30 resource cases (SHA-256 `9d3d50aa3c4ded80daf0e46bbd739d677a8e578c8677e20d7255eaee6788db73`). U56 remains 1,392/1,548; unrestricted interval 5,901–5,905.
