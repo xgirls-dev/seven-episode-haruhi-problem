@@ -1730,3 +1730,9 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1372](./C1372-5901-u56-rank-quint-checkpoint/STATEMENT.md): 106 additional independent exact U56 quintuple incompatibilities; 123 further resource multisets excluded (106 at minimum rank 56). No original closure.
 
 - [C1373](./C1373-5901-u56-rank-directed-seam-incompatibilities/STATEMENT.md): complete paired ledger for 15,057 directed rank-pair seam choices; 1,560 exact incompatibilities. The rank-order relaxation remains feasible for all 3,812 study-snapshot resource cases, so no resource or original-anchor closure. Useful as a necessary seam filter.
+
+- [C1374](./C1374-5901-u55-rank-quint-checkpoint/STATEMENT.md): 124 additional independently checked U55 quintuple incompatibilities; 283 further complete resource multisets excluded. No original closure.
+
+- [C1375](./C1375-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 218 further independent exact U56 six-mask resource exclusions. No original closure.
+
+- [C1376](./C1376-5901-u56-rank-quint-checkpoint/STATEMENT.md): 32 additional independent exact U56 quintuple incompatibilities; 36 further resource multisets excluded (32 at minimum rank 56). No original closure.
