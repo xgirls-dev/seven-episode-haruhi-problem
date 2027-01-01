@@ -1539,3 +1539,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 
 - [C1275](./C1275-5901-u56-a9-forced-one-complete/STATEMENT.md): All five forced-one A9 outside modes, 15 distinct alternate words excluded at U56. No original closure.
 - [C1277](./C1277-5901-u55-a78-two-singleton-triple-packing/STATEMENT.md): 40 U55 two-singleton resource tuples independently excluded by packing the three further outside blocks and two singleton blocks, ignoring the original anchor. No original closure.
+
+- [C1278](./C1278-5901-u55-a78-two-singleton-next-triples/STATEMENT.md): 100 further U55 two-singleton resource tuples excluded by exact five-block packing. No original closure.
