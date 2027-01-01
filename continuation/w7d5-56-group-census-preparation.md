@@ -495,3 +495,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - **C1724 (2027-01-01):** A further 955 matched exact six-mask exclusions include the checked early-domain variant, which avoids building unnecessary explicit placement banks after a proven empty domain or union deficit. Remaining 9,675 minimum-rank-59 resources (SHA-256 `c8df21896954e486d4e2d65ad1a1b6a331353441399b5b0acf49eaaa5eccc880`); two-rank resource residual 33,090. U56 remains 1,374/1,548, unrestricted interval 5,901–5,905.
 
 - **C1725 (2027-01-01):** A further 515 matched exact six-mask exclusions using the early-domain geometry leave 9,160 minimum-rank-59 resources (SHA-256 `b9a0de37c2e3d76ce45b965fab32a52b55efa9541e18cb5fb7c2092f348e76f8`); two-rank resource residual 32,575. U56 remains 1,374/1,548, unrestricted interval 5,901–5,905.
+
+- **C1726 (2027-01-01):** A further 1,670 matched exact six-mask exclusions using the early-domain geometry leave 7,490 minimum-rank-59 resources (SHA-256 `dab73be69a9d382e7af527a4b9856f51e1f311023e18a5f6f90cd81a26a73a99`); two-rank resource residual 30,905. U56 remains 1,374/1,548, unrestricted interval 5,901–5,905.
