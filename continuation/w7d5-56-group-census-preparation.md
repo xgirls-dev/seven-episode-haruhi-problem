@@ -103,3 +103,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1267](../certificates/C1267-5901-u56-a9-six-heavy-forced-four-modes/STATEMENT.md) eliminates 907 additional A9 forced-four outside words; A9 now 4,074. No original closure.
 
 [C1268](../certificates/C1268-5901-u56-a7-mixed-four-branches/STATEMENT.md) removes all 177 selected surviving four-singleton branches of A7 mixed-minimum-one modes. Lower multiplicities remain open; no new original or alternate-word closure.
+
+[C1263](../certificates/C1263-5901-u56-a7-three-mixed-one-two/STATEMENT.md) eliminates ten more A7 mixed-minimum-one outside words; A7 now 331 alternate words, no original closure.

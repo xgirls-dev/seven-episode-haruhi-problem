@@ -1528,3 +1528,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1268](./C1268-5901-u56-a7-mixed-four-branches/STATEMENT.md): All 177 selected surviving four-singleton multiplicity branches in A7 mixed minimum-one modes excluded; lower multiplicities remain.
 
 - [C1265](./C1265-5901-u55-a78-three-singleton-small/STATEMENT.md): Exact paired packing excludes 735 low-cost three-singleton U55 rank tuples (2,396 B-word/rank cases) for A7/A8; B63 is included as a control, not new mode credit.
+
+- [C1263](./C1263-5901-u56-a7-three-mixed-one-two/STATEMENT.md): All ten A7 mixed-one/two alternate words in three further outside ranks excluded by exact independent complete packing.
