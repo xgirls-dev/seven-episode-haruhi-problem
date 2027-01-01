@@ -2773,3 +2773,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1952](../certificates/C1952-5901-u56-rank-quint-crossrank-checkpoint): 85 new five-block incompatibilities, removing 50 currently remaining rank-2 resource multisets after earlier four-block filters; no other active rank changes. No original hypothesis closure.
 
 - [C1953](../certificates/C1953-5901-u56-rank-quad-crossrank-checkpoint): 353 further four-block incompatibilities removing 5,558 remaining six-block resources (18: 729; 31: 21; 2: 467; 1: 954; 7: 1,278; 9: 2,109). [C1954](../certificates/C1954-5901-u56-rank-quint-crossrank-checkpoint): 15 more five-block incompatibilities removing eight residual rank-2 resources. No original hypothesis closure.
+
+- [C1955](../certificates/C1955-5901-u56-rank-six-mask-checkpoint): 5,522 new exact resource exclusions by complete geometric containment matching against four prior incompatibility certificates. Rank 18: 70 (37,214 remain); rank 31: 1,317 (80,083 remain); rank 2: 4,135 (84,703 remain). No original hypothesis closure.
