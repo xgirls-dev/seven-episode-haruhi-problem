@@ -1,0 +1,7 @@
+# C1175: Ranks 7–8, B17, third-profile rank 52 excluded at U55
+
+**Authors:** X Girls and Dot, 31 December 2026.
+
+In the 5,901-play, weight-seven, five-long-join, U=55, S=0 open-path family, suppose the minimum block profile rank lies within [7,8], the minimum rank outside that interval is 17, and the minimum rank outside {7,8,17} is 52. Then every block belongs to one of the three designated intervals [7,8], [17,17], [52,52] or has rank > 52, and all three designated intervals must occur. An independent resource census shows that six designated blocks alone cannot achieve d=55, e=15, q≤5. Thus a minimum non-designated block exists. Relabel its start to the identity and reverse if needed to put it in one of the first three positions. The exact resource predicate tracks all three designated intervals by a three-bit obligation and permits all remaining blocks at or above the chosen non-designated minimum rank.
+
+Independent ordered census: 196 normalized fourth-anchor words; both join patterns and three positions give 1176 hypotheses. All exact depth vectors had zero terminal visits and independently matched a top-down resource oracle. The verifier regenerates both the ordered census and ledger scope, and can replay both exact implementations. This excludes only third-rank 52 inside the A7–8 B17 alternative branch. It is neither a complete B17 closure nor an unrestricted lower bound.
