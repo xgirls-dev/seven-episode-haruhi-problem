@@ -765,3 +765,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1857: [357 further minimum-rank-62 exact packing exclusions](../certificates/C1857-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 1,856 remain. Includes the independently paired large-deferred early-complement variant, which avoids constructing the largest domain until exact complement checks. No original closure.
 
 - C1858: [1,909 additional rank-18 complete geometric containment matching exclusions](../certificates/C1858-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 242 direct verified complete-rank relations and 18 pinned packing dependencies. Rank18 has 50,392 scoped resources left; no original closure.
+
+- C1859: [475 further minimum-rank-62 packing exclusions](../certificates/C1859-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 1,381 remain. No original closure; unrestricted range 5,901–5,905.
