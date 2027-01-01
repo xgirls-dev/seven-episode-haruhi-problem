@@ -111,3 +111,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1270](../certificates/C1270-5901-u56-a7-mixed-three-branches/STATEMENT.md) excludes 83 selected A7 three-singleton branches, with all 770 resource tuples exhausted. Lower multiplicities remain open; no new original or alternate-word closure.
 
 [C1272](../certificates/C1272-5901-u56-a9-five-forced-four-modes/STATEMENT.md) excludes 802 additional A9 outside words in five forced-four ranks; A9 now 2,581. No original closure.
+
+[C1275](../certificates/C1275-5901-u56-a9-forced-one-complete/STATEMENT.md) excludes all 15 A9 forced-one outside words; A9 now 2,566. No original closure.
