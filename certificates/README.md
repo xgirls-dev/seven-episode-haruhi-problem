@@ -2666,3 +2666,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1878](../certificates/C1878-5901-u56-rank-six-mask-checkpoint): 22 more rank-62 resource multisets excluded by paired exact searches; 123 remain. Scoped checkpoint, not an original anchor closure.
 
 - [C1879](../certificates/C1879-5901-u56-rank-six-mask-checkpoint): 3,926 more rank-3 resource multisets excluded by paired exact searches; 5,514 remain. Scoped checkpoint, not an original anchor closure.
+
+- [C1880](../certificates/C1880-5901-u56-rank-six-mask-checkpoint), [C1881](../certificates/C1881-5901-u56-rank-six-mask-checkpoint): two stubborn rank-62 resource multisets excluded by complete independently paired identity-anchor partitions; 121 remain. Scoped checkpoints, not an original anchor closure.
