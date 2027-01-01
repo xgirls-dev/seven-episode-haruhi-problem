@@ -741,3 +741,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1845: [1,558 further minimum-rank-62 exact packing exclusions](../certificates/C1845-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 9,920 resources remain. No original closure; unrestricted range 5,901–5,905.
 
 - C1846: [828 further minimum-rank-62 packing exclusions](../certificates/C1846-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 9,092 remain. No original closure. The rank-18/31 scoped census totals were independently checked by a descending resource recurrence; sequential dependency posting-list audit verifies 58,790/119,297 and 81,177/192,455 coverage, leaving 60,507 and 111,278 respectively. All 231 remote prior-dependency file hashes matched. Unrestricted range remains 5,901–5,905.
+
+- C1847: [1,802 further minimum-rank-62 packing exclusions](../certificates/C1847-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 7,290 resources remain. U56 1,476/1,548 original hypotheses, unrestricted range 5,901–5,905.
