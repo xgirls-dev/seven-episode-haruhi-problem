@@ -691,3 +691,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1820: [308 further rank-60 resource exclusions](../certificates/C1820-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 66,136/66,585 covered, 449 remain. No original-anchor closure.
 
 - C1821: [833 exact minimum-rank-62 resource exclusions from paired searches](../certificates/C1821-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 29,592 residual resources. No original-anchor closure; unrestricted range 5,901–5,905.
+
+- C1822: [266 further minimum-rank-60 exclusions](../certificates/C1822-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 66,402/66,585 covered, 183 remain. No original-anchor closure.
