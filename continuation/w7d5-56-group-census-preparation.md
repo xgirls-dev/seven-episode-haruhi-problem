@@ -79,3 +79,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1245](../certificates/C1245-5901-u56-a9-four-heavy-mixed-three-four/STATEMENT.md) closes four heavy A9 mixed-three/four outside ranks, 61 distinct words; A9 now 6,012 alternate words. No original closure.
 
 [C1247](../certificates/C1247-5901-u56-a7-mixed-two-three-triple/STATEMENT.md) eliminates 71 more distinct A7 mixed-mode outside words; A7 now 424 alternate words. No original closure.
+
+[C1248](../certificates/C1248-5901-u56-a7-mixed-two-full-packing/STATEMENT.md) eliminates the final 15 B words in the C1247/C1248 selection by exact full packing. A7 now 409 alternate words. No original closure.

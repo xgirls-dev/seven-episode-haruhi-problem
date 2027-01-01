@@ -1488,3 +1488,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1245](./C1245-5901-u56-a9-four-heavy-mixed-three-four/STATEMENT.md): 61 distinct further A9 alternate words excluded in four heavy mixed-three/four ranks by independent exact packing.
 
 - [C1247](./C1247-5901-u56-a7-mixed-two-three-triple/STATEMENT.md): 71 additional distinct A7 mixed-two/three/four alternate words excluded by complete paired singleton, pair and triple packing.
+
+- [C1248](./C1248-5901-u56-a7-mixed-two-full-packing/STATEMENT.md): Final 15 selected A7 mixed-mode alternate words excluded by complete independent four-outside/two-singleton packing, complementing C1247.
