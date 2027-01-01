@@ -57,3 +57,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1232](../certificates/C1232-5901-u56-a7-remaining-mixed-three-four/STATEMENT.md) excludes all 333 surviving B words in remaining A7 mixed multiplicity-three/four modes. [C1235](../certificates/C1235-5901-u56-a7-b45-b50-two-singletons/STATEMENT.md) excludes four more words, closing outside ranks 45 and 50. A7 now 650 alternate words; no original closure.
 
 [C1233](../certificates/C1233-5901-u56-a9-four-mixed-three-four-modes/STATEMENT.md) excludes all 34 surviving B words in A9 mixed-three/four outside modes 159,161,215,226. A9 now 6,283 alternate words; no original closure.
+
+[C1237](../certificates/C1237-5901-u56-a9-b88-b120-two-singletons/STATEMENT.md) eliminates all six remaining alternative words in A9 outside modes 88 and 120. A9 now 6,277 alternate words; no original closure.

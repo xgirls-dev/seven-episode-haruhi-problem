@@ -41,3 +41,5 @@
 - 2027-01-01 UTC: C1232 closes all remaining mixed-three/four A7 outside ranks (333 words); C1235 closes two additional modes (four words). The A7 alternate count is now 650; the original frontier remains 454, with overall range 5,901–5,905.
 
 - 2027-01-01 UTC: C1233 closes four more A9 mixed three/four outside ranks and eliminates 34 further distinct alternate words. A9 now 6,283 alternate words. Original frontier remains 454.
+
+- 2027-01-01 UTC: C1237 closes A9 outside ranks 88 and 120 (six new alternate words). A9 now 6,277 alternate words; original frontier remains 454.
