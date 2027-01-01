@@ -223,3 +223,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1386](../certificates/C1386-5901-u56-fractional-packing-obstruction/STATEMENT.md) verifies an exact fractional packing for one anchor of an integrally excluded resource tuple. This demonstrates why simple additive class-weight separators cannot replace the integral search in general.
 
 [C1387](../certificates/C1387-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 304 rank-56 full six-mask resource cases, leaving 2,097. [C1389](../certificates/C1389-5901-u56-rank-quint-checkpoint/STATEMENT.md) excludes another 63 quintuples, removing 63 distinct minimum-rank-56 resource cases and leaving 2,034. No original closure.
+
+[C1390](../certificates/C1390-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 212 rank-56 full six-mask resource cases, leaving 1,822. [C1391](../certificates/C1391-5901-u56-rank-quint-checkpoint/STATEMENT.md) excludes another 24 quintuples, removing 24 distinct minimum-rank-56 resource cases and leaving 1,798. No original closure.
