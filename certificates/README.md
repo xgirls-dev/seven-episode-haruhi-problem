@@ -1564,3 +1564,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1284](./C1284-5901-u56-a9-mixed-308-333/STATEMENT.md): Two A9 mixed-three/four modes, excluding 98 distinct alternate words at U56. No original closure.
 
 - [C1292](./C1292-5901-u55-word-rank-pair-incompatibility/STATEMENT.md): 39 U55 profile-rank pairs proved disjoint-packing incompatible. Reusable resource filter; no original closure.
+
+- [C1290](./C1290-5901-u55-one-singleton-further-middle-100/STATEMENT.md): 100 further U55 one-singleton resource tuples excluded by exact five-block packing. No original closure.
