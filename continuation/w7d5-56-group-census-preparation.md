@@ -695,3 +695,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1822: [266 further minimum-rank-60 exclusions](../certificates/C1822-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 66,402/66,585 covered, 183 remain. No original-anchor closure.
 
 - C1823: [141 further minimum-rank-60 exclusions](../certificates/C1823-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 66,543/66,585 covered, 42 remain. No original-anchor closure.
+
+- C1824: [the final 42 minimum-rank-60 packing exclusions](../certificates/C1824-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); all 66,585 scoped resources are now covered, pending original-anchor coverage audit.
