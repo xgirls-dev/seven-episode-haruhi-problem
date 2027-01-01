@@ -1622,3 +1622,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1316](./C1316-5901-u56-min102-full-packing-hard2/STATEMENT.md): Two formerly capped minimum-rank-102 U56 multisets independently excluded by exact six-mask packing. No original closure.
 
 - [C1319](./C1319-5901-u55-rank-quint-79/STATEMENT.md): 79 U55 rank quintuples independently proved incompatible through five-mask packing. No original closure.
+
+- [C1315](./C1315-5901-u56-min102-full-packing-198/STATEMENT.md): 198 minimum-rank-102 U56 resource multisets independently fail six-mask packing; 182 are distinct new exclusions after C1313/C1316. No original closure.
