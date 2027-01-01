@@ -1600,3 +1600,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1305](./C1305-5901-u56-rank-pair-triple-filters/STATEMENT.md): Independently certified 146 U56 rank pairs and 135 rank triples incompatible, eliminating 9,897 resource multisets across six scoped minimum ranks. No original closure.
 
 - [C1303](./C1303-5901-u55-rank-triple-273/STATEMENT.md): 273 additional U55 rank triples independently proved incompatible. No original closure.
+
+- [C1306](./C1306-5901-u55-rank-triple-220/STATEMENT.md): 220 further U55 rank triples independently proved incompatible. No original closure.

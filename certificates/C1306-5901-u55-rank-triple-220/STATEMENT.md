@@ -1,0 +1,5 @@
+# C1306: 220 U55 rank triples cannot be mutually disjoint
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+In the pinned S=0 ordinary U55 bank, each rank is the complete profile word set ordered by count then (d,e,q). For every listed rank multiset, fix each word of one rank at identity by simultaneous relabeling and construct the complete deduplicated placement masks for both other ranks. Examine every disjoint first/second mask and every third mask for disjointness from their union. The primary traversal constructs masks by normalized relabeling, while the independent literal traversal computes each placement directly. Both exact traversals exhaust all 220 listed triples without finding a triple of pairwise disjoint masks; no capped or unknown case is included. Thus any rank tuple containing a listed triple, including any repeated ranks with sufficient multiplicity, is impossible. This is a reusable partial resource filter, not an original-anchor, entire-mode, or global lower-bound closure.
