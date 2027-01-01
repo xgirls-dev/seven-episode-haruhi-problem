@@ -2338,3 +2338,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - **C1717 (2027-01-01):** A further 1,363 independently matched full six-mask exclusions leave 1,209 minimum-rank-64 cases (SHA-256 `0447cc445ad8847adc021fd239d7d817f7bd980bfc6618b83de598e90cbbe7b0`). Three-rank resource residual 36,492. U56 remains 1,356/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
 
 - **C1718 (2027-01-01):** A further 1,171 independently matched full six-mask exclusions leave 38 minimum-rank-64 cases (SHA-256 `3b59617d87bea9e05c91e467f6c946688bd5a39182881b7f856a1c0819f48969`). Three-rank resource residual 35,321. U56 remains 1,356/1,548 original hypotheses covered; unrestricted interval remains 5,901–5,905.
+
+- **C1719 (2027-01-01):** The last 38 minimum-rank-64 resource cases are excluded by independent full six-mask checks. Rank-64 residual is empty; three-rank resource residual 35,283 (SHA-256 `7357f511f23ef17f099ce8a0b2fbbaa3634359cee1c6d4aebdb0efb3ac659999`). Original coverage awaits the complete census closure audit. Unrestricted interval remains 5,901–5,905.
