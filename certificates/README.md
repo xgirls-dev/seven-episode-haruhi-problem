@@ -1412,3 +1412,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1200](./C1200-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Complete A7–8 required B28 excluded by all 12 independently matched exact parent vectors, 1,869 literal representatives per implementation and 161 fast/164 oracle gap-free adaptive intervals.
 
 - [C1210](./C1210-5901-u56-minimum-anchor-subset/STATEMENT.md): First 121 U56 minimum-profile anchor hypotheses excluded by independently matched exact depth vectors. Ordered 1,548-case census and 2,470,950 resource predicates independently audited; 1,427 hypotheses remain.
+
+- [C1209](./C1209-5901-u55-rank1-explicit-oracle-replay/STATEMENT.md): Supplemental replay of C1205's 1,343 historical direct vectors with the explicit top-down zero-profile resource assertion enabled; all independently reproduced exactly. C1205 scope unchanged.
