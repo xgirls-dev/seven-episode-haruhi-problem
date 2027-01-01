@@ -2712,3 +2712,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1906](../certificates/C1906-5901-u56-rank-six-mask-checkpoint): 4 more rank-62 resource multisets excluded by paired all-rank adaptive searches; 8 remain. Scoped checkpoint, not an original anchor closure.
 
 - [C1907](../certificates/C1907-5901-u56-rank-six-mask-checkpoint): 4 more rank-62 resource multisets excluded by paired all-rank adaptive searches; 4 remain. Scoped checkpoint, not an original anchor closure.
+
+- [C1908](../certificates/C1908-5901-u56-rank-six-mask-checkpoint): all last four rank-62 resource multisets independently excluded, empty residual. Full original-anchor coverage verification is pending.
