@@ -1,0 +1,8 @@
+A 1 1 required B modes 993 resource-only excluded 872 feasible 121
+A 2 5 required B modes 989 resource-only excluded 915 feasible 74
+A 6 9 required B modes 985 resource-only excluded 645 feasible 340
+A 10 12 required B modes 982 resource-only excluded 940 feasible 42
+A 13 16 required B modes 978 resource-only excluded 929 feasible 49
+A 17 27 required B modes 967 resource-only excluded 898 feasible 69
+A 28 29 required B modes 965 resource-only excluded 934 feasible 31
+All seven band-mode tables independently matched; scoped necessary resource conditions only.

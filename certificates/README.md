@@ -1418,3 +1418,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1211](./C1211-5901-u56-minimum-anchor-subset/STATEMENT.md): 250 additional independently matched exact U56 hypotheses, sixteen prior controls independently reproduced without duplicate credit. Total paired exact coverage 371/1,548.
 
 - [C1212](./C1212-5901-u56-minimum-anchor-subset/STATEMENT.md): 134 further independently matched exact U56 hypotheses with the explicit top-down ordinary-resource assertion enabled. Sixteen prior controls matched without duplicate credit. Total paired exact coverage 505/1,548.
+
+- [C1213](./C1213-5901-u56-minimum-anchor-subset/STATEMENT.md): 180 further paired exact U56 hypotheses, with independent explicit resource-oracle replay. Total paired coverage 685/1,548.
+
+- [C1214](./C1214-5901-u56-low-band-resource-modes/STATEMENT.md): Seven low minimum-rank bands at U56; two resource recurrences agree on all 6,859 required outside-rank modes, excluding 6,133 resource-impossible modes. Separate grouped census preparation, no additional original anchor closure.

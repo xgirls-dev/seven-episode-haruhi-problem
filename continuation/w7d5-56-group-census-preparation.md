@@ -1,0 +1,27 @@
+# U56 low-band grouped re-anchor preparation
+
+**X Girls and Dot, 1 January 2027.** A separate necessary-resource reduction for the U56 six-block ordinary weight-seven/five-long-join family at 5,901 plays. This is preparation for path search, not an additional original anchor exclusion.
+
+[C1214](../certificates/C1214-5901-u56-low-band-resource-modes/STATEMENT.md) tabulates all 6,859 required outside-rank modes across seven disjoint minimum-rank bands and excludes 6,133 by two exact resource recurrences. For a path whose minimum lies inside A, select the least-ranked block outside A, normalize its first state and reverse if necessary. Every six-A-only resource mode in these bands is impossible. The selected B profile must be resource-feasible in the audited table. The remaining five blocks must have ranks in A or at least the selected B rank, with at least one A block.
+
+The independently indexed bank census and both separately compiled grouped-mode checkers yield the following complete ordered candidate lists.
+
+| Minimum rank band A | Words | Pattern-position hypotheses |
+| --- | ---: | ---: |
+| 1 | 542 | 3,252 |
+| 2–5 | 266 | 1,596 |
+| 6–9 | 96,509 | 579,054 |
+| 10–12 | 156 | 936 |
+| 13–16 | 172 | 1,032 |
+| 17–27 | 310 | 1,860 |
+| 28–29 | 130 | 780 |
+
+The [summary table](w7d5-56-group-census-summary.tsv) pins each ordered census SHA-256. All three actual implementations were run and the census files were byte-identical. The indexed census verifies literal bank-offset entries and reversal pairs. These alternatives cover the respective union of original hypotheses for each band; their counts must not be added to the original 1,548-case ledger.
+
+To regenerate all seven censuses (including the much larger A6–9 census) from the pinned bank:
+
+```sh
+python3 -B continuation/build-w7d5-56-group-censuses.py /tmp/u56-group --existing-bank /tmp/u56/bank56.tsv
+```
+
+No geometric path exclusion is claimed by this preparation. A6–9 is a particularly large alternative, so a further disjoint subdivision can be preferable before starting its full search.
