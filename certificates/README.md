@@ -2596,3 +2596,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1843: [1,379 further minimum-rank-62 packing exclusions](../certificates/C1843-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 11,478 remain. No original closure; unrestricted range 5,901–5,905.
 
 - C1844: [14,209 exact minimum-rank-31 exclusions by complete geometric mask containment](../certificates/C1844-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 147 complete rank relations and 150 pinned packing dependencies. The scoped census residual after prior filter coverage is 111,278, with full prior-dependency coverage audit still pending. No original closure; unrestricted range 5,901–5,905.
+
+- C1845: [1,558 further minimum-rank-62 exact packing exclusions](../certificates/C1845-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 9,920 resources remain. No original closure; unrestricted range 5,901–5,905.
