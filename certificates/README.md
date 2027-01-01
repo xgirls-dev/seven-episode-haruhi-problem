@@ -2562,3 +2562,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1826: [2,050 additional minimum-rank-62 packing exclusions](../certificates/C1826-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 27,542 resources remain. U56 original coverage is unchanged at 1,476/1,548; unrestricted range 5,901–5,905.
 
 - C1827: [269 further minimum-rank-62 exclusions by complete geometric mask containment](../certificates/C1827-5901-u56-rank-six-mask-checkpoint/STATEMENT.md). An independent literal class-trace verifier checks the relabeled contained masks for every word of each required rank, without requiring contiguous move substrings. Ten relations, 20 pinned packing dependencies; 27,273 rank-62 resources remain. No original closure.
+
+- C1828: [955 further minimum-rank-3 exclusions by geometric mask containment](../certificates/C1828-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 23 complete relations, 51 pinned unpackable resource dependencies. Rank3 has 19,779 remaining; no original closure.
