@@ -566,3 +566,7 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: [C1306](../certificates/C1306-5901-u55-rank-triple-220/STATEMENT.md) independently excludes 220 further rank triples. Applying this filter to the 74,511 remaining resource tuples excludes 1,365 distinct multisets and leaves 73,146 (SHA-256 `dfa42ccf233dddd9de14ac42aa93c57baabeaffc74c2909fffd62dc4046247fb`). No original anchor or required-mode closure.
 
 - 2027-01-01 UTC: [C1309](../certificates/C1309-5901-u55-rank-quad-103/STATEMENT.md) independently excludes 103 further rank quadruples. Applying this higher-coverage filter to 73,146 remaining resource tuples excludes another 6,558 distinct multisets and leaves 66,588 (SHA-256 `ee6b4a6aec4a371d760d4cfbf76fcc79c6726e1cd414ad5c929d1cf33f7ab25e`). No original anchor or required-mode closure.
+
+- 2027-01-01 UTC: [C1308](../certificates/C1308-5901-u55-rank-triple-224/STATEMENT.md) independently excludes 224 further rank triples. After C1309, the overlap-aware filter removes 903 distinct additional resource multisets from 66,588, leaving 65,685 (SHA-256 `c99f3a4b3658dc3617666d3f4c80516e00a5308e746a97be9753f87413ef6b0b`).
+
+- 2027-01-01 UTC: [C1312](../certificates/C1312-5901-u55-rank-quad-97/STATEMENT.md) independently excludes 97 further rank quadruples. Removing the additional 1,982 distinct incompatible multisets leaves 63,703 (SHA-256 `8e4d5a752ac844fd86ac0256754d1ca1be2280bb10de40f04a01d4b86b288a2e`). Neither certificate closes an original anchor or required mode.
