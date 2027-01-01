@@ -1,0 +1,11 @@
+# C1373: Exact rank-pair directed seam incompatibilities at U56
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+At 5,901 plays in the U56 ordinary six-block S=0 weight-seven/five-long-join family, the pinned bank determines ranks ordered by word count and then (d,e,q). For each of the 2,529 unordered rank pairs in `scopes.tsv`, exhaust every directed adjacency (one direction for equal ranks, both otherwise) for each long join length 3, 4 and 5. A permissible adjacent block pair must have disjoint rotation-class masks and an exact join without an intervening good window. Fix the first block's start at identity through simultaneous symbol relabeling; every relative placement of the second is then one of the enumerated seam targets. `ledger.tsv` records 15,057 exact matched normalized and literal geometry rows; 1,560 are excluded, listed by ordered direction and join in `excluded.tsv`. Caps receive no exclusion credit.
+
+The independent construction enumerates every candidate seam directly from the two actual endpoint states, and checks a literal traversal of the second word at its actual start. The normalized construction enumerates seam targets relative to identity, relabels them, and checks the normalized first mask against the second word's identity mask. Their complete result rows, including tests, match byte for byte.
+
+The rank-path dynamic program on the 3,812 minimum-rank-56 cases remaining at the C1364 study snapshot checked all possible rank orders and both join budgets: 4 length-three joins plus one length-five, or 3 length-three plus 2 length-four. All still admit some abstract rank order when only these seam incompatibilities are imposed; this is a useful exact pruning table, **not an additional resource case or original-anchor exclusion**. The remaining path constraints are stronger. No change to the global bound.
+
+The verifier reconstructs the complete selected rank-word census from the pinned bank, verifies the selected input hash of `e7a5af901065a8d80c994b40a9fbff76e42a0e1f9f4ac7b8d4f0eacd0ff964ee`, verifies the recorded exclusions and rank-path DP, and by default recompiles and reruns both exact geometry constructions; audit-recorded mode checks the paired prior records and census without repeating geometry.
