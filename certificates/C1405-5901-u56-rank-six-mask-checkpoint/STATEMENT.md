@@ -1,0 +1,5 @@
+# C1405: 111 further U56 exact six-mask packing exclusions
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+For the pinned ordinary U56 bank, in the minimum-profile rank-16 resource family, all 111 newly listed resource six-rank multisets fail exact disjoint rotation-class mask packing. The normalized and literal constructions independently matched all 111 recorded original-prefix rows. Fix one required rank word at identity by simultaneous relabeling, then exhaust all remaining disjoint mask choices with valid union-cardinality pruning. Repeated interchangeable unanchored copies may be restricted to increasing distinct masks without omitting any unordered valid packing. Only exact excluded rows receive proof credit; previously certified rows in the prefixes are not credited again.  The verifier independently recounts the complete bank and selected rank-word sets, validates recorded input and paired ledger hashes, and by default reruns both exact geometry searches. Audit-recorded mode checks the earlier independently performed geometry evidence and census without repeating the geometry. No original-anchor, required-mode, or lower-bound closure.
