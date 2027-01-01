@@ -514,3 +514,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: C1250 completes the independent replay of all 927 historical direct U55 hypotheses, with byte-identical depth vectors and zero terminals. Original coverage is unchanged at 1,134/1,146; only 12 rank-7/8 hypotheses remain, equivalent to three required modes. Overall range 5,901–5,905.
 
 - 2027-01-01 UTC: C1253 independently excludes 22 high-multiplicity rank tuples among B53/B55/B63, covering 71 B-word/rank cases (all selected with four singleton blocks and at most 200 B/C word assignments). The three whole required modes and twelve original keys remain open. Original coverage unchanged at 1,134/1,146.
+
+- 2027-01-01 UTC: C1255 independently excludes ten additional four-singleton rank tuples among B53/B55/B63, covering 32 B-word/rank cases (>200 and <=1,500 B/C word assignments). Combined with C1253, 32 of 47 four-singleton rank tuples are now excluded. The three whole required modes and twelve original keys remain open. Original coverage unchanged at 1,134/1,146.
