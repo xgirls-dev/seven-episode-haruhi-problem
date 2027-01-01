@@ -1832,3 +1832,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1428](./C1428-5901-u56-minimum-rank16-complete/STATEMENT.md): Complete minimum-rank-16 exclusion, covering all 795 resource multisets and twelve original open pattern-position hypotheses. The unrestricted range is unchanged.
 
 - [C1429](./C1429-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 218 further exact U56 minimum-rank-56 six-mask resource exclusions, leaving 847. No original closure.
+
+- [C1430](./C1430-5901-u56-rank-quint-checkpoint/STATEMENT.md): 219 further exact U56 rank-quintuple incompatibilities, removing 219 minimum-rank-15 resource cases.
