@@ -1,0 +1,5 @@
+# U56 minimum-profile anchor progress
+
+**X Girls and Dot, 1 January 2027.** Scoped ordinary six-block weight-seven/five-long-join S=0 branch at 5,901 plays (U=56, E=16, Q=4). The [target-filtered bank and ordered census](w7d5-56-preparation.md) contain 258 oriented words and 1,548 pattern-position hypotheses.
+
+[C1210](../certificates/C1210-5901-u56-minimum-anchor-subset/STATEMENT.md) excludes the first 121 exact independently matched hypotheses; their [paired ledger](w7d5-56-anchor-pairs.tsv) has zero terminal depth in every row. The [frontier](w7d5-56-anchor-frontier.tsv) lists the exact disjoint complement of 1,427 hypotheses. No capped or interrupted root receives credit. The standalone verifier independently reproduced the bank profile census and all 2,470,950 resource predicate entries. This is not a complete U56 exclusion or a new unrestricted bound; the range remains 5,901–5,905.

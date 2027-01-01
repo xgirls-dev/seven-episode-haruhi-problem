@@ -1410,3 +1410,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1205](./C1205-5901-u55-complete-rank1/STATEMENT.md): Complete zero-profile alternative coverage: 1,343 independently replayed historical direct vectors and 901 exact manifest-pinned certificate closures account for all 2,244 positive-anchor hypotheses. Six original rank-one U55 hypotheses excluded.
 
 - [C1200](./C1200-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Complete A7–8 required B28 excluded by all 12 independently matched exact parent vectors, 1,869 literal representatives per implementation and 161 fast/164 oracle gap-free adaptive intervals.
+
+- [C1210](./C1210-5901-u56-minimum-anchor-subset/STATEMENT.md): First 121 U56 minimum-profile anchor hypotheses excluded by independently matched exact depth vectors. Ordered 1,548-case census and 2,470,950 resource predicates independently audited; 1,427 hypotheses remain.
