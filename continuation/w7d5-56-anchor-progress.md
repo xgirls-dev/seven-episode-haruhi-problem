@@ -17,3 +17,5 @@
 - 2027-01-01 UTC: C1219 eliminates five A9 required outside ranks from the alternative route: 65,893 B words independently checked in both packing implementations, leaving 16,416 A9 alternative words. No new original anchor closure; the distinct canonical frontier remains 502.
 
 - 2027-01-01 UTC: C1220 further excludes 280 A7 and 9,424 A9 alternate words via two exact multiplicity recurrences and independently matched disjoint packing. Remaining alternate-word counts: A7 1,670 and A9 6,992. No new original U56 anchor closure.
+
+- 2027-01-01 UTC: C1221 independently replays exact full six-block mask packing, eliminating 463 further A7 and 158 further A9 alternate words. Combined surviving counts A7 1,207 and A9 6,834; no original minimum-anchor closure.
