@@ -163,3 +163,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1329](../certificates/C1329-5901-u56-min70-full-packing-500/STATEMENT.md) independently excludes 500 additional resource packings at minimum rank 70; after C1330 2,263 remain. No original closure.
 
 [C1331](../certificates/C1331-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md) independently excludes 742 further minimum-rank-70 resource multisets; 1,521 remain. No original closure.
+
+[C1334](../certificates/C1334-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md) independently excludes 665 additional minimum-rank-70 six-mask packings. The rank's resource frontier is 856; no original closure.

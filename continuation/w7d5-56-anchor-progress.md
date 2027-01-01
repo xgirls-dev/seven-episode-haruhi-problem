@@ -147,3 +147,5 @@
 - 2027-01-01 UTC: [C1329](../certificates/C1329-5901-u56-min70-full-packing-500/STATEMENT.md) independently exhausts 500 further minimum-rank-70 resource multisets. These are disjoint from C1330; the canonical residual is 2,263 at rank 70 and 85,912 across the five remaining scoped ranks (SHA-256 `0ea7cc4402b4bbcb1ed8fddb21eb943e62c6bb8ba1ff83d98461c87b9154ae76`). No original closure.
 
 - 2027-01-01 UTC: [C1331](../certificates/C1331-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md) independently excludes 742 new minimum-rank-70 multisets, distinct from C1328/C1329/C1330. The verified frontier is 1,521 at rank 70 and 85,170 across the five remaining scoped ranks (SHA-256 `e7f3cebcb082ea9e0815e553dd90b13ea51b5bea78f0646663e02765381f88a8`). No original closure.
+
+- 2027-01-01 UTC: [C1334](../certificates/C1334-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md) independently excludes 665 additional minimum-rank-70 resource cases, leaving 856 at that rank and 84,505 across the remaining five scoped ranks (SHA-256 `0cd8ea726f0f0ddf2581a31c5fbdafb10688c25676d15cba5283a20865d3b754`). Original frontier unchanged.
