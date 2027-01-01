@@ -1360,3 +1360,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1177](./C1177-5901-u55-rank1-b8-triple-c63/STATEMENT.md): Rank-one B8 third-profile rank 63 excluded by a 515-word triple-interval fourth-anchor census and all 3,090 independently matched exact hypotheses.
 
 - [C1178](./C1178-5901-u55-rank1-b7-triple-c27/STATEMENT.md): Rank-one B7 third-profile rank 27 excluded by a 178-word triple-interval fourth-anchor census and all 1,068 independently matched exact hypotheses.
+
+- [C1180](./C1180-5901-u55-ranks7-8-b17-triple-c27/STATEMENT.md): A7–8 required B17 third-profile rank 27 excluded by a 325-word triple-interval fourth-anchor census and all 1,950 independently matched exact hypotheses.
