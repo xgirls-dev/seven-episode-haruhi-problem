@@ -31,3 +31,5 @@
 - 2027-01-01 UTC: C1226 excludes 20 further directly matched original U56 minimum-anchor hypotheses, including the remaining three from C1222's pass. Combined direct coverage 1,085/1,548, distinct union with C1217 1,094/1,548, frontier 454. The overall range is unchanged: 5,901–5,905.
 
 - 2027-01-01 UTC: C1229 verifies exact necessary packing on 2,784 alternate words in 25 minimum-rank scopes, excluding 53 and ten full outside ranks. Original frontier unchanged at 454.
+
+- 2027-01-01 UTC: C1230 eliminates 118 further A7 alternate words in twelve complete minimum-outside rank modes. A7 alternate frontier 987; distinct original frontier remains 454.
