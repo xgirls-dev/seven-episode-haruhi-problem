@@ -1,0 +1,9 @@
+# C1371: 147 further U56 exact six-mask packing exclusions
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+For the pinned ordinary U56 bank, all 147 newly listed resource six-rank multisets fail exact disjoint rotation-class mask packing. The normalized and literal constructions independently matched all 2638 recorded original-prefix rows. Fix one required rank word at identity by simultaneous relabeling, then exhaust all remaining disjoint mask choices with valid union-cardinality pruning. Repeated interchangeable unanchored copies may be restricted to increasing distinct masks without omitting any unordered valid packing. Only exact excluded rows receive proof credit; previously certified rows in the prefixes are not credited again.  The verifier independently recounts the complete bank and selected rank-word sets, validates recorded input and paired ledger hashes, and by default reruns both exact geometry searches. Audit-recorded mode checks the earlier independently performed geometry evidence and census without repeating the geometry. No original-anchor, required-mode, or lower-bound closure.
+
+For the cached variants, the census includes exactly the three rank-56 anchor words. All candidate masks compatible with at least one of their fixed identity masks are generated and deduplicated, with independent literal and relabeling constructions. A partial placement may be discarded only once it has met an occupied class of every anchor. All variants preserve exhaustive branches and count only uncapped exclusions.
+The cachev3 and cachev4 rules filter smaller domains first and apply necessary union-cardinality inequalities to subsets already constructed.
+In cachev4, a transposed class-incidence index represents candidate masks exactly by their sorted index, so intersecting with the complement of each occupied class yields the same domain as direct disjoint-mask checks.

@@ -207,3 +207,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1365](../certificates/C1365-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 172 rank-56 full six-mask resource cases, leaving 3,640. [C1367](../certificates/C1367-5901-u56-rank-quint-checkpoint/STATEMENT.md) excludes 40 further quintuples, removing 40 distinct minimum-rank-56 resource cases and leaving 3,600. No original closure.
 
 [C1369](../certificates/C1369-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 93 rank-56 full six-mask resource cases, leaving 3,507. No original closure.
+
+[C1371](../certificates/C1371-5901-u56-rank-six-mask-checkpoint/STATEMENT.md) independently excludes another 147 rank-56 full six-mask resource cases, leaving 3,360. [C1372](../certificates/C1372-5901-u56-rank-quint-checkpoint/STATEMENT.md) excludes another 106 quintuples, removing 106 distinct minimum-rank-56 resource cases and leaving 3,254. No original closure.
