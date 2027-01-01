@@ -1372,3 +1372,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1184](./C1184-5901-u55-ranks7-8-b17-triple-c63/STATEMENT.md): A7–8 required B17 third-profile rank 63 excluded by a 366-word triple-interval fourth-anchor census and all 2,196 independently matched exact hypotheses.
 
 - [C1185](./C1185-5901-u55-rank1-b8-triple-c18/STATEMENT.md): Rank-one B8 third-profile rank 18 excluded by a 56-word triple-interval fourth-anchor census and all 336 independently matched exact hypotheses. Includes an equivalent grouped ordered census and independently rebuilt line-offset index to accelerate verification.
+
+- [C1183](./C1183-5901-u55-ranks7-8-b17-partial-combined/STATEMENT.md): Audited partial A7–8 B17 checkpoint containing 15,238 exact paired direct vectors and 36 disjoint nested exclusions; 80 of 15,354 hypotheses open at this snapshot, not a B-rank closure.
