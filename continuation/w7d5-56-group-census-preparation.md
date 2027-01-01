@@ -753,3 +753,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1851: [751 further minimum-rank-62 exclusions by complete geometric containment matching](../certificates/C1851-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 18 verified complete rank relations and 11 pinned packing dependencies. The matching pilot permits any number of simultaneous distinct-slot substitutions; the proof verifies the exact replacement multiset and contained masks. Rank62 4,805 remain, no original closure.
 
 - C1852: [1,345 further minimum-rank-62 packing exclusions](../certificates/C1852-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 3,460 remain. No original closure.
+
+- C1853: [210 additional minimum-rank-3 complete geometric containment matching exclusions](../certificates/C1853-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 138 verified complete rank relations and 18 pinned packing dependencies; some proof rows use four or five distinct replacements. Rank3 14,642 remain, no original closure; unrestricted interval 5,901–5,905.
