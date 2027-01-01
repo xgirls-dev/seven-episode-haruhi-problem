@@ -434,3 +434,5 @@ The [rank-12–15 grouped special-profile reduction](w7d5-55-special-ranks12-15.
 - 2027-01-01 UTC: C1161 excludes third-profile rank 51 within rank-one required B8 through a 163-word triple-interval fourth-anchor census and all 978 exact independently matched hypotheses. This is a nested B8 subfamily, not a complete B8 closure. Rank-one parent remains 2,232/2,244, A7–8 845/855, original U55 1,128/1,146; unrestricted range 5,901–5,905.
 
 - 2027-01-01 UTC: C1162 excludes A7–8 required B127 with all 42 independently matched exact grouped-parent vectors. Exact original and coarse-tree replays were reconciled before credit. A7–8 required modes 846/855 excluded, 9 remain. Rank-one parent 2,232/2,244, original U55 1,128/1,146; unrestricted range 5,901–5,905.
+
+- 2027-01-01 UTC: C1163 excludes third-profile rank 12 within rank-one required B8 through a 155-word triple-interval fourth-anchor census and all 930 exact independently matched hypotheses. This is a nested B8 subfamily, not a complete B8 closure. Rank-one parent remains 2,232/2,244, A7–8 846/855, original U55 1,128/1,146; unrestricted range 5,901–5,905.
