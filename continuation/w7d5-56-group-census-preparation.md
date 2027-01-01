@@ -33,3 +33,5 @@ C1216 independently evaluates resource modes for A6, A7, A8 and A9. The [split c
 ```sh
 python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existing-bank /tmp/u56/bank56.tsv
 ```
+
+[C1219](../certificates/C1219-5901-u56-rank9-heavy-outside-packing/STATEMENT.md) eliminates 65,893 of the 82,309 A9 outside-anchor words (five required outside ranks), because the union of all available singleton A9 masks never reaches the 370 classes required for five copies. The remaining 16,416 A9 outside-anchor words are not ruled out by this certificate.
