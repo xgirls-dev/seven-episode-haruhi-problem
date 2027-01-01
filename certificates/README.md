@@ -1444,3 +1444,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1224](./C1224-5901-u56-forced-three-singleton-pairs/STATEMENT.md): Forced-three singleton pair compatibility eliminates 64 A7 and 16 A9 alternate words; four complete outside-rank modes excluded, no original anchor closure.
 
 - [C1225](./C1225-5901-u56-forced-three-complete/STATEMENT.md): All remaining forced-three singleton modes at A7 and A9 excluded; 57 additional B words eliminated by exact C/D and singleton masks without placing B.
+
+- [C1227](./C1227-5901-u56-a9-mixed-three-four-modes/STATEMENT.md): Four mixed multiplicity-three/four A9 outside-rank modes, all 108 B words excluded by independently matched necessary full-mask packing.
+
+- [C1228](./C1228-5901-u56-high-minimum-rank-resource-modes/STATEMENT.md): Exact complementary recurrences exclude 22,124 of 23,066 required-outside-rank resource modes for 25 high minimum ranks. Feasible modes remain to be tested geometrically.

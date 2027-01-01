@@ -1,0 +1,25 @@
+30 modes 964 feasible 33 words 138 count distribution {1: 33}
+31 modes 963 feasible 176 words 8069 count distribution {5: 5, 4: 51, 3: 34, 2: 21, 1: 65}
+32 modes 962 feasible 12 words 50 count distribution {1: 12}
+34 modes 960 feasible 17 words 70 count distribution {1: 17}
+35 modes 959 feasible 8 words 26 count distribution {1: 8}
+37 modes 957 feasible 17 words 73 count distribution {1: 17}
+39 modes 955 feasible 6 words 20 count distribution {1: 6}
+56 modes 938 feasible 29 words 140 count distribution {2: 1, 1: 28}
+59 modes 935 feasible 29 words 144 count distribution {2: 3, 1: 26}
+60 modes 934 feasible 70 words 530 count distribution {4: 8, 3: 10, 2: 12, 1: 39, 5: 1}
+61 modes 933 feasible 9 words 41 count distribution {1: 9}
+62 modes 932 feasible 181 words 268657 count distribution {5: 5, 4: 74, 3: 37, 2: 22, 1: 43}
+64 modes 930 feasible 41 words 273 count distribution {2: 8, 3: 3, 1: 30}
+65 modes 929 feasible 20 words 106 count distribution {1: 20}
+66 modes 928 feasible 8 words 43 count distribution {1: 8}
+70 modes 924 feasible 26 words 151 count distribution {2: 5, 1: 21}
+72 modes 922 feasible 130 words 13491 count distribution {5: 5, 4: 52, 3: 25, 1: 31, 2: 17}
+102 modes 892 feasible 16 words 106 count distribution {2: 3, 1: 13}
+103 modes 891 feasible 34 words 314 count distribution {4: 3, 2: 10, 3: 7, 1: 14}
+104 modes 890 feasible 6 words 39 count distribution {1: 6}
+106 modes 888 feasible 6 words 39 count distribution {1: 6}
+112 modes 882 feasible 3 words 21 count distribution {1: 3}
+127 modes 867 feasible 8 words 69 count distribution {4: 1, 2: 3, 3: 2, 1: 2}
+128 modes 866 feasible 23 words 546 count distribution {5: 3, 4: 7, 2: 4, 3: 8, 1: 1}
+129 modes 865 feasible 34 words 905 count distribution {5: 3, 4: 13, 3: 12, 2: 6}

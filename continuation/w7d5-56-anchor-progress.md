@@ -25,3 +25,5 @@
 - 2027-01-01 UTC: C1223 and C1224 independently certify 300 further alternate-word exclusions, in disjoint forced-four and forced-three scopes. A7 now 1,143 alternate words and A9 6,598. No new original anchors; distinct U56 frontier remains 474.
 
 - 2027-01-01 UTC: C1225 eliminates all 38 A7 and 19 A9 residual forced-three words, closing those multiplicity scopes. No new original closure; frontier remains 474.
+
+- 2027-01-01 UTC: C1227 excludes all 108 B words in four A9 mixed-three/four modes, leaving 6,471 A9 alternate words. C1228 independently rules out 22,124 of 23,066 required-outside-rank modes across 25 high minimum ranks; these are resource-mode exclusions, not new original closures.
