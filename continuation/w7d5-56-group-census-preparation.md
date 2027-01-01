@@ -41,3 +41,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 [C1221](../certificates/C1221-5901-u56-four-a-two-outside-packing/STATEMENT.md) closes all 25 forced-four singleton modes for A7 and eight selected A9 modes, using exact B/C relative placements followed by full four-A packing. The distinct surviving alternate-word counts are now A7 1,207 and A9 6,834.
 
 [C1223](../certificates/C1223-5901-u56-a9-seven-four-singleton-modes/STATEMENT.md) closes seven further forced-four A9 modes (220 distinct surviving words). [C1224](../certificates/C1224-5901-u56-forced-three-singleton-pairs/STATEMENT.md) rules out another 64 A7 and 16 A9 words by necessary compatibility with at least one of the two remaining outside ranks. Surviving alternative-word counts: A7 1,143 and A9 6,598. The unfinished forced-three cases are 38 A7 and 19 A9 words.
+
+[C1225](../certificates/C1225-5901-u56-forced-three-complete/STATEMENT.md) completes the remaining forced-three modes via C/D and three-A packing alone. A7 now 1,105 alternate words; A9 6,579. No original-anchor closure.

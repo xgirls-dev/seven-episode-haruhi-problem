@@ -23,3 +23,5 @@
 - 2027-01-01 UTC: C1222 excludes 28 further original minimum-anchor hypotheses with byte-identical direct paired vectors. Three unfinished rows of the new pass remain uncredited. Direct coverage 1,065/1,548; distinct union with C1217 1,074/1,548. Combined frontier 474. Overall range 5,901–5,905.
 
 - 2027-01-01 UTC: C1223 and C1224 independently certify 300 further alternate-word exclusions, in disjoint forced-four and forced-three scopes. A7 now 1,143 alternate words and A9 6,598. No new original anchors; distinct U56 frontier remains 474.
+
+- 2027-01-01 UTC: C1225 eliminates all 38 A7 and 19 A9 residual forced-three words, closing those multiplicity scopes. No new original closure; frontier remains 474.
