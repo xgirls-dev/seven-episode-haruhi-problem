@@ -2530,3 +2530,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - C1810: [1,434 further minimum-rank-62 exclusions by two simultaneous subword containments](../certificates/C1810-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); independent complete recount, 73 relations and 21 pinned dependencies. 32,068 rank-62 resources remain; no original closure.
 
 - C1811: [1,981 additional exact minimum-rank-60 resource exclusions](../certificates/C1811-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 62,946/66,585 covered, 3,639 remain. U56 original coverage unchanged at 1,458/1,548; unrestricted range 5,901–5,905.
+
+- C1812: [1,200 additional exact rank-60 resource exclusions](../certificates/C1812-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 64,146/66,585 covered, 2,439 remain. No original-anchor closure; unrestricted range 5,901–5,905.
