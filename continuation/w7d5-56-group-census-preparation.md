@@ -759,3 +759,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1854: [835 further minimum-rank-62 packing exclusions](../certificates/C1854-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 2,625 remain. No original closure; unrestricted range 5,901–5,905.
 
 - C1855: [309 more minimum-rank-62 packing exclusions](../certificates/C1855-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 2,316 remain. No original closure.
+
+- C1856: [103 further minimum-rank-62 complete geometric containment matching exclusions](../certificates/C1856-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), nine complete relations and two pinned packing dependencies. Rank62 2,213 remain; unrestricted interval 5,901–5,905.
