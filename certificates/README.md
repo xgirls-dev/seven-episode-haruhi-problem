@@ -1644,3 +1644,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1329](./C1329-5901-u56-min70-full-packing-500/STATEMENT.md): 500 independently replayed full six-mask packing exclusions at U56 minimum rank 70, disjoint from the C1330 checkpoint. No original closure.
 
 - [C1331](./C1331-5901-u56-min70-paired-resource-checkpoint/STATEMENT.md): 742 further exact minimum-rank-70 six-mask resource exclusions; independent paired original runs and complete rank-word census/ledger audit, with reproducible batch replay. No original closure.
+
+- [C1332](./C1332-5901-u55-six-mask-packing-500/STATEMENT.md): 500 exact U55 six-block resource multisets independently fail disjoint packing; original paired geometry and full recounted rank-word/ledger audit agree. No original closure.
