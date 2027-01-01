@@ -1,0 +1,7 @@
+batch	r0	r1	r2	r3	r4	r5	mask_tests	nodes	status
+u56-min56-cache-next4-first-split2-alt-v14	56	62	62	62	129	698	114268972	17858	excluded
+u56-min56-cache-next4-first-split2-alt-v14	56	62	62	62	137	683	38198673	3869	excluded
+u56-min56-cache-next4-first-split2-alt-v14	56	62	62	62	158	669	75038294	10050	excluded
+u56-min56-cache-next4-first-split2-alt-v14	56	62	62	64	128	683	30962306	2170	excluded
+u56-min56-cache-next4-first-split2-alt-v14	56	62	62	72	103	698	148539399	16489	excluded
+u56-min56-cache-next4-first-split2-alt-v14	56	62	62	72	129	671	988442028	98836	excluded

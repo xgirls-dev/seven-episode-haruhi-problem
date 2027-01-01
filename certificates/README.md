@@ -1974,3 +1974,9 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1500](./C1500-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 200 further exact U56 minimum-rank-20 resource exclusions via generalized deferred geometry.
 
 - [C1501](./C1501-5901-u55-rank-quint-checkpoint/STATEMENT.md): 28 further exact U55 quintuples removing 32 complete resource cases. No original closure.
+
+- [C1502](./C1502-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): One further exact U56 minimum-rank-56 full resource exclusion, leaving one.
+
+- [C1503](./C1503-5901-u56-rank-six-mask-checkpoint/STATEMENT.md): 105 further exact U56 minimum-rank-20 full resource exclusions.
+
+- [C1504](./C1504-5901-u55-rank-quint-checkpoint/STATEMENT.md): 23 further exact U55 quintuples removing 27 full resource cases. No original closure.
