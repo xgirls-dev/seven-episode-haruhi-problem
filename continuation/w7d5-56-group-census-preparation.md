@@ -868,3 +868,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1918](../certificates/C1918-5901-u56-rank-six-mask-checkpoint): 15 more rank-3 paired exact exclusions; 23 remain. [C1919](../certificates/C1919-5901-u56-rank-six-mask-checkpoint): 590 more rank-18 paired exact exclusions; 46,741 remain. Scoped checkpoints, not original anchor closures.
 
 - [C1920](../certificates/C1920-5901-u56-rank-six-mask-checkpoint): 3 more rank-3 paired exact exclusions; 20 remain. [C1921](../certificates/C1921-5901-u56-rank-six-mask-checkpoint): 535 more rank-18 paired exact exclusions; 46,206 remain. Scoped checkpoints, not original anchor closures.
+
+- [C1922](../certificates/C1922-5901-u56-rank-six-mask-checkpoint): one rank-3 resource excluded by exact containment matching. [C1923](../certificates/C1923-5901-u56-rank-six-mask-checkpoint): five more paired exact rank-3 exclusions, including the first strong-anchor pilot; 14 remain. Scoped checkpoints, not an original anchor closure.
