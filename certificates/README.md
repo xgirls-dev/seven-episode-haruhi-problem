@@ -2482,3 +2482,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - **C1786 (U56 minimum rank 13):** 6,755 additional exact six-mask packing exclusions, independently matched and audited. Remaining resources: 542 of 35,036. No new original-anchor closure; U56 coverage remains 1,440/1,548, unrestricted interval 5,901–5,905.
 
 - **C1787 (U56 minimum rank 13):** all 542 final exact six-mask packing exclusions, independently matched and audited, including fewest-word anchor runs. The rank-13 resource residual is empty; the original-anchor closure audit is separate. U56 coverage remains 1,440/1,548 until that audit, unrestricted interval 5,901–5,905.
+
+- 2027-01-01 UTC: [C1788](C1788-5901-u56-minimum-rank13-complete/STATEMENT.md) closes least profile rank 13. All 35,036 resource multisets are excluded by pinned dependencies and independently reconstructed exact coverage. All twelve original pattern-position hypotheses for roots 17 and 231 were present in the prior frontier and are excluded. Direct coverage remains 1,185, group coverage 270, overlap three; distinct union **1,452/1,548**, frontier 96. The unrestricted range remains 5,901–5,905.
