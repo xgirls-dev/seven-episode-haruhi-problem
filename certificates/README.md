@@ -1584,3 +1584,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1298](./C1298-5901-u55-rank-pair-65/STATEMENT.md): 65 additional U55 profile-rank pairs independently proved incompatible. No original closure.
 
 - [C1299](./C1299-5901-u55-rank-pair-47/STATEMENT.md): 47 additional U55 profile-rank pairs independently proved incompatible. No original closure.
+
+- [C1293](./C1293-5901-u56-a9-mixed-271-307/STATEMENT.md): A9 mixed-three/four modes at B271 and B307, excluding 76 distinct alternate words. No original closure.
