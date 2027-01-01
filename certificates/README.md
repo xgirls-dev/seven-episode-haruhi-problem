@@ -1543,3 +1543,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1278](./C1278-5901-u55-a78-two-singleton-next-triples/STATEMENT.md): 100 further U55 two-singleton resource tuples excluded by exact five-block packing. No original closure.
 
 - [C1276](./C1276-5901-u56-a9-mixed-265-279-295/STATEMENT.md): Three additional mixed-three/four A9 modes, excluding all 72 distinct surviving alternate words at U56. No original closure.
+
+- [C1273](./C1273-5901-u56-a7-mixed-three-next-branches/STATEMENT.md): 32 additional A7 three-singleton multiplicity branches at U56, all 963 resource tuples exactly excluded. No original or distinct alternate-word closure.

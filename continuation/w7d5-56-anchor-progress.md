@@ -99,3 +99,5 @@
 - 2027-01-01 UTC: C1275 independently excludes all 15 A9 alternate words in forced-one ranks 23,27,29,69,101. A9 now 2,566 alternate words; original frontier remains 354.
 
 - 2027-01-01 UTC: C1276 independently excludes 72 A9 alternate words in mixed-three/four ranks 265,279,295. A9 now 2,494 alternate words; original frontier remains 354.
+
+- 2027-01-01 UTC: C1273 independently excludes 32 further A7 three-singleton branches in mixed minimum-one modes, through all 963 resource tuples. A7 remains 331 alternate words; original frontier 354.
