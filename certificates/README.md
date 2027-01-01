@@ -1404,3 +1404,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1199](./C1199-5901-u55-ranks7-8-selected-parent-bands/STATEMENT.md): Complete A7–8 required B27 excluded by all 12 independently matched exact parent vectors, with 1,890 literal representatives per implementation and 41 fast/46 oracle gap-free adaptive intervals.
 
 - [C1198](./C1198-5901-u55-rank1-b7-combined-dual/STATEMENT.md): Complete rank-one B7 excluded by all 3,240 normalized hypotheses, 3,078 independently matched direct vectors and 162 disjoint nested exclusions; six rank-one parent alternatives closed.
+
+- [C1201](./C1201-5901-u55-rank1-b8-combined-dual/STATEMENT.md): Complete rank-one B8 excluded by all 19,374 normalized hypotheses, 19,140 independently matched direct vectors and 234 disjoint nested exclusions; the last six rank-one parent alternatives close.
