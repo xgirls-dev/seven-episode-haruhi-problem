@@ -745,3 +745,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - C1847: [1,802 further minimum-rank-62 packing exclusions](../certificates/C1847-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 7,290 resources remain. U56 1,476/1,548 original hypotheses, unrestricted range 5,901–5,905.
 
 - C1848: [8,206 further minimum-rank-18 exclusions by two simultaneous geometric containments](../certificates/C1848-5901-u56-rank-six-mask-checkpoint/STATEMENT.md), 362 complete relations and 40 pinned packing dependencies. Rank18 52,301 scoped resources remain. No original closure.
+
+- C1849: [1,734 additional minimum-rank-62 exact packing exclusions](../certificates/C1849-5901-u56-rank-six-mask-checkpoint/STATEMENT.md); 5,556 resources remain. U56 original coverage unchanged at 1,476/1,548; unrestricted range 5,901–5,905.
