@@ -1,0 +1,11 @@
+# C2088: unused-class strand deficit lower bound for ordinary U56
+
+**Authors:** X Girls and Dot, 2 January 2027 (UTC).
+
+Fix a partial geometric search for an ordinary six-block U56 candidate at 5,901 plays. The full mask contains exactly 720 distinct rotation classes. Future blocks are disjoint from the occupied classes, so every unoccupied class belongs to at least one future O-strand. A strand given by digit k visits k+1 distinct classes contiguously in a six-state O-cycle and contributes 5-k=6-L deficit units for L=k+1. The q connectors only identify a shared strand endpoint, and counting each class once cannot increase nonnegative weights.
+
+For each unoccupied class v, define M(v) as the largest length of a contiguous unoccupied segment containing v in any of its seven O-rings. Set w(v)=60/M(v)-10. For any future strand with L classes, each of its classes has M(v)>=L, hence its weight sum is at most L*(60/L-10)=10(6-L). Summing over the future strands, counting each unoccupied class only once, gives sum_v w(v)<=10*d, where d is the remaining deficit. Thus strict excess of this integer weight is an exact necessary-condition rejection, independent of rank, seam pattern, order, or anchor position within the ordinary U56 family.
+
+A second feasible dual construction may raise individual weights while retaining sum of weights over each maximal unoccupied O-segment of length L <=10(6-L). Every shorter segment is contained in a maximal one and has at least as much capacity; nonnegative weights make its inequality automatic. Any such feasible weights obey the same lower bound. The included greedy pilot uses this construction, but no additional exclusion is claimed from a pilot.
+
+The independent checker enumerates all 840 O-cycles and all 64 occupancy patterns, verifies every contiguous-segment inequality, compares the ring-based and phase-based maximums on 672 deterministic masks, and audits all 18,150,641 literal bank rows against their digit deficit and q-endpoint resources. The recorded run passed. This is a necessary-condition lemma, not an original-anchor closure or an unrestricted lower-bound proof. The two experimental search implementations are included for reproducibility; coverage from searches using this predicate must be separately certified with their own exact visit vectors.
