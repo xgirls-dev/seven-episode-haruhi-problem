@@ -1,0 +1,7 @@
+# C1995: 2,632 U56 resource tuples with impossible long-join orderings
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+For the pinned ordinary U56 bank at 5,901 plays, 2,632 six-rank resource multisets cannot realize at least one of the two five-seam patterns. Of these, 2,629 cannot realize pattern 0 (four weight-three seams and one weight-five seam) but pass the relaxed test for pattern 1 (three weight-three and two weight-four seams); three fail both patterns. No packing exclusion is inferred from a pattern-specific failure, and a pass of this test is not a valid path.
+
+For each directed pair of ranks and each required seam length, enumerate every literal word of the left rank in identity coordinates. Every possible next state follows from appending exactly that many symbols with bad intermediate windows. Independently enumerate either candidate target states or all appended symbol strings, and compare the complete endpoint count. Normalize the left occupied mask at the target and test every literal right word, or directly construct that right word in the target coordinates. The zero entries are exact impossibilities of adjacent disjoint blocks. Untested directed pairs are permitted for all seam lengths. Repeated copies are distinct slots. The complete order search examines every multiset ordering and checks whether the seam budgets can be met using only allowed edges; a separate subset recurrence independently checks every recorded impossibility. No full-path, original-anchor, resource-packing, or global lower-bound closure is claimed.
