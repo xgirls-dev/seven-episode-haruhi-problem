@@ -1115,3 +1115,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C2076](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2076-5901-u56-rank2-root71-pattern0-position1-blocks): excludes root71, rank2, pattern0 position1. Eighteen empty domains, 284 whole targets and 128 gap-free intervals per implementation; exact aggregate vectors match. Distinct union 1,529/1,548; frontier 19. Range unchanged.
 
 - [C2077](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2077-5901-u56-rank9-pattern0-first-layer): independent inverted-class and per-byte conflict-transpose scans agree on 912 rank9 pattern0 counts, 79 empty first-target domains. No original hypothesis excluded.
+
+- [C2078](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2078-5901-u56-rank7-pattern0-first-layer): independent inverted-class and per-byte conflict-transpose scans agree on 912 rank7 pattern0 counts, including 45 empty first-target domains. No original hypothesis excluded.
