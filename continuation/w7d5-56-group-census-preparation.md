@@ -1061,3 +1061,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C2049](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2049-5901-u56-rank18-root61-pattern0-endpoint-first-layer): independent sequential bank scans agree on all 304 rank18 root61 P0 endpoint first-layer counts; 21 zero first-target domains are excluded. No original-anchor exclusion.
 
 - [C2050](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2050-5901-u56-rank18-rank2-pattern0-first-layer): two independent sequential bank scans match all 912 first-block counts for roots71/97 P0pos0 and root61 P0pos2, including the reversed interior anchor. 113 zero first-target domains excluded. No original-anchor exclusion.
+
+- [C2051](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2051-5901-u56-rank7-pattern1-position1-depth3-prefixes): independently checked 12,270,288 rank-seven pattern-one position-one depth-three extensions. Both complete sorted tables contain 7,500,213 matching entries. Necessary conditions only; no original-anchor exclusion.
