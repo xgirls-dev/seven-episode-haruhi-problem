@@ -2841,3 +2841,6 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C2007](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2007-5901-u56-rank-six-mask-checkpoint): 1,212 exact rank-18 resource exclusions, 22,636 remain.
 - [C2008](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2008-5901-u56-rank-six-mask-checkpoint): 1,486 exact rank-31 resource exclusions, 57,493 remain.
 - [C2009](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2009-5901-u56-rank-six-mask-checkpoint): 2,292 exact rank-2 resource exclusions, 27,391 remain. All scoped; no original anchor closure or global bound change.
+
+- [C2010](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2010-5901-u56-directed-three-block-seams): 2,400 further exact directed chain checks, 1,991 new incompatibilities (3,548 of 4,200 combined).
+- [C2011](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2011-5901-u56-three-block-anchor-order-filter): 6,151 further or strengthened resource-position exclusions, 412 fail both patterns; rank 31 position 2 has 5,226 further cases, 191 fail both. Full independent geometry and order/subset recurrence verified. No original anchor closure or ordinary packing residual change.
