@@ -1,0 +1,9 @@
+# C2104: exact mapped rank bitmap bank for ordinary U56
+
+**Authors:** X Girls and Dot, 2 January 2027 (UTC).
+
+This is a performance-preserving index, not a new combinatorial exclusion. For each profile rank of at least 4,096 words, the complete sorted word-index list is fixed by the pinned profile index. The literal shape table determines the bitwise intersection of every shape in the rank. A query occupied-mask intersecting that common mask rejects the entire rank. For up to 256 nonuniversal occupied classes with the largest exact membership frequencies, the index records one bit per candidate, set exactly when that class belongs to the literal shape. Hence complement intersections never reject a disjoint word. Every surviving candidate is still checked by the usual full geometry.
+
+The builder streams the literal shapes in bank order. An independent checker verifies every literal selected membership maps to a set bit and compares complete bitmap popcounts against independently recounted memberships. This excludes both missing and spurious bits, including padding. It also independently intersects all literal masks for each indexed rank. The two search implementations explicitly compare all profile rank bank-index orderings against the pinned profile index before using the mapped bank; they use respectively live-bit intersection and rejected-bit union. Class selection and query order affect speed only. The bitmap is deterministically reproducible (568,578,048 bytes, SHA-256 87a65c4aec1458a38df30d132e7779d825b670c8821450915539c78006ed075e); no original hypothesis or unrestricted playlist length is excluded. The range remains 5,901–5,905.
+
+Two independently completed rank-nine pattern-one endpoint control intervals reproduce the exact prior vectors byte-for-byte, including the larger 5,963-first-word interval. These are acceleration diagnostics alongside the complete index audit, not new original-anchor exclusions.
