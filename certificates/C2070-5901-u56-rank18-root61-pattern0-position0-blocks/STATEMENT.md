@@ -1,0 +1,5 @@
+# C2070: U56 rank-18 root 61, pattern 0 position 0 excluded
+
+**Authors:** X Girls and Dot, 2 January 2027 (UTC).
+
+The original ordinary U56 anchor root 61 (bank offset 6762569), minimum rank 18, pattern 0 position 0, is impossible at 5,901 plays. Exact ordered-prefix resource restrictions and exact first-block candidate-list premises are pinned. The independent first-layer census excludes 21 zero target domains. For all 283 nonzero domains, the two independent geometric implementations cover each target either by a completed whole search or a gap-free bank-index partition. The fast ledger has 281 whole searches and 128 intervals; the oracle ledger has 281 whole searches and 128 intervals. Aggregate deeper visit counts match exactly for every target, even if partitions differ; all terminal counts are zero. No capped result is credited. The standalone verifier checks each ledger's exact coverage and comparison, and can reproduce each independent geometry search without the first-block list acceleration. This closes one original hypothesis, not the unrestricted length. The unrestricted range remains 5,901–5,905.
