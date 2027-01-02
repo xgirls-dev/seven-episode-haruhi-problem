@@ -327,3 +327,5 @@
 - 2027-01-02 UTC: [C2017](../certificates/C2017-5901-u56-rank31-pattern1-position0-filtered-shards/STATEMENT.md) excludes rank-31 root 170 at pattern 1, position 0 after complete resource audit and 52 paired partitions. Distinct union 1,507/1,548; frontier 41; unrestricted range unchanged.
 
 - 2027-01-02 UTC: [C2018](../certificates/C2018-5901-u56-rank31-pattern1-position1-filtered-shards/STATEMENT.md) excludes both rank-31 roots at pattern 1, position 1. All 104 exact paired first-target partitions matched after replaying the initially capped shards. Distinct union 1,509/1,548; frontier 39; unrestricted range unchanged.
+
+- 2027-01-02 UTC: [C2020](../certificates/C2020-5901-u56-rank31-pattern0-position0-filtered-shards/STATEMENT.md) excludes rank-31 root 137 at pattern 0, position 0 with all 304 independently matched first-target partitions. Distinct union 1,510/1,548; frontier 38; unrestricted range unchanged.
