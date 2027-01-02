@@ -333,3 +333,5 @@
 - 2027-01-02 UTC: [C2021](../certificates/C2021-5901-u56-rank31-root170-pattern0-position0/STATEMENT.md) excludes root170, pattern0, position0, the second rank-31 endpoint in the first pattern. 304 paired exact partitions matched. Distinct union 1,511/1,548; frontier 37; range unchanged.
 
 - [C2022](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2022-5901-u56-rank31-root137-pattern1-position0-prefix-blocks): final rank-31 original anchor (root 137, pattern 1, position 0). All 52 first targets covered by 48 independently matched whole shards and 128 paired gap-free bank intervals in the remaining four shards. This completes all 12 original rank-31 hypotheses. Distinct union 1,512/1,548; frontier 36. Overall range unchanged.
+
+- [C2024](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2024-5901-u56-rank18-root61-pattern1-position2): excludes root61, rank18, pattern1 position2 using the complete C2023 resource/ordered-prefix premises. All 52 independently matched first-target partitions have zero terminal depth. Distinct union 1,513/1,548; frontier 35. Range unchanged.
