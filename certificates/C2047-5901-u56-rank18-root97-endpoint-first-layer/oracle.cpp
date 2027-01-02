@@ -1,0 +1,40 @@
+#include "u24-geometry.hpp"
+#include <sstream>
+#include <filesystem>
+using namespace u24;
+struct Shape{Mask mask;uint16_t end;};
+struct Index{uint32_t line,offset;};
+static_assert(sizeof(Shape)==104&&sizeof(Index)==8&&std::endian::native==std::endian::little);
+struct Row{int root,pat,z,j,t,rep;Mask normalized{};bool dead=false;uint64_t eligible=0,count=0;};
+int main(int argc,char**argv){
+ require(argc==9,"census, targets, profile index TSV, profile index binary, shape binary, prefix TSV, root, pattern");
+ const int root=stoi(argv[7]),pat=stoi(argv[8]);constexpr int M=18150641;
+ geometry();ifstream cf(argv[1]);string l,word;int rid,off,d,e,q,rank=0;while(getline(cf,l)){istringstream s(l);string h;if(s>>h>>rid>>off>>d>>e>>q>>rank>>word&&h=="root"&&rid==root)break;}require(rid==root,"root");
+ int state=0;Mask anchor{};add(anchor,cls[state]);
+ auto place=[&](){require(!contains(anchor,cls[state]),"literal repeat");add(anchor,cls[state]);};
+ for(char c:word){if(c=='A'){state=A[Right][state];place();}else{require(c>='0'&&c<='5',"word token");for(int i=0;i<c-'0';++i){state=O[Right][state];place();}}}
+ vector<Row> rows;ifstream tf(argv[2]);getline(tf,l);Row r;while(tf>>r.root>>r.pat>>r.z>>r.j>>r.t>>r.rep){
+  if(r.root!=root||r.pat!=pat)continue;
+  r.dead=contains(anchor,cls[r.t]);r.normalized={};r.eligible=r.count=0;
+  auto a=states[state],b=states[r.t];for(int i=0;i<6-r.j;++i)require(a[r.j+i]==b[i],"target overlap");int stream[12]{};copy_n(a.begin(),6,stream);copy_n(b.begin()+6-r.j,r.j,stream+6);for(int i=1;i<r.j;++i)require(!good(stream+i),"intervening good");
+  for(int c=0;c<C;++c)if(contains(anchor,c))add(r.normalized,normalize[r.t][c]);
+  rows.push_back(r);
+ }
+ require(rows.size()==(pat?52:304),"target rows");
+ set<int> by[7];ifstream pf(argv[6]);int x[8];while(pf>>x[0]>>x[1]>>x[2]>>x[3]>>x[4]>>x[5]>>x[6]>>x[7])if(x[7]==1){
+  require(x[0]==rank&&x[2]==0&&x[3]==0&&x[5]==0&&x[6]==0,"depth-one row");by[x[4]].insert(x[1]);}
+ require(pf.eof(),"prefix format");
+ vector<array<int,5>> meta;ifstream mf(argv[3]);array<int,5> k;while(mf>>k[0]>>k[1]>>k[2]>>k[3]>>k[4])meta.push_back(k);
+ sort(meta.begin(),meta.end(),[](auto a,auto b){return tie(a[4],a[0],a[1],a[2])<tie(b[4],b[0],b[1],b[2]);});require(meta.size()==994,"profile count");
+ vector<uint16_t> lineRank(M);ifstream ix(argv[4],ios::binary);vector<Index> buffer;
+ for(int i=0;i<int(meta.size());++i){auto a=meta[i];ix.seekg(uint64_t(a[3])*sizeof(Index));buffer.resize(a[4]);ix.read(reinterpret_cast<char*>(buffer.data()),buffer.size()*sizeof(Index));require(bool(ix),"index read");for(auto v:buffer){require(v.line<M&&!lineRank[v.line],"index uniqueness");lineRank[v.line]=i+1;}}
+ require(find(lineRank.begin(),lineRank.end(),0)==lineRank.end(),"index coverage");
+ vector<vector<int>> lookup(meta.size()+1);for(int i=0;i<int(rows.size());++i)if(!rows[i].dead)for(int rr:by[rows[i].j])lookup[rr].push_back(i);
+ ifstream sf(argv[5],ios::binary);require(filesystem::file_size(argv[5])==uint64_t(M)*sizeof(Shape),"shape size");
+ const int batch=32768;vector<Shape> shapes(batch);
+ for(int lo=0;lo<M;lo+=batch){int n=min(batch,M-lo);sf.read(reinterpret_cast<char*>(shapes.data()),n*sizeof(Shape));require(bool(sf),"shape read");
+  for(int i=0;i<n;++i)for(int j:lookup[lineRank[lo+i]]){++rows[j].eligible;if(disjoint(rows[j].normalized,shapes[i].mask))++rows[j].count;}
+ }
+ cout<<"root\tpattern\tshard\tseam\ttarget\teligible_words\tdisjoint_words\n";
+ for(const auto& t:rows)cout<<t.root<<'\t'<<t.pat<<'\t'<<t.z<<'\t'<<t.j<<'\t'<<t.t<<'\t'<<t.eligible<<'\t'<<t.count<<'\n';
+}
