@@ -1,0 +1,7 @@
+# C2081: U56 rank-2 root 71, pattern 0 position 2 excluded
+
+**Authors:** X Girls and Dot, 2 January 2027 (UTC).
+
+The original ordinary U56 anchor root 71 (bank offset 7200372), minimum rank 2, pattern 0 position 2, is impossible at 5,901 plays. Exact ordered-prefix resource restrictions and exact first-block candidate-list premises are pinned. The independent first-layer census excludes 18 zero target domains. For all 286 nonzero domains, the two independent geometric implementations cover each target either by a completed whole search or a gap-free bank-index partition. The fast ledger has 284 whole searches and 128 intervals; the oracle ledger has 284 whole searches and 128 intervals. Aggregate deeper visit counts match exactly for every target, even if partitions differ; all terminal counts are zero. No capped result is credited. The standalone verifier checks each ledger's exact coverage and comparison, and can reproduce each independent geometry search without the first-block list acceleration. This closes one original hypothesis, not the unrestricted length. The unrestricted range remains 5,901–5,905.
+
+The ordinary U56 census contains exactly one minimum-rank-2 root, 71. The added coverage audit pins the five preceding full-start certificates and this one, and checks their union against both seam patterns and all three anchor positions. It covers all six original minimum-rank-2 hypotheses. This closes the entire rank-2 ordinary U56 family, but does not exclude an unrestricted playlist length.
