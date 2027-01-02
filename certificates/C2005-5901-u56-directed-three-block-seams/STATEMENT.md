@@ -1,0 +1,7 @@
+# C2005: 1,557 exact directed three-block seam incompatibilities
+
+**Authors:** X Girls and Dot, 1 January 2027.
+
+For the pinned ordinary U56 bank at 5,901 plays, 1,557 of the 1,800 specified directed three-rank chains and two seam-length choices cannot be realized by three mutually disjoint rotation-class masks. Pairwise adjacency alone does not imply triple adjacency. These exact zero entries may rule out a masked block order with that consecutive triple, but a nonzero entry is not evidence of a complete path.
+
+Fix the left block at identity by simultaneous symbol relabeling. Generate every permitted next state for seam length j; enforce disjointness of the middle block and the left. Generate every next state for seam length k from the middle endpoint and enforce disjointness of the right block with the union. The inverse-normalization implementation relabels the occupied mask into each next coordinate frame. The independent forward-action implementation keeps the original frame, directly translates the middle mask and right classes, and verifies move equivariance and the full class-action inverse check. Independently generate seam targets by target-state enumeration and by enumerating appended-symbol strings, requiring intermediate windows to be bad. The verifier independently recounts the complete rank-word bank and reruns both exact enumerations. No original anchor, general resource packing, or global lower-bound closure is claimed.
