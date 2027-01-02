@@ -337,3 +337,5 @@
 - [C2024](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2024-5901-u56-rank18-root61-pattern1-position2): excludes root61, rank18, pattern1 position2 using the complete C2023 resource/ordered-prefix premises. All 52 independently matched first-target partitions have zero terminal depth. Distinct union 1,513/1,548; frontier 35. Range unchanged.
 
 - [C2026](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2026-5901-u56-rank18-root97-pattern1-position2-blocks): excludes root97, rank18, pattern1 position2. Both exact geometric implementations matched 51 whole shards and all 32 gap-free bank-index intervals in the remaining first-target shard. Distinct union 1,514/1,548; frontier 34. Range unchanged.
+
+- [C2028](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2028-5901-u56-rank2-root71-pattern1-position2-blocks): excludes root71, rank2, pattern1 position2. Both exact geometric implementations matched 49 whole shards and 96 gap-free bank-index intervals in the remaining three first-target shards. Distinct union 1,515/1,548; frontier 33. Range unchanged.
