@@ -341,3 +341,5 @@
 - [C2028](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2028-5901-u56-rank2-root71-pattern1-position2-blocks): excludes root71, rank2, pattern1 position2. Both exact geometric implementations matched 49 whole shards and 96 gap-free bank-index intervals in the remaining three first-target shards. Distinct union 1,515/1,548; frontier 33. Range unchanged.
 
 - [C2031](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2031-5901-u56-rank18-root61-pattern1-position1-blocks): excludes root61, rank18, pattern1 position1. Both exact geometric implementations matched 51 whole shards and 32 gap-free bank-index intervals for the last first-target shard. Distinct union 1,516/1,548; frontier 32. Range unchanged.
+
+- [C2032](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2032-5901-u56-rank18-root97-pattern1-position1-blocks): excludes root97, rank18, pattern1 position1. Both exact geometric implementations matched 51 whole shards and 32 gap-free bank-index intervals for the last first-target shard. Distinct union 1,517/1,548; frontier 31. Range unchanged.
