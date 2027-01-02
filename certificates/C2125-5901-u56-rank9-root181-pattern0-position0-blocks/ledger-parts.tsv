@@ -1,0 +1,7 @@
+ledger	part	rows
+block-fast.tsv	block-fast.part-000.tsv	10406
+block-fast.tsv	block-fast.part-001.tsv	10347
+block-fast.tsv	block-fast.part-002.tsv	391
+block-oracle.tsv	block-oracle.part-000.tsv	10401
+block-oracle.tsv	block-oracle.part-001.tsv	10346
+block-oracle.tsv	block-oracle.part-002.tsv	312
