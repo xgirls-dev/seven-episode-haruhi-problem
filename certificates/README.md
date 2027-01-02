@@ -2918,3 +2918,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C2048](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2048-5901-u56-rank2-root71-endpoint-first-layer): independent direct bank scans agree on all 52 first-layer counts for rank2 root71 P1pos0; twelve zero domains excluded without deep search. Remaining 40 need full independent geometry verification. No original-anchor exclusion.
 
 - [C2049](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2049-5901-u56-rank18-root61-pattern0-endpoint-first-layer): independent sequential bank scans agree on all 304 rank18 root61 P0 endpoint first-layer counts; 21 zero first-target domains are excluded. No original-anchor exclusion.
+
+- [C2050](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2050-5901-u56-rank18-rank2-pattern0-first-layer): two independent sequential bank scans match all 912 first-block counts for roots71/97 P0pos0 and root61 P0pos2, including the reversed interior anchor. 113 zero first-target domains excluded. No original-anchor exclusion.
