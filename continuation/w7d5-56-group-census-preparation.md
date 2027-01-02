@@ -1129,3 +1129,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C2083](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2083-5901-u56-rank9-pattern1-position1-depth3-prefixes): independent exact recursions checked 14,229,570 extensions; 9,055,003 identical sorted prefix rows for rank9 pattern1 position1. Necessary restriction only; no original anchor excluded.
 
 - [C2084](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2084-5901-u56-rank9-root181-pattern0-interior-first-block-lists): independently matched 608 exact first-block lists, 76,539,760 indices, 52 empty lists. C2080 and C2084 now cover all three rank9 pattern0 positions. No original hypothesis excluded.
+
+- [C2085](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2085-5901-u56-rank9-pattern1-position2-depth3-prefixes): independent exact recursions checked 13,716,208 extensions; 9,122,638 identical sorted prefix rows for rank9 pattern1 position2. All three rank9 pattern1 positions now have certified depth-three prefix domains. No original anchor excluded.
