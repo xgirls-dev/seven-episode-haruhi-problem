@@ -1,0 +1,12 @@
+joins 3 8
+joins 4 44
+joins 5 296
+joins 6 2312
+bank 18150641
+root census 18150641 258
+shared-shapes externally pinned 18150641
+mapped exact bitmap bank 245 ranks 568578048 bytes
+prebuilt immutable rank trees 0 words 0 bytes 0
+preloaded identical immutable resource and prefix filters for 2 jobs
+anchor-partition-child 1 0
+anchor-partition-child 0 0

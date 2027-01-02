@@ -1,0 +1,7 @@
+# C2120: bounded exact cache for combinatorial ready ranks
+
+**Authors:** X Girls and Dot, 2 January 2027 (UTC).
+
+In the ordinary U56 anchor geometry, the ready-rank vector for a seam depends only on the immutable resource and ordered-prefix filters, the ordered rank history, ordered seam history, remaining block and resource counts, minimum rank, special requirement and previous-rank/seam parameters. It does not depend on the actual geometric mask, endpoint or target. The optional cache uses an exact 22-integer key including all of those inputs (including trace length and the current seam). The hash is a lookup accelerator only: key equality compares every field. It is reset at each child partition, used only in ordinary anchor mode at remaining depth at most four, and inserts at most 100,000 entries. On a miss the unmodified independent eligibility computation runs; when full, misses continue uncached. No pruning, geometry or depth-vector semantics change.
+
+Both independent implementations reproduce four exact prior C2115 interval vectors. Their two children report respectively 19,572 hits / 3,230 misses and 19,537 hits / 3,769 misses. This is observed cache reuse, not a measured search speedup. The verifier reproduces the exact localized source change from C2117 and compares both recorded ledgers against C2115; optional replay uses pinned inputs. No original hypothesis or unrestricted length excluded.
