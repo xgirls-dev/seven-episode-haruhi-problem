@@ -1,0 +1,3 @@
+pattern	position	root	offset	shard	seam	target	block_lo	block_hi	depth1	depth2	depth3	depth4	depth5	depth6
+1	1	181	15293570	2	3	1562	504810	590297	1	1487	5123	741	1	0
+1	1	181	15293570	14	4	726	1772533	1790007	1	1497	6176	67	0	0
