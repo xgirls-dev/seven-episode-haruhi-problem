@@ -1,0 +1,9 @@
+# C2019: independent exact ordered-prefix tables for rank-31 pattern one
+
+**Authors:** X Girls and Dot, 2 January 2027 (UTC).
+
+These tables provide a necessary condition on the first three seams of a rank-31 minimum-anchor path at 5,901 plays in ordinary U56, pattern one. The complete resource sets for positions zero and one are pinned in C2017 and C2018 respectively. The ordered rank sequence must have the minimum rank at the chosen anchor position. All five directed seams must satisfy the exact pattern-one budget (three weight-three and two weight-four), and every consecutive directed pair and triple must avoid the exact zero entries in C2004 and C2010. Missing entries are permitted.
+
+For each allowed resource multiset, enumerate all rank permutations having the anchor at the specified position, and all seam-weight orders. For each surviving complete order, transform it to the geometric anchor traversal (leftward from the anchor, then rightward from the anchor); retain all its ordered rank-and-seam prefixes up to depth three. This includes every valid geometric path because such a path has a retained resource tuple and satisfies all the local exact incompatibility constraints. The second independent implementation enumerates rank choices by subset recursion with an explicit remaining seam budget, rather than permutations followed by seam assignment. Both implementations produce identical sorted prefix tables and order counts. Pattern-one position zero yields 1,258,324 prefixes over 15,224,761 relaxed orders; position one yields 465,948 prefixes over 3,429,215 relaxed orders. Table digests pin the reproducible outputs instead of committing large generated data files.
+
+No new original anchor or global bound is claimed; this is an independently reproduced exact pruning rule for geometric searches.
