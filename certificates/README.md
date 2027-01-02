@@ -2811,3 +2811,7 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1987](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1987-5901-u56-rank-six-mask-checkpoint): 17 exact rank-18 resource exclusions, 27,306 remain.
 - [C1988](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1988-5901-u56-rank-six-mask-checkpoint): 3,276 exact rank-31 resource exclusions, 62,303 remain.
 - [C1989](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1989-5901-u56-rank-six-mask-checkpoint): 1,180 exact rank-2 resource exclusions, 39,288 remain. All scoped; no original anchor closure or global bound change.
+
+- [C1990](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1990-5901-u56-rank-six-mask-checkpoint): 260 exact rank-18 resource exclusions, 27,046 remain.
+- [C1991](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1991-5901-u56-rank-six-mask-checkpoint): 350 exact rank-31 resource exclusions, 61,953 remain.
+- [C1992](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1992-5901-u56-rank-six-mask-checkpoint): 939 exact rank-2 resource exclusions, 38,349 remain. All scoped; no original anchor closure or global bound change.
