@@ -319,3 +319,5 @@
 - 2027-01-02 UTC: [C2012](../certificates/C2012-5901-u56-rank31-root137-filtered-shards/STATEMENT.md) independently excludes the complete original root 137, pattern 0, position 2, using audited packing/order filters and all 304 paired exact first-target partitions. The [filtered closure ledger](w7d5-56-anchor-filtered-closures.tsv) is kept separately from unfiltered direct vectors and group coverage. Distinct union: 1,501/1,548; frontier 47. Overall range remains 5,901–5,905.
 
 - 2027-01-02 UTC: [C2013](../certificates/C2013-5901-u56-rank31-root170-filtered-shards/STATEMENT.md) excludes the second rank-31 root, pattern 0, position 2. All 304 paired exact first-target partitions independently matched. Distinct union 1,502/1,548; frontier 46. Overall range 5,901–5,905.
+
+- 2027-01-02 UTC: [C2014](../certificates/C2014-5901-u56-rank31-position1-filtered-shards/STATEMENT.md) excludes both rank-31 original roots at pattern 0, position 1; exact 34,505-resource remaining census and 608 paired partitions. Filtered closure ledger now four, distinct union 1,504/1,548; frontier 44. Overall range 5,901–5,905.
