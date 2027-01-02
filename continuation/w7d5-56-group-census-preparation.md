@@ -1085,3 +1085,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C2061](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2061-5901-u56-rank1-rank7-pattern1-first-layer): independent direct scans match all 208 exact first-layer counts for rank1 root232 P1 interior positions and rank7 root206 P1 positions0/1; 38 zero domains. No original-anchor exclusion.
 
 - **C2062:** [Remaining rank-seven and rank-nine pattern-one first-layer censuses](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2062-5901-u56-rank7-rank9-remaining-pattern1-first-layer). Independent scans match all 208 counts, excluding 65 empty first-target domains across four cases. Scoped pruning only; no original hypothesis or unrestricted length excluded.
+
+- **C2063:** [Rank-nine root181 endpoint first-block index lists](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C2063-5901-u56-rank9-root181-endpoint-first-block-lists). Two independent complete scans match 52 exact lists containing 5,111,663 candidate indices and 17 empty domains. Scoped search acceleration only.
