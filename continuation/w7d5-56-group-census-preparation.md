@@ -966,3 +966,5 @@ python3 -B continuation/build-w7d5-56-split-censuses.py /tmp/u56-split --existin
 - [C1996](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1996-5901-u56-rank-six-mask-checkpoint): 762 exact rank-18 resource exclusions, 24,135 remain.
 - [C1997](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1997-5901-u56-rank-six-mask-checkpoint): 96 exact rank-31 resource exclusions, 60,912 remain.
 - [C1998](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1998-5901-u56-rank-six-mask-checkpoint): 1,360 exact rank-2 resource exclusions, 30,554 remain. All scoped; no original anchor closure or global bound change.
+
+- [C1999](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1999-5901-u56-rank-adjacency-pattern-filter): combined 7,957 exact directed rank-pair tests; 6,647 new or strengthened resource-pattern exclusions (6,563 pattern 0 only, 12 pattern 1 only, 72 both). Independent full-bank census, forward/inverse geometry and order/subset checks passed. Ordinary mask-packing residual and original frontier unchanged.
