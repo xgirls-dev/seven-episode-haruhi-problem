@@ -1,0 +1,5 @@
+# C2074: six more rank-two pattern-zero endpoint target domains
+
+**Authors:** X Girls and Dot, 2 January 2027 (UTC).
+
+Under the same exact premises as C2073, independently paired geometry searches exclude six additional first-target domains for ordinary U56 rank-two root71, pattern zero position zero. Three complete whole scopes match directly. For targets 226, 238 and 263, the fast search uses an indexed representation of the same exact ordered-prefix table and selected rotation-class rejection bitmaps. Every bit in each bitmap is literal membership in the verified shape table; the selected classes are only a speed heuristic, and the surviving candidates undergo full disjointness validation. The complete 32 gap-free fast intervals per target reproduce the exact aggregate depth vectors of the independent oracle whole scopes. The standalone verifier can replay both without this acceleration. These six scopes are disjoint from C2073's 274 paired targets; together with 18 previously certified empty domains, 298 of 304 first targets are excluded. No entire original hypothesis or unrestricted length is yet excluded; the range remains 5,901–5,905.
