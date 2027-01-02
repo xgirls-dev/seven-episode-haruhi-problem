@@ -2817,3 +2817,5 @@ Runtimes are from one run on this machine, one core, and are not part of the cla
 - [C1992](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1992-5901-u56-rank-six-mask-checkpoint): 939 exact rank-2 resource exclusions, 38,349 remain. All scoped; no original anchor closure or global bound change.
 
 - [C1993](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1993-5901-u56-rank-pair-triple-filters): 525 new exact three-block incompatibilities remove 37,079 resource combinations across six rank families; independently verified coverage. Remaining rank 18: 25,719; rank 31: 61,172; rank 2: 34,538; rank 1: 162,656; rank 7: 267,227; rank 9: 341,877. No original anchor closure.
+
+- [C1994](https://github.com/xgirls-dev/seven-episode-haruhi-problem/tree/main/certificates/C1994-5901-u56-rank-pair-triple-filters): 537 new exact three-block incompatibilities remove 26,466 resource combinations across six rank families; independently verified coverage. Remaining rank 18: 24,897; rank 31: 61,008; rank 2: 31,914; rank 1: 153,907; rank 7: 259,150; rank 9: 335,847. No original anchor closure.
